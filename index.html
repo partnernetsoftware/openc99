@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openc99 · cx, a single-file C99 compiler</title>
+<meta name="description" content="cx is a single-file C99 compiler that runs your program by default. It writes native executables for six targets and builds itself.">
+<link rel="canonical" href="https://openc99.com/">
+<link rel="alternate" hreflang="en" href="https://openc99.com/">
+<link rel="alternate" hreflang="zh" href="https://openc99.com/zh/">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">openc99</a>
+  <nav><a href="/zh/" hreflang="zh" lang="zh">中文</a></nav>
+</header>
+<main>
+<h1>cx: a single-file C99 compiler that runs your program by default</h1>
+<p class="lead">openc99 is the home of <strong>cx</strong>. One portable <code>cx.com</code> compiles C99 and the <code>.cx</code> dialect in memory and runs it, or writes native ELF, Mach-O and PE executables for six targets (Linux, macOS, Windows × x86_64, arm64). It carries its own startup code and standard library, needs no external toolchain, and builds itself.</p>
+
+<h2 id="install">Install</h2>
+<pre><code>curl -fsSL https://github.com/partnernetsoftware/cx/releases/latest/download/cx.com -o cx.com
+sh cx.com --install          # verifies SHA256, installs to ~/.local/share/cx-lgc/v&lt;VER&gt;/, links ~/.local/bin/cx</code></pre>
+<p>Without a command word, <code>cx</code> takes the usual C compiler options; the default action is compile-and-run:</p>
+<pre><code>cx hello.c                   # compile in memory and run
+cx hello.c -- arg1 arg2      # program arguments go after --
+cx -o hello hello.c          # write an executable for this host
+cx -b win/arm64 -o hello.exe hello.c   # cross-compile</code></pre>
+<p><code>cx --help</code> lists all options and subcommands.</p>
+
+<h2 id="download">Download</h2>
+<ul>
+  <li><a href="https://github.com/partnernetsoftware/cx/releases/latest">Latest release on GitHub Releases</a>: <code>cx.com</code> (one file for all six targets).</li>
+  <li>Each release includes <code>SHA256SUMS.txt</code> with the SHA-256 checksum of <code>cx.com</code>. <code>sh cx.com --install</code> verifies it.</li>
+  <li>For Windows, <code>cx.com</code> is Authenticode-signed by Partnernet Software Pty Ltd.</li>
+  <li>Before relying on a release, read the <strong>Known issues</strong> section of its release notes.</li>
+</ul>
+
+<h2 id="links">Source and documentation</h2>
+<ul>
+  <li>Compiler source: <a href="https://github.com/partnernetsoftware/cx">github.com/partnernetsoftware/cx</a></li>
+  <li>Standard library and packages: <a href="https://github.com/partnernetsoftware/cx-pkgs">github.com/partnernetsoftware/cx-pkgs</a></li>
+  <li>Documentation: <a href="https://github.com/partnernetsoftware/cx#readme">README</a>, <a href="https://github.com/partnernetsoftware/cx/tree/main/docs">docs/</a>, <a href="https://github.com/partnernetsoftware/cx/tree/main/release">release notes</a></li>
+</ul>
+
+<h2 id="license">License</h2>
+<p>cx and cx-pkgs are dual-licensed under <a href="https://github.com/partnernetsoftware/cx/blob/main/LICENSE-MIT">MIT</a> or <a href="https://github.com/partnernetsoftware/cx/blob/main/LICENSE-APACHE">Apache-2.0</a>, at your option.</p>
+</main>
+<footer>
+  <p>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</p>
+  <p><a href="https://github.com/partnernetsoftware/openc99">Website source</a> · MIT OR Apache-2.0</p>
+</footer>
+</body>
+</html>
