@@ -3,53 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>openc99 · cx 单文件 C99 编译器</title>
+<title>openc99 · cx，单文件 C99 编译器</title>
 <meta name="description" content="cx 是单文件 C99 编译器，默认直接运行你的程序，可为六个目标写出原生可执行文件，并能编译自身。">
 <link rel="canonical" href="https://openc99.com/zh/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/">
 <link rel="alternate" hreflang="zh" href="https://openc99.com/zh/">
-<link rel="stylesheet" href="/style.css">
+<style>
+/* openc99.com: one narrow column, mono headings, code blocks as the main visual. No web fonts, no CDN. */
+:root{--bg:#f4f6f5;--surface:#fff;--ink:#14201c;--muted:#56645f;--line:#d5ddd9;--accent:#1f4fd8;--accent-ink:#fff;--code-bg:#101815;--code-ink:#dfeae4;--code-dim:#7f918a;--ok:#17803d;
+--display:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1311;--surface:#141c19;--ink:#e6efea;--muted:#9aaba4;--line:#26332e;--accent:#7ea2ff;--accent-ink:#0d1311;--code-bg:#0a0f0d;--code-dim:#6f817a;--ok:#4cc27a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--display);font-size:.92em}
+[hidden]{display:none!important}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font:600 18px var(--display);display:flex;align-items:baseline;gap:8px;color:var(--ink);text-decoration:none}
+.brand small{font:400 12px var(--display);color:var(--muted)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang a,.lang span{font:500 12px var(--display);color:var(--muted);padding:5px 10px}
+.lang [aria-current]{background:var(--ink);color:var(--bg)}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.hero .wrap>*{min-width:0}
+.eyebrow{font:500 13px var(--display);color:var(--muted);margin:0 0 14px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:600}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:18px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:500 14px var(--display);padding:10px 16px;border-radius:6px;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.08)}
+pre.code{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:16px 18px;font:400 13px/1.65 var(--display);overflow-x:auto;border:1px solid var(--line)}
+pre.code .c{color:var(--code-dim)}
+pre.code .p{color:#8fb0ff;user-select:none}
+.term .bar{font:400 11px var(--display);color:var(--code-dim);background:var(--code-bg);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:7px 14px}
+.term .bar+pre.code{border-radius:0 0 8px 8px}
+.term pre.code+pre.code{margin-top:12px}
+.bar.tabs{padding:0 6px;display:flex}
+.bar.tabs button{font:500 12px var(--display);background:transparent;color:var(--code-dim);border:0;border-bottom:2px solid transparent;padding:8px 10px;cursor:pointer}
+.bar.tabs button[aria-selected="true"]{color:var(--code-ink);border-bottom-color:#8fb0ff}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+
+section.block{padding:44px 0;border-top:1px solid var(--line)}
+section.block h2{font-size:24px;font-weight:600;margin-bottom:8px}
+section.block .sub{color:var(--muted);max-width:60ch;margin:0 0 26px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.step h3{font-size:14px;margin-bottom:6px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+.step.alt{border-style:dashed}
+.arrow{align-self:center;font:500 20px var(--display);color:var(--muted)}
+.split{display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-block;font:500 11px var(--display);color:var(--accent);margin-bottom:6px}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+tr:last-child td{border-bottom:0}
+th{font:500 12px var(--display);color:var(--muted)}
+td.fmt{font-family:var(--display);color:var(--muted);font-size:13px}
+.ok{font:600 13px var(--display);color:var(--ok)}
+.cross{margin-top:22px;font-size:13px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cols>*{min-width:0}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+ol.steps li::marker{font-family:var(--display);color:var(--muted)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.fact h3{font-size:14px;margin-bottom:6px}
+.fact p{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+</style>
 </head>
 <body>
-<header>
-  <a class="brand" href="/zh/">openc99</a>
-  <nav><a href="/" hreflang="en" lang="en">English</a></nav>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/zh/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections">
+    <a href="#how">原理</a>
+    <a href="#targets">目标平台</a>
+    <a href="#install">安装</a>
+    <a href="#trust">可信度</a>
+    <div class="lang" role="group" aria-label="语言">
+      <a href="/" hreflang="en" lang="en">EN</a>
+      <span aria-current="page">中文</span>
+    </div>
+  </nav>
+</div></header>
 <main>
-<h1>cx：单文件 C99 编译器，默认直接运行你的程序</h1>
-<p class="lead">openc99 是 <strong>cx</strong> 的主页。一个可移植的 <code>cx.com</code> 在内存中编译 C99 和 <code>.cx</code> 方言并运行，也能为六个目标（Linux、macOS、Windows × x86_64、arm64）写出原生 ELF、Mach-O 和 PE 可执行文件。它自带启动代码和标准库，不需要外部工具链，并能编译自身。</p>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">单文件 · C99 · 无需工具链</p>
+    <h1>单文件 C99 编译器，默认直接运行你的程序。</h1>
+    <p class="lead">cx 在内存中编译 C99 和 .cx 方言并直接运行。它也能为六个目标平台写出原生可执行文件，自带启动代码和标准库，并能编译自身。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/latest">获取 cx.com</a>
+      <a class="btn" href="#install">查看安装方法</a>
+    </div>
+  </div>
+  <div class="term">
+    <div class="bar tabs" role="tablist" aria-label="Examples" hidden>
+      <button type="button" role="tab" id="tab-cx" aria-selected="true" aria-controls="pane-cx">hello.cx</button>
+      <button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="pane-c" tabindex="-1">hello.c</button>
+    </div>
+<pre class="code" role="tabpanel" id="pane-cx" aria-labelledby="tab-cx"><span class="c">/* hello.cx */</span>
+int main(int argc, char **argv) {
+    (void)argv;
+    const char msg[] = "hello from cx";
+    long n = (long)(sizeof msg - 1);
+    printf("%s (len=%ld, argc=%d)\\n", msg, n, argc);
+    return 0;
+}
 
-<h2 id="install">安装</h2>
-<pre><code>curl -fsSL https://github.com/partnernetsoftware/cx/releases/latest/download/cx.com -o cx.com
-sh cx.com --install          # 校验 SHA256，装到 ~/.local/share/cx-lgc/v&lt;VER&gt;/，并链接 ~/.local/bin/cx</code></pre>
-<p>没有子命令时，<code>cx</code> 接受常见 C 编译器的选项，默认动作为编译后运行：</p>
-<pre><code>cx hello.c                   # 在内存中编译并运行
-cx hello.c -- arg1 arg2      # 程序参数写在 -- 之后
-cx -o hello hello.c          # 为本机写出可执行文件
-cx -b win/arm64 -o hello.exe hello.c   # 交叉编译</code></pre>
-<p><code>cx --help</code> 列出全部选项和子命令。</p>
+<span class="p">$ </span>cx hello.cx one two
+hello from cx (len=13, argc=3)</pre>
+<pre class="code" role="tabpanel" id="pane-c" aria-labelledby="tab-c"><span class="c">/* hello.c : plain C99 */</span>
+#include &lt;stdio.h&gt;
+int main(int argc, char **argv) {
+    printf("hello from cx\\n");
+    return 0;
+}
 
-<h2 id="download">下载</h2>
-<ul>
-  <li><a href="https://github.com/partnernetsoftware/cx/releases/latest">GitHub Releases 最新版本</a>：<code>cx.com</code>（六个目标共用一个文件）。</li>
-  <li>每个版本附带 <code>SHA256SUMS.txt</code>，内含 <code>cx.com</code> 的 SHA-256 校验值；<code>sh cx.com --install</code> 会校验它。</li>
-  <li>在 Windows 上，<code>cx.com</code> 带 Partnernet Software Pty Ltd 的 Authenticode 签名。</li>
-  <li>使用某个版本前，请读其发布说明中的 <strong>Known issues</strong> 一节。</li>
-</ul>
+<span class="p">$ </span>cx hello.c
+hello from cx</pre>
+    <p class="note" id="note-cx">.cx 方言带有隐式 prelude，所以这个例子无需 #include。文件名之后的参数传给程序。</p>
+    <p class="note" id="note-c">普通 C99 代码可直接编译运行。不是源文件的参数传给程序。</p>
+  </div>
+</div></section>
 
-<h2 id="links">源码与文档</h2>
-<ul>
-  <li>编译器源码：<a href="https://github.com/partnernetsoftware/cx">github.com/partnernetsoftware/cx</a></li>
-  <li>标准库与库包：<a href="https://github.com/partnernetsoftware/cx-pkgs">github.com/partnernetsoftware/cx-pkgs</a></li>
-  <li>文档：<a href="https://github.com/partnernetsoftware/cx/blob/main/README_zh.md">中文 README</a>、<a href="https://github.com/partnernetsoftware/cx/tree/main/docs">docs/</a>、<a href="https://github.com/partnernetsoftware/cx/tree/main/release">发布说明</a></li>
-</ul>
+<section class="block" id="how"><div class="wrap">
+  <h2>一个程序，两种用法</h2>
+  <p class="sub">默认情况下，cx 在内存中编译并立即运行程序。指定输出文件时，它改为写出原生可执行文件。</p>
+  <div class="flow">
+    <div class="step"><span class="tag">01</span><h3>源代码</h3><p>C99 或 .cx 方言。cx 自带启动代码和标准库。</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><span class="tag">02</span><h3>cx.com</h3><p>在内存中编译，无需外部工具链。它也能编译自身。</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="split">
+      <div class="step"><span class="tag">默认</span><h3>运行</h3><p>程序立即启动，源文件之后的参数传给程序。</p></div>
+      <div class="step alt"><span class="tag">加 -o</span><h3>构建</h3><p>为本机写出 ELF、Mach-O 或 PE 可执行文件，或用 -b 指定其他目标。</p></div>
+    </div>
+  </div>
+</div></section>
 
-<h2 id="license">许可证</h2>
-<p>cx 与 cx-pkgs 采用 <a href="https://github.com/partnernetsoftware/cx/blob/main/LICENSE-MIT">MIT</a> 或 <a href="https://github.com/partnernetsoftware/cx/blob/main/LICENSE-APACHE">Apache-2.0</a> 双许可，任选其一。</p>
+<section class="block" id="targets"><div class="wrap">
+  <h2>六个原生目标</h2>
+  <p class="sub">三种操作系统、两种架构，全部来自同一个 cx.com。</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>系统</th><th>x86_64</th><th>arm64</th><th>输出格式</th></tr></thead>
+    <tbody>
+      <tr><td>Linux</td><td class="ok">✓</td><td class="ok">✓</td><td class="fmt">ELF</td></tr>
+      <tr><td>macOS</td><td class="ok">✓</td><td class="ok">✓</td><td class="fmt">Mach-O</td></tr>
+      <tr><td>Windows</td><td class="ok">✓</td><td class="ok">✓</td><td class="fmt">PE</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note cross">用 -b 交叉编译，例如 <code>cx -b win/arm64 -o hello.exe hello.c</code>。运行 <code>cx --help</code> 查看完整选项和子命令。</p>
+</div></section>
+
+<section class="block" id="install"><div class="wrap">
+  <h2>安装</h2>
+  <p class="sub">下载一个文件。可以直接运行，也可以安装到当前用户。</p>
+  <div class="cols">
+    <ol class="steps">
+      <li>从 <a href="https://github.com/partnernetsoftware/cx/releases/latest">GitHub Releases</a> 下载 <code>cx.com</code>。每个版本还附带 <code>SHA256SUMS.txt</code>。</li>
+      <li>运行安装命令。它会校验 SHA-256，装到 <code>~/.local/share/cx-lgc/v&lt;VER&gt;/</code>，并链接 <code>~/.local/bin/cx</code>。</li>
+      <li>编译并运行文件、构建可执行文件或交叉编译。运行 <code>cx --help</code> 查看全部选项。</li>
+    </ol>
+    <div class="term">
+      <div class="bar">shell</div>
+<pre class="code"><span class="c"># <span>下载</span></span>
+<span class="p">$ </span>curl -fsSL https://github.com/partnernetsoftware/cx/releases/latest/download/cx.com -o cx.com
+
+<span class="c"># <span>校验并安装到当前用户</span></span>
+<span class="p">$ </span>sh cx.com --install
+
+<span class="c"># <span>在内存中编译并运行</span></span>
+<span class="p">$ </span>cx hello.c
+
+<span class="c"># <span>为本机写出可执行文件</span></span>
+<span class="p">$ </span>cx -o hello hello.c
+
+<span class="c"># <span>全部选项和子命令</span></span>
+<span class="p">$ </span>cx --help</pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="trust"><div class="wrap">
+  <h2>运行前先核对</h2>
+  <p class="sub">发布版本来自 GitHub。使用前请阅读每个版本的<strong>已知问题</strong>部分。</p>
+  <div class="facts">
+    <div class="fact"><h3>校验和</h3><p>每个版本都附带 SHA256SUMS.txt，安装程序会在安装前校验。</p></div>
+    <div class="fact"><h3>Windows 签名</h3><p>Windows 上的 cx.com 由 Partnernet Software Pty Ltd 进行 Authenticode 签名。</p></div>
+    <div class="fact"><h3>开源</h3><p>采用 MIT OR Apache-2.0 许可。<a href="https://github.com/partnernetsoftware/cx">编译器</a>、<a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a> 库与软件包和<a href="https://github.com/partnernetsoftware/openc99">本网站</a>的源代码都在 GitHub 上。</p></div>
+  </div>
+  <p class="note cross">文档：<a href="https://github.com/partnernetsoftware/cx/blob/main/README_zh.md">README</a> · <a href="https://github.com/partnernetsoftware/cx/tree/main/docs">docs/</a> · <a href="https://github.com/partnernetsoftware/cx/tree/main/release">发布说明</a></p>
+</div></section>
 </main>
-<footer>
-  <p>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</p>
-  <p><a href="https://github.com/partnernetsoftware/openc99">网站源码</a> · MIT OR Apache-2.0</p>
-</footer>
+
+<footer><div class="wrap">
+  <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>
+  <span><a href="https://github.com/partnernetsoftware/openc99">网站源代码</a> · MIT OR Apache-2.0</span>
+</div></footer>
+
+<script>
+(function(){
+  var bar=document.querySelector(".bar.tabs"),keys=["cx","c"];
+  function tab(k,focus){
+    keys.forEach(function(x){
+      var t=document.getElementById("tab-"+x),on=x===k;
+      t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;
+      document.getElementById("pane-"+x).hidden=!on;
+      document.getElementById("note-"+x).hidden=!on;
+    });
+    if(focus)document.getElementById("tab-"+k).focus();
+  }
+  keys.forEach(function(x){document.getElementById("tab-"+x).onclick=function(){tab(x)}});
+  bar.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      tab(document.getElementById("tab-c").getAttribute("aria-selected")==="true"?"cx":"c",true);
+    }
+  });
+  bar.hidden=false;tab("cx");
+})();
+</script>
 </body>
 </html>
