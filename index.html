@@ -11,45 +11,155 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="/">openc99</a>
-  <nav><a href="/zh/" hreflang="zh" lang="zh">中文</a></nav>
-</header>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections">
+    <a href="#how">How it works</a>
+    <a href="#targets">Targets</a>
+    <a href="#install">Install</a>
+    <a href="#trust">Trust</a>
+    <div class="lang" role="group" aria-label="Language">
+      <span aria-current="page">EN</span>
+      <a href="/zh/" hreflang="zh" lang="zh">中文</a>
+    </div>
+  </nav>
+</div></header>
 <main>
-<h1>cx: a single-file C99 compiler that runs your program by default</h1>
-<p class="lead">openc99 is the home of <strong>cx</strong>. One portable <code>cx.com</code> compiles C99 and the <code>.cx</code> dialect in memory and runs it, or writes native ELF, Mach-O and PE executables for six targets (Linux, macOS, Windows × x86_64, arm64). It carries its own startup code and standard library, needs no external toolchain, and builds itself.</p>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">one file · C99 · no toolchain</p>
+    <h1>A single-file C99 compiler that runs your program by default.</h1>
+    <p class="lead">cx compiles C99 and the .cx dialect in memory and runs the result. It also writes native executables for six targets, carries its own startup code and standard library, and builds itself.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a>
+      <a class="btn" href="#install">See how to install</a>
+    </div>
+  </div>
+  <div class="term">
+    <div class="bar tabs" role="tablist" aria-label="Examples" hidden>
+      <button type="button" role="tab" id="tab-cx" aria-selected="true" aria-controls="pane-cx">hello.cx</button>
+      <button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="pane-c" tabindex="-1">hello.c</button>
+    </div>
+<pre class="code" role="tabpanel" id="pane-cx" aria-labelledby="tab-cx"><span class="c">/* hello.cx */</span>
+int main(int argc, char **argv) {
+    (void)argv;
+    const char msg[] = "hello from cx";
+    long n = (long)(sizeof msg - 1);
+    printf("%s (len=%ld, argc=%d)\n", msg, n, argc);
+    return 0;
+}
 
-<h2 id="install">Install</h2>
-<pre><code>curl -fsSL https://github.com/partnernetsoftware/cx/releases/latest/download/cx.com -o cx.com
-sh cx.com --install          # verifies SHA256, installs to ~/.local/share/cx-lgc/v&lt;VER&gt;/, links ~/.local/bin/cx</code></pre>
-<p>Without a command word, <code>cx</code> takes the usual C compiler options; the default action is compile-and-run:</p>
-<pre><code>cx hello.c                   # compile in memory and run
-cx hello.c -- arg1 arg2      # program arguments go after --
-cx -o hello hello.c          # write an executable for this host
-cx -b win/arm64 -o hello.exe hello.c   # cross-compile</code></pre>
-<p><code>cx --help</code> lists all options and subcommands.</p>
+<span class="p">$ </span>cx hello.cx one two
+hello from cx (len=13, argc=3)</pre>
+<pre class="code" role="tabpanel" id="pane-c" aria-labelledby="tab-c"><span class="c">/* hello.c : plain C99 */</span>
+#include &lt;stdio.h&gt;
+int main(int argc, char **argv) {
+    printf("hello from cx\n");
+    return 0;
+}
 
-<h2 id="download">Download</h2>
-<ul>
-  <li><a href="https://github.com/partnernetsoftware/cx/releases/latest">Latest release on GitHub Releases</a>: <code>cx.com</code> (one file for all six targets).</li>
-  <li>Each release includes <code>SHA256SUMS.txt</code> with the SHA-256 checksum of <code>cx.com</code>. <code>sh cx.com --install</code> verifies it.</li>
-  <li>For Windows, <code>cx.com</code> is Authenticode-signed by Partnernet Software Pty Ltd.</li>
-  <li>Before relying on a release, read the <strong>Known issues</strong> section of its release notes.</li>
-</ul>
+<span class="p">$ </span>cx hello.c
+hello from cx</pre>
+    <p class="note" id="note-cx">The .cx dialect gets an implicit prelude, so this example needs no #include. Arguments after the file name go to your program.</p>
+    <p class="note" id="note-c">Plain C99 compiles and runs as is. Arguments that are not source files go to your program.</p>
+  </div>
+</div></section>
 
-<h2 id="links">Source and documentation</h2>
-<ul>
-  <li>Compiler source: <a href="https://github.com/partnernetsoftware/cx">github.com/partnernetsoftware/cx</a></li>
-  <li>Standard library and packages: <a href="https://github.com/partnernetsoftware/cx-pkgs">github.com/partnernetsoftware/cx-pkgs</a></li>
-  <li>Documentation: <a href="https://github.com/partnernetsoftware/cx#readme">README</a>, <a href="https://github.com/partnernetsoftware/cx/tree/main/docs">docs/</a>, <a href="https://github.com/partnernetsoftware/cx/tree/main/release">release notes</a></li>
-</ul>
+<section class="block" id="how"><div class="wrap">
+  <h2>Two ways to use one binary</h2>
+  <p class="sub">By default cx compiles in memory and runs the program straight away. Ask for an output file and it writes a native executable instead.</p>
+  <div class="flow">
+    <div class="step"><span class="tag">01</span><h3>Source</h3><p>C99 or the .cx dialect. cx brings its own startup code and standard library.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="step"><span class="tag">02</span><h3>cx.com</h3><p>Compiles in memory, with no external toolchain. It also builds itself.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="split">
+      <div class="step"><span class="tag">default</span><h3>Run</h3><p>The program starts at once. Arguments after the source file go to it.</p></div>
+      <div class="step alt"><span class="tag">with -o</span><h3>Build</h3><p>Write an ELF, Mach-O or PE executable for this host, or for another target with -b.</p></div>
+    </div>
+  </div>
+</div></section>
 
-<h2 id="license">License</h2>
-<p>cx and cx-pkgs are dual-licensed under <a href="https://github.com/partnernetsoftware/cx/blob/main/LICENSE-MIT">MIT</a> or <a href="https://github.com/partnernetsoftware/cx/blob/main/LICENSE-APACHE">Apache-2.0</a>, at your option.</p>
+<section class="block" id="targets"><div class="wrap">
+  <h2>Six native targets</h2>
+  <p class="sub">Three operating systems on two architectures, all from the same cx.com.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>OS</th><th>x86_64</th><th>arm64</th><th>Output format</th></tr></thead>
+    <tbody>
+      <tr><td>Linux</td><td class="ok">✓</td><td class="ok">✓</td><td class="fmt">ELF</td></tr>
+      <tr><td>macOS</td><td class="ok">✓</td><td class="ok">✓</td><td class="fmt">Mach-O</td></tr>
+      <tr><td>Windows</td><td class="ok">✓</td><td class="ok">✓</td><td class="fmt">PE</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note cross">Cross-compile with -b, for example <code>cx -b win/arm64 -o hello.exe hello.c</code>. Run <code>cx --help</code> for the full list of options and subcommands.</p>
+</div></section>
+
+<section class="block" id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="sub">Download one file. Run it directly, or install it for your user.</p>
+  <div class="cols">
+    <ol class="steps">
+      <li>Download <code>cx.com</code> from <a href="https://github.com/partnernetsoftware/cx/releases/latest">GitHub Releases</a>. Each release also ships <code>SHA256SUMS.txt</code>.</li>
+      <li>Run the installer. It verifies the SHA-256 checksum, installs to <code>~/.local/share/cx-lgc/v&lt;VER&gt;/</code> and links <code>~/.local/bin/cx</code>.</li>
+      <li>Compile and run a file, build an executable, or cross-compile. Run <code>cx --help</code> to see every option.</li>
+    </ol>
+    <div class="term">
+      <div class="bar">shell</div>
+<pre class="code"><span class="c"># download</span>
+<span class="p">$ </span>curl -fsSL https://github.com/partnernetsoftware/cx/releases/latest/download/cx.com -o cx.com
+
+<span class="c"># verify and install for your user</span>
+<span class="p">$ </span>sh cx.com --install
+
+<span class="c"># compile in memory and run</span>
+<span class="p">$ </span>cx hello.c
+
+<span class="c"># write an executable for this host</span>
+<span class="p">$ </span>cx -o hello hello.c
+
+<span class="c"># every option and subcommand</span>
+<span class="p">$ </span>cx --help</pre>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="trust"><div class="wrap">
+  <h2>Check what you run</h2>
+  <p class="sub">Releases come from GitHub. Read each release's <strong>Known issues</strong> section before you rely on it.</p>
+  <div class="facts">
+    <div class="fact"><h3>Checksums</h3><p>Every release ships SHA256SUMS.txt. The installer verifies the checksum before it installs.</p></div>
+    <div class="fact"><h3>Signed on Windows</h3><p>For Windows, cx.com is Authenticode-signed by Partnernet Software Pty Ltd.</p></div>
+    <div class="fact"><h3>Open source</h3><p>Licensed MIT OR Apache-2.0. Source of the <a href="https://github.com/partnernetsoftware/cx">compiler</a>, the <a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a> library and packages, and <a href="https://github.com/partnernetsoftware/openc99">this website</a> is on GitHub.</p></div>
+  </div>
+  <p class="note cross">Documentation: <a href="https://github.com/partnernetsoftware/cx#readme">README</a> · <a href="https://github.com/partnernetsoftware/cx/tree/main/docs">docs/</a> · <a href="https://github.com/partnernetsoftware/cx/tree/main/release">release notes</a></p>
+</div></section>
 </main>
-<footer>
-  <p>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</p>
-  <p><a href="https://github.com/partnernetsoftware/openc99">Website source</a> · MIT OR Apache-2.0</p>
-</footer>
+
+<footer><div class="wrap">
+  <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>
+  <span><a href="https://github.com/partnernetsoftware/openc99">Website source</a> · MIT OR Apache-2.0</span>
+</div></footer>
+
+<script>
+(function(){
+  var bar=document.querySelector(".bar.tabs"),keys=["cx","c"];
+  function tab(k,focus){
+    keys.forEach(function(x){
+      var t=document.getElementById("tab-"+x),on=x===k;
+      t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;
+      document.getElementById("pane-"+x).hidden=!on;
+      document.getElementById("note-"+x).hidden=!on;
+    });
+    if(focus)document.getElementById("tab-"+k).focus();
+  }
+  keys.forEach(function(x){document.getElementById("tab-"+x).onclick=function(){tab(x)}});
+  bar.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      tab(document.getElementById("tab-c").getAttribute("aria-selected")==="true"?"cx":"c",true);
+    }
+  });
+  bar.hidden=false;tab("cx");
+})();
+</script>
 </body>
 </html>
