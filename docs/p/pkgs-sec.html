@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/sec · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package sec.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/sec</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#secredact">sec.redact</a><ul>
+<li><a href="#rd_apply">rd_apply</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>sec — <code>pkgs/sec</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#secredact"><code>sec.redact</code></a></td><td><code>#pragma cx use sec.redact</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/sec/check-redact.cx</code></td><td>Log and credential redaction (URL query/token/secret)</td></tr>
+</tbody></table></div>
+<h2 id="secredact">sec.redact</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/sec/redact.cx"><code>pkgs/sec/redact.cx</code></a></p>
+<p>Log and credential redaction (URL query/token/secret)</p>
+<h3 id="rd_apply"><a class="self" href="#rd_apply">rd_apply</a></h3>
+<pre class="code"><code>long rd_apply(const char *in, char *out, long cap, int *which_failed)
+</code></pre>
+<p>Apply every rule to IN, writing into OUT.  Returns the output length, or -1.</p>
+<p>Returns -1 rather than the input on failure: an unredacted return would be the
+one outcome that must not happen, so the caller gets a distinguishable error and
+the .ts's equivalent (a caught exception) writes &quot;&lt;REDACTION FAILED&gt;&quot;.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/sec/redact.cx#L60">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="rdrule"><td><code>RdRule</code></td><td>type</td><td><code>typedef struct RdRule</code></td><td>Replacement rule, in application order.</td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cx API 文档：std 与 pkgs</title>
+<meta name="description" content="搜索 cx 核心库（std）与扩展包（pkgs）的 API：函数、类型与常量，由 cx-pkgs 源码生成。">
+<link rel="stylesheet" href="/docs/docs.css">
+<link rel="alternate" hreflang="en" href="https://openc99.com/docs/">
+<link rel="alternate" hreflang="zh" href="https://openc99.com/zh/docs/">
+</head>
+<body data-lang="zh">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/zh/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections">
+    <a href="/zh/docs/" aria-current="page">API 文档</a>
+    <a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a>
+    <a href="https://github.com/partnernetsoftware/cx/releases/latest">下载 cx.com</a>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/docs/" hreflang="en" lang="en">EN</a>
+      <span aria-current="page">中文</span>
+    </div>
+  </nav>
+</div></header>
+<main>
+<section class="search-hero"><div class="wrap">
+  <h1>cx API 参考</h1>
+  <p>cx-pkgs 中核心库 <code>std/</code> 与扩展包 <code>pkgs/</code> 的全部函数、类型与常量。内容由源码注释生成（英文）；搜索在本页内运行。</p>
+</div></section>
+<div class="search"><div class="wrap">
+  <label class="qbox" for="q">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="vh">搜索 API</span>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="搜索函数、类型、模块：js_parse、utf8、tls …">
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="层" data-f="layer">
+      <button type="button" data-v="" aria-pressed="true">全部</button><button type="button" data-v="std" aria-pressed="false">std</button><button type="button" data-v="pkgs" aria-pressed="false">pkgs</button>
+    </div>
+    <div class="seg" role="group" aria-label="种类" data-f="kind">
+      <button type="button" data-v="" aria-pressed="true">全部</button><button type="button" data-v="fn" aria-pressed="false">函数</button><button type="button" data-v="type" aria-pressed="false">类型</button><button type="button" data-v="const" aria-pressed="false">常量</button><button type="button" data-v="module" aria-pressed="false">模块</button>
+    </div>
+    <label class="vh" for="pkg">包</label>
+    <select id="pkg"><option value="">全部包</option></select>
+    <p class="stat" id="stat" aria-live="polite">正在加载索引 …</p>
+  </div>
+</div></div>
+<div class="wrap">
+  <ul class="results" id="results" hidden></ul>
+  <p class="more" id="more" hidden></p>
+  <p class="empty" id="empty" hidden>没有匹配。换个更短的词，或清除筛选。</p>
+  <div class="browse" id="browse"></div>
+</div>
+</main>
+<footer class="foot"><div class="wrap" id="foot">由 <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/docs/api">cx-pkgs docs/api</a> 生成。搜索用 <a href="/docs/vendor/LICENSE-sql.js.txt">sql.js</a>（WebAssembly 版 SQLite，MIT）在本地运行。</div></footer>
+<script src="/docs/vendor/sql-wasm.js"></script>
+<script src="/docs/docs.js"
+  data-t-count="{n} 条结果 · {ms} 毫秒 · {engine}" data-t-more="只显示前 {n} 条，请缩小搜索范围。" data-t-std="核心库（std）" data-t-pkgs="扩展包（pkgs）" data-t-mods="{n} 个模块" data-t-fns="{n} 个函数" data-t-built="构建自 cx-pkgs {commit}：{rows} 个符号，{pages} 个包。"></script>
+</body>
+</html>

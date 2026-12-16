@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/pm · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package pm.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/pm</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#pmpm">pm.pm</a><ul>
+<li><a href="#pm_manifest_free">pm_manifest_free</a></li>
+<li><a href="#pm_manifest_parse">pm_manifest_parse</a></li>
+<li><a href="#pm_resolver_init">pm_resolver_init</a></li>
+<li><a href="#pm_resolver_free">pm_resolver_free</a></li>
+<li><a href="#pm_resolver_find">pm_resolver_find</a></li>
+<li><a href="#pm_resolver_add_manifest">pm_resolver_add_manifest</a></li>
+<li><a href="#pm_resolver_resolve">pm_resolver_resolve</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>pm — <code>pkgs/pm</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#pmpm"><code>pm.pm</code></a></td><td><code>#pragma cx use pm.pm</code></td><td>0.1.0</td><td>col.graph,toml.semver,toml.toml</td><td><code>pkgs/pm/check-pm.cx</code></td><td>Package manager core</td></tr>
+</tbody></table></div>
+<h2 id="pmpm">pm.pm</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx"><code>pkgs/pm/pm.cx</code></a></p>
+<p>Package manager core</p>
+<p>Package manifest (cx.toml) parser and dependency DAG resolver.
+Reuses toml.toml, toml.semver, and col.graph.</p>
+<h3 id="pm_manifest_free"><a class="self" href="#pm_manifest_free">pm_manifest_free</a></h3>
+<pre class="code"><code>void pm_manifest_free(pm_manifest_t *m)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L50">source</a></p>
+<h3 id="pm_manifest_parse"><a class="self" href="#pm_manifest_parse">pm_manifest_parse</a></h3>
+<pre class="code"><code>int pm_manifest_parse(pm_manifest_t *m, const char *src, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L56">source</a></p>
+<h3 id="pm_resolver_init"><a class="self" href="#pm_resolver_init">pm_resolver_init</a></h3>
+<pre class="code"><code>void pm_resolver_init(pm_resolver_t *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L149">source</a></p>
+<h3 id="pm_resolver_free"><a class="self" href="#pm_resolver_free">pm_resolver_free</a></h3>
+<pre class="code"><code>void pm_resolver_free(pm_resolver_t *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L154">source</a></p>
+<h3 id="pm_resolver_find"><a class="self" href="#pm_resolver_find">pm_resolver_find</a></h3>
+<pre class="code"><code>int pm_resolver_find(const pm_resolver_t *r, const char *name, long name_len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L164">source</a></p>
+<h3 id="pm_resolver_add_manifest"><a class="self" href="#pm_resolver_add_manifest">pm_resolver_add_manifest</a></h3>
+<pre class="code"><code>int pm_resolver_add_manifest(pm_resolver_t *r, const char *src, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L175">source</a></p>
+<h3 id="pm_resolver_resolve"><a class="self" href="#pm_resolver_resolve">pm_resolver_resolve</a></h3>
+<pre class="code"><code>int pm_resolver_resolve(const pm_resolver_t *r, int *order, int cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/pm/pm.cx#L206">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="pm_dep_t"><td><code>pm_dep_t</code></td><td>type</td><td><code>typedef struct pm_dep_t</code></td><td></td></tr>
+<tr id="pm_manifest_t"><td><code>pm_manifest_t</code></td><td>type</td><td><code>typedef struct pm_manifest_t</code></td><td></td></tr>
+<tr id="pm_resolver_t"><td><code>pm_resolver_t</code></td><td>type</td><td><code>typedef struct pm_resolver_t</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

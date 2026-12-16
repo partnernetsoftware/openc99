@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/net · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package net.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/net</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#neth2frame">net.h2frame</a><ul>
+<li><a href="#h2f_get_head">h2f_get_head</a></li>
+<li><a href="#h2f_put_head">h2f_put_head</a></li>
+<li><a href="#h2f_settings_check">h2f_settings_check</a></li>
+<li><a href="#h2f_unpad">h2f_unpad</a></li>
+<li><a href="#h2f_rate_init">h2f_rate_init</a></li>
+<li><a href="#h2f_rate_hit">h2f_rate_hit</a></li>
+</ul></li>
+<li><a href="#nethpack">net.hpack</a><ul>
+<li><a href="#hpk_int_decode">hpk_int_decode</a></li>
+<li><a href="#hpk_int_encode">hpk_int_encode</a></li>
+<li><a href="#hpk_huff_decode">hpk_huff_decode</a></li>
+<li><a href="#hpk_huff_len">hpk_huff_len</a></li>
+<li><a href="#hpk_huff_encode">hpk_huff_encode</a></li>
+<li><a href="#hpk_dec_init">hpk_dec_init</a></li>
+<li><a href="#hpk_dec_set_limit">hpk_dec_set_limit</a></li>
+<li><a href="#hpk_dec_free">hpk_dec_free</a></li>
+<li><a href="#hpk_dec_size">hpk_dec_size</a></li>
+<li><a href="#hpk_dec_count">hpk_dec_count</a></li>
+<li><a href="#hpk_decode">hpk_decode</a></li>
+<li><a href="#hpk_enc_init">hpk_enc_init</a></li>
+<li><a href="#hpk_enc_set_limit">hpk_enc_set_limit</a></li>
+<li><a href="#hpk_enc_begin">hpk_enc_begin</a></li>
+<li><a href="#hpk_encode">hpk_encode</a></li>
+</ul></li>
+<li><a href="#nethttpd">net.httpd</a><ul>
+<li><a href="#hs_config_init">hs_config_init</a></li>
+<li><a href="#hs_req_init">hs_req_init</a></li>
+<li><a href="#hs_req_free">hs_req_free</a></li>
+<li><a href="#hs_req_reset">hs_req_reset</a></li>
+<li><a href="#hs_parse_request">hs_parse_request</a></li>
+<li><a href="#hs_req_method">hs_req_method</a></li>
+<li><a href="#hs_req_path">hs_req_path</a></li>
+<li><a href="#hs_req_query">hs_req_query</a></li>
+<li><a href="#hs_req_target">hs_req_target</a></li>
+<li><a href="#hs_req_version">hs_req_version</a></li>
+<li><a href="#hs_req_header">hs_req_header</a></li>
+<li><a href="#hs_req_content_length">hs_req_content_length</a></li>
+<li><a href="#hs_req_is_chunked">hs_req_is_chunked</a></li>
+<li><a href="#hs_req_keep_alive">hs_req_keep_alive</a></li>
+<li><a href="#hs_req_expect_continue">hs_req_expect_continue</a></li>
+<li><a href="#hs_req_err_status">hs_req_err_status</a></li>
+<li><a href="#hs_res_status">hs_res_status</a></li>
+<li><a href="#hs_res_header">hs_res_header</a></li>
+<li><a href="#hs_res_send">hs_res_send</a></li>
+<li><a href="#hs_listen_cfg">hs_listen_cfg</a></li>
+<li><a href="#hs_listen">hs_listen</a></li>
+<li><a href="#hs_port">hs_port</a></li>
+<li><a href="#hs_listen_fd">hs_listen_fd</a></li>
+<li><a href="#hs_active_children">hs_active_children</a></li>
+<li><a href="#hs_crashed_children">hs_crashed_children</a></li>
+<li><a href="#hs_step">hs_step</a></li>
+<li><a href="#hs_serve">hs_serve</a></li>
+<li><a href="#hs_close">hs_close</a></li>
+<li><a href="#hs_req_body">hs_req_body</a></li>
+<li><a href="#hs_res_begin_stream">hs_res_begin_stream</a></li>
+<li><a href="#hs_res_write_chunk">hs_res_write_chunk</a></li>
+<li><a href="#hs_res_stream_write">hs_res_stream_write</a></li>
+<li><a href="#hs_res_flush">hs_res_flush</a></li>
+<li><a href="#hs_res_end_stream">hs_res_end_stream</a></li>
+<li><a href="#hs_res_stream_end">hs_res_stream_end</a></li>
+</ul></li>
+<li><a href="#netws">net.ws</a><ul>
+<li><a href="#ws_sha1">ws_sha1</a></li>
+<li><a href="#ws_b64_encode">ws_b64_encode</a></li>
+<li><a href="#ws_accept_key">ws_accept_key</a></li>
+<li><a href="#ws_server_handshake">ws_server_handshake</a></li>
+<li><a href="#ws_client_handshake">ws_client_handshake</a></li>
+<li><a href="#ws_send_frame">ws_send_frame</a></li>
+<li><a href="#ws_recv_frame">ws_recv_frame</a></li>
+<li><a href="#ws_recv_frame_role">ws_recv_frame_role</a></li>
+<li><a href="#ws_conn_init">ws_conn_init</a></li>
+<li><a href="#ws_recv_msg">ws_recv_msg</a></li>
+<li><a href="#ws_close">ws_close</a></li>
+</ul></li>
+<li><a href="#netwsframe">net.wsframe</a><ul>
+<li><a href="#wsf_accept_key">wsf_accept_key</a></li>
+<li><a href="#wsf_build_upgrade">wsf_build_upgrade</a></li>
+<li><a href="#wsf_parse_upgrade_resp">wsf_parse_upgrade_resp</a></li>
+<li><a href="#wsf_parse_upgrade_req">wsf_parse_upgrade_req</a></li>
+<li><a href="#wsf_build_upgrade_resp">wsf_build_upgrade_resp</a></li>
+<li><a href="#wsf_new_mask">wsf_new_mask</a></li>
+<li><a href="#wsf_encode_head">wsf_encode_head</a></li>
+<li><a href="#wsf_mask">wsf_mask</a></li>
+<li><a href="#wsf_parse_head">wsf_parse_head</a></li>
+<li><a href="#wsf_utf8_init">wsf_utf8_init</a></li>
+<li><a href="#wsf_utf8_feed">wsf_utf8_feed</a></li>
+<li><a href="#wsf_utf8_done">wsf_utf8_done</a></li>
+<li><a href="#wsf_close_code_ok">wsf_close_code_ok</a></li>
+<li><a href="#wsf_conn_init">wsf_conn_init</a></li>
+<li><a href="#wsf_rx_head">wsf_rx_head</a></li>
+<li><a href="#wsf_rx_payload">wsf_rx_payload</a></li>
+<li><a href="#wsf_close_reply_code">wsf_close_reply_code</a></li>
+<li><a href="#wsf_encode_close">wsf_encode_close</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>net — <code>pkgs/net</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#neth2frame"><code>net.h2frame</code></a></td><td><code>#pragma cx use net.h2frame</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/net/check-h2frame.cx</code></td><td>RFC 9113 frame header, SETTINGS value checks, padding and flood counters shared by proxy.h2 and http.h2client</td></tr>
+<tr><td><a href="#nethpack"><code>net.hpack</code></a></td><td><code>#pragma cx use net.hpack</code></td><td>0.1.0</td><td>mem.bytes,mem.heap</td><td><code>pkgs/net/check-hpack.cx</code></td><td>RFC 7541 HPACK codec (Huffman, static and dynamic tables, header list cap) shared by proxy.h2 and http.h2client</td></tr>
+<tr><td><a href="#nethttpd"><code>net.httpd</code></a></td><td><code>#pragma cx use net.httpd</code></td><td>0.1.1</td><td>sysx.net,textx.chunked</td><td><code>pkgs/net/check-httpd.cx</code></td><td>HTTP/1.1 plaintext server core over sysx.net</td></tr>
+<tr><td><a href="#netws"><code>net.ws</code></a></td><td><code>#pragma cx use net.ws</code></td><td>0.3.0</td><td>net.wsframe,crypto.sha1,crypto.b64,sys.poll,sys.time,sysx.net</td><td><code>pkgs/net/check-ws.cx</code></td><td>RFC 6455 WebSocket client and server over a connected fd</td></tr>
+<tr><td><a href="#netwsframe"><code>net.wsframe</code></a></td><td><code>#pragma cx use net.wsframe</code></td><td>0.2.0</td><td>crypto.sha1,crypto.b64,crypto.ct,mem.bytes,sys.syscall,text.fmt,text.text</td><td>-</td><td>RFC 6455 handshake and frame codec shared by net.ws and proxy.ws</td></tr>
+</tbody></table></div>
+<h2 id="neth2frame">net.h2frame</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx"><code>pkgs/net/h2frame.cx</code></a></p>
+<p>RFC 9113 frame header, SETTINGS value checks, padding and flood counters shared by proxy.h2 and http.h2client</p>
+<p>net.h2frame -- RFC 9113 frame layer pieces shared by proxy.h2 and http.h2client (pure cx, no I/O).</p>
+<p>  h2f_get_head(p, &amp;hd)             the 9-octet frame header (sec.4.1); the reserved bit is dropped
+  h2f_put_head(p, len, type, flags, sid)
+  h2f_settings_check(id, value)    0, or the error code a peer's SETTINGS value earns (sec.6.5.2)
+  h2f_unpad(flags, type, pl, n, &amp;off, &amp;len)
+                                   the field block or data inside PADDED/PRIORITY (sec.6.1, 6.2);
+                                   padding as long as the payload is a PROTOCOL_ERROR
+  h2f_rate_init(r, max) / h2f_rate_hit(r, now_ms)
+                                   a per-connection counter over a one-second window; a hit past
+                                   MAX means ENHANCE_YOUR_CALM (RST_STREAM, PING and SETTINGS
+                                   floods, CVE-2023-44487)</p>
+<h3 id="h2f_get_head"><a class="self" href="#h2f_get_head">h2f_get_head</a></h3>
+<pre class="code"><code>void h2f_get_head(const unsigned char *p, h2f_head_t *hd)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx#L50">source</a></p>
+<h3 id="h2f_put_head"><a class="self" href="#h2f_put_head">h2f_put_head</a></h3>
+<pre class="code"><code>void h2f_put_head(unsigned char *p, long len, int type, unsigned flags, unsigned sid)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx#L57">source</a></p>
+<h3 id="h2f_settings_check"><a class="self" href="#h2f_settings_check">h2f_settings_check</a></h3>
+<pre class="code"><code>int h2f_settings_check(unsigned id, unsigned long value)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx#L66">source</a></p>
+<h3 id="h2f_unpad"><a class="self" href="#h2f_unpad">h2f_unpad</a></h3>
+<pre class="code"><code>int h2f_unpad(unsigned flags, int type, const unsigned char *pl, long n, long *off, long *len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx#L74">source</a></p>
+<h3 id="h2f_rate_init"><a class="self" href="#h2f_rate_init">h2f_rate_init</a></h3>
+<pre class="code"><code>void h2f_rate_init(h2f_rate_t *r, long max)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx#L91">source</a></p>
+<h3 id="h2f_rate_hit"><a class="self" href="#h2f_rate_hit">h2f_rate_hit</a></h3>
+<pre class="code"><code>int h2f_rate_hit(h2f_rate_t *r, long now_ms)
+</code></pre>
+<p>Count one event at NOW_MS; 1 when the window now holds more than MAX.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/h2frame.cx#L98">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="h2f_data"><td><code>H2F_DATA</code></td><td>const</td><td><code>H2F_DATA = 0x0</code></td><td></td></tr>
+<tr id="h2f_push_promise"><td><code>H2F_PUSH_PROMISE</code></td><td>const</td><td><code>H2F_PUSH_PROMISE = 0x5</code></td><td></td></tr>
+<tr id="h2f_fl_end_stream"><td><code>H2F_FL_END_STREAM</code></td><td>const</td><td><code>H2F_FL_END_STREAM = 0x01</code></td><td></td></tr>
+<tr id="h2f_fl_priority"><td><code>H2F_FL_PRIORITY</code></td><td>const</td><td><code>H2F_FL_PRIORITY = 0x20</code></td><td></td></tr>
+<tr id="h2f_set_header_table_size"><td><code>H2F_SET_HEADER_TABLE_SIZE</code></td><td>const</td><td><code>H2F_SET_HEADER_TABLE_SIZE = 0x1</code></td><td></td></tr>
+<tr id="h2f_set_initial_window_size"><td><code>H2F_SET_INITIAL_WINDOW_SIZE</code></td><td>const</td><td><code>H2F_SET_INITIAL_WINDOW_SIZE = 0x4</code></td><td></td></tr>
+<tr id="h2f_no_error"><td><code>H2F_NO_ERROR</code></td><td>const</td><td><code>H2F_NO_ERROR = 0x0</code></td><td></td></tr>
+<tr id="h2f_settings_timeout"><td><code>H2F_SETTINGS_TIMEOUT</code></td><td>const</td><td><code>H2F_SETTINGS_TIMEOUT = 0x4</code></td><td></td></tr>
+<tr id="h2f_cancel"><td><code>H2F_CANCEL</code></td><td>const</td><td><code>H2F_CANCEL = 0x8</code></td><td></td></tr>
+<tr id="h2f_inadequate_security"><td><code>H2F_INADEQUATE_SECURITY</code></td><td>const</td><td><code>H2F_INADEQUATE_SECURITY = 0xc</code></td><td></td></tr>
+<tr id="h2f_head"><td><code>H2F_HEAD</code></td><td>const</td><td><code>H2F_HEAD = 9</code></td><td></td></tr>
+<tr id="h2f_min_max_frame"><td><code>H2F_MIN_MAX_FRAME</code></td><td>const</td><td><code>H2F_MIN_MAX_FRAME = 16384</code></td><td></td></tr>
+<tr id="h2f_max_max_frame"><td><code>H2F_MAX_MAX_FRAME</code></td><td>const</td><td><code>H2F_MAX_MAX_FRAME = 16777215</code></td><td></td></tr>
+<tr id="h2f_max_window"><td><code>H2F_MAX_WINDOW</code></td><td>const</td><td><code>H2F_MAX_WINDOW = 2147483647</code></td><td></td></tr>
+<tr id="h2f_head_t"><td><code>h2f_head_t</code></td><td>type</td><td><code>typedef struct h2f_head_t</code></td><td></td></tr>
+<tr id="h2f_rate_t"><td><code>h2f_rate_t</code></td><td>type</td><td><code>typedef struct h2f_rate_t</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="nethpack">net.hpack</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx"><code>pkgs/net/hpack.cx</code></a></p>
+<p>RFC 7541 HPACK codec (Huffman, static and dynamic tables, header list cap) shared by proxy.h2 and http.h2client</p>
+<p>net.hpack -- the one RFC 7541 HPACK codec of cx-pkgs (pure cx, no I/O).</p>
+<p>Shared by proxy.h2 (server/proxy side) and http.h2client; neither carries its own Huffman
+code, static table or dynamic table.</p>
+<p>Decoder
+  hpk_dec_init(d, limit)              limit = our SETTINGS_HEADER_TABLE_SIZE (&lt;= HPK_TABLE_HARD)
+  hpk_dec_set_limit(d, limit)         a new acknowledged limit; a lower one must be confirmed by
+                                      a size update at the start of the next block (sec.4.2)
+  hpk_decode(d, blk, n, max_list, fn, ud)
+                                      decode one complete header block; FN gets each field.
+                                      MAX_LIST caps the header list size (RFC 9113 sec.6.5.2:
+                                      sum of name + value + 32); past it FN is no longer called,
+                                      the block is still decoded to keep the table in step, and
+                                      the result is HPK_ERR_LIST (a stream error for the caller).
+                                      HPK_ERR_COMP is a connection error (COMPRESSION_ERROR).
+  hpk_dec_free(d)
+Encoder (static table and literals; never inserts into the peer's dynamic table)
+  hpk_enc_init(e)
+  hpk_enc_set_limit(e, peer_limit)    peer's SETTINGS_HEADER_TABLE_SIZE; the next block then
+                                      starts with a size update (sec.4.2, sec.6.3)
+  hpk_enc_begin(e, out, cap, pos)     start a block: emits a pending size update
+  hpk_encode(out, cap, pos, name, nlen, val, vlen, flags)
+                                      one field: an exact static match is indexed, otherwise a
+                                      literal without indexing (HPK_SENSITIVE: never indexed,
+                                      sec.6.2.3), strings Huffman-coded when shorter
+Primitives: hpk_huff_decode, hpk_huff_encode, hpk_huff_len, hpk_int_decode, hpk_int_encode.</p>
+<h3 id="hpk_int_decode"><a class="self" href="#hpk_int_decode">hpk_int_decode</a></h3>
+<pre class="code"><code>int hpk_int_decode(const unsigned char *buf, long len, long *pos, int prefix_bits, long *out)
+</code></pre>
+<p>Decode an integer with an N-bit prefix at BUF[*POS]; values above 2^31 - 1 are refused.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L142">source</a></p>
+<h3 id="hpk_int_encode"><a class="self" href="#hpk_int_encode">hpk_int_encode</a></h3>
+<pre class="code"><code>long hpk_int_encode(unsigned char *out, long cap, long pos, unsigned first, int prefix_bits, long val)
+</code></pre>
+<p>Encode VAL with an N-bit prefix, FIRST holding the bits above the prefix. New POS or -ENOBUFS.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L161">source</a></p>
+<h3 id="hpk_huff_decode"><a class="self" href="#hpk_huff_decode">hpk_huff_decode</a></h3>
+<pre class="code"><code>int hpk_huff_decode(const unsigned char *in, long n, char *out, long cap, long *out_len)
+</code></pre>
+<p>Decode IN into OUT (at most CAP bytes, not terminated).  Refuses EOS, padding longer than
+7 bits, and padding that is not the most significant bits of EOS.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L182">source</a></p>
+<h3 id="hpk_huff_len"><a class="self" href="#hpk_huff_len">hpk_huff_len</a></h3>
+<pre class="code"><code>long hpk_huff_len(const char *s, long n)
+</code></pre>
+<p>Encoded length in bytes of S[0..N)</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L226">source</a></p>
+<h3 id="hpk_huff_encode"><a class="self" href="#hpk_huff_encode">hpk_huff_encode</a></h3>
+<pre class="code"><code>long hpk_huff_encode(const char *s, long n, unsigned char *out, long cap)
+</code></pre>
+<p>Huffman-code S[0..N) into OUT; padded with the high bits of EOS.  Bytes written or -ENOBUFS.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L234">source</a></p>
+<h3 id="hpk_dec_init"><a class="self" href="#hpk_dec_init">hpk_dec_init</a></h3>
+<pre class="code"><code>int hpk_dec_init(hpk_dec_t *d, long limit)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L309">source</a></p>
+<h3 id="hpk_dec_set_limit"><a class="self" href="#hpk_dec_set_limit">hpk_dec_set_limit</a></h3>
+<pre class="code"><code>int hpk_dec_set_limit(hpk_dec_t *d, long limit)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L323">source</a></p>
+<h3 id="hpk_dec_free"><a class="self" href="#hpk_dec_free">hpk_dec_free</a></h3>
+<pre class="code"><code>void hpk_dec_free(hpk_dec_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L330">source</a></p>
+<h3 id="hpk_dec_size"><a class="self" href="#hpk_dec_size">hpk_dec_size</a></h3>
+<pre class="code"><code>long hpk_dec_size(const hpk_dec_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L338">source</a></p>
+<h3 id="hpk_dec_count"><a class="self" href="#hpk_dec_count">hpk_dec_count</a></h3>
+<pre class="code"><code>long hpk_dec_count(const hpk_dec_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L339">source</a></p>
+<h3 id="hpk_decode"><a class="self" href="#hpk_decode">hpk_decode</a></h3>
+<pre class="code"><code>int hpk_decode(hpk_dec_t *d, const unsigned char *blk, long n, long max_list, hpk_field_fn fn, void *ud)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L360">source</a></p>
+<h3 id="hpk_enc_init"><a class="self" href="#hpk_enc_init">hpk_enc_init</a></h3>
+<pre class="code"><code>void hpk_enc_init(hpk_enc_t *e)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L413">source</a></p>
+<h3 id="hpk_enc_set_limit"><a class="self" href="#hpk_enc_set_limit">hpk_enc_set_limit</a></h3>
+<pre class="code"><code>void hpk_enc_set_limit(hpk_enc_t *e, long limit)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L418">source</a></p>
+<h3 id="hpk_enc_begin"><a class="self" href="#hpk_enc_begin">hpk_enc_begin</a></h3>
+<pre class="code"><code>long hpk_enc_begin(hpk_enc_t *e, unsigned char *out, long cap, long pos)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L424">source</a></p>
+<h3 id="hpk_encode"><a class="self" href="#hpk_encode">hpk_encode</a></h3>
+<pre class="code"><code>long hpk_encode(unsigned char *out, long cap, long pos, const char *name, long nlen, const char *val, long vlen, int flags)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/hpack.cx#L446">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hpk_err_comp"><td><code>HPK_ERR_COMP</code></td><td>const</td><td><code>HPK_ERR_COMP = -3301</code></td><td>COMPRESSION_ERROR: the connection is unusable</td></tr>
+<tr id="hpk_err_list"><td><code>HPK_ERR_LIST</code></td><td>const</td><td><code>HPK_ERR_LIST = -3302</code></td><td>header list over the caller's cap; table still in step</td></tr>
+<tr id="hpk_table_default"><td><code>HPK_TABLE_DEFAULT</code></td><td>const</td><td><code>HPK_TABLE_DEFAULT = 4096</code></td><td>SETTINGS_HEADER_TABLE_SIZE initial value (RFC 9113 sec.6.5.2)</td></tr>
+<tr id="hpk_table_hard"><td><code>HPK_TABLE_HARD</code></td><td>const</td><td><code>HPK_TABLE_HARD = 65536</code></td><td>the largest table this decoder agrees to</td></tr>
+<tr id="hpk_sensitive"><td><code>HPK_SENSITIVE</code></td><td>const</td><td><code>HPK_SENSITIVE = 1</code></td><td>hpk_encode flag: never indexed (sec.6.2.3)</td></tr>
+<tr id="hpk_ent_t"><td><code>hpk_ent_t</code></td><td>type</td><td><code>typedef struct hpk_ent_t</code></td><td></td></tr>
+<tr id="hpk_dec_t"><td><code>hpk_dec_t</code></td><td>type</td><td><code>typedef struct hpk_dec_t</code></td><td>The dynamic table, newest first (index 62 is ents[head]).</td></tr>
+<tr id="hpk_enc_t"><td><code>hpk_enc_t</code></td><td>type</td><td><code>typedef struct hpk_enc_t</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="nethttpd">net.httpd</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx"><code>pkgs/net/httpd.cx</code></a></p>
+<p>HTTP/1.1 plaintext server core over sysx.net</p>
+<h3 id="hs_config_init"><a class="self" href="#hs_config_init">hs_config_init</a></h3>
+<pre class="code"><code>void hs_config_init(hs_config_t *cfg)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L115">source</a></p>
+<h3 id="hs_req_init"><a class="self" href="#hs_req_init">hs_req_init</a></h3>
+<pre class="code"><code>void hs_req_init(hs_request *req)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L135">source</a></p>
+<h3 id="hs_req_free"><a class="self" href="#hs_req_free">hs_req_free</a></h3>
+<pre class="code"><code>void hs_req_free(hs_request *req)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L157">source</a></p>
+<h3 id="hs_req_reset"><a class="self" href="#hs_req_reset">hs_req_reset</a></h3>
+<pre class="code"><code>void hs_req_reset(hs_request *req)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L179">source</a></p>
+<h3 id="hs_parse_request"><a class="self" href="#hs_parse_request">hs_parse_request</a></h3>
+<pre class="code"><code>int hs_parse_request(hs_request *req, const char *buf, long len, long max_header_bytes, long *hdr_end_out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L242">source</a></p>
+<h3 id="hs_req_method"><a class="self" href="#hs_req_method">hs_req_method</a></h3>
+<pre class="code"><code>const char *hs_req_method(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L423">source</a></p>
+<h3 id="hs_req_path"><a class="self" href="#hs_req_path">hs_req_path</a></h3>
+<pre class="code"><code>const char *hs_req_path(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L427">source</a></p>
+<h3 id="hs_req_query"><a class="self" href="#hs_req_query">hs_req_query</a></h3>
+<pre class="code"><code>const char *hs_req_query(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L431">source</a></p>
+<h3 id="hs_req_target"><a class="self" href="#hs_req_target">hs_req_target</a></h3>
+<pre class="code"><code>const char *hs_req_target(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L435">source</a></p>
+<h3 id="hs_req_version"><a class="self" href="#hs_req_version">hs_req_version</a></h3>
+<pre class="code"><code>int hs_req_version(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L439">source</a></p>
+<h3 id="hs_req_header"><a class="self" href="#hs_req_header">hs_req_header</a></h3>
+<pre class="code"><code>int hs_req_header(const void *req_p, const char *name, char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L443">source</a></p>
+<h3 id="hs_req_content_length"><a class="self" href="#hs_req_content_length">hs_req_content_length</a></h3>
+<pre class="code"><code>long hs_req_content_length(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L466">source</a></p>
+<h3 id="hs_req_is_chunked"><a class="self" href="#hs_req_is_chunked">hs_req_is_chunked</a></h3>
+<pre class="code"><code>int hs_req_is_chunked(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L470">source</a></p>
+<h3 id="hs_req_keep_alive"><a class="self" href="#hs_req_keep_alive">hs_req_keep_alive</a></h3>
+<pre class="code"><code>int hs_req_keep_alive(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L474">source</a></p>
+<h3 id="hs_req_expect_continue"><a class="self" href="#hs_req_expect_continue">hs_req_expect_continue</a></h3>
+<pre class="code"><code>int hs_req_expect_continue(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L478">source</a></p>
+<h3 id="hs_req_err_status"><a class="self" href="#hs_req_err_status">hs_req_err_status</a></h3>
+<pre class="code"><code>int hs_req_err_status(const void *req_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L521">source</a></p>
+<h3 id="hs_res_status"><a class="self" href="#hs_res_status">hs_res_status</a></h3>
+<pre class="code"><code>int hs_res_status(void *res_p, int status_code, const char *reason)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L629">source</a></p>
+<h3 id="hs_res_header"><a class="self" href="#hs_res_header">hs_res_header</a></h3>
+<pre class="code"><code>int hs_res_header(void *res_p, const char *name, const char *value)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L650">source</a></p>
+<h3 id="hs_res_send"><a class="self" href="#hs_res_send">hs_res_send</a></h3>
+<pre class="code"><code>int hs_res_send(void *res_p, const void *body, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L701">source</a></p>
+<h3 id="hs_listen_cfg"><a class="self" href="#hs_listen_cfg">hs_listen_cfg</a></h3>
+<pre class="code"><code>int hs_listen_cfg(hs_server **out, const hs_config_t *cfg)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L967">source</a></p>
+<h3 id="hs_listen"><a class="self" href="#hs_listen">hs_listen</a></h3>
+<pre class="code"><code>int hs_listen(hs_server **out, const char *bind, int port, int reuse_port, long idle_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1032">source</a></p>
+<h3 id="hs_port"><a class="self" href="#hs_port">hs_port</a></h3>
+<pre class="code"><code>int hs_port(const hs_server *srv)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1042">source</a></p>
+<h3 id="hs_listen_fd"><a class="self" href="#hs_listen_fd">hs_listen_fd</a></h3>
+<pre class="code"><code>int hs_listen_fd(const hs_server *srv)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1043">source</a></p>
+<h3 id="hs_active_children"><a class="self" href="#hs_active_children">hs_active_children</a></h3>
+<pre class="code"><code>int hs_active_children(const hs_server *srv)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1044">source</a></p>
+<h3 id="hs_crashed_children"><a class="self" href="#hs_crashed_children">hs_crashed_children</a></h3>
+<pre class="code"><code>int hs_crashed_children(const hs_server *srv)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1045">source</a></p>
+<h3 id="hs_step"><a class="self" href="#hs_step">hs_step</a></h3>
+<pre class="code"><code>int hs_step(hs_server *srv, hs_handler fn, void *ud, long timeout_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1047">source</a></p>
+<h3 id="hs_serve"><a class="self" href="#hs_serve">hs_serve</a></h3>
+<pre class="code"><code>int hs_serve(hs_server *srv, hs_handler fn, void *ud)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1166">source</a></p>
+<h3 id="hs_close"><a class="self" href="#hs_close">hs_close</a></h3>
+<pre class="code"><code>int hs_close(hs_server *srv, int drain_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1190">source</a></p>
+<h3 id="hs_req_body"><a class="self" href="#hs_req_body">hs_req_body</a></h3>
+<pre class="code"><code>int hs_req_body(const void *req_p, char **out, long *outlen, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1227">source</a></p>
+<h3 id="hs_res_begin_stream"><a class="self" href="#hs_res_begin_stream">hs_res_begin_stream</a></h3>
+<pre class="code"><code>int hs_res_begin_stream(void *res_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1382">source</a></p>
+<h3 id="hs_res_write_chunk"><a class="self" href="#hs_res_write_chunk">hs_res_write_chunk</a></h3>
+<pre class="code"><code>int hs_res_write_chunk(void *res_p, const void *data, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1433">source</a></p>
+<h3 id="hs_res_stream_write"><a class="self" href="#hs_res_stream_write">hs_res_stream_write</a></h3>
+<pre class="code"><code>int hs_res_stream_write(void *res_p, const void *data, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1467">source</a></p>
+<h3 id="hs_res_flush"><a class="self" href="#hs_res_flush">hs_res_flush</a></h3>
+<pre class="code"><code>int hs_res_flush(void *res_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1471">source</a></p>
+<h3 id="hs_res_end_stream"><a class="self" href="#hs_res_end_stream">hs_res_end_stream</a></h3>
+<pre class="code"><code>int hs_res_end_stream(void *res_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1477">source</a></p>
+<h3 id="hs_res_stream_end"><a class="self" href="#hs_res_stream_end">hs_res_stream_end</a></h3>
+<pre class="code"><code>int hs_res_stream_end(void *res_p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/httpd.cx#L1494">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hs_ok"><td><code>HS_OK</code></td><td>const</td><td><code>HS_OK = 0</code></td><td></td></tr>
+<tr id="hs_handled"><td><code>HS_HANDLED</code></td><td>const</td><td><code>HS_HANDLED = 1</code></td><td></td></tr>
+<tr id="hs_default_404"><td><code>HS_DEFAULT_404</code></td><td>const</td><td><code>HS_DEFAULT_404 = 0</code></td><td></td></tr>
+<tr id="hs_parse_need_more"><td><code>HS_PARSE_NEED_MORE</code></td><td>const</td><td><code>HS_PARSE_NEED_MORE = 0</code></td><td></td></tr>
+<tr id="hs_parse_ok"><td><code>HS_PARSE_OK</code></td><td>const</td><td><code>HS_PARSE_OK = 1</code></td><td></td></tr>
+<tr id="hs_default_backlog"><td><code>HS_DEFAULT_BACKLOG</code></td><td>const</td><td><code>HS_DEFAULT_BACKLOG = 128</code></td><td></td></tr>
+<tr id="hs_default_max_children"><td><code>HS_DEFAULT_MAX_CHILDREN</code></td><td>const</td><td><code>HS_DEFAULT_MAX_CHILDREN = 63</code></td><td></td></tr>
+<tr id="hs_default_max_header_bytes"><td><code>HS_DEFAULT_MAX_HEADER_BYTES</code></td><td>const</td><td><code>HS_DEFAULT_MAX_HEADER_BYTES = 65536</code></td><td></td></tr>
+<tr id="hs_default_max_headers"><td><code>HS_DEFAULT_MAX_HEADERS</code></td><td>const</td><td><code>HS_DEFAULT_MAX_HEADERS = 128</code></td><td></td></tr>
+<tr id="hs_default_max_body_bytes"><td><code>HS_DEFAULT_MAX_BODY_BYTES</code></td><td>const</td><td><code>HS_DEFAULT_MAX_BODY_BYTES = 16777216</code></td><td></td></tr>
+<tr id="hs_default_max_total_body_bytes"><td><code>HS_DEFAULT_MAX_TOTAL_BODY_BYTES</code></td><td>const</td><td><code>HS_DEFAULT_MAX_TOTAL_BODY_BYTES = 67108864</code></td><td></td></tr>
+<tr id="hs_default_header_timeout_ms"><td><code>HS_DEFAULT_HEADER_TIMEOUT_MS</code></td><td>const</td><td><code>HS_DEFAULT_HEADER_TIMEOUT_MS = 10000</code></td><td></td></tr>
+<tr id="hs_default_body_timeout_ms"><td><code>HS_DEFAULT_BODY_TIMEOUT_MS</code></td><td>const</td><td><code>HS_DEFAULT_BODY_TIMEOUT_MS = 30000</code></td><td></td></tr>
+<tr id="hs_default_write_timeout_ms"><td><code>HS_DEFAULT_WRITE_TIMEOUT_MS</code></td><td>const</td><td><code>HS_DEFAULT_WRITE_TIMEOUT_MS = 30000</code></td><td></td></tr>
+<tr id="hs_default_chunk_write_timeout_ms"><td><code>HS_DEFAULT_CHUNK_WRITE_TIMEOUT_MS</code></td><td>const</td><td><code>HS_DEFAULT_CHUNK_WRITE_TIMEOUT_MS = 5000</code></td><td></td></tr>
+<tr id="hs_default_idle_timeout_ms"><td><code>HS_DEFAULT_IDLE_TIMEOUT_MS</code></td><td>const</td><td><code>HS_DEFAULT_IDLE_TIMEOUT_MS = 255000</code></td><td></td></tr>
+<tr id="hs_default_keep_alive_max"><td><code>HS_DEFAULT_KEEP_ALIVE_MAX</code></td><td>const</td><td><code>HS_DEFAULT_KEEP_ALIVE_MAX = 100</code></td><td></td></tr>
+<tr id="hs_config_t"><td><code>hs_config_t</code></td><td>type</td><td><code>typedef struct hs_config_t</code></td><td></td></tr>
+<tr id="hs_header_t"><td><code>hs_header_t</code></td><td>type</td><td><code>typedef struct hs_header_t</code></td><td></td></tr>
+<tr id="hs_conn_state"><td><code>hs_conn_state</code></td><td>type</td><td><code>typedef struct hs_conn_state</code></td><td></td></tr>
+<tr id="hs_request"><td><code>hs_request</code></td><td>type</td><td><code>typedef struct hs_request</code></td><td></td></tr>
+<tr id="hs_server"><td><code>hs_server</code></td><td>type</td><td><code>typedef struct hs_server</code></td><td></td></tr>
+<tr id="hs_res_hdr"><td><code>hs_res_hdr</code></td><td>type</td><td><code>typedef struct hs_res_hdr</code></td><td></td></tr>
+<tr id="hs_response"><td><code>hs_response</code></td><td>type</td><td><code>typedef struct hs_response</code></td><td></td></tr>
+<tr id="hs_child_ctx"><td><code>hs_child_ctx</code></td><td>type</td><td><code>typedef struct hs_child_ctx</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="netws">net.ws</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx"><code>pkgs/net/ws.cx</code></a></p>
+<p>RFC 6455 WebSocket client and server over a connected fd</p>
+<h3 id="ws_sha1"><a class="self" href="#ws_sha1">ws_sha1</a></h3>
+<pre class="code"><code>void ws_sha1(const unsigned char *data, long len, unsigned char out[20])
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L57">source</a></p>
+<h3 id="ws_b64_encode"><a class="self" href="#ws_b64_encode">ws_b64_encode</a></h3>
+<pre class="code"><code>long ws_b64_encode(const unsigned char *in, long len, char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L61">source</a></p>
+<h3 id="ws_accept_key"><a class="self" href="#ws_accept_key">ws_accept_key</a></h3>
+<pre class="code"><code>int ws_accept_key(const char *client_key, char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L66">source</a></p>
+<h3 id="ws_server_handshake"><a class="self" href="#ws_server_handshake">ws_server_handshake</a></h3>
+<pre class="code"><code>int ws_server_handshake(int fd, char *path_out, long path_cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L127">source</a></p>
+<h3 id="ws_client_handshake"><a class="self" href="#ws_client_handshake">ws_client_handshake</a></h3>
+<pre class="code"><code>int ws_client_handshake(int fd, const char *host, const char *path)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L148">source</a></p>
+<h3 id="ws_send_frame"><a class="self" href="#ws_send_frame">ws_send_frame</a></h3>
+<pre class="code"><code>int ws_send_frame(int fd, int opcode, const unsigned char *data, long len, int masked)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L160">source</a></p>
+<h3 id="ws_recv_frame"><a class="self" href="#ws_recv_frame">ws_recv_frame</a></h3>
+<pre class="code"><code>int ws_recv_frame(int fd, int *opcode_out, unsigned char *buf, long cap, long *len_out)
+</code></pre>
+<p>No masking-direction check: see the file header.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L210">source</a></p>
+<h3 id="ws_recv_frame_role"><a class="self" href="#ws_recv_frame_role">ws_recv_frame_role</a></h3>
+<pre class="code"><code>int ws_recv_frame_role(int fd, int is_server, int *opcode_out, unsigned char *buf, long cap, long *len_out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L214">source</a></p>
+<h3 id="ws_conn_init"><a class="self" href="#ws_conn_init">ws_conn_init</a></h3>
+<pre class="code"><code>void ws_conn_init(ws_conn_t *c, int fd, int is_server, long max_msg)
+</code></pre>
+<p>A connection over FD for ws_recv_msg / ws_close.  MAX_MSG &lt;= 0: 1 MiB.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L233">source</a></p>
+<h3 id="ws_recv_msg"><a class="self" href="#ws_recv_msg">ws_recv_msg</a></h3>
+<pre class="code"><code>int ws_recv_msg(ws_conn_t *c, unsigned char *buf, long cap, int *op_out, long *len_out)
+</code></pre>
+<p>Receive one whole message into BUF (NUL-terminated; at most CAP-1 bytes and the connection's
+cap): 0 with *OP_OUT (WS_OP_TEXT/WS_OP_BIN) and *LEN_OUT.  Pings are answered, Pongs skipped,
+text is checked as UTF-8 across fragments, and a Close is answered (echoing its code):
+WS_CLOSED, the code in c-&gt;close_code.  -1: read error, or a protocol error after which a Close
+with the code from net.wsframe (1002, 1007, 1009) was sent (c-&gt;close_code).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L289">source</a></p>
+<h3 id="ws_close"><a class="self" href="#ws_close">ws_close</a></h3>
+<pre class="code"><code>int ws_close(ws_conn_t *c, int code, const char *reason, long timeout_ms)
+</code></pre>
+<p>Start the closing handshake with CODE (0: none) and REASON, then read until the peer's Close
+(data is discarded) or TIMEOUT_MS passes: 0 when the peer answered, -1 otherwise.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/ws.cx#L338">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="ws_op_cont"><td><code>WS_OP_CONT</code></td><td>const</td><td><code>WS_OP_CONT = 0x0</code></td><td>ws -- lightweight RFC 6455 WebSocket client/server extension library over a connected fd.</td></tr>
+<tr id="ws_op_text"><td><code>WS_OP_TEXT</code></td><td>const</td><td><code>WS_OP_TEXT = 0x1</code></td><td>ws -- lightweight RFC 6455 WebSocket client/server extension library over a connected fd.</td></tr>
+<tr id="ws_op_bin"><td><code>WS_OP_BIN</code></td><td>const</td><td><code>WS_OP_BIN = 0x2</code></td><td>ws -- lightweight RFC 6455 WebSocket client/server extension library over a connected fd.</td></tr>
+<tr id="ws_op_close"><td><code>WS_OP_CLOSE</code></td><td>const</td><td><code>WS_OP_CLOSE = 0x8</code></td><td>ws -- lightweight RFC 6455 WebSocket client/server extension library over a connected fd.</td></tr>
+<tr id="ws_op_ping"><td><code>WS_OP_PING</code></td><td>const</td><td><code>WS_OP_PING = 0x9</code></td><td>ws -- lightweight RFC 6455 WebSocket client/server extension library over a connected fd.</td></tr>
+<tr id="ws_op_pong"><td><code>WS_OP_PONG</code></td><td>const</td><td><code>WS_OP_PONG = 0xA</code></td><td>ws -- lightweight RFC 6455 WebSocket client/server extension library over a connected fd.</td></tr>
+<tr id="ws_closed"><td><code>WS_CLOSED</code></td><td>const</td><td><code>WS_CLOSED = 1</code></td><td>ws_recv_msg: the Close handshake finished (code in c-&gt;close_code)</td></tr>
+<tr id="ws_msg_max_default"><td><code>WS_MSG_MAX_DEFAULT</code></td><td>const</td><td><code>WS_MSG_MAX_DEFAULT = 1 &lt;&lt; 20</code></td><td></td></tr>
+<tr id="ws_conn_t"><td><code>ws_conn_t</code></td><td>type</td><td><code>typedef struct ws_conn_t</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="netwsframe">net.wsframe</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx"><code>pkgs/net/wsframe.cx</code></a></p>
+<p>RFC 6455 handshake and frame codec shared by net.ws and proxy.ws</p>
+<p>net.wsframe -- the one RFC 6455 WebSocket codec of cx-pkgs (pure cx, no I/O).</p>
+<p>Shared by net.ws (blocking fd API) and proxy.ws (streaming codec); neither carries its own
+SHA-1, base64, handshake or frame-header code.</p>
+<p>  wsf_accept_key(key, out, cap)            Sec-WebSocket-Accept = b64(SHA-1(key || GUID)), length 28
+  wsf_build_upgrade(...)                   client Upgrade request; random 16-byte key via sy_random()
+  wsf_parse_upgrade_resp(buf, n, key, &amp;e)  strict sec.4.2.2 check of the server's 101 response
+  wsf_parse_upgrade_req(...)               strict sec.4.2.1 check of a client's Upgrade request
+  wsf_build_upgrade_resp(out, cap, key)    server 101 response
+  wsf_new_mask(mask)                       4 unpredictable bytes from sy_random() (sec.5.3, sec.10.3)
+  wsf_encode_head(masked, mask, op, plen, hdr)   frame header (FIN set), 2..14 bytes
+  wsf_mask(buf, n, mask, off)              XOR with the masking key from payload offset OFF
+  wsf_parse_head(wire, n, role, &amp;h)        one frame header: 0 need more, &gt;0 its length, &lt;0 refused</p>
+<p>Message layer (since 0.2.0, pure, used by net.ws and proxy.ws):
+  wsf_utf8_init/feed/done                  streaming strict UTF-8 check (sec.8.1, RFC 3629)
+  wsf_close_code_ok(code)                  may CODE appear in a Close frame on the wire (sec.7.4)
+  wsf_conn_init(c, role, max_frame, max_msg)
+  wsf_rx_head(c, &amp;h, &amp;code)                frame checks before its payload is read
+  wsf_rx_payload(c, &amp;h, pl, n, &amp;ev, &amp;code) one unmasked frame -&gt; one event (data, ping, pong, close)
+  wsf_encode_close(masked, mask, code, reason, rlen, out, cap)   a whole Close frame
+On an error both rx calls return &lt;0 and set CODE to the close code to send: 1002 protocol error,
+1007 invalid UTF-8 in a text message or a close reason, 1009 frame or message over its cap.</p>
+<p>Role for wsf_parse_head: WSF_ROLE_SERVER refuses unmasked frames, WSF_ROLE_CLIENT refuses masked
+frames (sec.5.1), WSF_ROLE_ANY checks neither (only for net.ws's role-less ws_recv_frame).
+Always refused: RSV bits (no extension is negotiated), a reserved opcode 3-7 or 0xB-0xF
+(sec.5.2), a 64-bit length with the top bit set, and a control frame that is fragmented or over
+125 bytes (sec.5.5). Size caps are in wsf_conn_t.</p>
+<p>Close codes (sec.7.4): 1000-1003 and 1007-1011 (sec.7.4.1), 1012-1014 (assigned later in the IANA
+&quot;WebSocket Close Code Number Registry&quot; that sec.11.7 sets up) and 3000-4999 (sec.7.4.2) may be
+sent.  1004, 1005, 1006 and 1015 &quot;MUST NOT be set&quot; in a Close frame, and every other code below
+3000 is unassigned: a Close frame carrying one is a protocol error (1002).</p>
+<h3 id="wsf_accept_key"><a class="self" href="#wsf_accept_key">wsf_accept_key</a></h3>
+<pre class="code"><code>int wsf_accept_key(const char *client_key, char *out, long cap)
+</code></pre>
+<p>Compute RFC 6455 Sec-WebSocket-Accept = base64(SHA-1(client_key || GUID)).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L79">source</a></p>
+<h3 id="wsf_build_upgrade"><a class="self" href="#wsf_build_upgrade">wsf_build_upgrade</a></h3>
+<pre class="code"><code>long wsf_build_upgrade(char *out, long cap, const char *host, int port, const char *ws_host, const char *ws_path, const char *key_in, char key_out[32])
+</code></pre>
+<p>Build client HTTP/1.1 WebSocket Upgrade request. Generates random 16-byte nonce
+via sy_random() unless KEY_IN is provided (for deterministic tests).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L126">source</a></p>
+<h3 id="wsf_parse_upgrade_resp"><a class="self" href="#wsf_parse_upgrade_resp">wsf_parse_upgrade_resp</a></h3>
+<pre class="code"><code>int wsf_parse_upgrade_resp(const unsigned char *buf, long n, const char *client_key, long *hdr_end)
+</code></pre>
+<p>Parse and validate server HTTP 101 Switching Protocols response.
+Returns 0=need more, 1=valid (*hdr_end set), &lt;0=refused.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L171">source</a></p>
+<h3 id="wsf_parse_upgrade_req"><a class="self" href="#wsf_parse_upgrade_req">wsf_parse_upgrade_req</a></h3>
+<pre class="code"><code>int wsf_parse_upgrade_req(const unsigned char *buf, long n, const char *expected_path, char *key_out, long key_cap, long *hdr_end)
+</code></pre>
+<p>Parse and validate client HTTP/1.1 WebSocket Upgrade request (RFC 6455 sec.4.2.1).
+Returns: 0 = need more, 1 = valid (*hdr_end set, key_out populated),
+        -ENOENT = path mismatch, &lt;0 = malformed/refused.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L222">source</a></p>
+<h3 id="wsf_build_upgrade_resp"><a class="self" href="#wsf_build_upgrade_resp">wsf_build_upgrade_resp</a></h3>
+<pre class="code"><code>long wsf_build_upgrade_resp(char *out, long cap, const char *client_key)
+</code></pre>
+<p>Build server HTTP/1.1 101 Switching Protocols response.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L289">source</a></p>
+<h3 id="wsf_new_mask"><a class="self" href="#wsf_new_mask">wsf_new_mask</a></h3>
+<pre class="code"><code>int wsf_new_mask(unsigned char mask[4])
+</code></pre>
+<p>A fresh masking key (RFC 6455 sec.5.3: unpredictable, one per frame). 0 or -EIO.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L303">source</a></p>
+<h3 id="wsf_encode_head"><a class="self" href="#wsf_encode_head">wsf_encode_head</a></h3>
+<pre class="code"><code>long wsf_encode_head(int masked, const unsigned char mask[4], int opcode, long plen, unsigned char *hdr)
+</code></pre>
+<p>Frame header with FIN set into HDR[WSF_HEAD_MAX]; its length, or -EINVAL.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L308">source</a></p>
+<h3 id="wsf_mask"><a class="self" href="#wsf_mask">wsf_mask</a></h3>
+<pre class="code"><code>void wsf_mask(unsigned char *buf, long n, const unsigned char mask[4], long off)
+</code></pre>
+<p>BUF[0..N) ^= MASK, BUF[0] being payload byte OFF.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L332">source</a></p>
+<h3 id="wsf_parse_head"><a class="self" href="#wsf_parse_head">wsf_parse_head</a></h3>
+<pre class="code"><code>int wsf_parse_head(const unsigned char *wire, long n, int role, wsf_head_t *h)
+</code></pre>
+<p>Parse one frame header from WIRE[0..N). 0 = need more bytes, &gt;0 = header length (*H filled),
+-EPROTO = refused (see the file header).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L339">source</a></p>
+<h3 id="wsf_utf8_init"><a class="self" href="#wsf_utf8_init">wsf_utf8_init</a></h3>
+<pre class="code"><code>void wsf_utf8_init(wsf_utf8_t *u)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L384">source</a></p>
+<h3 id="wsf_utf8_feed"><a class="self" href="#wsf_utf8_feed">wsf_utf8_feed</a></h3>
+<pre class="code"><code>int wsf_utf8_feed(wsf_utf8_t *u, const unsigned char *s, long n)
+</code></pre>
+<p>0 while S[0..N) continues valid UTF-8, -1 at the first invalid byte.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L391">source</a></p>
+<h3 id="wsf_utf8_done"><a class="self" href="#wsf_utf8_done">wsf_utf8_done</a></h3>
+<pre class="code"><code>int wsf_utf8_done(const wsf_utf8_t *u)
+</code></pre>
+<p>1 when the text fed so far ends on a whole character.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L416">source</a></p>
+<h3 id="wsf_close_code_ok"><a class="self" href="#wsf_close_code_ok">wsf_close_code_ok</a></h3>
+<pre class="code"><code>int wsf_close_code_ok(int code)
+</code></pre>
+<p>May CODE be carried by a Close frame (see the file header)?</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L419">source</a></p>
+<h3 id="wsf_conn_init"><a class="self" href="#wsf_conn_init">wsf_conn_init</a></h3>
+<pre class="code"><code>void wsf_conn_init(wsf_conn_t *c, int role, long max_frame, long max_msg)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L447">source</a></p>
+<h3 id="wsf_rx_head"><a class="self" href="#wsf_rx_head">wsf_rx_head</a></h3>
+<pre class="code"><code>int wsf_rx_head(wsf_conn_t *c, const wsf_head_t *h, int *code)
+</code></pre>
+<p>Checks on header H before its payload is read: 0, or &lt;0 with *CODE the close code to send.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L459">source</a></p>
+<h3 id="wsf_rx_payload"><a class="self" href="#wsf_rx_payload">wsf_rx_payload</a></h3>
+<pre class="code"><code>int wsf_rx_payload(wsf_conn_t *c, const wsf_head_t *h, const unsigned char *pl, long n, wsf_ev_t *ev, int *code)
+</code></pre>
+<p>One frame whose header passed wsf_rx_head; PL[0..N) its unmasked payload.  0 with *EV set, or
+&lt;0 with *CODE the close code to send.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L479">source</a></p>
+<h3 id="wsf_close_reply_code"><a class="self" href="#wsf_close_reply_code">wsf_close_reply_code</a></h3>
+<pre class="code"><code>int wsf_close_reply_code(const wsf_ev_t *ev)
+</code></pre>
+<p>The code a Close reply echoes: the peer's, or none (0) when its Close had no code.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L527">source</a></p>
+<h3 id="wsf_encode_close"><a class="self" href="#wsf_encode_close">wsf_encode_close</a></h3>
+<pre class="code"><code>long wsf_encode_close(int masked, const unsigned char mask[4], int code, const char *reason, long rlen, unsigned char *out, long cap)
+</code></pre>
+<p>A whole Close frame with CODE (0: no code, no reason) and REASON[0..RLEN) into OUT; its length,
+-EINVAL for a code that may not be sent or a reason over 123 bytes, -ERANGE when CAP is short.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/net/wsframe.cx#L533">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="wsf_op_cont"><td><code>WSF_OP_CONT</code></td><td>const</td><td><code>WSF_OP_CONT = 0x00</code></td><td></td></tr>
+<tr id="wsf_op_text"><td><code>WSF_OP_TEXT</code></td><td>const</td><td><code>WSF_OP_TEXT = 0x01</code></td><td></td></tr>
+<tr id="wsf_op_binary"><td><code>WSF_OP_BINARY</code></td><td>const</td><td><code>WSF_OP_BINARY = 0x02</code></td><td></td></tr>
+<tr id="wsf_op_close"><td><code>WSF_OP_CLOSE</code></td><td>const</td><td><code>WSF_OP_CLOSE = 0x08</code></td><td></td></tr>
+<tr id="wsf_op_ping"><td><code>WSF_OP_PING</code></td><td>const</td><td><code>WSF_OP_PING = 0x09</code></td><td></td></tr>
+<tr id="wsf_op_pong"><td><code>WSF_OP_PONG</code></td><td>const</td><td><code>WSF_OP_PONG = 0x0A</code></td><td></td></tr>
+<tr id="wsf_role_any"><td><code>WSF_ROLE_ANY</code></td><td>const</td><td><code>WSF_ROLE_ANY = -1</code></td><td></td></tr>
+<tr id="wsf_role_client"><td><code>WSF_ROLE_CLIENT</code></td><td>const</td><td><code>WSF_ROLE_CLIENT = 0</code></td><td></td></tr>
+<tr id="wsf_role_server"><td><code>WSF_ROLE_SERVER</code></td><td>const</td><td><code>WSF_ROLE_SERVER = 1</code></td><td></td></tr>
+<tr id="wsf_head_max"><td><code>WSF_HEAD_MAX</code></td><td>const</td><td><code>WSF_HEAD_MAX = 14</code></td><td></td></tr>
+<tr id="wsf_ctrl_max"><td><code>WSF_CTRL_MAX</code></td><td>const</td><td><code>WSF_CTRL_MAX = 125</code></td><td></td></tr>
+<tr id="wsf_close_normal"><td><code>WSF_CLOSE_NORMAL</code></td><td>const</td><td><code>WSF_CLOSE_NORMAL = 1000</code></td><td></td></tr>
+<tr id="wsf_close_protocol"><td><code>WSF_CLOSE_PROTOCOL</code></td><td>const</td><td><code>WSF_CLOSE_PROTOCOL = 1002</code></td><td></td></tr>
+<tr id="wsf_close_no_status"><td><code>WSF_CLOSE_NO_STATUS</code></td><td>const</td><td><code>WSF_CLOSE_NO_STATUS = 1005</code></td><td></td></tr>
+<tr id="wsf_close_bad_data"><td><code>WSF_CLOSE_BAD_DATA</code></td><td>const</td><td><code>WSF_CLOSE_BAD_DATA = 1007</code></td><td></td></tr>
+<tr id="wsf_close_too_big"><td><code>WSF_CLOSE_TOO_BIG</code></td><td>const</td><td><code>WSF_CLOSE_TOO_BIG = 1009</code></td><td></td></tr>
+<tr id="wsf_ev_none"><td><code>WSF_EV_NONE</code></td><td>const</td><td><code>WSF_EV_NONE = 0</code></td><td>nothing for the application (a data frame dropped after our Close)</td></tr>
+<tr id="wsf_ev_data"><td><code>WSF_EV_DATA</code></td><td>const</td><td><code>WSF_EV_DATA = 1</code></td><td></td></tr>
+<tr id="wsf_ev_ping"><td><code>WSF_EV_PING</code></td><td>const</td><td><code>WSF_EV_PING = 2</code></td><td></td></tr>
+<tr id="wsf_ev_pong"><td><code>WSF_EV_PONG</code></td><td>const</td><td><code>WSF_EV_PONG = 3</code></td><td></td></tr>
+<tr id="wsf_ev_close"><td><code>WSF_EV_CLOSE</code></td><td>const</td><td><code>WSF_EV_CLOSE = 4</code></td><td></td></tr>
+<tr id="wsf_head_t"><td><code>wsf_head_t</code></td><td>type</td><td><code>typedef struct wsf_head_t</code></td><td></td></tr>
+<tr id="wsf_utf8_t"><td><code>wsf_utf8_t</code></td><td>type</td><td><code>typedef struct wsf_utf8_t</code></td><td>Streaming UTF-8 check (RFC 3629 sec.4): NEED continuation bytes still expected, the next one in [LO, HI].</td></tr>
+<tr id="wsf_conn_t"><td><code>wsf_conn_t</code></td><td>type</td><td><code>typedef struct wsf_conn_t</code></td><td></td></tr>
+<tr id="wsf_ev_t"><td><code>wsf_ev_t</code></td><td>type</td><td><code>typedef struct wsf_ev_t</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

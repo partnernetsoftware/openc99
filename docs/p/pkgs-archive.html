@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/archive · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package archive.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/archive</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#archivetar">archive.tar</a><ul>
+<li><a href="#tar_checksum">tar_checksum</a></li>
+<li><a href="#tar_verify_header">tar_verify_header</a></li>
+<li><a href="#tar_writer_init">tar_writer_init</a></li>
+<li><a href="#tar_writer_add">tar_writer_add</a></li>
+<li><a href="#tar_writer_add_file">tar_writer_add_file</a></li>
+<li><a href="#tar_writer_add_dir">tar_writer_add_dir</a></li>
+<li><a href="#tar_writer_finish">tar_writer_finish</a></li>
+<li><a href="#tar_writer_size">tar_writer_size</a></li>
+<li><a href="#tar_reader_init">tar_reader_init</a></li>
+<li><a href="#tar_reader_next">tar_reader_next</a></li>
+<li><a href="#tar_path_safe">tar_path_safe</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>archive — <code>pkgs/archive</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#archivetar"><code>archive.tar</code></a></td><td><code>#pragma cx use archive.tar</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/archive/check-tar.cx</code></td><td>USTAR tar archive reader and writer</td></tr>
+</tbody></table></div>
+<h2 id="archivetar">archive.tar</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx"><code>pkgs/archive/tar.cx</code></a></p>
+<p>USTAR tar archive reader and writer</p>
+<p>USTAR TAR archive writer and streaming reader over caller-owned buffers.
+Zero heap allocation. Supports 512-byte USTAR headers, prefix/name splitting,
+checksum calculation/verification, file/dir/symlink entries, double zero-block
+termination, and streaming iteration.</p>
+<p>SECURITY: tar_reader_next returns raw entry names and link targets as stored
+in the archive. Before creating or writing any filesystem path, callers MUST
+validate entry-&gt;name with tar_path_safe() (rejecting absolute paths, '..'
+traversal segments, backslashes, and drive prefixes) and explicitly reject
+or audit TAR_TYPE_SYM / TAR_TYPE_LINK entries.</p>
+<h3 id="tar_checksum"><a class="self" href="#tar_checksum">tar_checksum</a></h3>
+<pre class="code"><code>long tar_checksum(const unsigned char *hdr)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L154">source</a></p>
+<h3 id="tar_verify_header"><a class="self" href="#tar_verify_header">tar_verify_header</a></h3>
+<pre class="code"><code>int tar_verify_header(const unsigned char *hdr)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L165">source</a></p>
+<h3 id="tar_writer_init"><a class="self" href="#tar_writer_init">tar_writer_init</a></h3>
+<pre class="code"><code>int tar_writer_init(struct tar_writer *w, unsigned char *buf, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L174">source</a></p>
+<h3 id="tar_writer_add"><a class="self" href="#tar_writer_add">tar_writer_add</a></h3>
+<pre class="code"><code>int tar_writer_add(struct tar_writer *w, const char *name, const void *data, long size, long mode, long mtime, char typeflag, const char *linkname)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L183">source</a></p>
+<h3 id="tar_writer_add_file"><a class="self" href="#tar_writer_add_file">tar_writer_add_file</a></h3>
+<pre class="code"><code>int tar_writer_add_file(struct tar_writer *w, const char *name, const void *data, long size, long mode, long mtime)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L273">source</a></p>
+<h3 id="tar_writer_add_dir"><a class="self" href="#tar_writer_add_dir">tar_writer_add_dir</a></h3>
+<pre class="code"><code>int tar_writer_add_dir(struct tar_writer *w, const char *name, long mode, long mtime)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L282">source</a></p>
+<h3 id="tar_writer_finish"><a class="self" href="#tar_writer_finish">tar_writer_finish</a></h3>
+<pre class="code"><code>int tar_writer_finish(struct tar_writer *w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L289">source</a></p>
+<h3 id="tar_writer_size"><a class="self" href="#tar_writer_size">tar_writer_size</a></h3>
+<pre class="code"><code>long tar_writer_size(const struct tar_writer *w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L300">source</a></p>
+<h3 id="tar_reader_init"><a class="self" href="#tar_reader_init">tar_reader_init</a></h3>
+<pre class="code"><code>int tar_reader_init(struct tar_reader *r, const void *buf, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L305">source</a></p>
+<h3 id="tar_reader_next"><a class="self" href="#tar_reader_next">tar_reader_next</a></h3>
+<pre class="code"><code>int tar_reader_next(struct tar_reader *r, struct tar_entry *out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L319">source</a></p>
+<h3 id="tar_path_safe"><a class="self" href="#tar_path_safe">tar_path_safe</a></h3>
+<pre class="code"><code>int tar_path_safe(const char *path)
+</code></pre>
+<p>Returns 1 if path is a safe relative archive path (no leading '/', no '\\',
+no ':' drive prefix, no '..' path segment, non-empty); 0 otherwise.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/archive/tar.cx#L393">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="tar_block_size"><td><code>TAR_BLOCK_SIZE</code></td><td>const</td><td><code>TAR_BLOCK_SIZE = 512</code></td><td></td></tr>
+<tr id="tar_type_reg"><td><code>TAR_TYPE_REG</code></td><td>const</td><td><code>TAR_TYPE_REG = '0'</code></td><td></td></tr>
+<tr id="tar_type_link"><td><code>TAR_TYPE_LINK</code></td><td>const</td><td><code>TAR_TYPE_LINK = '1'</code></td><td></td></tr>
+<tr id="tar_type_sym"><td><code>TAR_TYPE_SYM</code></td><td>const</td><td><code>TAR_TYPE_SYM = '2'</code></td><td></td></tr>
+<tr id="tar_type_dir"><td><code>TAR_TYPE_DIR</code></td><td>const</td><td><code>TAR_TYPE_DIR = '5'</code></td><td></td></tr>
+<tr id="tar_ok"><td><code>TAR_OK</code></td><td>const</td><td><code>TAR_OK = 0</code></td><td></td></tr>
+<tr id="tar_err_inval"><td><code>TAR_ERR_INVAL</code></td><td>const</td><td><code>TAR_ERR_INVAL = -1</code></td><td></td></tr>
+<tr id="tar_err_nospc"><td><code>TAR_ERR_NOSPC</code></td><td>const</td><td><code>TAR_ERR_NOSPC = -2</code></td><td></td></tr>
+<tr id="tar_err_trunc"><td><code>TAR_ERR_TRUNC</code></td><td>const</td><td><code>TAR_ERR_TRUNC = -3</code></td><td></td></tr>
+<tr id="tar_err_chksum"><td><code>TAR_ERR_CHKSUM</code></td><td>const</td><td><code>TAR_ERR_CHKSUM = -4</code></td><td></td></tr>
+<tr id="tar_err_format"><td><code>TAR_ERR_FORMAT</code></td><td>const</td><td><code>TAR_ERR_FORMAT = -5</code></td><td></td></tr>
+<tr id="tar_err_state"><td><code>TAR_ERR_STATE</code></td><td>const</td><td><code>TAR_ERR_STATE = -6</code></td><td></td></tr>
+<tr id="tar_writer"><td><code>tar_writer</code></td><td>type</td><td><code>struct tar_writer</code></td><td></td></tr>
+<tr id="tar_entry"><td><code>tar_entry</code></td><td>type</td><td><code>struct tar_entry</code></td><td></td></tr>
+<tr id="tar_reader"><td><code>tar_reader</code></td><td>type</td><td><code>struct tar_reader</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

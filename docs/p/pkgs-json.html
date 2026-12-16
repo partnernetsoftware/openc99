@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/json · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package json.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/json</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#jsonjson">json.json</a><ul>
+<li><a href="#js_doc_init">js_doc_init</a></li>
+<li><a href="#js_doc_free">js_doc_free</a></li>
+<li><a href="#js_parse">js_parse</a></li>
+<li><a href="#js_obj_get">js_obj_get</a></li>
+<li><a href="#js_arr_get">js_arr_get</a></li>
+<li><a href="#js_print">js_print</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>json — <code>pkgs/json</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/README.md"><code>pkgs/json/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#jsonjson"><code>json.json</code></a></td><td><code>#pragma cx use json.json</code></td><td>0.1.0</td><td>mem.heap,mem.bytes,text.text</td><td><code>pkgs/json/check-json.cx</code></td><td>Bounded JSON parser and emitter (depth/node caps, byte-offset errors, big numbers, unicode escapes)</td></tr>
+</tbody></table></div>
+<h2 id="jsonjson">json.json</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx"><code>pkgs/json/json.cx</code></a></p>
+<p>Bounded JSON parser and emitter (depth/node caps, byte-offset errors, big numbers, unicode escapes)</p>
+<p>bounded JSON parser and emitter (prefix js_).</p>
+<p>Explicit depth cap (JS_MAX_DEPTH = 64) and node cap; errors include byte offset.
+Preserves raw number text (supports arbitrarily large numbers without float loss),
+decodes JSON string escapes including \uXXXX to UTF-8, and preserves duplicate object keys.
+Zero libc, no global mutable state; caller owns JsDoc (js_doc_init / js_doc_free).</p>
+<h3 id="js_doc_init"><a class="self" href="#js_doc_init">js_doc_init</a></h3>
+<pre class="code"><code>int js_doc_init(JsDoc *doc, int max_nodes)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx#L50">source</a></p>
+<h3 id="js_doc_free"><a class="self" href="#js_doc_free">js_doc_free</a></h3>
+<pre class="code"><code>void js_doc_free(JsDoc *doc)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx#L61">source</a></p>
+<h3 id="js_parse"><a class="self" href="#js_parse">js_parse</a></h3>
+<pre class="code"><code>int js_parse(JsDoc *doc, const char *src, long len, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx#L414">source</a></p>
+<h3 id="js_obj_get"><a class="self" href="#js_obj_get">js_obj_get</a></h3>
+<pre class="code"><code>int js_obj_get(const JsDoc *doc, int obj_id, const char *key)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx#L431">source</a></p>
+<h3 id="js_arr_get"><a class="self" href="#js_arr_get">js_arr_get</a></h3>
+<pre class="code"><code>int js_arr_get(const JsDoc *doc, int arr_id, int idx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx#L445">source</a></p>
+<h3 id="js_print"><a class="self" href="#js_print">js_print</a></h3>
+<pre class="code"><code>void js_print(const JsDoc *doc, int id, int compact, int depth)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/json/json.cx#L479">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="js_null"><td><code>JS_NULL</code></td><td>const</td><td><code>JS_NULL = 0</code></td><td></td></tr>
+<tr id="js_bool"><td><code>JS_BOOL</code></td><td>const</td><td><code>JS_BOOL = 1</code></td><td></td></tr>
+<tr id="js_num"><td><code>JS_NUM</code></td><td>const</td><td><code>JS_NUM = 2</code></td><td></td></tr>
+<tr id="js_str"><td><code>JS_STR</code></td><td>const</td><td><code>JS_STR = 3</code></td><td></td></tr>
+<tr id="js_array"><td><code>JS_ARRAY</code></td><td>const</td><td><code>JS_ARRAY = 4</code></td><td></td></tr>
+<tr id="js_object"><td><code>JS_OBJECT</code></td><td>const</td><td><code>JS_OBJECT = 5</code></td><td></td></tr>
+<tr id="js_max_depth"><td><code>JS_MAX_DEPTH</code></td><td>const</td><td><code>JS_MAX_DEPTH = 64</code></td><td></td></tr>
+<tr id="js_e_syntax"><td><code>JS_E_SYNTAX</code></td><td>const</td><td><code>JS_E_SYNTAX = -1</code></td><td></td></tr>
+<tr id="js_e_depth"><td><code>JS_E_DEPTH</code></td><td>const</td><td><code>JS_E_DEPTH = -2</code></td><td></td></tr>
+<tr id="js_e_nomem"><td><code>JS_E_NOMEM</code></td><td>const</td><td><code>JS_E_NOMEM = -3</code></td><td></td></tr>
+<tr id="js_e_badarg"><td><code>JS_E_BADARG</code></td><td>const</td><td><code>JS_E_BADARG = -4</code></td><td></td></tr>
+<tr id="jsnode"><td><code>JsNode</code></td><td>type</td><td><code>typedef struct JsNode</code></td><td></td></tr>
+<tr id="jsdoc"><td><code>JsDoc</code></td><td>type</td><td><code>typedef struct JsDoc</code></td><td></td></tr>
+<tr id="jsparser"><td><code>JsParser</code></td><td>type</td><td><code>typedef struct JsParser</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

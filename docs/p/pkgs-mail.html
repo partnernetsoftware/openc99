@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/mail · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package mail.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/mail</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#mailsmtp">mail.smtp</a><ul>
+<li><a href="#smtp_parse_reply">smtp_parse_reply</a></li>
+<li><a href="#smtp_stuff">smtp_stuff</a></li>
+<li><a href="#smtp_auth_token">smtp_auth_token</a></li>
+<li><a href="#smtp_open">smtp_open</a></li>
+<li><a href="#smtp_auth_login">smtp_auth_login</a></li>
+<li><a href="#smtp_send_multi">smtp_send_multi</a></li>
+<li><a href="#smtp_close">smtp_close</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>mail — <code>pkgs/mail</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#mailsmtp"><code>mail.smtp</code></a></td><td><code>#pragma cx use mail.smtp</code></td><td>0.1.0</td><td>http.tlsconn,http.x509chain,http.httperr,crypto.b64,sysx.net</td><td><code>pkgs/mail/check-smtp.cx</code></td><td>SMTP submission client (AUTH LOGIN, plaintext/STARTTLS/implicit TLS, dot-stuffing)</td></tr>
+</tbody></table></div>
+<h2 id="mailsmtp">mail.smtp</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx"><code>pkgs/mail/smtp.cx</code></a></p>
+<p>SMTP submission client (AUTH LOGIN, plaintext/STARTTLS/implicit TLS, dot-stuffing)</p>
+<h3 id="smtp_parse_reply"><a class="self" href="#smtp_parse_reply">smtp_parse_reply</a></h3>
+<pre class="code"><code>int smtp_parse_reply(const char *buf, long n, SmtpReply *r)
+</code></pre>
+<p>Parse the first reply line in buf[0..n).  Returns 0, or HC_EPROTO when the line is not
+&quot;&lt;ddd&gt;&lt;SP|-&gt;...CRLF&quot;.  Returns HC_ETIMEOUT_IDLE when no complete line is available yet.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L61">source</a></p>
+<h3 id="smtp_stuff"><a class="self" href="#smtp_stuff">smtp_stuff</a></h3>
+<pre class="code"><code>long smtp_stuff(const char *msg, long n, char *out, long cap)
+</code></pre>
+<p>Dot-stuff and normalise a message body for DATA: bare LF becomes CRLF, a leading '.' on a
+line is doubled, and the terminating &quot;.\r\n&quot; is appended.  Returns the written length, or
+HC_ETOO_LARGE when cap is insufficient.  out may not alias msg.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L81">source</a></p>
+<h3 id="smtp_auth_token"><a class="self" href="#smtp_auth_token">smtp_auth_token</a></h3>
+<pre class="code"><code>long smtp_auth_token(const char *s, char *out, long cap)
+</code></pre>
+<p>base64(s) + CRLF, as AUTH LOGIN challenges expect.  Returns length or HC_ETOO_LARGE.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L119">source</a></p>
+<h3 id="smtp_open"><a class="self" href="#smtp_open">smtp_open</a></h3>
+<pre class="code"><code>int smtp_open(SmtpConn *c, const char *host, int port, int mode, const char *ca_pem_path, long timeout_ms, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L259">source</a></p>
+<h3 id="smtp_auth_login"><a class="self" href="#smtp_auth_login">smtp_auth_login</a></h3>
+<pre class="code"><code>int smtp_auth_login(SmtpConn *c, const char *user, const char *pass, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L300">source</a></p>
+<h3 id="smtp_send_multi"><a class="self" href="#smtp_send_multi">smtp_send_multi</a></h3>
+<pre class="code"><code>int smtp_send_multi(SmtpConn *c, const char *from, const char *const *rcpts, int nrcpt, const char *msg, long msglen, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L316">source</a></p>
+<h3 id="smtp_close"><a class="self" href="#smtp_close">smtp_close</a></h3>
+<pre class="code"><code>void smtp_close(SmtpConn *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/mail/smtp.cx#L358">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="smtp_line_cap"><td><code>SMTP_LINE_CAP</code></td><td>const</td><td><code>SMTP_LINE_CAP = 1024</code></td><td></td></tr>
+<tr id="smtp_reply_cap"><td><code>SMTP_REPLY_CAP</code></td><td>const</td><td><code>SMTP_REPLY_CAP = 4096</code></td><td></td></tr>
+<tr id="smtp_plain"><td><code>SMTP_PLAIN</code></td><td>const</td><td><code>SMTP_PLAIN = 0</code></td><td></td></tr>
+<tr id="smtp_starttls"><td><code>SMTP_STARTTLS</code></td><td>const</td><td><code>SMTP_STARTTLS = 1</code></td><td></td></tr>
+<tr id="smtp_tls"><td><code>SMTP_TLS</code></td><td>const</td><td><code>SMTP_TLS = 2</code></td><td></td></tr>
+<tr id="smtpconn"><td><code>SmtpConn</code></td><td>type</td><td><code>typedef struct SmtpConn</code></td><td></td></tr>
+<tr id="smtpreply"><td><code>SmtpReply</code></td><td>type</td><td><code>typedef struct SmtpReply</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+CXROOT1
+# Modules for tools/*.cx (cx module roots): cx-pkgs std, checked out at .cx-pkgs/ (see .github/workflows/docs-sync.yml).
+R	sys	.cx-pkgs/std/sys
+R	mem	.cx-pkgs/std/mem
+R	text	.cx-pkgs/std/text
+R	core	.cx-pkgs/std/core
+R	stream	.cx-pkgs/std/stream
+R	safe	.cx-pkgs/std/safe
+R	libc	.cx-pkgs/std/libc

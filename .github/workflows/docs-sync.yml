@@ -1,0 +1,56 @@
+name: Sync API docs from cx-pkgs
+
+# Rebuilds /docs/data and /docs/p from cx-pkgs docs/api (generated there by
+# tools/gen-api-docs.cx) with tools/build_docs.cx, run by the latest cx release.
+# Commits only when the index or a package page changed.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [cx-pkgs-docs]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: partnernetsoftware/cx-pkgs
+          ref: main
+          path: .cx-pkgs
+          persist-credentials: false
+      - name: Fetch the latest cx release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download -R partnernetsoftware/cx --pattern cx.com --pattern SHA256SUMS.txt --dir .cxrel
+          (cd .cxrel && grep ' cx.com$' SHA256SUMS.txt | sha256sum -c -)
+          mv .cxrel/cx.com cx.com && chmod +x cx.com && rm -rf .cxrel
+          sh ./cx.com --version
+      - name: Build docs
+        run: |
+          set -euo pipefail
+          export CX_CACHE_DIR="$RUNNER_TEMP/cx-cache"
+          timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)"
+      - name: Commit when the docs changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- docs/data/index.tsv docs/p && [ -z "$(git status --porcelain -- docs/p)" ]; then
+            echo "API docs unchanged"; git checkout -- docs/data/build.tsv; exit 0
+          fi
+          sha=$(git -C .cx-pkgs rev-parse --short=12 HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data docs/p
+          git commit -m "docs: API reference from cx-pkgs $sha"
+          git push

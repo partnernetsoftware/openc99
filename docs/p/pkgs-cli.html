@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/cli · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package cli.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/cli</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#clicli">cli.cli</a><ul>
+<li><a href="#cli_style">cli_style</a></li>
+<li><a href="#cli_strip_ansi">cli_strip_ansi</a></li>
+<li><a href="#cli_visible_len">cli_visible_len</a></li>
+<li><a href="#cli_table_render">cli_table_render</a></li>
+<li><a href="#cli_progress_bar">cli_progress_bar</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>cli — <code>pkgs/cli</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#clicli"><code>cli.cli</code></a></td><td><code>#pragma cx use cli.cli</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/cli/check-cli.cx</code></td><td>CLI argument and subcommand helpers</td></tr>
+</tbody></table></div>
+<h2 id="clicli">cli.cli</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/cli/cli.cx"><code>pkgs/cli/cli.cx</code></a></p>
+<p>CLI argument and subcommand helpers</p>
+<p>CLI terminal rendering package:
+- ANSI color/bold wrapping (cli_style) and stripping (cli_strip_ansi, cli_visible_len)
+- Monospace ASCII table alignment renderer (cli_table_render)
+- Progress bar formatter (cli_progress_bar)
+Allocation-free over caller-owned buffers.</p>
+<h3 id="cli_style"><a class="self" href="#cli_style">cli_style</a></h3>
+<pre class="code"><code>long cli_style(char *out, long cap, const char *text, int fg, int bold)
+</code></pre>
+<p>Wrap text with ANSI SGR color and/or bold escape codes.
+Returns written byte length, or negative errno (-EINVAL, -ENOSPC).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/cli/cli.cx#L89">source</a></p>
+<h3 id="cli_strip_ansi"><a class="self" href="#cli_strip_ansi">cli_strip_ansi</a></h3>
+<pre class="code"><code>long cli_strip_ansi(char *out, long cap, const char *s, long slen)
+</code></pre>
+<p>Strip ANSI CSI escape sequences from s[0..slen).
+If slen &lt; 0, length is computed via NUL terminator.
+If out != 0, writes NUL-terminated stripped string into out[0..cap).
+Returns stripped byte length, or negative errno (-EINVAL, -ENOSPC).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/cli/cli.cx#L132">source</a></p>
+<h3 id="cli_visible_len"><a class="self" href="#cli_visible_len">cli_visible_len</a></h3>
+<pre class="code"><code>long cli_visible_len(const char *s, long slen)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/cli/cli.cx#L163">source</a></p>
+<h3 id="cli_table_render"><a class="self" href="#cli_table_render">cli_table_render</a></h3>
+<pre class="code"><code>long cli_table_render(char *out, long cap, const char *const *cells, int rows, int cols, const int *aligns, int has_header)
+</code></pre>
+<p>Render a monospace ASCII table into out[0..cap).
+cells: row-major array of rows * cols C strings (NULL treated as &quot;&quot;).
+aligns: optional array of cols alignment modes (CLI_ALIGN_*), NULL means all left.
+has_header: non-zero adds a horizontal divider below row 0.
+Supports ANSI escape codes inside cells by measuring visible width.
+Max columns supported without heap allocation: 64.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/cli/cli.cx#L188">source</a></p>
+<h3 id="cli_progress_bar"><a class="self" href="#cli_progress_bar">cli_progress_bar</a></h3>
+<pre class="code"><code>long cli_progress_bar(char *out, long cap, long current, long total, int width, const char *label)
+</code></pre>
+<p>Format an ASCII progress bar: &quot;[####------]  40%&quot; or &quot;&lt;label&gt; [####------]  40%&quot;.
+Returns written byte length, or negative errno (-EINVAL, -ENOSPC).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/cli/cli.cx#L263">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="cli_fg_default"><td><code>CLI_FG_DEFAULT</code></td><td>const</td><td><code>CLI_FG_DEFAULT = 0</code></td><td></td></tr>
+<tr id="cli_fg_black"><td><code>CLI_FG_BLACK</code></td><td>const</td><td><code>CLI_FG_BLACK = 30</code></td><td></td></tr>
+<tr id="cli_fg_red"><td><code>CLI_FG_RED</code></td><td>const</td><td><code>CLI_FG_RED = 31</code></td><td></td></tr>
+<tr id="cli_fg_green"><td><code>CLI_FG_GREEN</code></td><td>const</td><td><code>CLI_FG_GREEN = 32</code></td><td></td></tr>
+<tr id="cli_fg_yellow"><td><code>CLI_FG_YELLOW</code></td><td>const</td><td><code>CLI_FG_YELLOW = 33</code></td><td></td></tr>
+<tr id="cli_fg_blue"><td><code>CLI_FG_BLUE</code></td><td>const</td><td><code>CLI_FG_BLUE = 34</code></td><td></td></tr>
+<tr id="cli_fg_magenta"><td><code>CLI_FG_MAGENTA</code></td><td>const</td><td><code>CLI_FG_MAGENTA = 35</code></td><td></td></tr>
+<tr id="cli_fg_cyan"><td><code>CLI_FG_CYAN</code></td><td>const</td><td><code>CLI_FG_CYAN = 36</code></td><td></td></tr>
+<tr id="cli_fg_white"><td><code>CLI_FG_WHITE</code></td><td>const</td><td><code>CLI_FG_WHITE = 37</code></td><td></td></tr>
+<tr id="cli_fg_bblack"><td><code>CLI_FG_BBLACK</code></td><td>const</td><td><code>CLI_FG_BBLACK = 90</code></td><td></td></tr>
+<tr id="cli_fg_bred"><td><code>CLI_FG_BRED</code></td><td>const</td><td><code>CLI_FG_BRED = 91</code></td><td></td></tr>
+<tr id="cli_fg_bgreen"><td><code>CLI_FG_BGREEN</code></td><td>const</td><td><code>CLI_FG_BGREEN = 92</code></td><td></td></tr>
+<tr id="cli_fg_byellow"><td><code>CLI_FG_BYELLOW</code></td><td>const</td><td><code>CLI_FG_BYELLOW = 93</code></td><td></td></tr>
+<tr id="cli_fg_bblue"><td><code>CLI_FG_BBLUE</code></td><td>const</td><td><code>CLI_FG_BBLUE = 94</code></td><td></td></tr>
+<tr id="cli_fg_bmagenta"><td><code>CLI_FG_BMAGENTA</code></td><td>const</td><td><code>CLI_FG_BMAGENTA = 95</code></td><td></td></tr>
+<tr id="cli_fg_bcyan"><td><code>CLI_FG_BCYAN</code></td><td>const</td><td><code>CLI_FG_BCYAN = 96</code></td><td></td></tr>
+<tr id="cli_fg_bwhite"><td><code>CLI_FG_BWHITE</code></td><td>const</td><td><code>CLI_FG_BWHITE = 97</code></td><td></td></tr>
+<tr id="cli_align_left"><td><code>CLI_ALIGN_LEFT</code></td><td>const</td><td><code>CLI_ALIGN_LEFT = 0</code></td><td></td></tr>
+<tr id="cli_align_right"><td><code>CLI_ALIGN_RIGHT</code></td><td>const</td><td><code>CLI_ALIGN_RIGHT = 1</code></td><td></td></tr>
+<tr id="cli_align_center"><td><code>CLI_ALIGN_CENTER</code></td><td>const</td><td><code>CLI_ALIGN_CENTER = 2</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>
