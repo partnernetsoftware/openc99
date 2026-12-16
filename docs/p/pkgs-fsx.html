@@ -10,7 +10,7 @@
 <body class="pkg">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
-  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
 </div></header>
 <main class="wrap docs-pkg">
 <p class="crumbs"><a href="../">API docs</a> / pkgs/fsx</p>
@@ -45,7 +45,7 @@
 <tr><td><a href="#fsxfs"><code>fsx.fs</code></a></td><td><code>#pragma cx use fsx.fs</code></td><td>0.1.0</td><td>path.path</td><td>-</td><td>Filesystem helpers</td></tr>
 </tbody></table></div>
 <h2 id="fsxfs">fsx.fs</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx"><code>pkgs/fsx/fs.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx"><code>pkgs/fsx/fs.cx</code></a></p>
 <p>Filesystem helpers</p>
 <p>ext.fsx fs: file-system conveniences for tools (prefix fsx_).</p>
 <p>Paths:   fsx_join (the exact bytes of &quot;%s/%s&quot;, one separator, NUL-terminated, -ERANGE when it does
@@ -80,97 +80,104 @@ stale or doubled close is -EBADF.  Only L0 sy_/tx_/mm_/pt_ calls and the implici
 <h3 id="fsx_join"><a class="self" href="#fsx_join">fsx_join</a></h3>
 <pre class="code"><code>long fsx_join(char *dst, long cap, const char *a, const char *b)
 </code></pre>
-<p>---- paths ----</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L54">source</a></p>
 <h3 id="fsx_join_under"><a class="self" href="#fsx_join_under">fsx_join_under</a></h3>
 <pre class="code"><code>long fsx_join_under(char *dst, long cap, const char *root, const char *rel)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L68">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L68">source</a></p>
 <h3 id="fsx_inside"><a class="self" href="#fsx_inside">fsx_inside</a></h3>
 <pre class="code"><code>int fsx_inside(const char *root, const char *path)
 </code></pre>
 <p>1 when PATH (resolved) is ROOT or below it, 0 when it is outside, -errno when either cannot be resolved.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L81">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L81">source</a></p>
 <h3 id="fsx_exists"><a class="self" href="#fsx_exists">fsx_exists</a></h3>
 <pre class="code"><code>int fsx_exists(const char *path)
 </code></pre>
-<p>---- whole files ----</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L95">source</a></p>
 <h3 id="fsx_is_dir"><a class="self" href="#fsx_is_dir">fsx_is_dir</a></h3>
 <pre class="code"><code>int fsx_is_dir(const char *path)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L107">source</a></p>
 <h3 id="fsx_is_file"><a class="self" href="#fsx_is_file">fsx_is_file</a></h3>
 <pre class="code"><code>int fsx_is_file(const char *path)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L108">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L108">source</a></p>
 <h3 id="fsx_read"><a class="self" href="#fsx_read">fsx_read</a></h3>
 <pre class="code"><code>int fsx_read(const char *path, char **out, long *n, long max)
 </code></pre>
 <p>OUT is mm_alloc'd, NUL-terminated, N bytes (caller mm_free's it); *OUT is 0 on failure.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L111">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L111">source</a></p>
 <h3 id="fsx_write"><a class="self" href="#fsx_write">fsx_write</a></h3>
 <pre class="code"><code>int fsx_write(const char *path, const void *p, long n, int mode)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L132">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L132">source</a></p>
 <h3 id="fsx_rmtree"><a class="self" href="#fsx_rmtree">fsx_rmtree</a></h3>
 <pre class="code"><code>int fsx_rmtree(const char *path)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L156">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L156">source</a></p>
 <h3 id="fsx_scratch_drop"><a class="self" href="#fsx_scratch_drop">fsx_scratch_drop</a></h3>
 <pre class="code"><code>int fsx_scratch_drop(int h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L177">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L177">source</a></p>
 <h3 id="fsx_scratch"><a class="self" href="#fsx_scratch">fsx_scratch</a></h3>
 <pre class="code"><code>int fsx_scratch(int *h, const char *prefix)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L339">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L339">source</a></p>
 <h3 id="fsx_scratch_dir"><a class="self" href="#fsx_scratch_dir">fsx_scratch_dir</a></h3>
 <pre class="code"><code>const char *fsx_scratch_dir(int h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L392">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L392">source</a></p>
 <h3 id="fsx_glob_match"><a class="self" href="#fsx_glob_match">fsx_glob_match</a></h3>
 <pre class="code"><code>int fsx_glob_match(const char *pat, const char *rel)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L415">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L415">source</a></p>
 <h3 id="fsx_walk_open"><a class="self" href="#fsx_walk_open">fsx_walk_open</a></h3>
 <pre class="code"><code>int fsx_walk_open(int *w, const char *root, int flags, const char *glob)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L499">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L499">source</a></p>
 <h3 id="fsx_walk_next"><a class="self" href="#fsx_walk_next">fsx_walk_next</a></h3>
 <pre class="code"><code>int fsx_walk_next(int w, const char **rel, int *kind)
 </code></pre>
 <p>1 with *REL (borrowed until close) and *KIND ('f' 'd' 'l' ...), 0 at the end, -EBADF.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L521">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L521">source</a></p>
 <h3 id="fsx_walk_close"><a class="self" href="#fsx_walk_close">fsx_walk_close</a></h3>
 <pre class="code"><code>int fsx_walk_close(int w)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L531">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L531">source</a></p>
 <h3 id="fsx_sha256"><a class="self" href="#fsx_sha256">fsx_sha256</a></h3>
 <pre class="code"><code>int fsx_sha256(const char *path, char hex[65])
 </code></pre>
-<p>---- hashes ----</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L539">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L539">source</a></p>
 <h3 id="fsx_tree_sha256"><a class="self" href="#fsx_tree_sha256">fsx_tree_sha256</a></h3>
 <pre class="code"><code>int fsx_tree_sha256(const char *root, const char *glob, char hex[65])
 </code></pre>
 <p>Lines &quot;kind\tmode\trel\tdigest\n&quot; in bytewise rel order; links are not followed.  GLOB may be 0.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L566">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L566">source</a></p>
 <h3 id="fsx_lock"><a class="self" href="#fsx_lock">fsx_lock</a></h3>
 <pre class="code"><code>int fsx_lock(int *h, const char *path, long deadline_ms, long stale_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L612">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L612">source</a></p>
 <h3 id="fsx_unlock"><a class="self" href="#fsx_unlock">fsx_unlock</a></h3>
 <pre class="code"><code>int fsx_unlock(int h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/fsx/fs.cx#L642">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/fsx/fs.cx#L642">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
-<tr id="fsx_ent"><td><code>fsx_ent</code></td><td>type</td><td><code>typedef struct { char *rel; int kind; } fsx_ent</code></td><td>---- walk ----</td></tr>
+<tr id="fsx_ent"><td><code>fsx_ent</code></td><td>type</td><td><code>typedef struct { char *rel; int kind; } fsx_ent</code></td><td></td></tr>
 </tbody></table></div>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
 </body>
 </html>

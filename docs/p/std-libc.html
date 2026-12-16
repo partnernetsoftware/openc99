@@ -10,7 +10,7 @@
 <body class="pkg">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
-  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
 </div></header>
 <main class="wrap docs-pkg">
 <p class="crumbs"><a href="../">API docs</a> / std/libc</p>
@@ -33,33 +33,33 @@
 <tr><td><a href="#libclocale"><code>libc.locale</code></a></td><td><code>#pragma cx use libc.locale</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="libcinttypes">libc.inttypes</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/inttypes.cx"><code>std/libc/inttypes.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/inttypes.cx"><code>std/libc/inttypes.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="imaxabs"><a class="self" href="#imaxabs">imaxabs</a></h3>
 <pre class="code"><code>intmax_t imaxabs(intmax_t j)
 </code></pre>
-<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/inttypes.cx#L19">source</a></p>
+<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/inttypes.cx#L19">source</a></p>
 <h3 id="imaxdiv"><a class="self" href="#imaxdiv">imaxdiv</a></h3>
 <pre class="code"><code>imaxdiv_t imaxdiv(intmax_t numer, intmax_t denom)
 </code></pre>
-<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/inttypes.cx#L23">source</a></p>
+<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/inttypes.cx#L23">source</a></p>
 <h3 id="strtoimax"><a class="self" href="#strtoimax">strtoimax</a></h3>
 <pre class="code"><code>intmax_t strtoimax(const char *nptr, char **endptr, int base)
 </code></pre>
-<p>Errors: <code>sets-errno-on-range</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/inttypes.cx#L71">source</a></p>
+<p>Errors: <code>sets-errno-on-range</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/inttypes.cx#L71">source</a></p>
 <h3 id="strtoumax"><a class="self" href="#strtoumax">strtoumax</a></h3>
 <pre class="code"><code>uintmax_t strtoumax(const char *nptr, char **endptr, int base)
 </code></pre>
-<p>Errors: <code>sets-errno-on-range</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/inttypes.cx#L77">source</a></p>
+<p>Errors: <code>sets-errno-on-range</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/inttypes.cx#L77">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="imaxdiv_t"><td><code>imaxdiv_t</code></td><td>type</td><td><code>typedef struct imaxdiv_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="libclocale">libc.locale</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/locale.cx"><code>std/libc/locale.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/locale.cx"><code>std/libc/locale.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="setlocale"><a class="self" href="#setlocale">setlocale</a></h3>
 <pre class="code"><code>char *setlocale(int category, const char *locale)
 </code></pre>
-<p>Errors: <code>returns-null-on-unsupported-locale</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/libc/locale.cx#L49">source</a></p>
+<p>Errors: <code>returns-null-on-unsupported-locale</code> · platforms: <code>all</code> · test: <code>std/check-c99-stdlib.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/libc/locale.cx#L49">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="lconv"><td><code>lconv</code></td><td>type</td><td><code>struct lconv</code></td><td></td></tr>
@@ -68,6 +68,16 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
 </body>
 </html>

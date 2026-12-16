@@ -10,7 +10,7 @@
 <body class="pkg">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
-  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
 </div></header>
 <main class="wrap docs-pkg">
 <p class="crumbs"><a href="../">API docs</a> / std/text</p>
@@ -91,7 +91,7 @@
 </ul></nav>
 <article>
 <h1>text — <code>std/text</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/README.md"><code>std/text/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/README.md"><code>std/text/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#textcodec"><code>text.codec</code></a></td><td><code>#pragma cx use text.codec</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 <tr><td><a href="#textconv"><code>text.conv</code></a></td><td><code>#pragma cx use text.conv</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
@@ -104,71 +104,71 @@
 <tr><td><a href="#textutf8"><code>text.utf8</code></a></td><td><code>#pragma cx use text.utf8</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="textcodec">text.codec</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx"><code>std/text/codec.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx"><code>std/text/codec.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_utf8_put"><a class="self" href="#tx_utf8_put">tx_utf8_put</a></h3>
 <pre class="code"><code>int tx_utf8_put(char *dst, long cap, unsigned cp)
 </code></pre>
 <p>Encode CP into DST. Returns bytes written (no NUL), -EILSEQ (bad scalar value) or
 -ERANGE (CAP &lt; needed, or DST null with CAP &gt; 0 is -EINVAL).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx#L31">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx#L31">source</a></p>
 <h3 id="tx_utf8_count"><a class="self" href="#tx_utf8_count">tx_utf8_count</a></h3>
 <pre class="code"><code>long tx_utf8_count(const char *s, long n)
 </code></pre>
 <p>Number of code points in S[0..N). -EILSEQ if invalid UTF-8, -EINVAL if S null with N &gt; 0
 or N &lt; 0.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx#L78">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx#L78">source</a></p>
 <h3 id="tx_hex_encode"><a class="self" href="#tx_hex_encode">tx_hex_encode</a></h3>
 <pre class="code"><code>int tx_hex_encode(const void *in, long n, char *out, long outcap)
 </code></pre>
 <p>Lowercase hex of IN[0..N) into OUT plus a NUL. Returns 2*N (no NUL). -ERANGE if
 OUTCAP &lt; 2*N+1; -EINVAL for negative N or null IN/OUT with N &gt; 0 / OUTCAP &gt; 0 needed.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx#L94">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx#L94">source</a></p>
 <h3 id="tx_hex_decode"><a class="self" href="#tx_hex_decode">tx_hex_decode</a></h3>
 <pre class="code"><code>int tx_hex_decode(const char *in, long n, void *out, long outcap)
 </code></pre>
 <p>Decode hex IN[0..N) (either case) into OUT. Returns N/2. -EINVAL: odd N, non-hex byte,
 bad args. -ERANGE: OUTCAP &lt; N/2. OUT untouched on failure.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx#L116">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx#L116">source</a></p>
 <h3 id="tx_b64_encode"><a class="self" href="#tx_b64_encode">tx_b64_encode</a></h3>
 <pre class="code"><code>int tx_b64_encode(const void *in, long n, char *out, long outcap)
 </code></pre>
 <p>Standard base64 with padding into OUT plus a NUL. Returns bytes written without the NUL
 (4*ceil(N/3)). -ERANGE if OUTCAP &lt; that + 1; -EINVAL for bad args.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx#L134">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx#L134">source</a></p>
 <h3 id="tx_b64_decode"><a class="self" href="#tx_b64_decode">tx_b64_decode</a></h3>
 <pre class="code"><code>int tx_b64_decode(const char *in, long n, void *out, long outcap)
 </code></pre>
 <p>Strict standard base64 decode. Returns bytes written. -EINVAL: N % 4 != 0 (so missing
 padding), whitespace or any non-alphabet byte, '=' anywhere but the last one or two
 positions, nonzero pad bits. -ERANGE: OUTCAP too small. OUT untouched on failure.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/codec.cx#L176">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/codec.cx#L176">source</a></p>
 <h2 id="textconv">text.conv</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/conv.cx"><code>std/text/conv.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/conv.cx"><code>std/text/conv.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_from_i64"><a class="self" href="#tx_from_i64">tx_from_i64</a></h3>
 <pre class="code"><code>int tx_from_i64(char *dst, long cap, int64_t v, int base)
 </code></pre>
 <p>Signed integer V as text in BASE (2..36), leading '-' when negative.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/conv.cx#L42">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/conv.cx#L42">source</a></p>
 <h3 id="tx_from_u64"><a class="self" href="#tx_from_u64">tx_from_u64</a></h3>
 <pre class="code"><code>int tx_from_u64(char *dst, long cap, uint64_t v, int base)
 </code></pre>
 <p>Unsigned integer V as text in BASE (2..36).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/conv.cx#L48">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/conv.cx#L48">source</a></p>
 <h3 id="tx_to_i64"><a class="self" href="#tx_to_i64">tx_to_i64</a></h3>
 <pre class="code"><code>int tx_to_i64(const char *s, long n, int base, int64_t *out)
 </code></pre>
 <p>Parse the whole span as a signed integer: optional '+' or '-', then digits in BASE
 (2..36, either case). No whitespace. -EINVAL: bad args, empty, sign only, non-digit.
 -ERANGE: outside int64.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/conv.cx#L76">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/conv.cx#L76">source</a></p>
 <h3 id="tx_to_u64"><a class="self" href="#tx_to_u64">tx_to_u64</a></h3>
 <pre class="code"><code>int tx_to_u64(const char *s, long n, int base, uint64_t *out)
 </code></pre>
 <p>Parse the whole span as an unsigned integer: optional '+', digits in BASE. A '-' is
 -EINVAL. -ERANGE: &gt; 2^64-1.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/conv.cx#L95">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/conv.cx#L95">source</a></p>
 <h2 id="textedit">text.edit</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/edit.cx"><code>std/text/edit.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/edit.cx"><code>std/text/edit.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_replace"><a class="self" href="#tx_replace">tx_replace</a></h3>
 <pre class="code"><code>long tx_replace(char *dst, long cap, const char *s, long n, const char *from, long fn, const char *to, long tn)
 </code></pre>
@@ -176,36 +176,36 @@ positions, nonzero pad bits. -ERANGE: OUTCAP too small. OUT untouched on failure
 TO[0..TN), writing to DST (not NUL-terminated).  Returns the byte length written (the needed
 length), -EINVAL for null spans, negative lengths, an empty FROM, or DST overlapping S,
 -ERANGE when the result does not fit CAP (DST is not touched).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/edit.cx#L21">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/edit.cx#L21">source</a></p>
 <h3 id="tx_lower"><a class="self" href="#tx_lower">tx_lower</a></h3>
 <pre class="code"><code>int tx_lower(char *s, long n)
 </code></pre>
 <p>Lowercase ASCII letters of S[0..N) in place.  Returns the number of bytes changed (&gt;= 0),
 or -EINVAL for a null S with N &gt; 0 or N &lt; 0.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/edit.cx#L46">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/edit.cx#L46">source</a></p>
 <h3 id="tx_upper"><a class="self" href="#tx_upper">tx_upper</a></h3>
 <pre class="code"><code>int tx_upper(char *s, long n)
 </code></pre>
 <p>Uppercase ASCII letters of S[0..N) in place; return as tx_lower.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/edit.cx#L54">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/edit.cx#L54">source</a></p>
 <h3 id="tx_ieq"><a class="self" href="#tx_ieq">tx_ieq</a></h3>
 <pre class="code"><code>int tx_ieq(const char *a, long an, const char *b, long bn)
 </code></pre>
 <p>1 when A[0..AN) and B[0..BN) are equal ignoring ASCII case, else 0 (different lengths,
 negative lengths, or a null span with a positive length are 0).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/edit.cx#L63">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/edit.cx#L63">source</a></p>
 <h2 id="textfmt">text.fmt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/fmt.cx"><code>std/text/fmt.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/fmt.cx"><code>std/text/fmt.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_vsnprintf"><a class="self" href="#tx_vsnprintf">tx_vsnprintf</a></h3>
 <pre class="code"><code>int tx_vsnprintf(char *dst, size_t cap, const char *fmt, va_list ap)
 </code></pre>
 <p>vsnprintf(DST, CAP, FMT, AP).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/fmt.cx#L22">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/fmt.cx#L22">source</a></p>
 <h3 id="tx_snprintf"><a class="self" href="#tx_snprintf">tx_snprintf</a></h3>
 <pre class="code"><code>int tx_snprintf(char *dst, size_t cap, const char *fmt, ...)
 </code></pre>
 <p>snprintf(DST, CAP, FMT, ...).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/fmt.cx#L27">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/fmt.cx#L27">source</a></p>
 <h3 id="tx_vfmt"><a class="self" href="#tx_vfmt">tx_vfmt</a></h3>
 <pre class="code"><code>int tx_vfmt(char *dst, size_t cap, const char *fmt, va_list ap)
 </code></pre>
@@ -213,235 +213,245 @@ negative lengths, or a null span with a positive length are 0).</p>
 counted.  -EINVAL: FMT null, or DST null with CAP &gt; 0.  -EMSGSIZE: the whole output
 needs more than CAP-1 bytes (DST, when CAP &gt; 0, still holds the truncated NUL-ended
 prefix).  -EILSEQ: encoding error (the prelude returned a negative value).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/fmt.cx#L40">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/fmt.cx#L40">source</a></p>
 <h3 id="tx_fmt"><a class="self" href="#tx_fmt">tx_fmt</a></h3>
 <pre class="code"><code>int tx_fmt(char *dst, size_t cap, const char *fmt, ...)
 </code></pre>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/fmt.cx#L49">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/fmt.cx#L49">source</a></p>
 <h2 id="textiter">text.iter</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/iter.cx"><code>std/text/iter.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/iter.cx"><code>std/text/iter.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_iter_init"><a class="self" href="#tx_iter_init">tx_iter_init</a></h3>
 <pre class="code"><code>void tx_iter_init(tx_iter_t *it, const char *s, long n)
 </code></pre>
 <p>Start iterating S[0..N).  A null S with N &gt; 0, or N &lt; 0, makes an iterator that is already
 done (the next call returns -EINVAL for a bad span, never reads).</p>
-<p>Errors: <code>returns-bool-or-void</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/iter.cx#L17">source</a></p>
+<p>Errors: <code>returns-bool-or-void</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/iter.cx#L17">source</a></p>
 <h3 id="tx_split_next"><a class="self" href="#tx_split_next">tx_split_next</a></h3>
 <pre class="code"><code>int tx_split_next(tx_iter_t *it, const char *sep, long sepn)
 </code></pre>
 <p>Next segment between occurrences of SEP[0..SEPN): 1 with it-&gt;off/it-&gt;len set, 0 at the end,
 -EINVAL for a null iterator, a bad span, or an empty/null separator.  Empty segments are kept;
 a trailing separator yields one final empty segment; an empty string yields one empty segment.</p>
-<p>Errors: <code>returns-bool-or-void</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/iter.cx#L26">source</a></p>
+<p>Errors: <code>returns-bool-or-void</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/iter.cx#L26">source</a></p>
 <h3 id="tx_line_next"><a class="self" href="#tx_line_next">tx_line_next</a></h3>
 <pre class="code"><code>int tx_line_next(tx_iter_t *it)
 </code></pre>
 <p>Next line: 1 with it-&gt;off/it-&gt;len (terminator excluded), 0 at the end, -EINVAL for a null
 iterator or bad span.  LF and CRLF end a line; the last line is given without a terminator;
 a trailing newline does not add an empty line; a lone CR is data.</p>
-<p>Errors: <code>returns-bool-or-void</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/iter.cx#L44">source</a></p>
+<p>Errors: <code>returns-bool-or-void</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/iter.cx#L44">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="tx_iter_t"><td><code>tx_iter_t</code></td><td>type</td><td><code>typedef struct { const char *s; long n; long pos; long off; long len; int done; } tx_iter_t</code></td><td>L0 text/iter: allocation-free split and line iteration over a caller-owned span (Rust str::Split / str::Lines).</td></tr>
 </tbody></table></div>
 <h2 id="textnum">text.num</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx"><code>std/text/num.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx"><code>std/text/num.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_atol"><a class="self" href="#tx_atol">tx_atol</a></h3>
 <pre class="code"><code>long tx_atol(const char *s)
 </code></pre>
 <p>atol(S): strtol(S, 0, 10).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L29">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L29">source</a></p>
 <h3 id="tx_strtol"><a class="self" href="#tx_strtol">tx_strtol</a></h3>
 <pre class="code"><code>long tx_strtol(const char *s, char **end, int base)
 </code></pre>
 <p>strtol(S, END, BASE). errno is not reported; see tx_strtol_r.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L34">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L34">source</a></p>
 <h3 id="tx_strtoul"><a class="self" href="#tx_strtoul">tx_strtoul</a></h3>
 <pre class="code"><code>unsigned long tx_strtoul(const char *s, char **end, int base)
 </code></pre>
 <p>strtoul(S, END, BASE). errno is not reported; see tx_strtoul_r.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L39">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L39">source</a></p>
 <h3 id="tx_strtod"><a class="self" href="#tx_strtod">tx_strtod</a></h3>
 <pre class="code"><code>double tx_strtod(const char *s, char **end)
 </code></pre>
 <p>strtod(S, END). errno is not reported; see tx_strtod_r.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L44">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L44">source</a></p>
 <h3 id="tx_strtol_r"><a class="self" href="#tx_strtol_r">tx_strtol_r</a></h3>
 <pre class="code"><code>int tx_strtol_r(const char *s, char **end, int base, long *out)
 </code></pre>
 <p>strtol into *OUT; END as strtol (may be 0). 0, -EINVAL (null S or OUT, base not 0
 or 2..36, or no digits: *OUT 0 and *END S), or -ERANGE (*OUT LONG_MIN/LONG_MAX).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L50">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L50">source</a></p>
 <h3 id="tx_strtoul_r"><a class="self" href="#tx_strtoul_r">tx_strtoul_r</a></h3>
 <pre class="code"><code>int tx_strtoul_r(const char *s, char **end, int base, unsigned long *out)
 </code></pre>
 <p>strtoul into *OUT, as tx_strtol_r; -ERANGE leaves *OUT ULONG_MAX. A leading '-'
 negates in unsigned arithmetic, as strtoul does.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L65">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L65">source</a></p>
 <h3 id="tx_strtod_r"><a class="self" href="#tx_strtod_r">tx_strtod_r</a></h3>
 <pre class="code"><code>int tx_strtod_r(const char *s, char **end, double *out)
 </code></pre>
 <p>strtod into *OUT, as tx_strtol_r; -ERANGE on overflow (*OUT +-HUGE_VAL) or
 underflow (*OUT the zero or subnormal strtod gives).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/num.cx#L80">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/num.cx#L80">source</a></p>
 <h2 id="textpinscan">text.pinscan</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/pinscan.cx"><code>std/text/pinscan.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/pinscan.cx"><code>std/text/pinscan.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="pin_rule_version"><a class="self" href="#pin_rule_version">pin_rule_version</a></h3>
 <pre class="code"><code>const char *pin_rule_version(void)
 </code></pre>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/pinscan.cx#L52">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/pinscan.cx#L52">source</a></p>
 <h3 id="pin_scan_text"><a class="self" href="#pin_scan_text">pin_scan_text</a></h3>
 <pre class="code"><code>int pin_scan_text(const char *b, long n)
 </code></pre>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/pinscan.cx#L173">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/pinscan.cx#L173">source</a></p>
 <h3 id="pin_scan_define"><a class="self" href="#pin_scan_define">pin_scan_define</a></h3>
 <pre class="code"><code>int pin_scan_define(const char *arg)
 </code></pre>
 <p>One -D definition as a virtual file &quot;#define NAME VAL\n&quot; (&quot;1&quot; when there is no '=').
 ARG is &quot;-DNAME[=VAL]&quot; or the bare &quot;NAME[=VAL]&quot; that follows a separate &quot;-D&quot;.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/pinscan.cx#L322">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/pinscan.cx#L322">source</a></p>
 <h3 id="pin_scan_argv"><a class="self" href="#pin_scan_argv">pin_scan_argv</a></h3>
 <pre class="code"><code>int pin_scan_argv(int argc, char **argv)
 </code></pre>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/pinscan.cx#L351">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/pinscan.cx#L351">source</a></p>
 <h3 id="pin_decide"><a class="self" href="#pin_decide">pin_decide</a></h3>
 <pre class="code"><code>int pin_decide(int m)
 </code></pre>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/pinscan.cx#L367">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/pinscan.cx#L367">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="pin_def_t"><td><code>pin_def_t</code></td><td>type</td><td><code>typedef struct pin_def_t</code></td><td>define-body state for the paste rule</td></tr>
 </tbody></table></div>
 <h2 id="texttext">text.text</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx"><code>std/text/text.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx"><code>std/text/text.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_len"><a class="self" href="#tx_len">tx_len</a></h3>
 <pre class="code"><code>long tx_len(const char *s, long cap)
 </code></pre>
 <p>Length of the z-string s within cap bytes, or -1 when no NUL occurs in s[0..cap).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L46">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L46">source</a></p>
 <h3 id="tx_same"><a class="self" href="#tx_same">tx_same</a></h3>
 <pre class="code"><code>int tx_same(const char *a, long an, const char *b, long bn)
 </code></pre>
 <p>1 when the byte spans a[0..an) and b[0..bn) are equal, else 0.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L54">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L54">source</a></p>
 <h3 id="tx_eq"><a class="self" href="#tx_eq">tx_eq</a></h3>
 <pre class="code"><code>int tx_eq(const char *a, const char *b, long cap)
 </code></pre>
 <p>1 when z-strings a and b (each within cap bytes) are equal; 0 when unequal or unterminated.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L62">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L62">source</a></p>
 <h3 id="tx_eqz"><a class="self" href="#tx_eqz">tx_eqz</a></h3>
 <pre class="code"><code>int tx_eqz(const char *a, const char *b)
 </code></pre>
 <p>1 when z-strings a and b are equal, each read at most TX_ZCAP bytes; 0 when
 unequal or unterminated.  The bounded form of strcmp(a,b)==0.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L75">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L75">source</a></p>
 <h3 id="tx_prefixz"><a class="self" href="#tx_prefixz">tx_prefixz</a></h3>
 <pre class="code"><code>int tx_prefixz(const char *a, const char *lit, long n)
 </code></pre>
 <p>1 when a[0..n) equals the first n bytes of lit (a bounded prefix match, the
 bounded form of strncmp(a,lit,n)==0).  n must be 0..TX_ZCAP.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L83">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L83">source</a></p>
 <h3 id="tx_prefix"><a class="self" href="#tx_prefix">tx_prefix</a></h3>
 <pre class="code"><code>int tx_prefix(const char *s, long n, const char *p, long pn)
 </code></pre>
 <p>1 when the span s[0..n) starts with the span p[0..pn).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L89">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L89">source</a></p>
 <h3 id="tx_contains"><a class="self" href="#tx_contains">tx_contains</a></h3>
 <pre class="code"><code>int tx_contains(const char *s, long n, const char *p, long pn)
 </code></pre>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L97">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L97">source</a></p>
 <h3 id="tx_count"><a class="self" href="#tx_count">tx_count</a></h3>
 <pre class="code"><code>long tx_count(const char *s, long n, const char *p, long pn)
 </code></pre>
 <p>Count the non-overlapping occurrences of p[0..pn) in s[0..n) (Rust str::matches(...)
 .count(), Node String.match(/.../g).length).  An empty p (pn == 0) is refused (-1),
 because the empty-needle count is not well-defined; other bad args are also -1.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L105">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L105">source</a></p>
 <h3 id="tx_suffix"><a class="self" href="#tx_suffix">tx_suffix</a></h3>
 <pre class="code"><code>int tx_suffix(const char *s, long n, const char *p, long pn)
 </code></pre>
 <p>1 when the span s[0..n) ends with the span p[0..pn).  This is Rust's
 str::ends_with and Node's String.prototype.endsWith, the suffix half of
 tx_prefix.  pn must fit in n; an empty p (pn == 0) matches every span.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L121">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L121">source</a></p>
 <h3 id="tx_chr"><a class="self" href="#tx_chr">tx_chr</a></h3>
 <pre class="code"><code>long tx_chr(const char *s, long n, int c)
 </code></pre>
 <p>Offset of the first byte c in s[0..n), or -1.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L127">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L127">source</a></p>
 <h3 id="tx_rchr"><a class="self" href="#tx_rchr">tx_rchr</a></h3>
 <pre class="code"><code>long tx_rchr(const char *s, long n, int c)
 </code></pre>
 <p>Offset of the last byte c in s[0..n), or -1.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L135">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L135">source</a></p>
 <h3 id="tx_cmp"><a class="self" href="#tx_cmp">tx_cmp</a></h3>
 <pre class="code"><code>int tx_cmp(const char *a, long an, const char *b, long bn)
 </code></pre>
 <p>Order of the spans a[0..an) and b[0..bn) as unsigned bytes, the shorter first on a common prefix:
 &lt;0, 0 or &gt;0 (strcmp's order for terminated strings passed with their lengths).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L144">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L144">source</a></p>
 <h3 id="tx_find"><a class="self" href="#tx_find">tx_find</a></h3>
 <pre class="code"><code>long tx_find(const char *s, long n, const char *p, long pn)
 </code></pre>
 <p>Offset of the first occurrence of p[0..pn) in s[0..n), or -1 (an empty p is found at 0).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L153">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L153">source</a></p>
 <h3 id="tx_rfind"><a class="self" href="#tx_rfind">tx_rfind</a></h3>
 <pre class="code"><code>long tx_rfind(const char *s, long n, const char *p, long pn)
 </code></pre>
 <p>Offset of the last occurrence of p[0..pn) in s[0..n), or -1 (Rust str::rfind,
 Node String.lastIndexOf; an empty p is found at n).  Same span contract as tx_find.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L162">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L162">source</a></p>
 <h3 id="tx_copy"><a class="self" href="#tx_copy">tx_copy</a></h3>
 <pre class="code"><code>int tx_copy(char *dst, long cap, const char *src, long n)
 </code></pre>
 <p>Copies src[0..n) to dst and terminates it; returns 0, or 1 when n + 1 &gt; cap (dst untouched).</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L170">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L170">source</a></p>
 <h3 id="tx_fields"><a class="self" href="#tx_fields">tx_fields</a></h3>
 <pre class="code"><code>long tx_fields(const char *s, long n, int c)
 </code></pre>
 <p>Count the fields of the span s[0..n) split at every byte c: n + 1 is the
 count of c in the span (an empty span has 0 fields).  This is the length of
 Node's String.prototype.split, and Rust's str::split(...).count().</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L181">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L181">source</a></p>
 <h3 id="tx_field"><a class="self" href="#tx_field">tx_field</a></h3>
 <pre class="code"><code>int tx_field(const char *s, long n, int c, long idx, long *off, long *len)
 </code></pre>
 <p>The IDX-th field (0-based) of s[0..n) split at c, into *OFF and *LEN.  A
 field may be empty (LEN 0).  Returns 0, or -1 when IDX is out of range or an
 argument is invalid.  The field is borrowed from s; it is not copied.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L191">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L191">source</a></p>
 <h3 id="tx_trimc"><a class="self" href="#tx_trimc">tx_trimc</a></h3>
 <pre class="code"><code>int tx_trimc(const char *s, long n, int c, long *off, long *len)
 </code></pre>
 <p>Trim the byte c from both ends of s[0..n), into *off and *len: the trimmed
 span is s[*off .. *off + *len), borrowed, not copied.  0, or -1 (bad args).
 An empty span trims to off 0, len 0.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L212">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L212">source</a></p>
 <h3 id="tx_trim"><a class="self" href="#tx_trim">tx_trim</a></h3>
 <pre class="code"><code>int tx_trim(const char *s, long n, long *off, long *len)
 </code></pre>
 <p>Trim ASCII whitespace from both ends (Rust str::trim, Node String.prototype.
 trim): space, tab, LF, CR, VT, FF.  Same borrowing contract as tx_trimc.</p>
-<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/text.cx#L225">source</a></p>
+<p>Errors: <code>returns-len-or-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/text.cx#L225">source</a></p>
 <h2 id="textutf8">text.utf8</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/utf8.cx"><code>std/text/utf8.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/utf8.cx"><code>std/text/utf8.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="tx_utf8_valid"><a class="self" href="#tx_utf8_valid">tx_utf8_valid</a></h3>
 <pre class="code"><code>int tx_utf8_valid(const char *s, long n, long *bad)
 </code></pre>
 <p>1 when S[0..N) is well-formed UTF-8 (*BAD, if non-null, is N), 0 when not (*BAD is the offset
 of the first bad byte; a truncated sequence is reported at its lead byte), -EINVAL for a null S
 with N &gt; 0 or N &lt; 0 (*BAD untouched).</p>
-<p>Errors: <code>returns-bool-or-len</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/utf8.cx#L33">source</a></p>
+<p>Errors: <code>returns-bool-or-len</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/utf8.cx#L33">source</a></p>
 <h3 id="tx_utf8_next"><a class="self" href="#tx_utf8_next">tx_utf8_next</a></h3>
 <pre class="code"><code>int tx_utf8_next(const char *s, long n, long *pos, unsigned *cp)
 </code></pre>
 <p>Decode the next code point of S[0..N) at *POS: 1 with *CP set and *POS advanced, 0 when
 POS == N (end), -EILSEQ for malformed input (*POS and *CP untouched), -EINVAL for a null
 S/POS/CP, N &lt; 0, or *POS outside 0..N.</p>
-<p>Errors: <code>returns-bool-or-len</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/std/text/utf8.cx#L48">source</a></p>
+<p>Errors: <code>returns-bool-or-len</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/text/utf8.cx#L48">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
 </body>
 </html>

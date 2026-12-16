@@ -10,7 +10,7 @@
 <body class="pkg">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
-  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
 </div></header>
 <main class="wrap docs-pkg">
 <p class="crumbs"><a href="../">API docs</a> / pkgs/crypto</p>
@@ -281,77 +281,77 @@
 <tr><td><a href="#cryptoxchacha20poly1305"><code>crypto.xchacha20poly1305</code></a></td><td><code>#pragma cx use crypto.xchacha20poly1305</code></td><td>0.1.0</td><td>crypto.chacha20poly1305,crypto.ct</td><td><code>pkgs/crypto/check-xchacha20poly1305.cx</code></td><td>HChaCha20 and XChaCha20-Poly1305 AEAD (draft-irtf-cfrg-xchacha)</td></tr>
 </tbody></table></div>
 <h2 id="cryptoaes">crypto.aes</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/aes.cx"><code>pkgs/crypto/aes.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/aes.cx"><code>pkgs/crypto/aes.cx</code></a></p>
 <p>AES block cipher key schedule and encrypt/decrypt blocks</p>
 <h3 id="cs_aes_init"><a class="self" href="#cs_aes_init">cs_aes_init</a></h3>
 <pre class="code"><code>int cs_aes_init(cs_aes_key *k, const unsigned char *key, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/aes.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/aes.cx#L73">source</a></p>
 <h3 id="cs_aes_encrypt_block"><a class="self" href="#cs_aes_encrypt_block">cs_aes_encrypt_block</a></h3>
 <pre class="code"><code>void cs_aes_encrypt_block(const cs_aes_key *k, const unsigned char in[16], unsigned char out[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/aes.cx#L90">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/aes.cx#L90">source</a></p>
 <h3 id="cs_aes_decrypt_block"><a class="self" href="#cs_aes_decrypt_block">cs_aes_decrypt_block</a></h3>
 <pre class="code"><code>void cs_aes_decrypt_block(const cs_aes_key *k, const unsigned char in[16], unsigned char out[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/aes.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/aes.cx#L116">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_aes_key"><td><code>cs_aes_key</code></td><td>type</td><td><code>typedef struct cs_aes_key</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptob64">crypto.b64</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx"><code>pkgs/crypto/b64.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx"><code>pkgs/crypto/b64.cx</code></a></p>
 <p>Base64 encode and decode</p>
 <h3 id="cs_b64_len"><a class="self" href="#cs_b64_len">cs_b64_len</a></h3>
 <pre class="code"><code>long cs_b64_len(long n)
 </code></pre>
 <p>Needed output capacity for cs_b64_encode: 4 groups, NUL included.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx#L32">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx#L32">source</a></p>
 <h3 id="cs_b64_encode"><a class="self" href="#cs_b64_encode">cs_b64_encode</a></h3>
 <pre class="code"><code>int cs_b64_encode(const void *in, long n, char *out, long outcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx#L34">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx#L34">source</a></p>
 <h3 id="cs_b64_decode"><a class="self" href="#cs_b64_decode">cs_b64_decode</a></h3>
 <pre class="code"><code>int cs_b64_decode(const char *in, long n, void *out, long outcap)
 </code></pre>
 <p>Decode with canonical alphabet and canonical padding.  A trailing group of 2 chars carries 4 bits of
 real data in the top of the second sextet; the low 2 must be zero.  A group of 3 carries 2 real bits;
 the low 4 of the third sextet must be zero.  Otherwise two texts decode to one byte string.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx#L67">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx#L67">source</a></p>
 <h3 id="cs_hex_len"><a class="self" href="#cs_hex_len">cs_hex_len</a></h3>
 <pre class="code"><code>long cs_hex_len(long n)
 </code></pre>
 <p>Needed output capacity for cs_hex_encode: two chars per byte plus the NUL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx#L113">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx#L113">source</a></p>
 <h3 id="cs_hex_encode"><a class="self" href="#cs_hex_encode">cs_hex_encode</a></h3>
 <pre class="code"><code>int cs_hex_encode(const void *in, long n, char *out, long outcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx#L115">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx#L115">source</a></p>
 <h3 id="cs_hex_decode"><a class="self" href="#cs_hex_decode">cs_hex_decode</a></h3>
 <pre class="code"><code>int cs_hex_decode(const char *in, long n, void *out, long outcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/b64.cx#L139">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/b64.cx#L139">source</a></p>
 <h2 id="cryptobech32">crypto.bech32</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bech32.cx"><code>pkgs/crypto/bech32.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bech32.cx"><code>pkgs/crypto/bech32.cx</code></a></p>
 <p>Bech32 (BIP-173) encode and decode with 5-bit regrouping (age recipients and identities)</p>
 <h3 id="cs_bech32_encode5"><a class="self" href="#cs_bech32_encode5">cs_bech32_encode5</a></h3>
 <pre class="code"><code>int cs_bech32_encode5(const char *hrp, const unsigned char *d5, long n5, char *out, long outcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bech32.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bech32.cx#L54">source</a></p>
 <h3 id="cs_bech32_decode5"><a class="self" href="#cs_bech32_decode5">cs_bech32_decode5</a></h3>
 <pre class="code"><code>int cs_bech32_decode5(const char *s, long n, long max_len, char *hrp, long hrpcap, unsigned char *d5, long d5cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bech32.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bech32.cx#L80">source</a></p>
 <h3 id="cs_bech32_encode"><a class="self" href="#cs_bech32_encode">cs_bech32_encode</a></h3>
 <pre class="code"><code>int cs_bech32_encode(const char *hrp, const void *in, long n, char *out, long outcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bech32.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bech32.cx#L116">source</a></p>
 <h3 id="cs_bech32_decode"><a class="self" href="#cs_bech32_decode">cs_bech32_decode</a></h3>
 <pre class="code"><code>int cs_bech32_decode(const char *s, long n, long max_len, char *hrp, long hrpcap, void *out, long outcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bech32.cx#L136">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bech32.cx#L136">source</a></p>
 <h2 id="cryptoblake3">crypto.blake3</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx"><code>pkgs/crypto/blake3.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx"><code>pkgs/crypto/blake3.cx</code></a></p>
 <p>BLAKE3 cryptographic hash, keyed hash, and derive_key KDF (official spec)</p>
 <p>crypto/blake3 -- BLAKE3 cryptographic hash, keyed hash, and derive_key KDF (pure cx).</p>
 <p>Implements the official BLAKE3 specification (2020-01-09):
@@ -363,39 +363,39 @@ the low 4 of the third sextet must be zero.  Otherwise two texts decode to one b
 <h3 id="cs_blake3_init"><a class="self" href="#cs_blake3_init">cs_blake3_init</a></h3>
 <pre class="code"><code>void cs_blake3_init(cs_blake3_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L226">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L226">source</a></p>
 <h3 id="cs_blake3_init_keyed"><a class="self" href="#cs_blake3_init_keyed">cs_blake3_init_keyed</a></h3>
 <pre class="code"><code>void cs_blake3_init_keyed(cs_blake3_t *st, const unsigned char key[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L230">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L230">source</a></p>
 <h3 id="cs_blake3_update"><a class="self" href="#cs_blake3_update">cs_blake3_update</a></h3>
 <pre class="code"><code>void cs_blake3_update(cs_blake3_t *st, const void *data, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L239">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L239">source</a></p>
 <h3 id="cs_blake3_final_xof"><a class="self" href="#cs_blake3_final_xof">cs_blake3_final_xof</a></h3>
 <pre class="code"><code>void cs_blake3_final_xof(const cs_blake3_t *st, unsigned char *out, long out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L262">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L262">source</a></p>
 <h3 id="cs_blake3_final"><a class="self" href="#cs_blake3_final">cs_blake3_final</a></h3>
 <pre class="code"><code>void cs_blake3_final(const cs_blake3_t *st, unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L293">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L293">source</a></p>
 <h3 id="cs_blake3_init_derive_key"><a class="self" href="#cs_blake3_init_derive_key">cs_blake3_init_derive_key</a></h3>
 <pre class="code"><code>void cs_blake3_init_derive_key(cs_blake3_t *st, const char *ctx, long ctx_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L297">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L297">source</a></p>
 <h3 id="cs_blake3"><a class="self" href="#cs_blake3">cs_blake3</a></h3>
 <pre class="code"><code>void cs_blake3(const void *data, long len, unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L312">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L312">source</a></p>
 <h3 id="cs_blake3_keyed"><a class="self" href="#cs_blake3_keyed">cs_blake3_keyed</a></h3>
 <pre class="code"><code>void cs_blake3_keyed(const unsigned char key[32], const void *data, long len, unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L319">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L319">source</a></p>
 <h3 id="cs_blake3_derive_key"><a class="self" href="#cs_blake3_derive_key">cs_blake3_derive_key</a></h3>
 <pre class="code"><code>void cs_blake3_derive_key(const char *ctx, long ctx_len, const void *ikm, long ikm_len, unsigned char *out, long out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/blake3.cx#L327">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/blake3.cx#L327">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_blake3_out_len"><td><code>CS_BLAKE3_OUT_LEN</code></td><td>const</td><td><code>CS_BLAKE3_OUT_LEN = 32</code></td><td></td></tr>
@@ -414,115 +414,115 @@ the low 4 of the third sextet must be zero.  Otherwise two texts decode to one b
 <tr id="cs_b3_out_t"><td><code>cs_b3_out_t</code></td><td>type</td><td><code>typedef struct cs_b3_out_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptobn">crypto.bn</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx"><code>pkgs/crypto/bn.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx"><code>pkgs/crypto/bn.cx</code></a></p>
 <p>fixed-width bignum arithmetic with Montgomery modexp (4096-bit ceiling)</p>
 <h3 id="cs_bn_from_bytes"><a class="self" href="#cs_bn_from_bytes">cs_bn_from_bytes</a></h3>
 <pre class="code"><code>int cs_bn_from_bytes(cs_bn *a, const unsigned char *p, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L38">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L38">source</a></p>
 <h3 id="cs_bn_to_bytes"><a class="self" href="#cs_bn_to_bytes">cs_bn_to_bytes</a></h3>
 <pre class="code"><code>int cs_bn_to_bytes(const cs_bn *a, unsigned char *p, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L57">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L57">source</a></p>
 <h3 id="cs_bn_cmp"><a class="self" href="#cs_bn_cmp">cs_bn_cmp</a></h3>
 <pre class="code"><code>int cs_bn_cmp(const cs_bn *a, const cs_bn *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L76">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L76">source</a></p>
 <h3 id="cs_bn_is_zero"><a class="self" href="#cs_bn_is_zero">cs_bn_is_zero</a></h3>
 <pre class="code"><code>int cs_bn_is_zero(const cs_bn *a)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L83">source</a></p>
 <h3 id="cs_bn_is_odd"><a class="self" href="#cs_bn_is_odd">cs_bn_is_odd</a></h3>
 <pre class="code"><code>int cs_bn_is_odd(const cs_bn *a)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L84">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L84">source</a></p>
 <h3 id="cs_bn_add"><a class="self" href="#cs_bn_add">cs_bn_add</a></h3>
 <pre class="code"><code>int cs_bn_add(cs_bn *r, const cs_bn *a, const cs_bn *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L86">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L86">source</a></p>
 <h3 id="cs_bn_sub"><a class="self" href="#cs_bn_sub">cs_bn_sub</a></h3>
 <pre class="code"><code>int cs_bn_sub(cs_bn *r, const cs_bn *a, const cs_bn *b)
 </code></pre>
 <p>r = a - b; caller guarantees a &gt;= b.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L103">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L103">source</a></p>
 <h3 id="cs_bn_mul"><a class="self" href="#cs_bn_mul">cs_bn_mul</a></h3>
 <pre class="code"><code>int cs_bn_mul(cs_bn *r, const cs_bn *a, const cs_bn *b)
 </code></pre>
 <p>Schoolbook product.  R must not alias A or B: the first loop clears it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L117">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L117">source</a></p>
 <h3 id="cs_bn_shr1"><a class="self" href="#cs_bn_shr1">cs_bn_shr1</a></h3>
 <pre class="code"><code>int cs_bn_shr1(cs_bn *r, const cs_bn *a)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L136">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L136">source</a></p>
 <h3 id="cs_bn_mont_mul"><a class="self" href="#cs_bn_mont_mul">cs_bn_mont_mul</a></h3>
 <pre class="code"><code>int cs_bn_mont_mul(cs_bn *r, const cs_bn *a, const cs_bn *b, const cs_bn *m)
 </code></pre>
 <p>CIOS: r = a * b * R^-1 mod m.  Both inputs are n-limb and less than m; the accumulator is n + 2 limbs.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L160">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L160">source</a></p>
 <h3 id="cs_bn_to_mont"><a class="self" href="#cs_bn_to_mont">cs_bn_to_mont</a></h3>
 <pre class="code"><code>int cs_bn_to_mont(cs_bn *r, const cs_bn *a, const cs_bn *m)
 </code></pre>
 <p>a * R mod m, computed as mont_mul(a, R^2 mod m); R^2 comes from 2n doublings of 1.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L217">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L217">source</a></p>
 <h3 id="cs_bn_from_mont"><a class="self" href="#cs_bn_from_mont">cs_bn_from_mont</a></h3>
 <pre class="code"><code>int cs_bn_from_mont(cs_bn *r, const cs_bn *a, const cs_bn *m)
 </code></pre>
 <p>a * 1 * R^-1 = a / R, which undoes cs_bn_to_mont.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L254">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L254">source</a></p>
 <h3 id="cs_bn_modexp"><a class="self" href="#cs_bn_modexp">cs_bn_modexp</a></h3>
 <pre class="code"><code>int cs_bn_modexp(cs_bn *r, const cs_bn *base, const cs_bn *exp, const cs_bn *m)
 </code></pre>
 <p>r = base^exp mod m, with base &lt; m.  The exponent is scanned from its top set bit down; this is not
 constant time, by design (see the module comment).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/bn.cx#L265">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/bn.cx#L265">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_bn"><td><code>cs_bn</code></td><td>type</td><td><code>typedef struct cs_bn</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptochacha20poly1305">crypto.chacha20poly1305</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx"><code>pkgs/crypto/chacha20poly1305.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx"><code>pkgs/crypto/chacha20poly1305.cx</code></a></p>
 <p>ChaCha20-Poly1305 AEAD (RFC 8439)</p>
 <h3 id="cs_chacha20_block"><a class="self" href="#cs_chacha20_block">cs_chacha20_block</a></h3>
 <pre class="code"><code>void cs_chacha20_block(const unsigned char key[32], const unsigned char nonce[12], unsigned counter, unsigned char out[64])
 </code></pre>
 <p>sec.2.3 the ChaCha block: constants, key, counter, nonce; ten double rounds; add the input state.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L51">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L51">source</a></p>
 <h3 id="cs_chacha20_xor"><a class="self" href="#cs_chacha20_xor">cs_chacha20_xor</a></h3>
 <pre class="code"><code>int cs_chacha20_xor(const unsigned char key[32], const unsigned char nonce[12], unsigned counter, const unsigned char *in, unsigned char *out, long n)
 </code></pre>
 <p>XOR IN with the keystream starting at COUNTER.  in and out may be the same buffer.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L70">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L70">source</a></p>
 <h3 id="cs_poly1305_init"><a class="self" href="#cs_poly1305_init">cs_poly1305_init</a></h3>
 <pre class="code"><code>void cs_poly1305_init(cs_poly1305_t *st, const unsigned char key[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L90">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L90">source</a></p>
 <h3 id="cs_poly1305_update"><a class="self" href="#cs_poly1305_update">cs_poly1305_update</a></h3>
 <pre class="code"><code>int cs_poly1305_update(cs_poly1305_t *st, const void *m, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L137">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L137">source</a></p>
 <h3 id="cs_poly1305_final"><a class="self" href="#cs_poly1305_final">cs_poly1305_final</a></h3>
 <pre class="code"><code>int cs_poly1305_final(cs_poly1305_t *st, unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L159">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L159">source</a></p>
 <h3 id="cs_poly1305"><a class="self" href="#cs_poly1305">cs_poly1305</a></h3>
 <pre class="code"><code>int cs_poly1305(const unsigned char key[32], const void *m, long n, unsigned char tag[16])
 </code></pre>
 <p>One-shot Poly1305 over M.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L204">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L204">source</a></p>
 <h3 id="cs_chacha20poly1305_seal"><a class="self" href="#cs_chacha20poly1305_seal">cs_chacha20poly1305_seal</a></h3>
 <pre class="code"><code>int cs_chacha20poly1305_seal(const unsigned char key[32], const unsigned char nonce[12], const void *aad, long alen, const void *in, long n, void *out, unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L242">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L242">source</a></p>
 <h3 id="cs_chacha20poly1305_open"><a class="self" href="#cs_chacha20poly1305_open">cs_chacha20poly1305_open</a></h3>
 <pre class="code"><code>int cs_chacha20poly1305_open(const unsigned char key[32], const unsigned char nonce[12], const void *aad, long alen, const void *in, long n, void *out, const unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/chacha20poly1305.cx#L261">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/chacha20poly1305.cx#L261">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_poly1305_t"><td><code>cs_poly1305_t</code></td><td>type</td><td><code>typedef struct cs_poly1305_t</code></td><td>Poly1305 accumulator: five 26-bit limbs of h and r, the four pad words, and a partial block.</td></tr>
 </tbody></table></div>
 <h2 id="cryptocrc32">crypto.crc32</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/crc32.cx"><code>pkgs/crypto/crc32.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/crc32.cx"><code>pkgs/crypto/crc32.cx</code></a></p>
 <p>CRC-32 (IEEE 802.3) and 32-bit FNV-1a checksums for wire formats that specify them</p>
 <p>crypto/crc32 -- CRC-32 (IEEE 802.3 / ISO 3309, reflected polynomial 0xEDB88320) and 32-bit FNV-1a.</p>
 <p>Neither is a cryptographic primitive; both are checksums that wire formats specify (VMess AEAD:
@@ -532,139 +532,139 @@ Bitwise loops, no tables: inputs are a few hundred bytes.</p>
 <pre class="code"><code>unsigned cs_crc32_update(unsigned crc, const void *data, long n)
 </code></pre>
 <p>Continue a CRC-32: pass 0 for the first call, the previous result afterwards.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/crc32.cx#L10">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/crc32.cx#L10">source</a></p>
 <h3 id="cs_crc32"><a class="self" href="#cs_crc32">cs_crc32</a></h3>
 <pre class="code"><code>unsigned cs_crc32(const void *data, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/crc32.cx#L23">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/crc32.cx#L23">source</a></p>
 <h3 id="cs_fnv1a32"><a class="self" href="#cs_fnv1a32">cs_fnv1a32</a></h3>
 <pre class="code"><code>unsigned cs_fnv1a32(const void *data, long n)
 </code></pre>
 <p>FNV-1a, 32-bit: offset basis 0x811C9DC5, prime 0x01000193.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/crc32.cx#L28">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/crc32.cx#L28">source</a></p>
 <h2 id="cryptoct">crypto.ct</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ct.cx"><code>pkgs/crypto/ct.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ct.cx"><code>pkgs/crypto/ct.cx</code></a></p>
 <p>constant-time comparison and selection helpers</p>
 <h3 id="cs_ct_eq"><a class="self" href="#cs_ct_eq">cs_ct_eq</a></h3>
 <pre class="code"><code>int cs_ct_eq(const void *a, const void *b, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ct.cx#L13">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ct.cx#L13">source</a></p>
 <h3 id="cs_ct_wipe"><a class="self" href="#cs_ct_wipe">cs_ct_wipe</a></h3>
 <pre class="code"><code>void cs_ct_wipe(void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ct.cx#L25">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ct.cx#L25">source</a></p>
 <h2 id="cryptoder">crypto.der</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx"><code>pkgs/crypto/der.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx"><code>pkgs/crypto/der.cx</code></a></p>
 <p>DER reader used by the X.509 parser</p>
 <h3 id="cs_der_next"><a class="self" href="#cs_der_next">cs_der_next</a></h3>
 <pre class="code"><code>int cs_der_next(cs_der *in, unsigned *tag, cs_der *body)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L48">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L48">source</a></p>
 <h3 id="cs_der_expect"><a class="self" href="#cs_der_expect">cs_der_expect</a></h3>
 <pre class="code"><code>int cs_der_expect(cs_der *in, unsigned tag, cs_der *body)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L65">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L65">source</a></p>
 <h3 id="cs_der_at_end"><a class="self" href="#cs_der_at_end">cs_der_at_end</a></h3>
 <pre class="code"><code>int cs_der_at_end(const cs_der *in)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L71">source</a></p>
 <h3 id="cs_der_skip"><a class="self" href="#cs_der_skip">cs_der_skip</a></h3>
 <pre class="code"><code>int cs_der_skip(cs_der *in)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L73">source</a></p>
 <h3 id="cs_der_opaque_one"><a class="self" href="#cs_der_opaque_one">cs_der_opaque_one</a></h3>
 <pre class="code"><code>int cs_der_opaque_one(const cs_der *src)
 </code></pre>
 <p>Check one opaque DER envelope, including high-tag-number form. Do not interpret its value.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L80">source</a></p>
 <h3 id="cs_der_int"><a class="self" href="#cs_der_int">cs_der_int</a></h3>
 <pre class="code"><code>int cs_der_int(cs_der *in, cs_bn *out)
 </code></pre>
 <p>A strict positive INTEGER: minimal two's complement, so no leading 0x00 unless the next byte would
 otherwise read as negative, and never a leading 0xFF.  Zero and negatives are refused: every INTEGER
 this module is used for (an ECDSA r or s, a serial number, a version) is positive.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L106">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L106">source</a></p>
 <h3 id="cs_der_bits"><a class="self" href="#cs_der_bits">cs_der_bits</a></h3>
 <pre class="code"><code>int cs_der_bits(cs_der *in, const unsigned char **bits, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L122">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L122">source</a></p>
 <h3 id="cs_der_octets"><a class="self" href="#cs_der_octets">cs_der_octets</a></h3>
 <pre class="code"><code>int cs_der_octets(cs_der *in, const unsigned char **bits, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L134">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L134">source</a></p>
 <h3 id="cs_der_oid"><a class="self" href="#cs_der_oid">cs_der_oid</a></h3>
 <pre class="code"><code>int cs_der_oid(cs_der *in, const unsigned char **bits, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L145">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L145">source</a></p>
 <h3 id="cs_der_bool"><a class="self" href="#cs_der_bool">cs_der_bool</a></h3>
 <pre class="code"><code>int cs_der_bool(cs_der *in, int *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/der.cx#L156">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/der.cx#L156">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_der"><td><code>cs_der</code></td><td>type</td><td><code>typedef struct cs_der</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptoed25519sign">crypto.ed25519sign</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ed25519sign.cx"><code>pkgs/crypto/ed25519sign.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ed25519sign.cx"><code>pkgs/crypto/ed25519sign.cx</code></a></p>
 <p>Constant-time PureEd25519 signing and verification (RFC 8032; zero crypto.bn/p256)</p>
 <h3 id="cs_ed25519_pubkey"><a class="self" href="#cs_ed25519_pubkey">cs_ed25519_pubkey</a></h3>
 <pre class="code"><code>int cs_ed25519_pubkey(const unsigned char seed[32], unsigned char pub[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ed25519sign.cx#L427">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ed25519sign.cx#L427">source</a></p>
 <h3 id="cs_ed25519_sign"><a class="self" href="#cs_ed25519_sign">cs_ed25519_sign</a></h3>
 <pre class="code"><code>int cs_ed25519_sign(const unsigned char seed[32], const unsigned char *msg, long mlen, unsigned char sig[64])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ed25519sign.cx#L443">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ed25519sign.cx#L443">source</a></p>
 <h3 id="cs_ed25519_verify"><a class="self" href="#cs_ed25519_verify">cs_ed25519_verify</a></h3>
 <pre class="code"><code>int cs_ed25519_verify(const unsigned char pub[32], const unsigned char *msg, long mlen, const unsigned char sig[64])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/ed25519sign.cx#L488">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/ed25519sign.cx#L488">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ed_fe"><td><code>ed_fe</code></td><td>type</td><td><code>typedef struct { long long v[16]; } ed_fe</code></td><td></td></tr>
 <tr id="ed_ge"><td><code>ed_ge</code></td><td>type</td><td><code>typedef struct { ed_fe x, y, z, t; } ed_ge</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptogcm">crypto.gcm</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/gcm.cx"><code>pkgs/crypto/gcm.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/gcm.cx"><code>pkgs/crypto/gcm.cx</code></a></p>
 <p>AES-GCM AEAD</p>
 <h3 id="cs_gcm_h"><a class="self" href="#cs_gcm_h">cs_gcm_h</a></h3>
 <pre class="code"><code>int cs_gcm_h(const unsigned char *key, long klen, unsigned char out16[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/gcm.cx#L94">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/gcm.cx#L94">source</a></p>
 <h3 id="cs_gcm_ghash"><a class="self" href="#cs_gcm_ghash">cs_gcm_ghash</a></h3>
 <pre class="code"><code>int cs_gcm_ghash(const unsigned char *h16, const unsigned char *aad, long alen, const unsigned char *ct, long clen, unsigned char out16[16])
 </code></pre>
 <p>GHASH over AAD and ciphertext, the value that gets XORed with E(K, J0) to form the tag.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/gcm.cx#L106">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/gcm.cx#L106">source</a></p>
 <h3 id="cs_gcm_seal"><a class="self" href="#cs_gcm_seal">cs_gcm_seal</a></h3>
 <pre class="code"><code>int cs_gcm_seal(const unsigned char *key, long klen, const unsigned char *nonce, long nlen, const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/gcm.cx#L179">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/gcm.cx#L179">source</a></p>
 <h3 id="cs_gcm_open"><a class="self" href="#cs_gcm_open">cs_gcm_open</a></h3>
 <pre class="code"><code>int cs_gcm_open(const unsigned char *key, long klen, const unsigned char *nonce, long nlen, const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, const unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/gcm.cx#L191">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/gcm.cx#L191">source</a></p>
 <h2 id="cryptohkdf">crypto.hkdf</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/hkdf.cx"><code>pkgs/crypto/hkdf.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/hkdf.cx"><code>pkgs/crypto/hkdf.cx</code></a></p>
 <p>HKDF-SHA256 extract and expand</p>
 <h3 id="cs_hkdf_extract_sha256"><a class="self" href="#cs_hkdf_extract_sha256">cs_hkdf_extract_sha256</a></h3>
 <pre class="code"><code>int cs_hkdf_extract_sha256(const void *salt, long slen, const void *ikm, long ilen, unsigned char prk[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/hkdf.cx#L22">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/hkdf.cx#L22">source</a></p>
 <h3 id="cs_hkdf_expand_sha256"><a class="self" href="#cs_hkdf_expand_sha256">cs_hkdf_expand_sha256</a></h3>
 <pre class="code"><code>int cs_hkdf_expand_sha256(const void *prk, long plen, const void *info, long ilen, void *out, long outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/hkdf.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/hkdf.cx#L26">source</a></p>
 <h3 id="cs_hkdf_sha256"><a class="self" href="#cs_hkdf_sha256">cs_hkdf_sha256</a></h3>
 <pre class="code"><code>int cs_hkdf_sha256(const void *salt, long slen, const void *ikm, long ilen, const void *info, long infolen, void *out, long outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/hkdf.cx#L56">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/hkdf.cx#L56">source</a></p>
 <h3 id="cs_hkdf_expand_label_sha256"><a class="self" href="#cs_hkdf_expand_label_sha256">cs_hkdf_expand_label_sha256</a></h3>
 <pre class="code"><code>int cs_hkdf_expand_label_sha256(const void *secret, long slen, const char *label, long llen, const void *context, long clen, void *out, long outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/hkdf.cx#L63">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/hkdf.cx#L63">source</a></p>
 <h2 id="cryptomd5">crypto.md5</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/md5.cx"><code>pkgs/crypto/md5.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/md5.cx"><code>pkgs/crypto/md5.cx</code></a></p>
 <p>RFC 1321 MD5 digest quarantined solely for wire formats that fix it: Shadowsocks SIP004 EVP_BytesToKey and VMess AEAD key derivation</p>
 <p>crypto/md5 -- RFC 1321 MD5 message digest (pure cx, zero libc, zero heap).</p>
 <p>SECURITY WARNING &amp; QUARANTINE:
@@ -677,25 +677,25 @@ Enforced by static guard in <code>pkgs/crypto/check-md5.cx</code>: no module out
 <h3 id="cs_md5_init"><a class="self" href="#cs_md5_init">cs_md5_init</a></h3>
 <pre class="code"><code>void cs_md5_init(cs_md5_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/md5.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/md5.cx#L83">source</a></p>
 <h3 id="cs_md5_update"><a class="self" href="#cs_md5_update">cs_md5_update</a></h3>
 <pre class="code"><code>void cs_md5_update(cs_md5_t *st, const void *data, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/md5.cx#L93">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/md5.cx#L93">source</a></p>
 <h3 id="cs_md5_final"><a class="self" href="#cs_md5_final">cs_md5_final</a></h3>
 <pre class="code"><code>void cs_md5_final(cs_md5_t *st, unsigned char out[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/md5.cx#L118">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/md5.cx#L118">source</a></p>
 <h3 id="cs_md5"><a class="self" href="#cs_md5">cs_md5</a></h3>
 <pre class="code"><code>void cs_md5(const void *data, long len, unsigned char out[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/md5.cx#L137">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/md5.cx#L137">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_md5_t"><td><code>cs_md5_t</code></td><td>type</td><td><code>typedef struct cs_md5_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptop256">crypto.p256</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx"><code>pkgs/crypto/p256.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx"><code>pkgs/crypto/p256.cx</code></a></p>
 <p>ECDSA P-256 verification, ECDH and point encoding</p>
 <h3 id="cs_p256_point_mul"><a class="self" href="#cs_p256_point_mul">cs_p256_point_mul</a></h3>
 <pre class="code"><code>int cs_p256_point_mul(cs_p256_t *c, const cs_bn *k, const cs_p256_pt *p, cs_p256_pt *out)
@@ -703,146 +703,146 @@ Enforced by static guard in <code>pkgs/crypto/check-md5.cx</code>: no module out
 <p>Public wrappers over the internal point routines: a scalar multiple and the affine x of a point.  They
 exist so that callers (and the checked vectors) can exercise the group law without the ladder being
 part of the ECDSA code path.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L222">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L222">source</a></p>
 <h3 id="cs_p256_point_add"><a class="self" href="#cs_p256_point_add">cs_p256_point_add</a></h3>
 <pre class="code"><code>int cs_p256_point_add(cs_p256_t *c, const cs_p256_pt *a, const cs_p256_pt *b, cs_p256_pt *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L229">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L229">source</a></p>
 <h3 id="cs_p256_point_xy"><a class="self" href="#cs_p256_point_xy">cs_p256_point_xy</a></h3>
 <pre class="code"><code>int cs_p256_point_xy(cs_p256_t *c, unsigned char out[64], const cs_p256_pt *p)
 </code></pre>
 <p>Affine (X, Y) of a point, 32 bytes each, normal form.  ECDH and key encoding need Y as well as X.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L237">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L237">source</a></p>
 <h3 id="cs_p256_point_x"><a class="self" href="#cs_p256_point_x">cs_p256_point_x</a></h3>
 <pre class="code"><code>int cs_p256_point_x(cs_p256_t *c, unsigned char out[32], const cs_p256_pt *p)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L254">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L254">source</a></p>
 <h3 id="cs_p256_init"><a class="self" href="#cs_p256_init">cs_p256_init</a></h3>
 <pre class="code"><code>int cs_p256_init(cs_p256_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L264">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L264">source</a></p>
 <h3 id="cs_p256_point_parse"><a class="self" href="#cs_p256_point_parse">cs_p256_point_parse</a></h3>
 <pre class="code"><code>int cs_p256_point_parse(cs_p256_t *c, const unsigned char *buf, long len, cs_p256_pt *pt)
 </code></pre>
 <p>Parse a SEC1 point: uncompressed (0x04 || X || Y) or compressed (0x02/0x03 || X).  The hybrid forms
 0x06/0x07 are not used by TLS and are refused.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L301">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L301">source</a></p>
 <h3 id="cs_p256_sig_parse"><a class="self" href="#cs_p256_sig_parse">cs_p256_sig_parse</a></h3>
 <pre class="code"><code>int cs_p256_sig_parse(const unsigned char *der, long len, cs_bn *r, cs_bn *s)
 </code></pre>
 <p>Parse an ECDSA-Sig-Value: SEQUENCE { r INTEGER, s INTEGER } with nothing before or after.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L348">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L348">source</a></p>
 <h3 id="cs_p256_verify_digest"><a class="self" href="#cs_p256_verify_digest">cs_p256_verify_digest</a></h3>
 <pre class="code"><code>int cs_p256_verify_digest(cs_p256_t *c, const cs_p256_pt *q, const cs_bn *e, const cs_bn *r, const cs_bn *s)
 </code></pre>
 <p>u1 = e w, u2 = r w with w = s^-1 mod n, then check (u1 G + u2 Q).x mod n == r.  Returns 0 when the
 signature is valid and -EINVAL otherwise; there is no partial credit and no output on failure.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L363">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L363">source</a></p>
 <h3 id="cs_p256_verify"><a class="self" href="#cs_p256_verify">cs_p256_verify</a></h3>
 <pre class="code"><code>int cs_p256_verify(cs_p256_t *c, const cs_p256_pt *q, const unsigned char hash[32], const unsigned char *der, long len)
 </code></pre>
 <p>The whole check: hash, parse the DER signature, verify.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256.cx#L395">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256.cx#L395">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_p256_t"><td><code>cs_p256_t</code></td><td>type</td><td><code>typedef struct cs_p256_t</code></td><td></td></tr>
 <tr id="cs_p256_pt"><td><code>cs_p256_pt</code></td><td>type</td><td><code>typedef struct cs_p256_pt</code></td><td>A point in Jacobian coordinates; Z == 0 encodes infinity.</td></tr>
 </tbody></table></div>
 <h2 id="cryptop256ct">crypto.p256ct</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256ct.cx"><code>pkgs/crypto/p256ct.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256ct.cx"><code>pkgs/crypto/p256ct.cx</code></a></p>
 <p>Constant-time NIST P-256 ECDSA deterministic signing (RFC 6979; zero crypto.bn/p256)</p>
 <h3 id="cs_p256ct_pubkey"><a class="self" href="#cs_p256ct_pubkey">cs_p256ct_pubkey</a></h3>
 <pre class="code"><code>int cs_p256ct_pubkey(const unsigned char priv32[32], unsigned char pub65[65])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256ct.cx#L405">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256ct.cx#L405">source</a></p>
 <h3 id="cs_p256ct_sign_raw"><a class="self" href="#cs_p256ct_sign_raw">cs_p256ct_sign_raw</a></h3>
 <pre class="code"><code>int cs_p256ct_sign_raw(const unsigned char priv32[32], const unsigned char hash32[32], unsigned char r32[32], unsigned char s32[32])
 </code></pre>
 <p>Public RFC 6979 deterministic ECDSA P-256/SHA-256 signature over 32-byte digest HASH32.
 Outputs ONLY 32-byte big-endian (r32, s32); nonce k is never exposed by public signing APIs.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256ct.cx#L536">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256ct.cx#L536">source</a></p>
 <h3 id="p256ct_rfc6979_k"><a class="self" href="#p256ct_rfc6979_k">p256ct_rfc6979_k</a></h3>
 <pre class="code"><code>int p256ct_rfc6979_k(const unsigned char priv32[32], const unsigned char hash32[32], unsigned char k32[32])
 </code></pre>
 <p>INTERNAL TEST-VECTOR HELPER ONLY (forbidden outside pkgs/crypto/; enforced by static guard).
 Computes the RFC 6979 nonce k for verifying Appendix A.2.5 vectors in check-p256ct.cx.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256ct.cx#L544">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256ct.cx#L544">source</a></p>
 <h3 id="cs_p256ct_sign_der"><a class="self" href="#cs_p256ct_sign_der">cs_p256ct_sign_der</a></h3>
 <pre class="code"><code>int cs_p256ct_sign_der(const unsigned char priv32[32], const unsigned char hash32[32], unsigned char *der, long cap, long *der_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/p256ct.cx#L566">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/p256ct.cx#L566">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="p256_fe"><td><code>p256_fe</code></td><td>type</td><td><code>typedef struct { unsigned v[8]; } p256_fe</code></td><td></td></tr>
 <tr id="p256_pt"><td><code>p256_pt</code></td><td>type</td><td><code>typedef struct { p256_fe x, y, z; } p256_pt</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptorecord">crypto.record</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/record.cx"><code>pkgs/crypto/record.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/record.cx"><code>pkgs/crypto/record.cx</code></a></p>
 <p>TLS 1.3 record protection helpers</p>
 <h3 id="cs_tls13_record_seal"><a class="self" href="#cs_tls13_record_seal">cs_tls13_record_seal</a></h3>
 <pre class="code"><code>int cs_tls13_record_seal(cs_tls13_keys *k, int inner_type, const unsigned char *in, long n, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/record.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/record.cx#L73">source</a></p>
 <h3 id="cs_tls13_record_open"><a class="self" href="#cs_tls13_record_open">cs_tls13_record_open</a></h3>
 <pre class="code"><code>int cs_tls13_record_open(cs_tls13_keys *k, const unsigned char *rec, long rlen, unsigned char *out, long cap, long *outlen, int *inner_type)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/record.cx#L101">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/record.cx#L101">source</a></p>
 <h3 id="cs_tls13_record_is_ccs"><a class="self" href="#cs_tls13_record_is_ccs">cs_tls13_record_is_ccs</a></h3>
 <pre class="code"><code>int cs_tls13_record_is_ccs(const unsigned char *rec, long rlen)
 </code></pre>
 <p>A plaintext compatibility ChangeCipherSpec record: 14 03 03 00 01 01 (RFC 8446 sec.5).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/record.cx#L133">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/record.cx#L133">source</a></p>
 <h2 id="cryptorsa">crypto.rsa</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/rsa.cx"><code>pkgs/crypto/rsa.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/rsa.cx"><code>pkgs/crypto/rsa.cx</code></a></p>
 <p>RSA PKCS#1 v1.5 (SHA-1/256/384/512) and RSA-PSS SHA-256 verification</p>
 <h3 id="cs_rsa_work_units"><a class="self" href="#cs_rsa_work_units">cs_rsa_work_units</a></h3>
 <pre class="code"><code>unsigned cs_rsa_work_units(const cs_bn *modulus, const cs_bn *exp)
 </code></pre>
 <p>At most BN_LIMBS - 2 modulus limbs reach Montgomery multiplication. The
 exponent is bounded by BN_MAXBITS, so the weighted product fits in 32 bits.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/rsa.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/rsa.cx#L39">source</a></p>
 <h3 id="cs_rsa_verify_pkcs1_v15_limited"><a class="self" href="#cs_rsa_verify_pkcs1_v15_limited">cs_rsa_verify_pkcs1_v15_limited</a></h3>
 <pre class="code"><code>int cs_rsa_verify_pkcs1_v15_limited(const cs_bn *n, const cs_bn *e, const unsigned char *hash, long hlen, const unsigned char *sig, long siglen, unsigned limit)
 </code></pre>
 <p>A zero limit leaves the caller's existing verification policy in force.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/rsa.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/rsa.cx#L95">source</a></p>
 <h3 id="cs_rsa_verify_pkcs1_v15"><a class="self" href="#cs_rsa_verify_pkcs1_v15">cs_rsa_verify_pkcs1_v15</a></h3>
 <pre class="code"><code>int cs_rsa_verify_pkcs1_v15(const cs_bn *n, const cs_bn *e, const unsigned char *hash, long hlen, const unsigned char *sig, long siglen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/rsa.cx#L113">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/rsa.cx#L113">source</a></p>
 <h3 id="cs_rsa_verify_pss_sha256_limited"><a class="self" href="#cs_rsa_verify_pss_sha256_limited">cs_rsa_verify_pss_sha256_limited</a></h3>
 <pre class="code"><code>int cs_rsa_verify_pss_sha256_limited(const cs_bn *n, const cs_bn *e, const unsigned char hash[32], const unsigned char *sig, long siglen, unsigned limit)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/rsa.cx#L146">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/rsa.cx#L146">source</a></p>
 <h3 id="cs_rsa_verify_pss_sha256"><a class="self" href="#cs_rsa_verify_pss_sha256">cs_rsa_verify_pss_sha256</a></h3>
 <pre class="code"><code>int cs_rsa_verify_pss_sha256(const cs_bn *n, const cs_bn *e, const unsigned char hash[32], const unsigned char *sig, long siglen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/rsa.cx#L187">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/rsa.cx#L187">source</a></p>
 <h2 id="cryptoscrypt">crypto.scrypt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/scrypt.cx"><code>pkgs/crypto/scrypt.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/scrypt.cx"><code>pkgs/crypto/scrypt.cx</code></a></p>
 <p>scrypt (RFC 7914) with a memory cap checked before allocation, PBKDF2-HMAC-SHA-256 and the Salsa20/8 core</p>
 <h3 id="cs_salsa20_8"><a class="self" href="#cs_salsa20_8">cs_salsa20_8</a></h3>
 <pre class="code"><code>int cs_salsa20_8(unsigned char b[64])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/scrypt.cx#L65">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/scrypt.cx#L65">source</a></p>
 <h3 id="cs_pbkdf2_sha256"><a class="self" href="#cs_pbkdf2_sha256">cs_pbkdf2_sha256</a></h3>
 <pre class="code"><code>int cs_pbkdf2_sha256(const void *pw, long pwlen, const void *salt, long saltlen, long iter, void *out, long outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/scrypt.cx#L146">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/scrypt.cx#L146">source</a></p>
 <h3 id="cs_scrypt_mem"><a class="self" href="#cs_scrypt_mem">cs_scrypt_mem</a></h3>
 <pre class="code"><code>long cs_scrypt_mem(int log2n, long r, long p)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/scrypt.cx#L178">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/scrypt.cx#L178">source</a></p>
 <h3 id="cs_scrypt"><a class="self" href="#cs_scrypt">cs_scrypt</a></h3>
 <pre class="code"><code>int cs_scrypt(const void *pw, long pwlen, const void *salt, long saltlen, int log2n, long r, long p, long max_mem, void *out, long outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/scrypt.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/scrypt.cx#L189">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_scr_hmac"><td><code>cs_scr_hmac</code></td><td>type</td><td><code>typedef struct { cs_sha256_t in, out; } cs_scr_hmac</code></td><td>HMAC-SHA-256 keyed once: the inner and outer states after the padded key.</td></tr>
 </tbody></table></div>
 <h2 id="cryptosha1">crypto.sha1</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx"><code>pkgs/crypto/sha1.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx"><code>pkgs/crypto/sha1.cx</code></a></p>
 <p>FIPS 180-4 SHA-1, RFC 2104 HMAC-SHA1, and RFC 5869 HKDF-SHA1</p>
 <p>crypto/sha1 -- FIPS 180-4 SHA-1, RFC 2104 HMAC-SHA1, and RFC 5869 HKDF-SHA1 (pure cx).</p>
 <p>Used by RFC 6455 WebSocket handshake (<code>proxy.ws</code>) and Shadowsocks AEAD SIP004/007 (<code>proxy.ss</code>).
@@ -850,37 +850,37 @@ Zero libc, zero heap allocation, caller-owned state; temporary keys wiped via cr
 <h3 id="cs_sha1_init"><a class="self" href="#cs_sha1_init">cs_sha1_init</a></h3>
 <pre class="code"><code>void cs_sha1_init(cs_sha1_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L55">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L55">source</a></p>
 <h3 id="cs_sha1_update"><a class="self" href="#cs_sha1_update">cs_sha1_update</a></h3>
 <pre class="code"><code>void cs_sha1_update(cs_sha1_t *st, const void *data, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L66">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L66">source</a></p>
 <h3 id="cs_sha1_final"><a class="self" href="#cs_sha1_final">cs_sha1_final</a></h3>
 <pre class="code"><code>void cs_sha1_final(cs_sha1_t *st, unsigned char out[20])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L91">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L91">source</a></p>
 <h3 id="cs_sha1"><a class="self" href="#cs_sha1">cs_sha1</a></h3>
 <pre class="code"><code>void cs_sha1(const void *data, long len, unsigned char out[20])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L107">source</a></p>
 <h3 id="cs_hmac_sha1"><a class="self" href="#cs_hmac_sha1">cs_hmac_sha1</a></h3>
 <pre class="code"><code>void cs_hmac_sha1(const unsigned char *key, long klen, const unsigned char *msg, long mlen, unsigned char out[20])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L114">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L114">source</a></p>
 <h3 id="cs_hkdf_sha1_extract"><a class="self" href="#cs_hkdf_sha1_extract">cs_hkdf_sha1_extract</a></h3>
 <pre class="code"><code>void cs_hkdf_sha1_extract(const unsigned char *salt, long slen, const unsigned char *ikm, long ilen, unsigned char prk[20])
 </code></pre>
 <p>RFC 5869 HKDF-Extract with SHA-1.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L147">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L147">source</a></p>
 <h3 id="cs_hkdf_sha1_expand"><a class="self" href="#cs_hkdf_sha1_expand">cs_hkdf_sha1_expand</a></h3>
 <pre class="code"><code>int cs_hkdf_sha1_expand(const unsigned char prk[20], const unsigned char *info, long infolen, unsigned char *okm, long olen)
 </code></pre>
 <p>RFC 5869 HKDF-Expand with SHA-1. Returns 0 on success or -EINVAL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L161">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L161">source</a></p>
 <h3 id="cs_hkdf_sha1"><a class="self" href="#cs_hkdf_sha1">cs_hkdf_sha1</a></h3>
 <pre class="code"><code>int cs_hkdf_sha1(const unsigned char *salt, long slen, const unsigned char *ikm, long ilen, const unsigned char *info, long infolen, unsigned char *okm, long olen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha1.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha1.cx#L189">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_sha1_len"><td><code>CS_SHA1_LEN</code></td><td>const</td><td><code>CS_SHA1_LEN = 20</code></td><td></td></tr>
@@ -888,111 +888,111 @@ Zero libc, zero heap allocation, caller-owned state; temporary keys wiped via cr
 <tr id="cs_sha1_t"><td><code>cs_sha1_t</code></td><td>type</td><td><code>typedef struct cs_sha1_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptosha224">crypto.sha224</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha224.cx"><code>pkgs/crypto/sha224.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha224.cx"><code>pkgs/crypto/sha224.cx</code></a></p>
 <p>SHA-224 (FIPS 180-4) on the SHA-256 core</p>
 <h3 id="cs_sha224_init"><a class="self" href="#cs_sha224_init">cs_sha224_init</a></h3>
 <pre class="code"><code>int cs_sha224_init(cs_sha224_t *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha224.cx#L17">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha224.cx#L17">source</a></p>
 <h3 id="cs_sha224_update"><a class="self" href="#cs_sha224_update">cs_sha224_update</a></h3>
 <pre class="code"><code>int cs_sha224_update(cs_sha224_t *s, const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha224.cx#L24">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha224.cx#L24">source</a></p>
 <h3 id="cs_sha224_final"><a class="self" href="#cs_sha224_final">cs_sha224_final</a></h3>
 <pre class="code"><code>int cs_sha224_final(cs_sha224_t *s, unsigned char out[28])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha224.cx#L28">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha224.cx#L28">source</a></p>
 <h3 id="cs_sha224"><a class="self" href="#cs_sha224">cs_sha224</a></h3>
 <pre class="code"><code>int cs_sha224(const void *data, long n, unsigned char out[28])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha224.cx#L38">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha224.cx#L38">source</a></p>
 <h3 id="cs_sha224_hex"><a class="self" href="#cs_sha224_hex">cs_sha224_hex</a></h3>
 <pre class="code"><code>int cs_sha224_hex(const void *data, long n, char hex[57])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha224.cx#L45">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha224.cx#L45">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_sha224_t"><td><code>cs_sha224_t</code></td><td>type</td><td><code>typedef cs_sha256_t cs_sha224_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptosha256">crypto.sha256</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx"><code>pkgs/crypto/sha256.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx"><code>pkgs/crypto/sha256.cx</code></a></p>
 <p>SHA-256 and HMAC-SHA256</p>
 <h3 id="cs_sha256_init_iv"><a class="self" href="#cs_sha256_init_iv">cs_sha256_init_iv</a></h3>
 <pre class="code"><code>int cs_sha256_init_iv(cs_sha256_t *s, const unsigned iv[8])
 </code></pre>
 <p>Start a digest from the eight-word initial hash value IV.  SHA-224 (FIPS 180-4 sec.5.3.2) is this
 compression with its own IV and a truncated output, so crypto.sha224 calls this instead of copying it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L73">source</a></p>
 <h3 id="cs_sha256_init"><a class="self" href="#cs_sha256_init">cs_sha256_init</a></h3>
 <pre class="code"><code>int cs_sha256_init(cs_sha256_t *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L83">source</a></p>
 <h3 id="cs_sha256_update"><a class="self" href="#cs_sha256_update">cs_sha256_update</a></h3>
 <pre class="code"><code>int cs_sha256_update(cs_sha256_t *s, const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L90">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L90">source</a></p>
 <h3 id="cs_sha256_final"><a class="self" href="#cs_sha256_final">cs_sha256_final</a></h3>
 <pre class="code"><code>int cs_sha256_final(cs_sha256_t *s, unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L115">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L115">source</a></p>
 <h3 id="cs_sha256"><a class="self" href="#cs_sha256">cs_sha256</a></h3>
 <pre class="code"><code>int cs_sha256(const void *data, long n, unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L141">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L141">source</a></p>
 <h3 id="cs_sha256_hex"><a class="self" href="#cs_sha256_hex">cs_sha256_hex</a></h3>
 <pre class="code"><code>int cs_sha256_hex(const void *data, long n, char hex[65])
 </code></pre>
 <p>Lowercase hex of the 32 digest bytes plus a NUL: -1 on bad arguments, 0 otherwise.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L149">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L149">source</a></p>
 <h3 id="cs_hmac_sha256"><a class="self" href="#cs_hmac_sha256">cs_hmac_sha256</a></h3>
 <pre class="code"><code>int cs_hmac_sha256(const void *key, long klen, const void *data, long dlen, unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L164">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L164">source</a></p>
 <h3 id="cs_hmac_sha256_hex"><a class="self" href="#cs_hmac_sha256_hex">cs_hmac_sha256_hex</a></h3>
 <pre class="code"><code>int cs_hmac_sha256_hex(const void *key, long klen, const void *data, long dlen, char hex[65])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha256.cx#L187">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha256.cx#L187">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_sha256_t"><td><code>cs_sha256_t</code></td><td>type</td><td><code>typedef struct cs_sha256_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptosha512">crypto.sha512</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx"><code>pkgs/crypto/sha512.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx"><code>pkgs/crypto/sha512.cx</code></a></p>
 <p>SHA-512 and SHA-384 (FIPS 180-4)</p>
 <h3 id="cs_sha512_init"><a class="self" href="#cs_sha512_init">cs_sha512_init</a></h3>
 <pre class="code"><code>int cs_sha512_init(cs_sha512_t *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L96">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L96">source</a></p>
 <h3 id="cs_sha384_init"><a class="self" href="#cs_sha384_init">cs_sha384_init</a></h3>
 <pre class="code"><code>int cs_sha384_init(cs_sha512_t *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L105">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L105">source</a></p>
 <h3 id="cs_sha512_update"><a class="self" href="#cs_sha512_update">cs_sha512_update</a></h3>
 <pre class="code"><code>int cs_sha512_update(cs_sha512_t *s, const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L114">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L114">source</a></p>
 <h3 id="cs_sha512_final"><a class="self" href="#cs_sha512_final">cs_sha512_final</a></h3>
 <pre class="code"><code>int cs_sha512_final(cs_sha512_t *s, unsigned char out[64])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L155">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L155">source</a></p>
 <h3 id="cs_sha384_final"><a class="self" href="#cs_sha384_final">cs_sha384_final</a></h3>
 <pre class="code"><code>int cs_sha384_final(cs_sha512_t *s, unsigned char out[48])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L160">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L160">source</a></p>
 <h3 id="cs_sha512"><a class="self" href="#cs_sha512">cs_sha512</a></h3>
 <pre class="code"><code>int cs_sha512(const void *p, long n, unsigned char out[64])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L169">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L169">source</a></p>
 <h3 id="cs_sha384"><a class="self" href="#cs_sha384">cs_sha384</a></h3>
 <pre class="code"><code>int cs_sha384(const void *p, long n, unsigned char out[48])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/sha512.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/sha512.cx#L175">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_sha512_t"><td><code>cs_sha512_t</code></td><td>type</td><td><code>typedef struct cs_sha512_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptoshake128">crypto.shake128</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/shake128.cx"><code>pkgs/crypto/shake128.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/shake128.cx"><code>pkgs/crypto/shake128.cx</code></a></p>
 <p>FIPS 202 SHAKE128 extendable-output function with streaming absorb and squeeze</p>
 <p>crypto/shake128 -- FIPS 202 SHAKE128 extendable-output function (pure cx, zero heap).</p>
 <p>Keccak-f[1600] over 25 little-endian 64-bit lanes, rate 168 bytes, domain padding 0x1F .. 0x80.
@@ -1001,168 +1001,168 @@ update after the first squeeze is refused (-EINVAL): the sponge is already padde
 <h3 id="cs_shake128_init"><a class="self" href="#cs_shake128_init">cs_shake128_init</a></h3>
 <pre class="code"><code>int cs_shake128_init(cs_shake128_t *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/shake128.cx#L77">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/shake128.cx#L77">source</a></p>
 <h3 id="cs_shake128_update"><a class="self" href="#cs_shake128_update">cs_shake128_update</a></h3>
 <pre class="code"><code>int cs_shake128_update(cs_shake128_t *s, const void *data, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/shake128.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/shake128.cx#L83">source</a></p>
 <h3 id="cs_shake128_squeeze"><a class="self" href="#cs_shake128_squeeze">cs_shake128_squeeze</a></h3>
 <pre class="code"><code>int cs_shake128_squeeze(cs_shake128_t *s, void *out, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/shake128.cx#L101">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/shake128.cx#L101">source</a></p>
 <h3 id="cs_shake128"><a class="self" href="#cs_shake128">cs_shake128</a></h3>
 <pre class="code"><code>int cs_shake128(const void *data, long n, void *out, long outlen)
 </code></pre>
 <p>One-shot: OUTLEN bytes of SHAKE128(DATA).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/shake128.cx#L131">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/shake128.cx#L131">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_shake128_t"><td><code>cs_shake128_t</code></td><td>type</td><td><code>typedef struct cs_shake128_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="cryptotls13">crypto.tls13</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx"><code>pkgs/crypto/tls13.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx"><code>pkgs/crypto/tls13.cx</code></a></p>
 <p>TLS 1.3 client handshake, x25519 and secp256r1 key exchange</p>
 <h3 id="cs_tls13_transcript_init"><a class="self" href="#cs_tls13_transcript_init">cs_tls13_transcript_init</a></h3>
 <pre class="code"><code>void cs_tls13_transcript_init(cs_tls13_transcript *t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L96">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L96">source</a></p>
 <h3 id="cs_tls13_transcript_add"><a class="self" href="#cs_tls13_transcript_add">cs_tls13_transcript_add</a></h3>
 <pre class="code"><code>int cs_tls13_transcript_add(cs_tls13_transcript *t, const unsigned char *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L98">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L98">source</a></p>
 <h3 id="cs_tls13_transcript_hash"><a class="self" href="#cs_tls13_transcript_hash">cs_tls13_transcript_hash</a></h3>
 <pre class="code"><code>int cs_tls13_transcript_hash(const cs_tls13_transcript *t, unsigned char out[CS_TLS13_HASH])
 </code></pre>
 <p>The hash does not consume the state: cs_sha256_final() is applied to a copy, so the transcript keeps
 absorbing messages after a hash was taken.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L104">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L104">source</a></p>
 <h3 id="cs_tls13_early_secret"><a class="self" href="#cs_tls13_early_secret">cs_tls13_early_secret</a></h3>
 <pre class="code"><code>int cs_tls13_early_secret(const unsigned char psk[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L111">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L111">source</a></p>
 <h3 id="cs_tls13_derived"><a class="self" href="#cs_tls13_derived">cs_tls13_derived</a></h3>
 <pre class="code"><code>int cs_tls13_derived(const unsigned char secret[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
 <p>Derive-Secret(secret, &quot;derived&quot;, &quot;&quot;) -- the context is Hash(&quot;&quot;), not the empty context.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L118">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L118">source</a></p>
 <h3 id="cs_tls13_handshake_secret"><a class="self" href="#cs_tls13_handshake_secret">cs_tls13_handshake_secret</a></h3>
 <pre class="code"><code>int cs_tls13_handshake_secret(const unsigned char derived[CS_TLS13_HASH], const unsigned char shared[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L127">source</a></p>
 <h3 id="cs_tls13_master_secret"><a class="self" href="#cs_tls13_master_secret">cs_tls13_master_secret</a></h3>
 <pre class="code"><code>int cs_tls13_master_secret(const unsigned char derived[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L134">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L134">source</a></p>
 <h3 id="cs_tls13_traffic_secret"><a class="self" href="#cs_tls13_traffic_secret">cs_tls13_traffic_secret</a></h3>
 <pre class="code"><code>int cs_tls13_traffic_secret(const unsigned char secret[CS_TLS13_HASH], const char *label, const unsigned char thash[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L140">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L140">source</a></p>
 <h3 id="cs_tls13_finished_key"><a class="self" href="#cs_tls13_finished_key">cs_tls13_finished_key</a></h3>
 <pre class="code"><code>int cs_tls13_finished_key(const unsigned char secret[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L150">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L150">source</a></p>
 <h3 id="cs_tls13_finished_value"><a class="self" href="#cs_tls13_finished_value">cs_tls13_finished_value</a></h3>
 <pre class="code"><code>int cs_tls13_finished_value(const unsigned char finished_key[CS_TLS13_HASH], const unsigned char thash[CS_TLS13_HASH], unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L156">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L156">source</a></p>
 <h3 id="cs_tls13_finished_check"><a class="self" href="#cs_tls13_finished_check">cs_tls13_finished_check</a></h3>
 <pre class="code"><code>int cs_tls13_finished_check(const unsigned char secret[CS_TLS13_HASH], const unsigned char thash[CS_TLS13_HASH], const unsigned char *value, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L163">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L163">source</a></p>
 <h3 id="cs_tls13_keylen"><a class="self" href="#cs_tls13_keylen">cs_tls13_keylen</a></h3>
 <pre class="code"><code>int cs_tls13_keylen(int suite)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L185">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L185">source</a></p>
 <h3 id="cs_tls13_traffic_keys"><a class="self" href="#cs_tls13_traffic_keys">cs_tls13_traffic_keys</a></h3>
 <pre class="code"><code>int cs_tls13_traffic_keys(const unsigned char secret[CS_TLS13_HASH], int suite, cs_tls13_keys *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L192">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L192">source</a></p>
 <h3 id="cs_tls13_traffic_secret_update"><a class="self" href="#cs_tls13_traffic_secret_update">cs_tls13_traffic_secret_update</a></h3>
 <pre class="code"><code>int cs_tls13_traffic_secret_update(const unsigned char secret[CS_TLS13_HASH], unsigned char next[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L210">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L210">source</a></p>
 <h3 id="cs_tls13_message"><a class="self" href="#cs_tls13_message">cs_tls13_message</a></h3>
 <pre class="code"><code>long cs_tls13_message(const unsigned char *p, long avail)
 </code></pre>
 <p>The declared length of the message at p, header included, or -EAGAIN while it is still incomplete.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L220">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L220">source</a></p>
 <h3 id="cs_tls13_alpn_list"><a class="self" href="#cs_tls13_alpn_list">cs_tls13_alpn_list</a></h3>
 <pre class="code"><code>long cs_tls13_alpn_list(const char *const *names, int n, unsigned char *out, long cap)
 </code></pre>
 <p>The ProtocolNameList body (RFC 7301 sec.3.1) for NAMES[0..N): each name is 1..255 bytes, as a
 length byte and the name.  Its length, or -EINVAL for a bad name, -ENOBUFS past CAP.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L274">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L274">source</a></p>
 <h3 id="cs_tls13_client_hello_ks"><a class="self" href="#cs_tls13_client_hello_ks">cs_tls13_client_hello_ks</a></h3>
 <pre class="code"><code>long cs_tls13_client_hello_ks(unsigned char *out, long cap, const unsigned char random[32], int group, const unsigned char *keyshare, long kslen, const char *sni, long snilen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L356">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L356">source</a></p>
 <h3 id="cs_tls13_client_hello"><a class="self" href="#cs_tls13_client_hello">cs_tls13_client_hello</a></h3>
 <pre class="code"><code>long cs_tls13_client_hello(unsigned char *out, long cap, const unsigned char random[32], const unsigned char keyshare[32], const char *sni, long snilen)
 </code></pre>
 <p>The x25519-only form kept for callers and fixtures that predate the secp256r1 retry.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L362">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L362">source</a></p>
 <h3 id="cs_tls13_parse_server_hello"><a class="self" href="#cs_tls13_parse_server_hello">cs_tls13_parse_server_hello</a></h3>
 <pre class="code"><code>int cs_tls13_parse_server_hello(const unsigned char *body, long n, cs_tls13_sh *sh)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L392">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L392">source</a></p>
 <h3 id="cs_tls13_parse_ee"><a class="self" href="#cs_tls13_parse_ee">cs_tls13_parse_ee</a></h3>
 <pre class="code"><code>int cs_tls13_parse_ee(const unsigned char *body, long n, const unsigned char **alpn, long *alpnlen)
 </code></pre>
 <p>EncryptedExtensions: only the extension list is validated; ALPN is surfaced for the caller because a
 client that offers one must check the server chose it.  Any other extension is ignored.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L457">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L457">source</a></p>
 <h3 id="cs_tls13_cert_begin"><a class="self" href="#cs_tls13_cert_begin">cs_tls13_cert_begin</a></h3>
 <pre class="code"><code>int cs_tls13_cert_begin(cs_tls13_cert_iter *it, const unsigned char *body, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L497">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L497">source</a></p>
 <h3 id="cs_tls13_cert_next"><a class="self" href="#cs_tls13_cert_next">cs_tls13_cert_next</a></h3>
 <pre class="code"><code>int cs_tls13_cert_next(cs_tls13_cert_iter *it, const unsigned char **der, long *derlen)
 </code></pre>
 <p>0 with *der pointing at the next certificate, 1 at the end of the chain, negative on a malformed one.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L516">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L516">source</a></p>
 <h3 id="cs_tls13_parse_cert_verify"><a class="self" href="#cs_tls13_parse_cert_verify">cs_tls13_parse_cert_verify</a></h3>
 <pre class="code"><code>int cs_tls13_parse_cert_verify(const unsigned char *body, long n, cs_tls13_cv *cv)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L542">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L542">source</a></p>
 <h3 id="cs_tls13_check_cert_verify"><a class="self" href="#cs_tls13_check_cert_verify">cs_tls13_check_cert_verify</a></h3>
 <pre class="code"><code>int cs_tls13_check_cert_verify(const cs_x509 *leaf, const cs_tls13_cv *cv, const unsigned char thash[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L573">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L573">source</a></p>
 <h3 id="cs_tls13_client_start_identity"><a class="self" href="#cs_tls13_client_start_identity">cs_tls13_client_start_identity</a></h3>
 <pre class="code"><code>int cs_tls13_client_start_identity(cs_tls13_client *c, const unsigned char priv[32], const unsigned char random[32], const cs_x509_identity *peer, long now, unsigned char *out, long cap, long *outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L740">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L740">source</a></p>
 <h3 id="cs_tls13_client_start_alpn"><a class="self" href="#cs_tls13_client_start_alpn">cs_tls13_client_start_alpn</a></h3>
 <pre class="code"><code>int cs_tls13_client_start_alpn(cs_tls13_client *c, const unsigned char priv[32], const unsigned char random[32], const cs_x509_identity *peer, long now, const unsigned char *alpn, long alpnlen, unsigned char *out, long cap, long *outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L748">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L748">source</a></p>
 <h3 id="cs_tls13_client_alpn"><a class="self" href="#cs_tls13_client_alpn">cs_tls13_client_alpn</a></h3>
 <pre class="code"><code>long cs_tls13_client_alpn(const cs_tls13_client *c, const unsigned char **name)
 </code></pre>
 <p>The negotiated ALPN protocol: its length and *NAME, or 0 when none was negotiated.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L758">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L758">source</a></p>
 <h3 id="cs_tls13_client_start"><a class="self" href="#cs_tls13_client_start">cs_tls13_client_start</a></h3>
 <pre class="code"><code>int cs_tls13_client_start(cs_tls13_client *c, const unsigned char priv[32], const unsigned char random[32], const char *sni, long snilen, long now, unsigned char *out, long cap, long *outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L765">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L765">source</a></p>
 <h3 id="cs_tls13_client_retry"><a class="self" href="#cs_tls13_client_retry">cs_tls13_client_retry</a></h3>
 <pre class="code"><code>int cs_tls13_client_retry(cs_tls13_client *c, const unsigned char priv[32], unsigned char *out, long cap, long *outlen)
 </code></pre>
 <p>The second ClientHello of a HelloRetryRequest: same random, same SNI, the key share the server asked
 for.  The caller passes a fresh 32-byte seed; it becomes the x25519 private key or, for
 secp256r1, the reduced scalar of the ephemeral key.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L775">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L775">source</a></p>
 <h3 id="cs_tls13_client_recv"><a class="self" href="#cs_tls13_client_recv">cs_tls13_client_recv</a></h3>
 <pre class="code"><code>int cs_tls13_client_recv(cs_tls13_client *c, const unsigned char *msg, long n)
 </code></pre>
 <p>Feed one complete handshake message, header included.  0 means it was accepted and the state moved on;
 1 is the HelloRetryRequest case, where the caller must send the ClientHello built by
 cs_tls13_client_retry(); a negative errno means the connection is failed and stays failed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L946">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L946">source</a></p>
 <h3 id="cs_tls13_client_finished"><a class="self" href="#cs_tls13_client_finished">cs_tls13_client_finished</a></h3>
 <pre class="code"><code>int cs_tls13_client_finished(const cs_tls13_client *c, unsigned char out[CS_TLS13_HASH])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/tls13.cx#L961">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/tls13.cx#L961">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_tls13_aes_128_gcm_sha256"><td><code>CS_TLS13_AES_128_GCM_SHA256</code></td><td>const</td><td><code>CS_TLS13_AES_128_GCM_SHA256 = 0x1301</code></td><td></td></tr>
@@ -1194,79 +1194,79 @@ cs_tls13_client_retry(); a negative errno means the connection is failed and sta
 <tr id="cs_tls13_client"><td><code>cs_tls13_client</code></td><td>type</td><td><code>typedef struct cs_tls13_client</code></td><td>One connection.</td></tr>
 </tbody></table></div>
 <h2 id="cryptox25519">crypto.x25519</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x25519.cx"><code>pkgs/crypto/x25519.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x25519.cx"><code>pkgs/crypto/x25519.cx</code></a></p>
 <p>X25519 key exchange</p>
 <h3 id="cs_x25519_clamp"><a class="self" href="#cs_x25519_clamp">cs_x25519_clamp</a></h3>
 <pre class="code"><code>void cs_x25519_clamp(unsigned char scalar[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x25519.cx#L96">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x25519.cx#L96">source</a></p>
 <h3 id="cs_x25519"><a class="self" href="#cs_x25519">cs_x25519</a></h3>
 <pre class="code"><code>int cs_x25519(const unsigned char scalar[32], const unsigned char u[32], unsigned char out[32])
 </code></pre>
 <p>The Montgomery ladder: 255 fixed steps, one conditional swap per step keyed on the scalar bit.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x25519.cx#L104">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x25519.cx#L104">source</a></p>
 <h3 id="cs_x25519_base"><a class="self" href="#cs_x25519_base">cs_x25519_base</a></h3>
 <pre class="code"><code>int cs_x25519_base(const unsigned char scalar[32], unsigned char out[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x25519.cx#L149">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x25519.cx#L149">source</a></p>
 <h2 id="cryptox509">crypto.x509</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx"><code>pkgs/crypto/x509.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx"><code>pkgs/crypto/x509.cx</code></a></p>
 <p>X.509 parsing and signature verification (RSA SHA-256/384/512, ECDSA P-256)</p>
 <h3 id="cs_x509_parse"><a class="self" href="#cs_x509_parse">cs_x509_parse</a></h3>
 <pre class="code"><code>int cs_x509_parse(const unsigned char *der, long len, cs_x509 *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L401">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L401">source</a></p>
 <h3 id="cs_x509_valid_at"><a class="self" href="#cs_x509_valid_at">cs_x509_valid_at</a></h3>
 <pre class="code"><code>int cs_x509_valid_at(const cs_x509 *c, long now)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L468">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L468">source</a></p>
 <h3 id="cs_x509_ca"><a class="self" href="#cs_x509_ca">cs_x509_ca</a></h3>
 <pre class="code"><code>int cs_x509_ca(const cs_x509 *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L473">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L473">source</a></p>
 <h3 id="cs_x509_sig_units"><a class="self" href="#cs_x509_sig_units">cs_x509_sig_units</a></h3>
 <pre class="code"><code>unsigned cs_x509_sig_units(const cs_x509 *child, const cs_x509 *issuer)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L487">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L487">source</a></p>
 <h3 id="cs_x509_verify_sig"><a class="self" href="#cs_x509_verify_sig">cs_x509_verify_sig</a></h3>
 <pre class="code"><code>int cs_x509_verify_sig(const cs_x509 *child, const cs_x509 *issuer)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L494">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L494">source</a></p>
 <h3 id="cs_x509_cn"><a class="self" href="#cs_x509_cn">cs_x509_cn</a></h3>
 <pre class="code"><code>int cs_x509_cn(const cs_x509 *c, const unsigned char **out, long *n)
 </code></pre>
 <p>Walk the subject's RDNSequence for the first CN.  An RDN is SET OF { OID, value }; the value of a CN is
 a PrintableString or UTF8String, so its raw bytes are handed back rather than decoded.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L532">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L532">source</a></p>
 <h3 id="cs_x509_san_dns"><a class="self" href="#cs_x509_san_dns">cs_x509_san_dns</a></h3>
 <pre class="code"><code>int cs_x509_san_dns(const cs_x509 *c, int index, const unsigned char **out, long *n)
 </code></pre>
 <p>subjectAltName ::= SEQUENCE OF GeneralName, dNSName = [2] IA5String = tag 0x82.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L558">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L558">source</a></p>
 <h3 id="cs_x509_check_names"><a class="self" href="#cs_x509_check_names">cs_x509_check_names</a></h3>
 <pre class="code"><code>int cs_x509_check_names(const cs_x509 *issuer, const cs_x509 *child, int dns_cn_identity)
 </code></pre>
 <p>Apply one parsed issuer's policy to one descendant, not just the SAN that matched the URL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L614">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L614">source</a></p>
 <h3 id="cs_x509_match_dns"><a class="self" href="#cs_x509_match_dns">cs_x509_match_dns</a></h3>
 <pre class="code"><code>int cs_x509_match_dns(const cs_x509 *c, const char *host)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L656">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L656">source</a></p>
 <h3 id="cs_x509_identity_valid"><a class="self" href="#cs_x509_identity_valid">cs_x509_identity_valid</a></h3>
 <pre class="code"><code>int cs_x509_identity_valid(const cs_x509_identity *id)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L680">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L680">source</a></p>
 <h3 id="cs_x509_match_identity"><a class="self" href="#cs_x509_match_identity">cs_x509_match_identity</a></h3>
 <pre class="code"><code>int cs_x509_match_identity(const cs_x509 *c, const cs_x509_identity *id)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/x509.cx#L685">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/x509.cx#L685">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cs_x509"><td><code>cs_x509</code></td><td>type</td><td><code>typedef struct cs_x509</code></td><td></td></tr>
 <tr id="cs_x509_identity"><td><code>cs_x509_identity</code></td><td>type</td><td><code>typedef struct cs_x509_identity</code></td><td>DNS keeps the legacy SAN/CN policy.</td></tr>
 </tbody></table></div>
 <h2 id="cryptoxchacha20poly1305">crypto.xchacha20poly1305</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/xchacha20poly1305.cx"><code>pkgs/crypto/xchacha20poly1305.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/xchacha20poly1305.cx"><code>pkgs/crypto/xchacha20poly1305.cx</code></a></p>
 <p>HChaCha20 and XChaCha20-Poly1305 AEAD (draft-irtf-cfrg-xchacha)</p>
 <p>crypto/xchacha20poly1305 -- HChaCha20 and XChaCha20-Poly1305 AEAD (draft-irtf-cfrg-xchacha).</p>
 <p>Pure cx: zero libc, zero heap allocation; delegates AEAD core to crypto.chacha20poly1305
@@ -1275,18 +1275,28 @@ and wipes derived subkeys via crypto.ct.</p>
 <pre class="code"><code>void cs_hchacha20(const unsigned char key[32], const unsigned char nonce16[16], unsigned char subkey[32])
 </code></pre>
 <p>HChaCha20 (draft-irtf-cfrg-xchacha §2.2): derives 32-byte subkey from key32 + nonce16.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/xchacha20poly1305.cx#L34">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/xchacha20poly1305.cx#L34">source</a></p>
 <h3 id="cs_xchacha20poly1305_seal"><a class="self" href="#cs_xchacha20poly1305_seal">cs_xchacha20poly1305_seal</a></h3>
 <pre class="code"><code>int cs_xchacha20poly1305_seal(const unsigned char key[32], const unsigned char nonce24[24], const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/xchacha20poly1305.cx#L51">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/xchacha20poly1305.cx#L51">source</a></p>
 <h3 id="cs_xchacha20poly1305_open"><a class="self" href="#cs_xchacha20poly1305_open">cs_xchacha20poly1305_open</a></h3>
 <pre class="code"><code>int cs_xchacha20poly1305_open(const unsigned char key[32], const unsigned char nonce24[24], const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, const unsigned char tag[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/crypto/xchacha20poly1305.cx#L67">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/crypto/xchacha20poly1305.cx#L67">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
 </body>
 </html>

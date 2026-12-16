@@ -376,10 +376,10 @@ module	fmt.numfmt	fmt.numfmt	pkgs	pkgs/fmt	#pragma cx use fmt.numfmt	Compact hum
 fn	nf_to_fixed	fmt.numfmt	pkgs	pkgs/fmt	int nf_to_fixed(double x, int digits, char *out, long cap)	Number.prototype.toFixed(DIGITS) into OUT.			pkgs/fmt/numfmt.cx:95
 fn	nf_fmt_num	fmt.numfmt	pkgs	pkgs/fmt	int nf_fmt_num(double x, int digits, char *out, long cap)	fmtNum from bin/lib/provider-balance/util.ts: toFixed(DIGITS), then drop trailing zeros and a trailing point, and "0" when nothing is left.			pkgs/fmt/numfmt.cx:123
 module	fsx.fs	fsx.fs	pkgs	pkgs/fsx	#pragma cx use fsx.fs	Filesystem helpers			pkgs/fsx/fs.cx
-fn	fsx_join	fsx.fs	pkgs	pkgs/fsx	long fsx_join(char *dst, long cap, const char *a, const char *b)	---- paths ----			pkgs/fsx/fs.cx:54
+fn	fsx_join	fsx.fs	pkgs	pkgs/fsx	long fsx_join(char *dst, long cap, const char *a, const char *b)				pkgs/fsx/fs.cx:54
 fn	fsx_join_under	fsx.fs	pkgs	pkgs/fsx	long fsx_join_under(char *dst, long cap, const char *root, const char *rel)				pkgs/fsx/fs.cx:68
 fn	fsx_inside	fsx.fs	pkgs	pkgs/fsx	int fsx_inside(const char *root, const char *path)	1 when PATH (resolved) is ROOT or below it, 0 when it is outside, -errno when either cannot be resolved.			pkgs/fsx/fs.cx:81
-fn	fsx_exists	fsx.fs	pkgs	pkgs/fsx	int fsx_exists(const char *path)	---- whole files ----			pkgs/fsx/fs.cx:95
+fn	fsx_exists	fsx.fs	pkgs	pkgs/fsx	int fsx_exists(const char *path)				pkgs/fsx/fs.cx:95
 fn	fsx_is_dir	fsx.fs	pkgs	pkgs/fsx	int fsx_is_dir(const char *path)				pkgs/fsx/fs.cx:107
 fn	fsx_is_file	fsx.fs	pkgs	pkgs/fsx	int fsx_is_file(const char *path)				pkgs/fsx/fs.cx:108
 fn	fsx_read	fsx.fs	pkgs	pkgs/fsx	int fsx_read(const char *path, char **out, long *n, long max)	OUT is mm_alloc'd, NUL-terminated, N bytes (caller mm_free's it); *OUT is 0 on failure.			pkgs/fsx/fs.cx:111
@@ -389,11 +389,11 @@ fn	fsx_scratch_drop	fsx.fs	pkgs	pkgs/fsx	int fsx_scratch_drop(int h)				pkgs/fsx
 fn	fsx_scratch	fsx.fs	pkgs	pkgs/fsx	int fsx_scratch(int *h, const char *prefix)				pkgs/fsx/fs.cx:339
 fn	fsx_scratch_dir	fsx.fs	pkgs	pkgs/fsx	const char *fsx_scratch_dir(int h)				pkgs/fsx/fs.cx:392
 fn	fsx_glob_match	fsx.fs	pkgs	pkgs/fsx	int fsx_glob_match(const char *pat, const char *rel)				pkgs/fsx/fs.cx:415
-type	fsx_ent	fsx.fs	pkgs	pkgs/fsx	typedef struct { char *rel; int kind; } fsx_ent	---- walk ----			pkgs/fsx/fs.cx:422
+type	fsx_ent	fsx.fs	pkgs	pkgs/fsx	typedef struct { char *rel; int kind; } fsx_ent				pkgs/fsx/fs.cx:422
 fn	fsx_walk_open	fsx.fs	pkgs	pkgs/fsx	int fsx_walk_open(int *w, const char *root, int flags, const char *glob)				pkgs/fsx/fs.cx:499
 fn	fsx_walk_next	fsx.fs	pkgs	pkgs/fsx	int fsx_walk_next(int w, const char **rel, int *kind)	1 with *REL (borrowed until close) and *KIND ('f' 'd' 'l' ...), 0 at the end, -EBADF.			pkgs/fsx/fs.cx:521
 fn	fsx_walk_close	fsx.fs	pkgs	pkgs/fsx	int fsx_walk_close(int w)				pkgs/fsx/fs.cx:531
-fn	fsx_sha256	fsx.fs	pkgs	pkgs/fsx	int fsx_sha256(const char *path, char hex[65])	---- hashes ----			pkgs/fsx/fs.cx:539
+fn	fsx_sha256	fsx.fs	pkgs	pkgs/fsx	int fsx_sha256(const char *path, char hex[65])				pkgs/fsx/fs.cx:539
 fn	fsx_tree_sha256	fsx.fs	pkgs	pkgs/fsx	int fsx_tree_sha256(const char *root, const char *glob, char hex[65])	Lines "kind\tmode\trel\tdigest\n" in bytewise rel order; links are not followed.			pkgs/fsx/fs.cx:566
 fn	fsx_lock	fsx.fs	pkgs	pkgs/fsx	int fsx_lock(int *h, const char *path, long deadline_ms, long stale_ms)				pkgs/fsx/fs.cx:612
 fn	fsx_unlock	fsx.fs	pkgs	pkgs/fsx	int fsx_unlock(int h)				pkgs/fsx/fs.cx:642
@@ -920,7 +920,7 @@ fn	pt_sep	path.path	pkgs	pkgs/path	int pt_sep(void)				pkgs/path/path.cx:23
 fn	pt_is_abs_as	path.path	pkgs	pkgs/path	int pt_is_abs_as(int style, const char *p, long n)				pkgs/path/path.cx:59
 fn	pt_is_abs	path.path	pkgs	pkgs/path	int pt_is_abs(const char *p, long n)				pkgs/path/path.cx:65
 fn	pt_root_len	path.path	pkgs	pkgs/path	long pt_root_len(int style, const char *p, long n)				pkgs/path/path.cx:67
-fn	pt_join_as	path.path	pkgs	pkgs/path	long pt_join_as(int style, char *dst, long cap, const char *a, const char *b)	---- join ----			pkgs/path/path.cx:88
+fn	pt_join_as	path.path	pkgs	pkgs/path	long pt_join_as(int style, char *dst, long cap, const char *a, const char *b)				pkgs/path/path.cx:88
 fn	pt_join	path.path	pkgs	pkgs/path	long pt_join(char *dst, long cap, const char *a, const char *b)				pkgs/path/path.cx:131
 fn	pt_join_n	path.path	pkgs	pkgs/path	long pt_join_n(char *dst, long cap, const char *const *parts, int n)				pkgs/path/path.cx:133
 fn	pt_dirname_as	path.path	pkgs	pkgs/path	int pt_dirname_as(int style, const char *p, long n, long *off, long *len)				pkgs/path/path.cx:168
@@ -931,9 +931,9 @@ fn	pt_ext_as	path.path	pkgs	pkgs/path	int pt_ext_as(int style, const char *p, lo
 fn	pt_ext	path.path	pkgs	pkgs/path	int pt_ext(const char *p, long n, long *off, long *len)				pkgs/path/path.cx:210
 fn	pt_stem_as	path.path	pkgs	pkgs/path	int pt_stem_as(int style, const char *p, long n, long *off, long *len)				pkgs/path/path.cx:212
 fn	pt_stem	path.path	pkgs	pkgs/path	int pt_stem(const char *p, long n, long *off, long *len)				pkgs/path/path.cx:222
-fn	pt_next_as	path.path	pkgs	pkgs/path	int pt_next_as(int style, const char *p, long n, long *pos, long *off, long *len)	---- iteration ----			pkgs/path/path.cx:225
+fn	pt_next_as	path.path	pkgs	pkgs/path	int pt_next_as(int style, const char *p, long n, long *pos, long *off, long *len)				pkgs/path/path.cx:225
 fn	pt_next	path.path	pkgs	pkgs/path	int pt_next(const char *p, long n, long *pos, long *off, long *len)				pkgs/path/path.cx:242
-fn	pt_normalize_as	path.path	pkgs	pkgs/path	long pt_normalize_as(int style, char *dst, long cap, const char *p, long n)	---- normalize ----			pkgs/path/path.cx:245
+fn	pt_normalize_as	path.path	pkgs	pkgs/path	long pt_normalize_as(int style, char *dst, long cap, const char *p, long n)				pkgs/path/path.cx:245
 fn	pt_normalize	path.path	pkgs	pkgs/path	long pt_normalize(char *dst, long cap, const char *p, long n)				pkgs/path/path.cx:296
 fn	pt_relative_as	path.path	pkgs	pkgs/path	long pt_relative_as(int style, char *dst, long cap, const char *from, const char *to)				pkgs/path/path.cx:341
 fn	pt_relative	path.path	pkgs	pkgs/path	long pt_relative(char *dst, long cap, const char *from, const char *to)				pkgs/path/path.cx:378
@@ -1159,7 +1159,7 @@ type	px_h2_hdr_t	proxy.h2	pkgs	pkgs/proxy	typedef struct px_h2_hdr_t				pkgs/pro
 type	px_h2_hdrs_t	proxy.h2	pkgs	pkgs/proxy	typedef struct px_h2_hdrs_t				pkgs/proxy/h2.cx:117
 type	px_h2_stream_t	proxy.h2	pkgs	pkgs/proxy	typedef struct px_h2_stream_t				pkgs/proxy/h2.cx:143
 type	px_h2_t	proxy.h2	pkgs	pkgs/proxy	typedef struct px_h2_t				pkgs/proxy/h2.cx:189
-fn	px_hpack_huff_decode	proxy.h2	pkgs	pkgs/proxy	int px_hpack_huff_decode(const unsigned char *in, long in_len, char *out, long cap, long *out_len)	---- HPACK: adapters over net.hpack ----			pkgs/proxy/h2.cx:230
+fn	px_hpack_huff_decode	proxy.h2	pkgs	pkgs/proxy	int px_hpack_huff_decode(const unsigned char *in, long in_len, char *out, long cap, long *out_len)				pkgs/proxy/h2.cx:230
 fn	px_hpack_init	proxy.h2	pkgs	pkgs/proxy	void px_hpack_init(px_hpack_t *hp, long agreed_max)				pkgs/proxy/h2.cx:237
 fn	px_hpack_free	proxy.h2	pkgs	pkgs/proxy	void px_hpack_free(px_hpack_t *hp)				pkgs/proxy/h2.cx:243
 fn	px_hpack_decode	proxy.h2	pkgs	pkgs/proxy	int px_hpack_decode(px_hpack_t *hp, const unsigned char *block, long blen, px_h2_hdrs_t *out)	Decode an HPACK header block into OUT.			pkgs/proxy/h2.cx:261
@@ -1184,7 +1184,7 @@ fn	px_h2_send_grpc_trailers	proxy.h2	pkgs	pkgs/proxy	int px_h2_send_grpc_trailer
 fn	px_h2_stream_write	proxy.h2	pkgs	pkgs/proxy	long px_h2_stream_write(px_h2_t *h, unsigned sid, const unsigned char *data, long len, int end_stream)				pkgs/proxy/h2.cx:1022
 fn	px_h2_stream_read	proxy.h2	pkgs	pkgs/proxy	long px_h2_stream_read(px_h2_t *h, unsigned sid, unsigned char *out, long cap)				pkgs/proxy/h2.cx:1065
 fn	px_h2_stream_reset	proxy.h2	pkgs	pkgs/proxy	int px_h2_stream_reset(px_h2_t *h, unsigned sid, unsigned ec)				pkgs/proxy/h2.cx:1102
-fn	px_grpc_encode_chunk	proxy.h2	pkgs	pkgs/proxy	long px_grpc_encode_chunk(const unsigned char *payload, long plen, unsigned char *out, long cap)	---- gRPC 5-byte Frame + Protobuf Field-1 Bytes Codec (per 2:cc ruling #3) ---- Wire layout: [compressed:1=0][msg_len:4_be][tag:1=0x0a][varint(plen)][payload:plen]			pkgs/proxy/h2.cx:1112
+fn	px_grpc_encode_chunk	proxy.h2	pkgs	pkgs/proxy	long px_grpc_encode_chunk(const unsigned char *payload, long plen, unsigned char *out, long cap)	Wire layout: [compressed:1=0][msg_len:4_be][tag:1=0x0a][varint(plen)][payload:plen]			pkgs/proxy/h2.cx:1112
 fn	px_grpc_decode_chunk	proxy.h2	pkgs	pkgs/proxy	int px_grpc_decode_chunk(const unsigned char *in, long in_len, unsigned char *out, long cap, long *out_len, long *consumed)	Decode one gRPC length-prefixed protobuf field-1 bytes message from IN[0..in_len).			pkgs/proxy/h2.cx:1136
 module	proxy.hosts	proxy.hosts	pkgs	pkgs/proxy	#pragma cx use proxy.hosts	Static hostname-to-IPv4/IPv6 mapping table with inline and hosts-file loaders			pkgs/proxy/hosts.cx
 const	PX_HOSTS_MAX	proxy.hosts	pkgs	pkgs/proxy	PX_HOSTS_MAX = 256				pkgs/proxy/hosts.cx:14
@@ -2296,7 +2296,7 @@ fn	re_compile	textx.regex	pkgs	pkgs/textx	long re_compile(const char *pat, long 
 fn	re_ngroups	textx.regex	pkgs	pkgs/textx	int re_ngroups(const void *prog)				pkgs/textx/regex.cx:408
 fn	re_exec	textx.regex	pkgs	pkgs/textx	int re_exec(const void *prog, const char *subj, long len, long start, long *caps, int ncaps, void *work, long workcap, long steps_limit)				pkgs/textx/regex.cx:574
 fn	re_next	textx.regex	pkgs	pkgs/textx	int re_next(const void *prog, const char *subj, long len, long *pos, long *caps, int ncaps, void *work, long workcap, long steps_limit)				pkgs/textx/regex.cx:581
-fn	re_u16_of	textx.regex	pkgs	pkgs/textx	long re_u16_of(const char *s, long n, long byteoff)	---- UTF-16 conversion ----			pkgs/textx/regex.cx:609
+fn	re_u16_of	textx.regex	pkgs	pkgs/textx	long re_u16_of(const char *s, long n, long byteoff)				pkgs/textx/regex.cx:609
 fn	re_u16_at	textx.regex	pkgs	pkgs/textx	long re_u16_at(const char *s, long n, long u16idx)				pkgs/textx/regex.cx:620
 fn	re_expand	textx.regex	pkgs	pkgs/textx	long re_expand(const char *tpl, long tlen, const char *subj, long len, const long *caps, int ngroups, char *out, long cap)				pkgs/textx/regex.cx:641
 fn	re_replace	textx.regex	pkgs	pkgs/textx	long re_replace(const void *prog, const char *subj, long len, const char *tpl, long tlen, int all, char *out, long cap, void *work, long workcap, long steps_limit)				pkgs/textx/regex.cx:668
@@ -2545,7 +2545,7 @@ fn	ms_rfind	mem.slice	std	std/mem	long ms_rfind(const ms_slice *s, const ms_slic
 fn	ms_contains	mem.slice	std	std/mem	int ms_contains(const ms_slice *s, const ms_slice *needle)	1 when NEEDLE occurs inside S (Rust slice::contains).	returns-null-or-neg-on-oom	all	std/mem/slice.cx:133
 fn	ms_starts_with	mem.slice	std	std/mem	int ms_starts_with(const ms_slice *s, const ms_slice *p)	1 when S begins with P (Rust slice::starts_with).	returns-null-or-neg-on-oom	all	std/mem/slice.cx:140
 fn	ms_ends_with	mem.slice	std	std/mem	int ms_ends_with(const ms_slice *s, const ms_slice *p)	1 when S ends with P (Rust slice::ends_with).	returns-null-or-neg-on-oom	all	std/mem/slice.cx:147
-type	ms_slice_mut	mem.slice	std	std/mem	typedef struct { unsigned char *p; long n; } ms_slice_mut	---- mutable borrow (Rust's &mut [u8]) ---- A mutable slice borrows writable bytes it still does not own: it is a non-const pointer + length, so writes are bounds-checked.			std/mem/slice.cx:159
+type	ms_slice_mut	mem.slice	std	std/mem	typedef struct { unsigned char *p; long n; } ms_slice_mut	A mutable slice borrows writable bytes it still does not own: it is a non-const pointer + length, so writes are bounds-checked.			std/mem/slice.cx:159
 fn	ms_mut_of	mem.slice	std	std/mem	ms_slice_mut ms_mut_of(mg_buf *b)		returns-null-or-neg-on-oom	all	std/mem/slice.cx:161
 fn	ms_mut_len	mem.slice	std	std/mem	long ms_mut_len(const ms_slice_mut *s)		returns-null-or-neg-on-oom	all	std/mem/slice.cx:168
 fn	ms_mut_at	mem.slice	std	std/mem	int ms_mut_at(const ms_slice_mut *s, long off, long n, ms_slice_mut *out)		returns-null-or-neg-on-oom	all	std/mem/slice.cx:172
@@ -2697,44 +2697,44 @@ fn	sy_open_new	sys.fs	std	std/sys	int sy_open_new(const char *path, int mode)	Cr
 fn	sy_open_read	sys.fs	std	std/sys	int sy_open_read(const char *path)	Open PATH for reading.	returns-neg-errno	all	std/sys/fs.cx:310
 fn	sy_open_read_nonblocking	sys.fs	std	std/sys	int sy_open_read_nonblocking(const char *path)	Open for reading with O_NONBLOCK from the first open, or fail before opening if the host cannot guarantee that flag.	returns-neg-errno	all	std/sys/fs.cx:325
 fn	sy_realpath	sys.fs	std	std/sys	int sy_realpath(const char *path, char *dst, int cap)	The canonical absolute path of PATH (symlinks, '.' and '..' resolved) into DST of CAP bytes.	returns-neg-errno	all	std/sys/fs.cx:410
-fn	sy_self_path	sys.fs	std	std/sys	int sy_self_path(char *dst, int cap)		returns-neg-errno	all	std/sys/fs.cx:506
-fn	sy_lseek	sys.fs	std	std/sys	long sy_lseek(int fd, long off, int whence)	Reposition FD to OFF from WHENCE (the prelude's SEEK_SET/SEEK_CUR/SEEK_END).	returns-neg-errno	all	std/sys/fs.cx:512
-fn	sy_read	sys.fs	std	std/sys	long sy_read(int fd, void *buf, long n)	Read up to N bytes from FD (retrying EINTR).	returns-neg-errno	all	std/sys/fs.cx:520
-fn	sy_read_once	sys.fs	std	std/sys	long sy_read_once(int fd, void *buf, long n)	One read, EINTR not retried: a single interrupted read is -EINTR.	returns-neg-errno	all	std/sys/fs.cx:529
-fn	sy_read_full	sys.fs	std	std/sys	int sy_read_full(int fd, void *buf, long n)	Read exactly N bytes into BUF (retrying EINTR, the read half of sy_write_all).	returns-neg-errno	all	std/sys/fs.cx:539
-fn	sy_write_all	sys.fs	std	std/sys	int sy_write_all(int fd, const void *buf, long n)	Write all N bytes of BUF to FD (a file or pipe; sockets: sy_send_all).	returns-neg-errno	all	std/sys/fs.cx:555
-fn	sy_fsync	sys.fs	std	std/sys	int sy_fsync(int fd)	fsync FD.	returns-neg-errno	all	std/sys/fs.cx:570
-fn	sy_fdatasync	sys.fs	std	std/sys	int sy_fdatasync(int fd)	Flush FD's data (not the inode metadata) to disk (Rust std::fs::File::sync_data, POSIX fdatasync).	returns-neg-errno	all	std/sys/fs.cx:600
-fn	sy_truncate	sys.fs	std	std/sys	int sy_truncate(int fd, long size)	Set FD's length to SIZE bytes (Rust std::fs::File::set_len, POSIX ftruncate).	returns-neg-errno	all	std/sys/fs.cx:620
-fn	sy_close	sys.fs	std	std/sys	int sy_close(int fd)	Close an owned file descriptor or socket token.	returns-neg-errno	all	std/sys/fs.cx:636
-fn	sy_mkdir	sys.fs	std	std/sys	int sy_mkdir(const char *path, int mode)	Make PATH (one level) with MODE.	returns-neg-errno	all	std/sys/fs.cx:642
-fn	sy_copy	sys.fs	std	std/sys	int sy_copy(const char *src, const char *dst, int mode)	Copy SRC to DST byte-for-byte (Rust std::fs::copy).	returns-neg-errno	all	std/sys/fs.cx:687
-fn	sy_mkfifo	sys.fs	std	std/sys	int sy_mkfifo(const char *path, int mode)	Make PATH a FIFO (named pipe) with MODE permission bits (Rust std::os::unix:: fs::symlink's sibling; POSIX mkfifo).	returns-neg-errno	all	std/sys/fs.cx:710
-fn	sy_chmod	sys.fs	std	std/sys	int sy_chmod(const char *path, int mode)	Set PATH's permission bits.	returns-neg-errno	all	std/sys/fs.cx:716
-fn	sy_chdir	sys.fs	std	std/sys	int sy_chdir(const char *path)	Make PATH this process's working directory.	returns-neg-errno	all	std/sys/fs.cx:724
-fn	sy_stat	sys.fs	std	std/sys	int sy_stat(const char *path, sy_stat_t *out)	stat PATH (following links) into OUT.	returns-neg-errno	all	std/sys/fs.cx:804
-fn	sy_statvfs	sys.fs	std	std/sys	int sy_statvfs(const char *path, sy_statvfs_t *out)		returns-neg-errno	all	std/sys/fs.cx:892
-fn	sy_disk_avail_mb	sys.fs	std	std/sys	long sy_disk_avail_mb(const char *path)	Unprivileged available bytes / 1048576.	returns-neg-errno	all	std/sys/fs.cx:898
-fn	sy_lstat	sys.fs	std	std/sys	int sy_lstat(const char *path, sy_stat_t *out)	lstat PATH without following the final component.	returns-neg-errno	all	std/sys/fs.cx:948
-fn	sy_lstatat	sys.fs	std	std/sys	int sy_lstatat(int dfd, const char *rel, sy_stat_t *out)	Metadata for nonempty relative REL from DFD.	returns-neg-errno	all	std/sys/fs.cx:972
-fn	sy_is_reg	sys.fs	std	std/sys	int sy_is_reg(const char *path)	1 when PATH is a regular file, 0 when it exists and is not, -ENOENT when absent, otherwise -errno.	returns-neg-errno	all	std/sys/fs.cx:979
-fn	sy_rename	sys.fs	std	std/sys	int sy_rename(const char *from, const char *to)	Rename FROM to TO.	returns-neg-errno	all	std/sys/fs.cx:1010
-fn	sy_unlink	sys.fs	std	std/sys	int sy_unlink(const char *path)	Unlink PATH.	returns-neg-errno	all	std/sys/fs.cx:1016
-fn	sy_rmdir	sys.fs	std	std/sys	int sy_rmdir(const char *path)	Remove the empty directory PATH (Rust std::fs::remove_dir).	returns-neg-errno	all	std/sys/fs.cx:1025
-fn	sy_symlink	sys.fs	std	std/sys	int sy_symlink(const char *target, const char *link)	Make LINK a symbolic link holding TARGET (not checked: a dangling link is allowed).	returns-neg-errno	all	std/sys/fs.cx:1045
-fn	sy_readlink	sys.fs	std	std/sys	long sy_readlink(const char *path, char *dst, long cap)	Read the target PATH of the symbolic link PATH into DST (Rust std::fs::read_link).	returns-neg-errno	all	std/sys/fs.cx:1071
-fn	sy_exists	sys.fs	std	std/sys	int sy_exists(const char *path)	1 when PATH exists, 0 only when it does not (ENOENT), -errno for every other failure (ENOTDIR, EACCES, ...) and for an empty PATH: those are not "absent".	returns-neg-errno	all	std/sys/fs.cx:1097
-fn	sy_access	sys.fs	std	std/sys	int sy_access(const char *path, int mode)	Test PATH's accessibility for MODE (R_OK|W_OK|X_OK or F_OK, the prelude's flags; Rust std::fs::metadata's permission half).	returns-neg-errno	all	std/sys/fs.cx:1117
-fn	sy_mkdir_all	sys.fs	std	std/sys	int sy_mkdir_all(const char *path, int mode)	mkdir -p (Rust create_dir_all; Node mkdir recursive).	returns-neg-errno	all	std/sys/fs.cx:1141
-fn	sy_read_file	sys.fs	std	std/sys	int sy_read_file(const char *path, unsigned char **out, int64_t *n, int64_t max)	Read all of PATH into a new buffer (*OUT, free with mm_free; one 0 byte follows the data and is not counted in *N).	returns-neg-errno	all	std/sys/fs.cx:1173
-fn	sy_write_file	sys.fs	std	std/sys	int sy_write_file(const char *path, const void *buf, int64_t n, int mode)	Create or truncate PATH (MODE when created) and write N bytes.	returns-neg-errno	all	std/sys/fs.cx:1238
-fn	sy_append_file	sys.fs	std	std/sys	int sy_append_file(const char *path, const void *buf, int64_t n, int mode)	Append N bytes to PATH, creating it with MODE.	returns-neg-errno	all	std/sys/fs.cx:1243
-fn	sy_write_atomic	sys.fs	std	std/sys	int sy_write_atomic(const char *path, const void *buf, int64_t n, int mode)	Replace PATH with N bytes: write a sibling temporary, fsync, rename over PATH.	returns-neg-errno	all	std/sys/fs.cx:1273
-fn	sy_mkdtemp	sys.fs	std	std/sys	int sy_mkdtemp(const char *dir, const char *prefix, char *path, int cap)	Make a fresh directory (mode 0700) DIR/PREFIXxxxxxxxx and write its path into PATH (CAP bytes).	returns-neg-errno	all	std/sys/fs.cx:1296
-fn	sy_privdir_open	sys.fs	std	std/sys	int sy_privdir_open(const char *path, int create)	Open (and optionally create) a private directory by walking components without following symlinks/reparse points and verifying owner + 0700 / private ACL.	returns-neg-errno	all	std/sys/fs.cx:1958
-fn	sy_privdir_open_file	sys.fs	std	std/sys	int sy_privdir_open_file(int dirfd, const char *name, int write_mode)	Open a single-component regular file inside a capability directory handle.	returns-neg-errno	all	std/sys/fs.cx:1965
-fn	sy_privdir_publish	sys.fs	std	std/sys	int sy_privdir_publish(int dirfd, const char *tmpname, const char *dstname)	Atomically replace DSTNAME with TMPNAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:1971
-fn	sy_privdir_unlink	sys.fs	std	std/sys	int sy_privdir_unlink(int dirfd, const char *name)	Unlink a single-component entry NAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:1977
+fn	sy_self_path	sys.fs	std	std/sys	int sy_self_path(char *dst, int cap)		returns-neg-errno	all	std/sys/fs.cx:525
+fn	sy_lseek	sys.fs	std	std/sys	long sy_lseek(int fd, long off, int whence)	Reposition FD to OFF from WHENCE (the prelude's SEEK_SET/SEEK_CUR/SEEK_END).	returns-neg-errno	all	std/sys/fs.cx:531
+fn	sy_read	sys.fs	std	std/sys	long sy_read(int fd, void *buf, long n)	Read up to N bytes from FD (retrying EINTR).	returns-neg-errno	all	std/sys/fs.cx:539
+fn	sy_read_once	sys.fs	std	std/sys	long sy_read_once(int fd, void *buf, long n)	One read, EINTR not retried: a single interrupted read is -EINTR.	returns-neg-errno	all	std/sys/fs.cx:548
+fn	sy_read_full	sys.fs	std	std/sys	int sy_read_full(int fd, void *buf, long n)	Read exactly N bytes into BUF (retrying EINTR, the read half of sy_write_all).	returns-neg-errno	all	std/sys/fs.cx:558
+fn	sy_write_all	sys.fs	std	std/sys	int sy_write_all(int fd, const void *buf, long n)	Write all N bytes of BUF to FD (a file or pipe; sockets: sy_send_all).	returns-neg-errno	all	std/sys/fs.cx:574
+fn	sy_fsync	sys.fs	std	std/sys	int sy_fsync(int fd)	fsync FD.	returns-neg-errno	all	std/sys/fs.cx:589
+fn	sy_fdatasync	sys.fs	std	std/sys	int sy_fdatasync(int fd)	Flush FD's data (not the inode metadata) to disk (Rust std::fs::File::sync_data, POSIX fdatasync).	returns-neg-errno	all	std/sys/fs.cx:619
+fn	sy_truncate	sys.fs	std	std/sys	int sy_truncate(int fd, long size)	Set FD's length to SIZE bytes (Rust std::fs::File::set_len, POSIX ftruncate).	returns-neg-errno	all	std/sys/fs.cx:639
+fn	sy_close	sys.fs	std	std/sys	int sy_close(int fd)	Close an owned file descriptor or socket token.	returns-neg-errno	all	std/sys/fs.cx:655
+fn	sy_mkdir	sys.fs	std	std/sys	int sy_mkdir(const char *path, int mode)	Make PATH (one level) with MODE.	returns-neg-errno	all	std/sys/fs.cx:661
+fn	sy_copy	sys.fs	std	std/sys	int sy_copy(const char *src, const char *dst, int mode)	Copy SRC to DST byte-for-byte (Rust std::fs::copy).	returns-neg-errno	all	std/sys/fs.cx:706
+fn	sy_mkfifo	sys.fs	std	std/sys	int sy_mkfifo(const char *path, int mode)	Make PATH a FIFO (named pipe) with MODE permission bits (Rust std::os::unix:: fs::symlink's sibling; POSIX mkfifo).	returns-neg-errno	all	std/sys/fs.cx:729
+fn	sy_chmod	sys.fs	std	std/sys	int sy_chmod(const char *path, int mode)	Set PATH's permission bits.	returns-neg-errno	all	std/sys/fs.cx:735
+fn	sy_chdir	sys.fs	std	std/sys	int sy_chdir(const char *path)	Make PATH this process's working directory.	returns-neg-errno	all	std/sys/fs.cx:743
+fn	sy_stat	sys.fs	std	std/sys	int sy_stat(const char *path, sy_stat_t *out)	stat PATH (following links) into OUT.	returns-neg-errno	all	std/sys/fs.cx:823
+fn	sy_statvfs	sys.fs	std	std/sys	int sy_statvfs(const char *path, sy_statvfs_t *out)		returns-neg-errno	all	std/sys/fs.cx:911
+fn	sy_disk_avail_mb	sys.fs	std	std/sys	long sy_disk_avail_mb(const char *path)	Unprivileged available bytes / 1048576.	returns-neg-errno	all	std/sys/fs.cx:917
+fn	sy_lstat	sys.fs	std	std/sys	int sy_lstat(const char *path, sy_stat_t *out)	lstat PATH without following the final component.	returns-neg-errno	all	std/sys/fs.cx:967
+fn	sy_lstatat	sys.fs	std	std/sys	int sy_lstatat(int dfd, const char *rel, sy_stat_t *out)	Metadata for nonempty relative REL from DFD.	returns-neg-errno	all	std/sys/fs.cx:991
+fn	sy_is_reg	sys.fs	std	std/sys	int sy_is_reg(const char *path)	1 when PATH is a regular file, 0 when it exists and is not, -ENOENT when absent, otherwise -errno.	returns-neg-errno	all	std/sys/fs.cx:998
+fn	sy_rename	sys.fs	std	std/sys	int sy_rename(const char *from, const char *to)	Rename FROM to TO.	returns-neg-errno	all	std/sys/fs.cx:1029
+fn	sy_unlink	sys.fs	std	std/sys	int sy_unlink(const char *path)	Unlink PATH.	returns-neg-errno	all	std/sys/fs.cx:1035
+fn	sy_rmdir	sys.fs	std	std/sys	int sy_rmdir(const char *path)	Remove the empty directory PATH (Rust std::fs::remove_dir).	returns-neg-errno	all	std/sys/fs.cx:1044
+fn	sy_symlink	sys.fs	std	std/sys	int sy_symlink(const char *target, const char *link)	Make LINK a symbolic link holding TARGET (not checked: a dangling link is allowed).	returns-neg-errno	all	std/sys/fs.cx:1064
+fn	sy_readlink	sys.fs	std	std/sys	long sy_readlink(const char *path, char *dst, long cap)	Read the target PATH of the symbolic link PATH into DST (Rust std::fs::read_link).	returns-neg-errno	all	std/sys/fs.cx:1090
+fn	sy_exists	sys.fs	std	std/sys	int sy_exists(const char *path)	1 when PATH exists, 0 only when it does not (ENOENT), -errno for every other failure (ENOTDIR, EACCES, ...) and for an empty PATH: those are not "absent".	returns-neg-errno	all	std/sys/fs.cx:1116
+fn	sy_access	sys.fs	std	std/sys	int sy_access(const char *path, int mode)	Test PATH's accessibility for MODE (R_OK|W_OK|X_OK or F_OK, the prelude's flags; Rust std::fs::metadata's permission half).	returns-neg-errno	all	std/sys/fs.cx:1136
+fn	sy_mkdir_all	sys.fs	std	std/sys	int sy_mkdir_all(const char *path, int mode)	mkdir -p (Rust create_dir_all; Node mkdir recursive).	returns-neg-errno	all	std/sys/fs.cx:1160
+fn	sy_read_file	sys.fs	std	std/sys	int sy_read_file(const char *path, unsigned char **out, int64_t *n, int64_t max)	Read all of PATH into a new buffer (*OUT, free with mm_free; one 0 byte follows the data and is not counted in *N).	returns-neg-errno	all	std/sys/fs.cx:1192
+fn	sy_write_file	sys.fs	std	std/sys	int sy_write_file(const char *path, const void *buf, int64_t n, int mode)	Create or truncate PATH (MODE when created) and write N bytes.	returns-neg-errno	all	std/sys/fs.cx:1257
+fn	sy_append_file	sys.fs	std	std/sys	int sy_append_file(const char *path, const void *buf, int64_t n, int mode)	Append N bytes to PATH, creating it with MODE.	returns-neg-errno	all	std/sys/fs.cx:1262
+fn	sy_write_atomic	sys.fs	std	std/sys	int sy_write_atomic(const char *path, const void *buf, int64_t n, int mode)	Replace PATH with N bytes: write a sibling temporary, fsync, rename over PATH.	returns-neg-errno	all	std/sys/fs.cx:1292
+fn	sy_mkdtemp	sys.fs	std	std/sys	int sy_mkdtemp(const char *dir, const char *prefix, char *path, int cap)	Make a fresh directory (mode 0700) DIR/PREFIXxxxxxxxx and write its path into PATH (CAP bytes).	returns-neg-errno	all	std/sys/fs.cx:1315
+fn	sy_privdir_open	sys.fs	std	std/sys	int sy_privdir_open(const char *path, int create)	Open (and optionally create) a private directory by walking components without following symlinks/reparse points and verifying owner + 0700 / private ACL.	returns-neg-errno	all	std/sys/fs.cx:1977
+fn	sy_privdir_open_file	sys.fs	std	std/sys	int sy_privdir_open_file(int dirfd, const char *name, int write_mode)	Open a single-component regular file inside a capability directory handle.	returns-neg-errno	all	std/sys/fs.cx:1984
+fn	sy_privdir_publish	sys.fs	std	std/sys	int sy_privdir_publish(int dirfd, const char *tmpname, const char *dstname)	Atomically replace DSTNAME with TMPNAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:1990
+fn	sy_privdir_unlink	sys.fs	std	std/sys	int sy_privdir_unlink(int dirfd, const char *name)	Unlink a single-component entry NAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:1996
 module	sys.guard	sys.guard	std	std/sys	#pragma cx use sys.guard				std/sys/guard.cx
 fn	sy_guard	sys.guard	std	std/sys	int sy_guard(void (*fn)(void *), void *ud)		returns-neg-errno	all	std/sys/guard.cx:22
 fn	sy_guard_fail	sys.guard	std	std/sys	void sy_guard_fail(void)		returns-neg-errno	all	std/sys/guard.cx:36

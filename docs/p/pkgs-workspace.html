@@ -10,7 +10,7 @@
 <body class="pkg">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
-  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
 </div></header>
 <main class="wrap docs-pkg">
 <p class="crumbs"><a href="../">API docs</a> / pkgs/workspace</p>
@@ -25,13 +25,13 @@
 </ul></nav>
 <article>
 <h1>workspace — <code>pkgs/workspace</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/workspace/README.md"><code>pkgs/workspace/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/workspace/README.md"><code>pkgs/workspace/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#workspacecxrootwalk"><code>workspace.cxrootwalk</code></a></td><td><code>#pragma cx use workspace.cxrootwalk</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Walk ancestor directories to locate cxroot.tsv</td></tr>
 <tr><td><a href="#workspacedriver"><code>workspace.driver</code></a></td><td><code>#pragma cx use workspace.driver</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="workspacecxrootwalk">workspace.cxrootwalk</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/workspace/cxrootwalk.cx"><code>pkgs/workspace/cxrootwalk.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/workspace/cxrootwalk.cx"><code>pkgs/workspace/cxrootwalk.cx</code></a></p>
 <p>Walk ancestor directories to locate cxroot.tsv</p>
 <h3 id="cr_find_root"><a class="self" href="#cr_find_root">cr_find_root</a></h3>
 <pre class="code"><code>int cr_find_root(char *dst, long cap, const char *start)
@@ -41,13 +41,13 @@
 not fit — both mean &quot;no repository here&quot; to the caller.</p>
 <p>The walk is by string truncation, not getcwd/chdir: no process state is touched, so
 two calls in one process cannot interfere.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/workspace/cxrootwalk.cx#L36">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/workspace/cxrootwalk.cx#L36">source</a></p>
 <h2 id="workspacedriver">workspace.driver</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/workspace/driver.cx"><code>pkgs/workspace/driver.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/workspace/driver.cx"><code>pkgs/workspace/driver.cx</code></a></p>
 <h3 id="cxw_main"><a class="self" href="#cxw_main">cxw_main</a></h3>
 <pre class="code"><code>int cxw_main(int argc,char **argv)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/workspace/driver.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/workspace/driver.cx#L95">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxwtext"><td><code>CxwText</code></td><td>type</td><td><code>typedef struct {char *p;size_t n;} CxwText</code></td><td>Invocation-owned graph.</td></tr>
@@ -61,6 +61,16 @@ two calls in one process cannot interfere.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
 </body>
 </html>

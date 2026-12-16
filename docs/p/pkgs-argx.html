@@ -10,7 +10,7 @@
 <body class="pkg">
 <header class="top"><div class="wrap">
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
-  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
 </div></header>
 <main class="wrap docs-pkg">
 <p class="crumbs"><a href="../">API docs</a> / pkgs/argx</p>
@@ -40,7 +40,7 @@
 <tr><td><a href="#argxargs"><code>argx.args</code></a></td><td><code>#pragma cx use argx.args</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/argx/check-args.cx</code></td><td>Option-table argv parser for tools (ax_parse, ax_usage, typed options and refusals)</td></tr>
 </tbody></table></div>
 <h2 id="argxargs">argx.args</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx"><code>pkgs/argx/args.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx"><code>pkgs/argx/args.cx</code></a></p>
 <p>Option-table argv parser for tools (ax_parse, ax_usage, typed options and refusals)</p>
 <p>argx.args: option-table argv parsing for tools (prefix ax_).</p>
 <p>A tool describes its command line once as an ax_opt table (rows end with name 0).  A row whose
@@ -69,16 +69,16 @@ short values require AX_PARSE_SHORT_CLUSTERS. AX_PARSE_NO_SHORT_HELP lets the
 spec handle exact &quot;-h&quot;; &quot;--help&quot; stays built in. 0, AX_HELP and parse -EINVAL
 leave a handle for ax_close; unknown mode bits return -EINVAL without a handle.
 Also returns -ENOSPC (no free slot) or -EFAULT (bad arguments or spec size).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L197">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L197">source</a></p>
 <h3 id="ax_parse"><a class="self" href="#ax_parse">ax_parse</a></h3>
 <pre class="code"><code>int ax_parse(int *h, const ax_opt *spec, int argc, char **argv)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L315">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L315">source</a></p>
 <h3 id="ax_flag"><a class="self" href="#ax_flag">ax_flag</a></h3>
 <pre class="code"><code>int ax_flag(int h, const char *name)
 </code></pre>
 <p>times row NAME (option, alias or positional) was given; 0 for an unknown handle or name</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L330">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L330">source</a></p>
 <h3 id="ax_last_flag_event"><a class="self" href="#ax_last_flag_event">ax_last_flag_event</a></h3>
 <pre class="code"><code>int ax_last_flag_event(int h, const char *name, int *ordinal)
 </code></pre>
@@ -86,12 +86,12 @@ Also returns -ENOSPC (no free slot) or -EFAULT (bad arguments or spec size).</p>
 Ordinals are positive and comparable only within the same parse; errors clear *ORDINAL.
 Returns 0, -ENOENT (no accepted occurrence), -EINVAL (unknown/non-flag row or bad
 output argument), or -EBADF. This query does not change parse diagnostics or counts.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L341">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L341">source</a></p>
 <h3 id="ax_multi"><a class="self" href="#ax_multi">ax_multi</a></h3>
 <pre class="code"><code>int ax_multi(int h, const char *name, int i, const char **v)
 </code></pre>
 <p>I-th stored value of row NAME into *V: 0, -ENOENT (fewer values), -EINVAL (no such row), -EBADF</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L354">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L354">source</a></p>
 <h3 id="ax_value_at"><a class="self" href="#ax_value_at">ax_value_at</a></h3>
 <pre class="code"><code>int ax_value_at(int h, int i, const char **name, const char **v)
 </code></pre>
@@ -99,7 +99,7 @@ output argument), or -EBADF. This query does not change parse diagnostics or cou
 NAME is the canonical spec name; V is the exact value, including empty strings.
 Both are borrowed until ax_close and require the caller's spec and argv to remain valid.
 Returns 0, -ENOENT (past the end), -EINVAL (bad output arguments or negative I), or -EBADF.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L372">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L372">source</a></p>
 <h3 id="ax_first_error"><a class="self" href="#ax_first_error">ax_first_error</a></h3>
 <pre class="code"><code>int ax_first_error(int h, int *before, const char **text, long *len)
 </code></pre>
@@ -108,48 +108,48 @@ BEFORE counts stored values strictly before the diagnostic's argv token (all val
 if a required row was absent). TEXT[0..LEN) is read-only, borrowed until ax_close;
 the diagnostic span need not be followed by NUL.
 Returns 0, -ENOENT (no diagnostic), -EINVAL (bad output arguments), or -EBADF.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L390">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L390">source</a></p>
 <h3 id="ax_str"><a class="self" href="#ax_str">ax_str</a></h3>
 <pre class="code"><code>const char *ax_str(int h, const char *name)
 </code></pre>
 <p>first value of row NAME, or 0</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L405">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L405">source</a></p>
 <h3 id="ax_int"><a class="self" href="#ax_int">ax_int</a></h3>
 <pre class="code"><code>long ax_int(int h, const char *name, long dflt)
 </code></pre>
 <p>first value of row NAME as an integer (already range-checked by ax_parse), or DFLT when absent</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L412">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L412">source</a></p>
 <h3 id="ax_rest"><a class="self" href="#ax_rest">ax_rest</a></h3>
 <pre class="code"><code>int ax_rest(int h, const char ***v)
 </code></pre>
 <p>every positional in argv order (including all after &quot;--&quot;), borrowed; count, or -EBADF</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L421">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L421">source</a></p>
 <h3 id="ax_why"><a class="self" href="#ax_why">ax_why</a></h3>
 <pre class="code"><code>const char *ax_why(int h)
 </code></pre>
 <p>the reasons recorded by ax_parse (&quot;&quot; when none, &quot;bad handle&quot; for an unknown handle)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L429">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L429">source</a></p>
 <h3 id="ax_close"><a class="self" href="#ax_close">ax_close</a></h3>
 <pre class="code"><code>int ax_close(int h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L434">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L434">source</a></p>
 <h3 id="ax_usage"><a class="self" href="#ax_usage">ax_usage</a></h3>
 <pre class="code"><code>int ax_usage(const ax_opt *spec, const char *tool, char *dst, long cap)
 </code></pre>
 <p>Usage text for TOOL from SPEC into DST: a synopsis line, then one line per row, then --help.
 Bytes written, -EMSGSIZE (DST holds a truncated prefix) or -EFAULT.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L456">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L456">source</a></p>
 <h3 id="ax_die"><a class="self" href="#ax_die">ax_die</a></h3>
 <pre class="code"><code>void ax_die(const char *tool, int rc, const char *fmt, ...)
 </code></pre>
 <p>Print &quot;TOOL: MSG&quot; (printf-style) and a newline on stderr, then exit RC.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L495">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L495">source</a></p>
 <h3 id="ax_main"><a class="self" href="#ax_main">ax_main</a></h3>
 <pre class="code"><code>int ax_main(const char *tool, const ax_opt *spec, int argc, char **argv)
 </code></pre>
 <p>The usual tool entry: parse; on --help print the usage on stdout and exit 0; on a refusal
 print &quot;TOOL: REASONS&quot; then the usage on stderr and exit 2.  Otherwise return the handle.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/argx/args.cx#L514">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/argx/args.cx#L514">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ax_opt"><td><code>ax_opt</code></td><td>type</td><td><code>typedef struct ax_opt</code></td><td></td></tr>
@@ -158,6 +158,16 @@ print &quot;TOOL: REASONS&quot; then the usage on stderr and exit 2.  Otherwise 
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
 </body>
 </html>
