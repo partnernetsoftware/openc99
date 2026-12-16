@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/http · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package http.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/http</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#httph2client">http.h2client</a><ul>
+<li><a href="#h2c_init">h2c_init</a></li>
+<li><a href="#h2c_free">h2c_free</a></li>
+<li><a href="#h2c_take_tx">h2c_take_tx</a></li>
+<li><a href="#h2c_tx_pending">h2c_tx_pending</a></li>
+<li><a href="#h2c_can_open">h2c_can_open</a></li>
+<li><a href="#h2c_open">h2c_open</a></li>
+<li><a href="#h2c_send">h2c_send</a></li>
+<li><a href="#h2c_feed">h2c_feed</a></li>
+<li><a href="#h2c_tick">h2c_tick</a></li>
+<li><a href="#h2c_info">h2c_info</a></li>
+<li><a href="#h2c_read">h2c_read</a></li>
+<li><a href="#h2c_release">h2c_release</a></li>
+<li><a href="#h2c_goaway">h2c_goaway</a></li>
+</ul></li>
+<li><a href="#httphttpc">http.httpc</a><ul>
+<li><a href="#hc_resp_free">hc_resp_free</a></li>
+<li><a href="#hc_hdr_get">hc_hdr_get</a></li>
+<li><a href="#hc_stream_ex">hc_stream_ex</a></li>
+<li><a href="#hc_stream_until">hc_stream_until</a></li>
+<li><a href="#hc_stream_trusted">hc_stream_trusted</a></li>
+<li><a href="#hc_stream_trusted_until">hc_stream_trusted_until</a></li>
+<li><a href="#hc_stream">hc_stream</a></li>
+<li><a href="#hc_do">hc_do</a></li>
+<li><a href="#hc_pool_new">hc_pool_new</a></li>
+<li><a href="#hc_pool_free">hc_pool_free</a></li>
+<li><a href="#hc_pool_stats">hc_pool_stats</a></li>
+<li><a href="#hc_pool_stream">hc_pool_stream</a></li>
+<li><a href="#hc_pool_stream_trusted">hc_pool_stream_trusted</a></li>
+<li><a href="#hc_pool_do">hc_pool_do</a></li>
+</ul></li>
+<li><a href="#httphttperr">http.httperr</a><ul>
+<li><a href="#hc_strerror">hc_strerror</a></li>
+</ul></li>
+<li><a href="#httphttps">http.https</a><ul>
+<li><a href="#hx_has_pin">hx_has_pin</a></li>
+<li><a href="#hx_verify_leaf_pin">hx_verify_leaf_pin</a></li>
+<li><a href="#hx_get_pin">hx_get_pin</a></li>
+<li><a href="#hx_get_with">hx_get_with</a></li>
+<li><a href="#hx_get">hx_get</a></li>
+<li><a href="#hx_split">hx_split</a></li>
+</ul></li>
+<li><a href="#httphttpsse">http.httpsse</a><ul>
+<li><a href="#hc_sse_init">hc_sse_init</a></li>
+<li><a href="#hc_sse_free">hc_sse_free</a></li>
+<li><a href="#hc_sse_feed">hc_sse_feed</a></li>
+<li><a href="#hc_sse_end">hc_sse_end</a></li>
+</ul></li>
+<li><a href="#httphttpurl">http.httpurl</a><ul>
+<li><a href="#hc_parse_url">hc_parse_url</a></li>
+</ul></li>
+<li><a href="#httppageclass">http.pageclass</a><ul>
+<li><a href="#pc_classify">pc_classify</a></li>
+<li><a href="#pc_name">pc_name</a></li>
+</ul></li>
+<li><a href="#httptlsconn">http.tlsconn</a><ul>
+<li><a href="#hc_tls_handshake_identity">hc_tls_handshake_identity</a></li>
+<li><a href="#hc_tls_handshake_until">hc_tls_handshake_until</a></li>
+<li><a href="#hc_tls_handshake_until_alpn">hc_tls_handshake_until_alpn</a></li>
+<li><a href="#hc_tls_handshake_identity_alpn">hc_tls_handshake_identity_alpn</a></li>
+<li><a href="#hc_tls_alpn">hc_tls_alpn</a></li>
+<li><a href="#hc_tls_handshake">hc_tls_handshake</a></li>
+<li><a href="#hc_tls_write_all">hc_tls_write_all</a></li>
+<li><a href="#hc_tls_read">hc_tls_read</a></li>
+<li><a href="#hc_tls_close">hc_tls_close</a></li>
+<li><a href="#hc_io_budget_phase">hc_io_budget_phase</a></li>
+<li><a href="#hc_io_budget_tick">hc_io_budget_tick</a></li>
+<li><a href="#hc_tls_idle">hc_tls_idle</a></li>
+<li><a href="#hc_tls_discard">hc_tls_discard</a></li>
+<li><a href="#hc_tls_write_until">hc_tls_write_until</a></li>
+<li><a href="#hc_tls_read_until">hc_tls_read_until</a></li>
+</ul></li>
+<li><a href="#httpx509chain">http.x509chain</a><ul>
+<li><a href="#hc_trust_init">hc_trust_init</a></li>
+<li><a href="#hc_trust_free">hc_trust_free</a></li>
+<li><a href="#hc_trust_load_pem">hc_trust_load_pem</a></li>
+<li><a href="#hc_trust_load_pem_strict">hc_trust_load_pem_strict</a></li>
+<li><a href="#hc_trust_load_system">hc_trust_load_system</a></li>
+<li><a href="#hc_trust_load_file">hc_trust_load_file</a></li>
+<li><a href="#hc_trust_snapshot_load">hc_trust_snapshot_load</a></li>
+<li><a href="#hc_trust_snapshot_free">hc_trust_snapshot_free</a></li>
+<li><a href="#hc_verify_chain_identity">hc_verify_chain_identity</a></li>
+<li><a href="#hc_verify_chain">hc_verify_chain</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>http — <code>pkgs/http</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#httph2client"><code>http.h2client</code></a></td><td><code>#pragma cx use http.h2client</code></td><td>0.1.0</td><td>mem.bytes,mem.heap,net.hpack,net.h2frame,http.httperr</td><td><code>pkgs/http/check-h2client.cx</code></td><td>RFC 9113 HTTP/2 client connection: streams, flow control, GOAWAY, DoS caps (no I/O)</td></tr>
+<tr><td><a href="#httphttpc"><code>http.httpc</code></a></td><td><code>#pragma cx use http.httpc</code></td><td>0.11.0</td><td>http.httperr,http.httpurl,http.x509chain,http.tlsconn,crypto.x509,crypto.sha256,http.h2client</td><td><code>pkgs/http/check-httpc.cx</code></td><td>HTTP/1.1 + HTTPS client (chunked, streaming, timeouts); pool speaks HTTP/2</td></tr>
+<tr><td><a href="#httphttperr"><code>http.httperr</code></a></td><td><code>#pragma cx use http.httperr</code></td><td>0.1.6</td><td>-</td><td>-</td><td>Unified HTTP/TLS error codes and strerror</td></tr>
+<tr><td><a href="#httphttps"><code>http.https</code></a></td><td><code>#pragma cx use http.https</code></td><td>0.2.1</td><td>http.httpc,crypto.sha256</td><td><code>pkgs/http/check-https.cx</code></td><td>Pinned one-shot HTTPS GET over http.httpc</td></tr>
+<tr><td><a href="#httphttpsse"><code>http.httpsse</code></a></td><td><code>#pragma cx use http.httpsse</code></td><td>0.1.0</td><td>http.httperr</td><td><code>pkgs/http/check-httpsse.cx</code></td><td>Incremental Server-Sent Events (SSE) parser</td></tr>
+<tr><td><a href="#httphttpurl"><code>http.httpurl</code></a></td><td><code>#pragma cx use http.httpurl</code></td><td>0.1.0</td><td>http.httperr</td><td><code>pkgs/http/check-httpurl.cx</code></td><td>Strict HTTP/HTTPS URL parser</td></tr>
+<tr><td><a href="#httppageclass"><code>http.pageclass</code></a></td><td><code>#pragma cx use http.pageclass</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/http/check-pageclass.cx</code></td><td>Pure HTML and status page classifier (ok/login/expired/captcha/paywall)</td></tr>
+<tr><td><a href="#httptlsconn"><code>http.tlsconn</code></a></td><td><code>#pragma cx use http.tlsconn</code></td><td>0.2.1</td><td>http.httperr,http.x509chain,crypto.x509</td><td>-</td><td>High-level TLS 1.3 client connection over sysx.net</td></tr>
+<tr><td><a href="#httpx509chain"><code>http.x509chain</code></a></td><td><code>#pragma cx use http.x509chain</code></td><td>0.1.4</td><td>http.httperr</td><td><code>pkgs/http/check-x509chain.cx</code></td><td>X.509 certificate chain and CA bundle verifier</td></tr>
+</tbody></table></div>
+<h2 id="httph2client">http.h2client</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx"><code>pkgs/http/h2client.cx</code></a></p>
+<p>RFC 9113 HTTP/2 client connection: streams, flow control, GOAWAY, DoS caps (no I/O)</p>
+<p>http.h2client -- the RFC 9113 HTTP/2 client connection (pure cx, no I/O).</p>
+<p>The connection is a byte-in/byte-out state machine: the caller writes what h2c_take_tx() returns
+to the transport (TLS with ALPN &quot;h2&quot;, or cleartext with prior knowledge), and feeds every byte it
+reads to h2c_feed().  HPACK and the frame layer come from net.hpack and net.h2frame.</p>
+<p>  h2c_init(c, opts, now_ms)            preface, our SETTINGS, connection WINDOW_UPDATE (sec.3.4)
+  h2c_open(c, req, end_stream)         a request stream; returns the stream id or HC_E*
+  h2c_send(c, sid, buf, n, end)        request body within the peer's windows; bytes taken
+  h2c_feed(c, buf, n, now_ms)          server bytes; HC_OK or the connection error
+  h2c_tick(c, now_ms)                  the SETTINGS acknowledgement timeout (sec.6.5.3)
+  h2c_info(c, sid, &amp;info)              head, trailers, status, error, end of response
+  h2c_read(c, sid, buf, cap)           response body; WINDOW_UPDATE once the reader consumed
+                                       half a window (sec.6.9), so a slow reader holds the server
+  h2c_release(c, sid)                  forget a stream (RST_STREAM CANCEL if it is still open)
+  h2c_goaway(c)                        GOAWAY(NO_ERROR) before a clean close
+  h2c_can_open(c)                      0, or why no new stream may be opened now</p>
+<p>Errors: a connection error sends GOAWAY and fails every stream; a stream error sends RST_STREAM
+and fails that stream only.  HC_EH2REFUSED (REFUSED_STREAM, or a stream above a GOAWAY's last
+stream id) means the server did not process the request, so it may be retried.</p>
+<p>Caps (each refuses past the cap):
+  - header block 64 KiB, at most 32 CONTINUATION frames per block -&gt; ENHANCE_YOUR_CALM;
+  - HPACK table at our HEADER_TABLE_SIZE; decoded header list at our MAX_HEADER_LIST_SIZE
+    (an &quot;HPACK bomb&quot; stops there; the stream fails with HC_ETOO_LARGE);
+  - received RST_STREAM, PING and SETTINGS per second -&gt; GOAWAY(ENHANCE_YOUR_CALM);
+  - receive buffering bounded by the windows we advertise (1 MiB per stream, 16 MiB connection).</p>
+<h3 id="h2c_init"><a class="self" href="#h2c_init">h2c_init</a></h3>
+<pre class="code"><code>int h2c_init(H2c *c, const H2cOpts *o, long now_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L218">source</a></p>
+<h3 id="h2c_free"><a class="self" href="#h2c_free">h2c_free</a></h3>
+<pre class="code"><code>void h2c_free(H2c *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L257">source</a></p>
+<h3 id="h2c_take_tx"><a class="self" href="#h2c_take_tx">h2c_take_tx</a></h3>
+<pre class="code"><code>long h2c_take_tx(H2c *c, unsigned char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L267">source</a></p>
+<h3 id="h2c_tx_pending"><a class="self" href="#h2c_tx_pending">h2c_tx_pending</a></h3>
+<pre class="code"><code>long h2c_tx_pending(const H2c *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L277">source</a></p>
+<h3 id="h2c_can_open"><a class="self" href="#h2c_can_open">h2c_can_open</a></h3>
+<pre class="code"><code>int h2c_can_open(const H2c *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L286">source</a></p>
+<h3 id="h2c_open"><a class="self" href="#h2c_open">h2c_open</a></h3>
+<pre class="code"><code>long h2c_open(H2c *c, const H2cReq *rq, int end_stream)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L324">source</a></p>
+<h3 id="h2c_send"><a class="self" href="#h2c_send">h2c_send</a></h3>
+<pre class="code"><code>long h2c_send(H2c *c, unsigned sid, const unsigned char *buf, long n, int end)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L386">source</a></p>
+<h3 id="h2c_feed"><a class="self" href="#h2c_feed">h2c_feed</a></h3>
+<pre class="code"><code>int h2c_feed(H2c *c, const unsigned char *buf, long n, long now_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L739">source</a></p>
+<h3 id="h2c_tick"><a class="self" href="#h2c_tick">h2c_tick</a></h3>
+<pre class="code"><code>int h2c_tick(H2c *c, long now_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L764">source</a></p>
+<h3 id="h2c_info"><a class="self" href="#h2c_info">h2c_info</a></h3>
+<pre class="code"><code>int h2c_info(H2c *c, unsigned sid, H2cInfo *o)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L771">source</a></p>
+<h3 id="h2c_read"><a class="self" href="#h2c_read">h2c_read</a></h3>
+<pre class="code"><code>long h2c_read(H2c *c, unsigned sid, unsigned char *buf, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L786">source</a></p>
+<h3 id="h2c_release"><a class="self" href="#h2c_release">h2c_release</a></h3>
+<pre class="code"><code>void h2c_release(H2c *c, unsigned sid)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L800">source</a></p>
+<h3 id="h2c_goaway"><a class="self" href="#h2c_goaway">h2c_goaway</a></h3>
+<pre class="code"><code>int h2c_goaway(H2c *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/h2client.cx#L809">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="h2c_slots"><td><code>H2C_SLOTS</code></td><td>const</td><td><code>H2C_SLOTS = 16</code></td><td></td></tr>
+<tr id="h2c_stream_win"><td><code>H2C_STREAM_WIN</code></td><td>const</td><td><code>H2C_STREAM_WIN = 1048576</code></td><td></td></tr>
+<tr id="h2c_conn_win"><td><code>H2C_CONN_WIN</code></td><td>const</td><td><code>H2C_CONN_WIN = 16777216</code></td><td></td></tr>
+<tr id="h2c_max_list"><td><code>H2C_MAX_LIST</code></td><td>const</td><td><code>H2C_MAX_LIST = 65536</code></td><td></td></tr>
+<tr id="h2c_block_max"><td><code>H2C_BLOCK_MAX</code></td><td>const</td><td><code>H2C_BLOCK_MAX = 65536</code></td><td></td></tr>
+<tr id="h2c_max_cont"><td><code>H2C_MAX_CONT</code></td><td>const</td><td><code>H2C_MAX_CONT = 32</code></td><td></td></tr>
+<tr id="h2c_max_fields"><td><code>H2C_MAX_FIELDS</code></td><td>const</td><td><code>H2C_MAX_FIELDS = 256</code></td><td></td></tr>
+<tr id="h2c_rst_per_sec"><td><code>H2C_RST_PER_SEC</code></td><td>const</td><td><code>H2C_RST_PER_SEC = 100</code></td><td></td></tr>
+<tr id="h2c_ping_per_sec"><td><code>H2C_PING_PER_SEC</code></td><td>const</td><td><code>H2C_PING_PER_SEC = 32</code></td><td></td></tr>
+<tr id="h2c_settings_per_sec"><td><code>H2C_SETTINGS_PER_SEC</code></td><td>const</td><td><code>H2C_SETTINGS_PER_SEC = 32</code></td><td></td></tr>
+<tr id="h2c_settings_timeout_ms"><td><code>H2C_SETTINGS_TIMEOUT_MS</code></td><td>const</td><td><code>H2C_SETTINGS_TIMEOUT_MS = 10000</code></td><td></td></tr>
+<tr id="h2c_frame"><td><code>H2C_FRAME</code></td><td>const</td><td><code>H2C_FRAME = 16384</code></td><td></td></tr>
+<tr id="h2c_tx_max"><td><code>H2C_TX_MAX</code></td><td>const</td><td><code>H2C_TX_MAX = 4194304</code></td><td></td></tr>
+<tr id="h2c_open"><td><code>H2C_OPEN</code></td><td>const</td><td><code>H2C_OPEN = 1</code></td><td></td></tr>
+<tr id="h2creq"><td><code>H2cReq</code></td><td>type</td><td><code>typedef struct H2cReq</code></td><td></td></tr>
+<tr id="h2copts"><td><code>H2cOpts</code></td><td>type</td><td><code>typedef struct H2cOpts</code></td><td></td></tr>
+<tr id="h2cinfo"><td><code>H2cInfo</code></td><td>type</td><td><code>typedef struct H2cInfo</code></td><td></td></tr>
+<tr id="h2c_stream_t"><td><code>h2c_stream_t</code></td><td>type</td><td><code>typedef struct h2c_stream_t</code></td><td></td></tr>
+<tr id="h2c"><td><code>H2c</code></td><td>type</td><td><code>typedef struct H2c</code></td><td></td></tr>
+<tr id="h2c_hctx"><td><code>h2c_hctx</code></td><td>type</td><td><code>typedef struct h2c_hctx</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="httphttpc">http.httpc</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx"><code>pkgs/http/httpc.cx</code></a></p>
+<p>HTTP/1.1 + HTTPS client (chunked, streaming, timeouts); pool speaks HTTP/2</p>
+<h3 id="hc_resp_free"><a class="self" href="#hc_resp_free">hc_resp_free</a></h3>
+<pre class="code"><code>void hc_resp_free(HcResp *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L178">source</a></p>
+<h3 id="hc_hdr_get"><a class="self" href="#hc_hdr_get">hc_hdr_get</a></h3>
+<pre class="code"><code>int hc_hdr_get(const char *raw_hdrs, long raw_hdrs_len, const char *name, char *out, long cap)
+</code></pre>
+<p>Case-insensitive lookup of the first matching header value in raw_hdrs.
+Returns value length (&gt;= 0) on hit, or -1 if not found / buffer too small.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L187">source</a></p>
+<h3 id="hc_stream_ex"><a class="self" href="#hc_stream_ex">hc_stream_ex</a></h3>
+<pre class="code"><code>int hc_stream_ex(const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1042">source</a></p>
+<h3 id="hc_stream_until"><a class="self" href="#hc_stream_until">hc_stream_until</a></h3>
+<pre class="code"><code>int hc_stream_until(const HcReq *req, const HcStreamOptions *options, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p>Plain HTTP only: one numeric target and no resolver. The URL still supplies
+Host. TOTAL is a positive, absolute monotonic deadline, not a duration.
+Callbacks are synchronous; check both before and after calling them.
+Bytes already committed by the kernel cannot be undone.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1051">source</a></p>
+<h3 id="hc_stream_trusted"><a class="self" href="#hc_stream_trusted">hc_stream_trusted</a></h3>
+<pre class="code"><code>int hc_stream_trusted(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p>Borrow a published CA snapshot only for this HTTPS call. The URL still
+determines the peer identity. Never consult a path or fall back to HTTP.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1063">source</a></p>
+<h3 id="hc_stream_trusted_until"><a class="self" href="#hc_stream_trusted_until">hc_stream_trusted_until</a></h3>
+<pre class="code"><code>int hc_stream_trusted_until(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p>Absolute HTTPS stream with one numeric target and a borrowed CA snapshot.
+TLS owns no descriptor; neither success nor failure sends a cleanup record.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1076">source</a></p>
+<h3 id="hc_stream"><a class="self" href="#hc_stream">hc_stream</a></h3>
+<pre class="code"><code>int hc_stream(const HcReq *req, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1087">source</a></p>
+<h3 id="hc_do"><a class="self" href="#hc_do">hc_do</a></h3>
+<pre class="code"><code>int hc_do(const HcReq *req, HcResp *resp, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1116">source</a></p>
+<h3 id="hc_pool_new"><a class="self" href="#hc_pool_new">hc_pool_new</a></h3>
+<pre class="code"><code>int hc_pool_new(const HcPoolOpts *opts, HcPool **out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1227">source</a></p>
+<h3 id="hc_pool_free"><a class="self" href="#hc_pool_free">hc_pool_free</a></h3>
+<pre class="code"><code>void hc_pool_free(HcPool *p)
+</code></pre>
+<p>In a forked child the descriptors are closed without writing: the TLS state belongs to the parent.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1262">source</a></p>
+<h3 id="hc_pool_stats"><a class="self" href="#hc_pool_stats">hc_pool_stats</a></h3>
+<pre class="code"><code>void hc_pool_stats(const HcPool *p, HcPoolStats *out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1271">source</a></p>
+<h3 id="hc_pool_stream"><a class="self" href="#hc_pool_stream">hc_pool_stream</a></h3>
+<pre class="code"><code>int hc_pool_stream(HcPool *p, const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1697">source</a></p>
+<h3 id="hc_pool_stream_trusted"><a class="self" href="#hc_pool_stream_trusted">hc_pool_stream_trusted</a></h3>
+<pre class="code"><code>int hc_pool_stream_trusted(HcPool *p, const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1702">source</a></p>
+<h3 id="hc_pool_do"><a class="self" href="#hc_pool_do">hc_pool_do</a></h3>
+<pre class="code"><code>int hc_pool_do(HcPool *p, const HcReq *req, HcResp *resp, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpc.cx#L1712">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hc_def_conn_ms"><td><code>HC_DEF_CONN_MS</code></td><td>const</td><td><code>HC_DEF_CONN_MS = 5000</code></td><td></td></tr>
+<tr id="hc_def_hdr_ms"><td><code>HC_DEF_HDR_MS</code></td><td>const</td><td><code>HC_DEF_HDR_MS = 15000</code></td><td></td></tr>
+<tr id="hc_def_idle_ms"><td><code>HC_DEF_IDLE_MS</code></td><td>const</td><td><code>HC_DEF_IDLE_MS = 30000</code></td><td></td></tr>
+<tr id="hc_def_max_hdr"><td><code>HC_DEF_MAX_HDR</code></td><td>const</td><td><code>HC_DEF_MAX_HDR = 65536</code></td><td></td></tr>
+<tr id="hc_def_max_body"><td><code>HC_DEF_MAX_BODY</code></td><td>const</td><td><code>HC_DEF_MAX_BODY = 16 * 1024 * 1024</code></td><td></td></tr>
+<tr id="hcreq"><td><code>HcReq</code></td><td>type</td><td><code>typedef struct HcReq</code></td><td></td></tr>
+<tr id="hcresp"><td><code>HcResp</code></td><td>type</td><td><code>typedef struct HcResp</code></td><td></td></tr>
+<tr id="hc_wire_send_head"><td><code>HC_WIRE_SEND_HEAD</code></td><td>const</td><td><code>HC_WIRE_SEND_HEAD = 1</code></td><td></td></tr>
+<tr id="hc_wire_send_body"><td><code>HC_WIRE_SEND_BODY</code></td><td>const</td><td><code>HC_WIRE_SEND_BODY</code></td><td></td></tr>
+<tr id="hc_wire_recv_body"><td><code>HC_WIRE_RECV_BODY</code></td><td>const</td><td><code>HC_WIRE_RECV_BODY</code></td><td></td></tr>
+<tr id="hcstreamoptions"><td><code>HcStreamOptions</code></td><td>type</td><td><code>typedef struct HcStreamOptions</code></td><td></td></tr>
+<tr id="hcbuf"><td><code>HcBuf</code></td><td>type</td><td><code>typedef struct HcBuf</code></td><td></td></tr>
+<tr id="hcparsedhdr"><td><code>HcParsedHdr</code></td><td>type</td><td><code>typedef struct HcParsedHdr</code></td><td></td></tr>
+<tr id="hcslot"><td><code>HcSlot</code></td><td>type</td><td><code>typedef struct HcSlot</code></td><td>Pool hand-off for one exchange.</td></tr>
+<tr id="hcdoctx"><td><code>HcDoCtx</code></td><td>type</td><td><code>typedef struct HcDoCtx</code></td><td></td></tr>
+<tr id="hc_pool_per_origin_def"><td><code>HC_POOL_PER_ORIGIN_DEF</code></td><td>const</td><td><code>HC_POOL_PER_ORIGIN_DEF = 4</code></td><td></td></tr>
+<tr id="hc_pool_total_def"><td><code>HC_POOL_TOTAL_DEF</code></td><td>const</td><td><code>HC_POOL_TOTAL_DEF = 16</code></td><td></td></tr>
+<tr id="hc_pool_idle_def_ms"><td><code>HC_POOL_IDLE_DEF_MS</code></td><td>const</td><td><code>HC_POOL_IDLE_DEF_MS = 30000</code></td><td></td></tr>
+<tr id="hc_pool_req_def"><td><code>HC_POOL_REQ_DEF</code></td><td>const</td><td><code>HC_POOL_REQ_DEF = 100</code></td><td></td></tr>
+<tr id="hc_pool_pins_max"><td><code>HC_POOL_PINS_MAX</code></td><td>const</td><td><code>HC_POOL_PINS_MAX = 64</code></td><td></td></tr>
+<tr id="hc_pool_key"><td><code>HC_POOL_KEY</code></td><td>const</td><td><code>HC_POOL_KEY = 8 + HC_URL_HOST_CAP + 8 + 64 + 2 * 32 + 8</code></td><td></td></tr>
+<tr id="hcpoolopts"><td><code>HcPoolOpts</code></td><td>type</td><td><code>typedef struct HcPoolOpts</code></td><td></td></tr>
+<tr id="hcpoolstats"><td><code>HcPoolStats</code></td><td>type</td><td><code>typedef struct { long dials, reuses, retries, closed_unclean, evicted_idle, evicted_cap; } HcPoolStats</code></td><td></td></tr>
+<tr id="hcpoolconn"><td><code>HcPoolConn</code></td><td>type</td><td><code>typedef struct HcPoolConn</code></td><td></td></tr>
+<tr id="hcpool"><td><code>HcPool</code></td><td>type</td><td><code>struct HcPool</code></td><td></td></tr>
+<tr id="hcpool"><td><code>HcPool</code></td><td>type</td><td><code>typedef struct HcPool HcPool</code></td><td></td></tr>
+<tr id="hcph2fields"><td><code>HcpH2Fields</code></td><td>type</td><td><code>typedef struct { char *mem; const char **names, **values; int n; } HcpH2Fields</code></td><td>Request fields as HTTP/2 names and values.</td></tr>
+</tbody></table></div>
+<h2 id="httphttperr">http.httperr</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httperr.cx"><code>pkgs/http/httperr.cx</code></a></p>
+<p>Unified HTTP/TLS error codes and strerror</p>
+<h3 id="hc_strerror"><a class="self" href="#hc_strerror">hc_strerror</a></h3>
+<pre class="code"><code>const char *hc_strerror(int code)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httperr.cx#L43">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hc_ok"><td><code>HC_OK</code></td><td>const</td><td><code>HC_OK = 0</code></td><td></td></tr>
+<tr id="hc_einval"><td><code>HC_EINVAL</code></td><td>const</td><td><code>HC_EINVAL = -1</code></td><td></td></tr>
+<tr id="hc_eurl"><td><code>HC_EURL</code></td><td>const</td><td><code>HC_EURL = -2</code></td><td></td></tr>
+<tr id="hc_edns"><td><code>HC_EDNS</code></td><td>const</td><td><code>HC_EDNS = -3</code></td><td></td></tr>
+<tr id="hc_econn"><td><code>HC_ECONN</code></td><td>const</td><td><code>HC_ECONN = -4</code></td><td></td></tr>
+<tr id="hc_etimeout_conn"><td><code>HC_ETIMEOUT_CONN</code></td><td>const</td><td><code>HC_ETIMEOUT_CONN = -5</code></td><td></td></tr>
+<tr id="hc_etimeout_hdr"><td><code>HC_ETIMEOUT_HDR</code></td><td>const</td><td><code>HC_ETIMEOUT_HDR = -6</code></td><td></td></tr>
+<tr id="hc_etimeout_idle"><td><code>HC_ETIMEOUT_IDLE</code></td><td>const</td><td><code>HC_ETIMEOUT_IDLE = -7</code></td><td></td></tr>
+<tr id="hc_eproto"><td><code>HC_EPROTO</code></td><td>const</td><td><code>HC_EPROTO = -8</code></td><td></td></tr>
+<tr id="hc_etoo_large"><td><code>HC_ETOO_LARGE</code></td><td>const</td><td><code>HC_ETOO_LARGE = -9</code></td><td></td></tr>
+<tr id="hc_echunk"><td><code>HC_ECHUNK</code></td><td>const</td><td><code>HC_ECHUNK = -10</code></td><td></td></tr>
+<tr id="hc_ecancel"><td><code>HC_ECANCEL</code></td><td>const</td><td><code>HC_ECANCEL = -11</code></td><td></td></tr>
+<tr id="hc_eio"><td><code>HC_EIO</code></td><td>const</td><td><code>HC_EIO = -12</code></td><td></td></tr>
+<tr id="hc_enomem"><td><code>HC_ENOMEM</code></td><td>const</td><td><code>HC_ENOMEM = -13</code></td><td></td></tr>
+<tr id="hc_etls"><td><code>HC_ETLS</code></td><td>const</td><td><code>HC_ETLS = -16</code></td><td></td></tr>
+<tr id="hc_etls_notrust"><td><code>HC_ETLS_NOTRUST</code></td><td>const</td><td><code>HC_ETLS_NOTRUST = -17</code></td><td></td></tr>
+<tr id="hc_etls_pin"><td><code>HC_ETLS_PIN</code></td><td>const</td><td><code>HC_ETLS_PIN = -18</code></td><td></td></tr>
+<tr id="hc_etls_host"><td><code>HC_ETLS_HOST</code></td><td>const</td><td><code>HC_ETLS_HOST = -19</code></td><td></td></tr>
+<tr id="hc_etls_expired"><td><code>HC_ETLS_EXPIRED</code></td><td>const</td><td><code>HC_ETLS_EXPIRED = -20</code></td><td></td></tr>
+<tr id="hc_etls_chain"><td><code>HC_ETLS_CHAIN</code></td><td>const</td><td><code>HC_ETLS_CHAIN = -21</code></td><td></td></tr>
+<tr id="hc_etls_unsupported"><td><code>HC_ETLS_UNSUPPORTED</code></td><td>const</td><td><code>HC_ETLS_UNSUPPORTED = -22</code></td><td></td></tr>
+<tr id="hc_etls_limit"><td><code>HC_ETLS_LIMIT</code></td><td>const</td><td><code>HC_ETLS_LIMIT = -23</code></td><td></td></tr>
+<tr id="hc_eca_pem"><td><code>HC_ECA_PEM</code></td><td>const</td><td><code>HC_ECA_PEM = -24</code></td><td></td></tr>
+<tr id="hc_eca_limit"><td><code>HC_ECA_LIMIT</code></td><td>const</td><td><code>HC_ECA_LIMIT = -25</code></td><td></td></tr>
+<tr id="hc_etimeout_total"><td><code>HC_ETIMEOUT_TOTAL</code></td><td>const</td><td><code>HC_ETIMEOUT_TOTAL = -26</code></td><td></td></tr>
+<tr id="hc_estale"><td><code>HC_ESTALE</code></td><td>const</td><td><code>HC_ESTALE = -27</code></td><td></td></tr>
+<tr id="hc_eh2proto"><td><code>HC_EH2PROTO</code></td><td>const</td><td><code>HC_EH2PROTO = -28</code></td><td></td></tr>
+<tr id="hc_eh2flow"><td><code>HC_EH2FLOW</code></td><td>const</td><td><code>HC_EH2FLOW = -29</code></td><td></td></tr>
+<tr id="hc_eh2refused"><td><code>HC_EH2REFUSED</code></td><td>const</td><td><code>HC_EH2REFUSED = -30</code></td><td></td></tr>
+<tr id="hc_etrust_system"><td><code>HC_ETRUST_SYSTEM</code></td><td>const</td><td><code>HC_ETRUST_SYSTEM = -31</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="httphttps">http.https</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx"><code>pkgs/http/https.cx</code></a></p>
+<p>Pinned one-shot HTTPS GET over http.httpc</p>
+<h3 id="hx_has_pin"><a class="self" href="#hx_has_pin">hx_has_pin</a></h3>
+<pre class="code"><code>int hx_has_pin(const char *host)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx#L81">source</a></p>
+<h3 id="hx_verify_leaf_pin"><a class="self" href="#hx_verify_leaf_pin">hx_verify_leaf_pin</a></h3>
+<pre class="code"><code>int hx_verify_leaf_pin(const char *host, const unsigned char *der, long derlen)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx#L90">source</a></p>
+<h3 id="hx_get_pin"><a class="self" href="#hx_get_pin">hx_get_pin</a></h3>
+<pre class="code"><code>int hx_get_pin(const char *url, const char *pin_hex, char *const *headers, int nheaders, unsigned char **out, long *outlen, long cap, char *why, long whycap)
+</code></pre>
+<p>hx_get with the leaf pin given by the caller (64 hex digits of the SHA-256 of the leaf
+certificate's DER) instead of the table: for a host the table does not list, such as a local
+test server.  The pin is the only trust anchor; host name and validity are still checked.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx#L350">source</a></p>
+<h3 id="hx_get_with"><a class="self" href="#hx_get_with">hx_get_with</a></h3>
+<pre class="code"><code>int hx_get_with(const HxTransport *t, const char *url, char *const *headers, int nheaders, unsigned char **out, long *outlen, long cap, char *why, long whycap)
+</code></pre>
+<p>hx_get_with: one GET through TRANSPORT, or the built-in one when T is 0.</p>
+<p>The out-params mirror hx_get exactly (the transport's reply is copied into them)
+so there is one success shape for callers, whether or not a transport was passed.
+On success *OUT is caller-owned; free it with free() — the prelude's allocator,
+which is what hx_get has always used.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx#L384">source</a></p>
+<h3 id="hx_get"><a class="self" href="#hx_get">hx_get</a></h3>
+<pre class="code"><code>int hx_get(const char *url, char *const *headers, int nheaders, unsigned char **out, long *outlen, long cap, char *why, long whycap)
+</code></pre>
+<p>One HTTPS GET.  See the file header for the contract.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx#L423">source</a></p>
+<h3 id="hx_split"><a class="self" href="#hx_split">hx_split</a></h3>
+<pre class="code"><code>int hx_split(const unsigned char *raw, long n, long *head_len, int *status, int *chunked)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/https.cx#L449">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hxpin"><td><code>HxPin</code></td><td>type</td><td><code>typedef struct HxPin</code></td><td>Leaf-certificate DER SHA-256 pin table for all live HTTPS upstreams.</td></tr>
+<tr id="hxurl"><td><code>HxUrl</code></td><td>type</td><td><code>typedef struct HxUrl</code></td><td>The URL taken apart.</td></tr>
+<tr id="hxreply"><td><code>HxReply</code></td><td>type</td><td><code>typedef struct HxReply</code></td><td></td></tr>
+<tr id="hxtransport"><td><code>HxTransport</code></td><td>type</td><td><code>typedef struct HxTransport</code></td><td></td></tr>
+<tr id="hxout"><td><code>HxOut</code></td><td>type</td><td><code>typedef struct HxOut</code></td><td>The response assembled for the caller (malloc'd: the caller frees it with free()).</td></tr>
+</tbody></table></div>
+<h2 id="httphttpsse">http.httpsse</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpsse.cx"><code>pkgs/http/httpsse.cx</code></a></p>
+<p>Incremental Server-Sent Events (SSE) parser</p>
+<h3 id="hc_sse_init"><a class="self" href="#hc_sse_init">hc_sse_init</a></h3>
+<pre class="code"><code>void hc_sse_init(HcSse *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpsse.cx#L67">source</a></p>
+<h3 id="hc_sse_free"><a class="self" href="#hc_sse_free">hc_sse_free</a></h3>
+<pre class="code"><code>void hc_sse_free(HcSse *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpsse.cx#L72">source</a></p>
+<h3 id="hc_sse_feed"><a class="self" href="#hc_sse_feed">hc_sse_feed</a></h3>
+<pre class="code"><code>int hc_sse_feed(HcSse *s, const unsigned char *buf, long n, HcSseCb cb, void *ud)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpsse.cx#L142">source</a></p>
+<h3 id="hc_sse_end"><a class="self" href="#hc_sse_end">hc_sse_end</a></h3>
+<pre class="code"><code>int hc_sse_end(HcSse *s, HcSseCb cb, void *ud)
+</code></pre>
+<p>Flush any trailing partial line; per WHATWG SSE, an unterminated event
+without a trailing blank line is discarded.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpsse.cx#L188">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hcsseevent"><td><code>HcSseEvent</code></td><td>type</td><td><code>typedef struct HcSseEvent</code></td><td></td></tr>
+<tr id="hcssebuf"><td><code>HcSseBuf</code></td><td>type</td><td><code>typedef struct HcSseBuf</code></td><td></td></tr>
+<tr id="hcsse"><td><code>HcSse</code></td><td>type</td><td><code>typedef struct HcSse</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="httphttpurl">http.httpurl</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpurl.cx"><code>pkgs/http/httpurl.cx</code></a></p>
+<p>Strict HTTP/HTTPS URL parser</p>
+<h3 id="hc_parse_url"><a class="self" href="#hc_parse_url">hc_parse_url</a></h3>
+<pre class="code"><code>int hc_parse_url(const char *url, HcUrl *out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/httpurl.cx#L47">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hc_url_host_cap"><td><code>HC_URL_HOST_CAP</code></td><td>const</td><td><code>HC_URL_HOST_CAP = 256</code></td><td></td></tr>
+<tr id="hc_url_path_cap"><td><code>HC_URL_PATH_CAP</code></td><td>const</td><td><code>HC_URL_PATH_CAP = 2048</code></td><td></td></tr>
+<tr id="hcurl"><td><code>HcUrl</code></td><td>type</td><td><code>typedef struct HcUrl</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="httppageclass">http.pageclass</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/pageclass.cx"><code>pkgs/http/pageclass.cx</code></a></p>
+<p>Pure HTML and status page classifier (ok/login/expired/captcha/paywall)</p>
+<h3 id="pc_classify"><a class="self" href="#pc_classify">pc_classify</a></h3>
+<pre class="code"><code>PcKind pc_classify(const char *html, long n, int status)
+</code></pre>
+<p>The classification.  STATUS is the HTTP status, or 0 when unknown.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/pageclass.cx#L72">source</a></p>
+<h3 id="pc_name"><a class="self" href="#pc_name">pc_name</a></h3>
+<pre class="code"><code>const char *pc_name(PcKind k)
+</code></pre>
+<p>The name the .ts returns, for printing and for comparison.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/pageclass.cx#L115">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="pc_ok"><td><code>PC_OK</code></td><td>const</td><td><code>PC_OK = 0</code></td><td></td></tr>
+<tr id="pc_login"><td><code>PC_LOGIN</code></td><td>const</td><td><code>PC_LOGIN</code></td><td></td></tr>
+<tr id="pc_expired"><td><code>PC_EXPIRED</code></td><td>const</td><td><code>PC_EXPIRED</code></td><td></td></tr>
+<tr id="pc_captcha"><td><code>PC_CAPTCHA</code></td><td>const</td><td><code>PC_CAPTCHA</code></td><td></td></tr>
+<tr id="pc_paywall"><td><code>PC_PAYWALL</code></td><td>const</td><td><code>PC_PAYWALL</code></td><td></td></tr>
+<tr id="pc_unknown"><td><code>PC_UNKNOWN</code></td><td>const</td><td><code>PC_UNKNOWN</code></td><td></td></tr>
+<tr id="pckind"><td><code>PcKind</code></td><td>type</td><td><code>typedef enum PcKind</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="httptlsconn">http.tlsconn</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx"><code>pkgs/http/tlsconn.cx</code></a></p>
+<p>High-level TLS 1.3 client connection over sysx.net</p>
+<h3 id="hc_tls_handshake_identity"><a class="self" href="#hc_tls_handshake_identity">hc_tls_handshake_identity</a></h3>
+<pre class="code"><code>int hc_tls_handshake_identity(HcTlsConn *tc, int fd, const cs_x509_identity *peer, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L403">source</a></p>
+<h3 id="hc_tls_handshake_until"><a class="self" href="#hc_tls_handshake_until">hc_tls_handshake_until</a></h3>
+<pre class="code"><code>int hc_tls_handshake_until(HcTlsConn *tc, int fd, const cs_x509_identity *peer, sy_deadline_t until, int timeout_rc, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)
+</code></pre>
+<p>Borrow an already connected, nonblocking FD for one handshake. UNTIL is a
+positive absolute monotonic deadline. The caller selects the limit's error.
+A failed handshake is not reusable; the caller still owns and closes FD.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L412">source</a></p>
+<h3 id="hc_tls_handshake_until_alpn"><a class="self" href="#hc_tls_handshake_until_alpn">hc_tls_handshake_until_alpn</a></h3>
+<pre class="code"><code>int hc_tls_handshake_until_alpn(HcTlsConn *tc, int fd, const cs_x509_identity *peer, sy_deadline_t until, int timeout_rc, const char *const *pins, int npins, const HcTrustStore *ts, const char *const *alpn, int nalpn, char *err, long errcap)
+</code></pre>
+<p>hc_tls_handshake_until with an ALPN offer of ALPN[0..NALPN) in preference order (for example
+&quot;h2&quot;, &quot;http/1.1&quot;).  A bad or oversized list is HC_EINVAL.  The server's choice, which
+crypto.tls13 has checked against the offer, is read with hc_tls_alpn.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L427">source</a></p>
+<h3 id="hc_tls_handshake_identity_alpn"><a class="self" href="#hc_tls_handshake_identity_alpn">hc_tls_handshake_identity_alpn</a></h3>
+<pre class="code"><code>int hc_tls_handshake_identity_alpn(HcTlsConn *tc, int fd, const cs_x509_identity *peer, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, const char *const *alpn, int nalpn, char *err, long errcap)
+</code></pre>
+<p>hc_tls_handshake_identity with the same ALPN offer as hc_tls_handshake_until_alpn.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L442">source</a></p>
+<h3 id="hc_tls_alpn"><a class="self" href="#hc_tls_alpn">hc_tls_alpn</a></h3>
+<pre class="code"><code>long hc_tls_alpn(const HcTlsConn *tc, char *out, long cap)
+</code></pre>
+<p>The negotiated ALPN protocol as a C string in OUT[0..CAP): its length, 0 when none was
+negotiated (the peer speaks HTTP/1.1), or HC_EINVAL when it does not fit.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L456">source</a></p>
+<h3 id="hc_tls_handshake"><a class="self" href="#hc_tls_handshake">hc_tls_handshake</a></h3>
+<pre class="code"><code>int hc_tls_handshake(HcTlsConn *tc, int fd, const char *host, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L467">source</a></p>
+<h3 id="hc_tls_write_all"><a class="self" href="#hc_tls_write_all">hc_tls_write_all</a></h3>
+<pre class="code"><code>int hc_tls_write_all(HcTlsConn *tc, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L474">source</a></p>
+<h3 id="hc_tls_read"><a class="self" href="#hc_tls_read">hc_tls_read</a></h3>
+<pre class="code"><code>long hc_tls_read(HcTlsConn *tc, void *buf, long cap, long timeout_ms, int timeout_rc)
+</code></pre>
+<p>Read decrypted application data into BUF[0..CAP).
+Returns &gt;0 bytes read, 0 on clean close_notify/EOF, or negative HC_* error.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L495">source</a></p>
+<h3 id="hc_tls_close"><a class="self" href="#hc_tls_close">hc_tls_close</a></h3>
+<pre class="code"><code>void hc_tls_close(HcTlsConn *tc)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L572">source</a></p>
+<h3 id="hc_io_budget_phase"><a class="self" href="#hc_io_budget_phase">hc_io_budget_phase</a></h3>
+<pre class="code"><code>int hc_io_budget_phase(HcIoBudget *b, long phase_ms, int phase_timeout)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L618">source</a></p>
+<h3 id="hc_io_budget_tick"><a class="self" href="#hc_io_budget_tick">hc_io_budget_tick</a></h3>
+<pre class="code"><code>int hc_io_budget_tick(HcIoBudget *b, int progressed)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L636">source</a></p>
+<h3 id="hc_tls_idle"><a class="self" href="#hc_tls_idle">hc_tls_idle</a></h3>
+<pre class="code"><code>int hc_tls_idle(const HcTlsConn *tc)
+</code></pre>
+<p>1 when the connection is open and holds no unread plaintext: safe to idle in a pool.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L641">source</a></p>
+<h3 id="hc_tls_discard"><a class="self" href="#hc_tls_discard">hc_tls_discard</a></h3>
+<pre class="code"><code>void hc_tls_discard(HcTlsConn *tc)
+</code></pre>
+<p>Destroy local state without touching the borrowed descriptor or the wire.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L646">source</a></p>
+<h3 id="hc_tls_write_until"><a class="self" href="#hc_tls_write_until">hc_tls_write_until</a></h3>
+<pre class="code"><code>int hc_tls_write_until(HcTlsConn *tc, const void *buf, long n, HcIoBudget *b)
+</code></pre>
+<p>Send application data on a borrowed nonblocking, authenticated connection.
+A transport/record failure discards the context, not the caller's FD.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L670">source</a></p>
+<h3 id="hc_tls_read_until"><a class="self" href="#hc_tls_read_until">hc_tls_read_until</a></h3>
+<pre class="code"><code>long hc_tls_read_until(HcTlsConn *tc, void *buf, long cap, HcIoBudget *b)
+</code></pre>
+<p>Cached plaintext and control records do not renew the receive gate.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/tlsconn.cx#L719">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hc_tls_rec_cap"><td><code>HC_TLS_REC_CAP</code></td><td>const</td><td><code>HC_TLS_REC_CAP = 16640</code></td><td></td></tr>
+<tr id="hc_tls_app_max"><td><code>HC_TLS_APP_MAX</code></td><td>const</td><td><code>HC_TLS_APP_MAX = 16000</code></td><td></td></tr>
+<tr id="hc_tls_hs_cap"><td><code>HC_TLS_HS_CAP</code></td><td>const</td><td><code>HC_TLS_HS_CAP = 32768</code></td><td></td></tr>
+<tr id="hctlsconn"><td><code>HcTlsConn</code></td><td>type</td><td><code>typedef struct HcTlsConn</code></td><td></td></tr>
+<tr id="hctgate"><td><code>HctGate</code></td><td>type</td><td><code>typedef struct HctGate</code></td><td></td></tr>
+<tr id="hciobudget"><td><code>HcIoBudget</code></td><td>type</td><td><code>typedef struct HcIoBudget</code></td><td>Initialize with {total, total, HC_ETIMEOUT_TOTAL, 0}.</td></tr>
+</tbody></table></div>
+<h2 id="httpx509chain">http.x509chain</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx"><code>pkgs/http/x509chain.cx</code></a></p>
+<p>X.509 certificate chain and CA bundle verifier</p>
+<h3 id="hc_trust_init"><a class="self" href="#hc_trust_init">hc_trust_init</a></h3>
+<pre class="code"><code>void hc_trust_init(HcTrustStore *ts)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L66">source</a></p>
+<h3 id="hc_trust_free"><a class="self" href="#hc_trust_free">hc_trust_free</a></h3>
+<pre class="code"><code>void hc_trust_free(HcTrustStore *ts)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L71">source</a></p>
+<h3 id="hc_trust_load_pem"><a class="self" href="#hc_trust_load_pem">hc_trust_load_pem</a></h3>
+<pre class="code"><code>int hc_trust_load_pem(HcTrustStore *ts, const char *pem_bytes, long pem_len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L188">source</a></p>
+<h3 id="hc_trust_load_pem_strict"><a class="self" href="#hc_trust_load_pem_strict">hc_trust_load_pem_strict</a></h3>
+<pre class="code"><code>int hc_trust_load_pem_strict(HcTrustStore *ts, const char *pem_bytes, long pem_len)
+</code></pre>
+<p>hc_trust_load_pem that refuses instead of skipping: HC_EPROTO, TS unchanged.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L193">source</a></p>
+<h3 id="hc_trust_load_system"><a class="self" href="#hc_trust_load_system">hc_trust_load_system</a></h3>
+<pre class="code"><code>int hc_trust_load_system(HcTrustStore *ts)
+</code></pre>
+<p>Add the operating system's trusted roots (sys.roots) to TS: the system PEM bundle where there is
+one, else the system store. Every root must parse: a bad block, a BEGIN without an END or a root
+crypto.x509 cannot read fails the whole load, so the trust set is never silently smaller.
+Returns the number added (&gt; 0); HC_ETRUST_SYSTEM when the store cannot be read, is empty or is
+malformed, or this system has no reader; HC_ENOMEM. On an error TS is as before.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L206">source</a></p>
+<h3 id="hc_trust_load_file"><a class="self" href="#hc_trust_load_file">hc_trust_load_file</a></h3>
+<pre class="code"><code>int hc_trust_load_file(HcTrustStore *ts, const char *path)
+</code></pre>
+<p>Load a PEM CA bundle file from disk into TS.
+Returns &gt;= 0 (count of loaded certs) or negative HC_* on I/O/memory error.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L232">source</a></p>
+<h3 id="hc_trust_snapshot_load"><a class="self" href="#hc_trust_snapshot_load">hc_trust_snapshot_load</a></h3>
+<pre class="code"><code>int hc_trust_snapshot_load(const char *path, HcTrustSnapshot **out)
+</code></pre>
+<p>The caller owns the published snapshot. The output must be empty, and
+remains empty on failure. Symlinks are resolved only by the single open;
+concurrent writes to a regular file are not an atomic file snapshot.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L360">source</a></p>
+<h3 id="hc_trust_snapshot_free"><a class="self" href="#hc_trust_snapshot_free">hc_trust_snapshot_free</a></h3>
+<pre class="code"><code>void hc_trust_snapshot_free(HcTrustSnapshot *snapshot)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L390">source</a></p>
+<h3 id="hc_verify_chain_identity"><a class="self" href="#hc_verify_chain_identity">hc_verify_chain_identity</a></h3>
+<pre class="code"><code>int hc_verify_chain_identity(const unsigned char *const *ders, const long *derlens, int ncerts, const cs_x509_identity *peer, long now_s, const char *const *pins, int npins, const HcTrustStore *ts)
+</code></pre>
+<p>Verify a peer certificate chain (ders[0] = leaf, ders[1..ncerts-1] = intermediates/root).
+Returns HC_OK or a named HC_ETLS_* refusal.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L465">source</a></p>
+<h3 id="hc_verify_chain"><a class="self" href="#hc_verify_chain">hc_verify_chain</a></h3>
+<pre class="code"><code>int hc_verify_chain(const unsigned char *const *ders, const long *derlens, int ncerts, const char *host, long now_s, const char *const *pins, int npins, const HcTrustStore *ts)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/http/x509chain.cx#L593">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="hc_max_chain_certs"><td><code>HC_MAX_CHAIN_CERTS</code></td><td>const</td><td><code>HC_MAX_CHAIN_CERTS = 8</code></td><td></td></tr>
+<tr id="hc_max_cert_der"><td><code>HC_MAX_CERT_DER</code></td><td>const</td><td><code>HC_MAX_CERT_DER = 8192</code></td><td></td></tr>
+<tr id="hcverifybudget"><td><code>HcVerifyBudget</code></td><td>type</td><td><code>typedef struct HcVerifyBudget</code></td><td></td></tr>
+<tr id="hcrootcert"><td><code>HcRootCert</code></td><td>type</td><td><code>typedef struct HcRootCert</code></td><td></td></tr>
+<tr id="hctruststore"><td><code>HcTrustStore</code></td><td>type</td><td><code>typedef struct HcTrustStore</code></td><td></td></tr>
+<tr id="hc_ca_max_bytes"><td><code>HC_CA_MAX_BYTES</code></td><td>const</td><td><code>HC_CA_MAX_BYTES = 1024 * 1024</code></td><td>Every recognized certificate block, including repeats, can add one anchor.</td></tr>
+<tr id="hc_ca_max_blocks"><td><code>HC_CA_MAX_BLOCKS</code></td><td>const</td><td><code>HC_CA_MAX_BLOCKS = 256</code></td><td>Every recognized certificate block, including repeats, can add one anchor.</td></tr>
+<tr id="hc_ca_max_base64"><td><code>HC_CA_MAX_BASE64</code></td><td>const</td><td><code>HC_CA_MAX_BASE64 = ((HC_MAX_CERT_DER + 2)</code></td><td>Every recognized certificate block, including repeats, can add one anchor.</td></tr>
+<tr id="hctrustsnapshot"><td><code>HcTrustSnapshot</code></td><td>type</td><td><code>typedef struct HcTrustSnapshot HcTrustSnapshot</code></td><td>The opaque handle owns an HcTrustStore.</td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

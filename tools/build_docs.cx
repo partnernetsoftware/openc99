@@ -1,0 +1,395 @@
+/* tools/build_docs.cx -- build openc99.com/docs data and package pages from cx-pkgs docs/api.
+ *
+ *   cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit>
+ *
+ * Run from the openc99 repository root. Reads <cx-pkgs>/docs/api/index.tsv and every
+ * <cx-pkgs>/docs/api/<layer>/<pkg>.md (generated there by tools/gen-api-docs.cx) and writes:
+ *   docs/data/index.tsv       the search index, byte for byte
+ *   docs/data/build.tsv       commit and counts the pages show
+ *   docs/p/<layer>-<pkg>.html one page per package (Markdown subset rendered to HTML)
+ * Stale files under docs/p/ are removed. docs/index.html, zh/docs/index.html, docs/docs.css,
+ * docs/docs.js and docs/vendor/ are hand-written and not touched. Only the Markdown that
+ * gen-api-docs.cx emits is supported: headings, paragraphs, fenced code, tables, inline code,
+ * links and HTML comments.
+ */
+#pragma cx use sys.posix
+#pragma cx use sys.fs
+
+#define MAXPAGES 256
+#define LINE 8192
+#define GH "https://github.com/partnernetsoftware/cx-pkgs/blob/"
+
+typedef struct { char *p; size_t n, cap; } Buf;
+
+static const char *pkgs_root, *commit;
+static char *mds[MAXPAGES];
+static int nmds;
+static char *written[MAXPAGES + 8];
+static int nwritten;
+
+static int fail(const char *what, const char *why) {
+    fprintf(stderr, "BUILD_DOCS REFUSE path=%s reason=%s\n", what, why);
+    return 1;
+}
+
+static void bput(Buf *b, const char *s, size_t n) {
+    if (b->n + n + 1 > b->cap) {
+        size_t c = b->cap ? b->cap : 8192;
+        while (b->n + n + 1 > c) c *= 2;
+        char *q = realloc(b->p, c);
+        if (!q) { fprintf(stderr, "BUILD_DOCS REFUSE reason=allocation\n"); exit(1); }
+        b->p = q; b->cap = c;
+    }
+    memcpy(b->p + b->n, s, n);
+    b->n += n;
+    b->p[b->n] = 0;
+}
+
+static void bs(Buf *b, const char *s) { bput(b, s, strlen(s)); }
+
+static void besc(Buf *b, const char *s, size_t n) {
+    for (size_t i = 0; i < n; i++) {
+        char c = s[i];
+        if (c == '&') bs(b, "&amp;");
+        else if (c == '<') bs(b, "&lt;");
+        else if (c == '>') bs(b, "&gt;");
+        else if (c == '"') bs(b, "&quot;");
+        else bput(b, &c, 1);
+    }
+}
+
+static int ident(int c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_';
+}
+
+static void slug(Buf *b, const char *s, size_t n) {
+    for (size_t i = 0; i < n; i++) {
+        char c = (s[i] >= 'A' && s[i] <= 'Z') ? s[i] + 32 : s[i];
+        if (ident(c) || c == '-') bput(b, &c, 1);
+    }
+}
+
+static int starts(const char *s, const char *p) { return !strncmp(s, p, strlen(p)); }
+
+static int ends(const char *s, const char *p) {
+    size_t a = strlen(s), b = strlen(p);
+    return a >= b && !strcmp(s + a - b, p);
+}
+
+static char *read_file(const char *path, size_t *len) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return 0;
+    Buf b = {0};
+    char t[65536];
+    size_t n;
+    while ((n = fread(t, 1, sizeof t, f)) > 0) bput(&b, t, n);
+    fclose(f);
+    if (!b.p) bput(&b, "", 0);
+    if (len) *len = b.n;
+    return b.p;
+}
+
+static int write_file(const char *path, const char *s, size_t n) {
+    char dir[1024];
+    const char *sl = strrchr(path, '/');
+    if (sl) {
+        snprintf(dir, sizeof dir, "%.*s", (int)(sl - path), path);
+        sy_mkdir_all(dir, 0755);
+    }
+    FILE *f = fopen(path, "wb");
+    if (!f) return fail(path, "open-for-write");
+    int bad = fwrite(s, 1, n, f) != n;
+    if (fclose(f)) bad = 1;
+    if (bad) return fail(path, "write");
+    if (nwritten < MAXPAGES + 8) written[nwritten++] = strdup(path);
+    return 0;
+}
+
+/* Link target rewrite: repository paths go to GitHub at the built commit. */
+static void href(Buf *b, const char *u, size_t n) {
+    if (n >= 9 && !strncmp(u, "../../../", 9)) {
+        bs(b, GH); bs(b, commit); bs(b, "/");
+        besc(b, u + 9, n - 9);
+    } else besc(b, u, n);
+}
+
+/* Inline Markdown: `code`, [text](url), \| escapes; everything else is text. */
+static void inline_md(Buf *b, const char *s, size_t n) {
+    size_t i = 0;
+    while (i < n) {
+        if (s[i] == '\\' && i + 1 < n && s[i+1] == '|') { bs(b, "|"); i += 2; continue; }
+        if (s[i] == '`') {
+            size_t j = i + 1;
+            while (j < n && s[j] != '`') j++;
+            if (j < n) {
+                bs(b, "<code>");
+                for (size_t k = i + 1; k < j; k++) {
+                    if (s[k] == '\\' && k + 1 < j && s[k+1] == '|') { bs(b, "|"); k++; continue; }
+                    besc(b, s + k, 1);
+                }
+                bs(b, "</code>");
+                i = j + 1;
+                continue;
+            }
+        }
+        if (s[i] == '[') {
+            /* find the matching ] honoring a `code` span inside */
+            size_t j = i + 1;
+            int inc = 0;
+            while (j < n && (inc || s[j] != ']')) { if (s[j] == '`') inc = !inc; j++; }
+            if (j + 1 < n && s[j+1] == '(') {
+                size_t k = j + 2;
+                while (k < n && s[k] != ')') k++;
+                if (k < n) {
+                    bs(b, "<a href=\"");
+                    href(b, s + j + 2, k - j - 2);
+                    bs(b, "\">");
+                    inline_md(b, s + i + 1, j - i - 1);
+                    bs(b, "</a>");
+                    i = k + 1;
+                    continue;
+                }
+            }
+        }
+        besc(b, s + i, 1);
+        i++;
+    }
+}
+
+/* Split a table row on unescaped pipes outside code spans. */
+static int cells(char *row, char **c, int max) {
+    int n = 0, code = 0;
+    char *p = row;
+    while (*p == ' ') p++;
+    if (*p == '|') p++;
+    char *start = p;
+    for (; *p; p++) {
+        if (*p == '\\' && p[1]) { p++; continue; }
+        if (*p == '`') code = !code;
+        if (*p == '|' && !code) {
+            *p = 0;
+            if (n < max) c[n++] = start;
+            start = p + 1;
+        }
+    }
+    return n;
+}
+
+static char *trim(char *s) {
+    while (*s == ' ') s++;
+    size_t n = strlen(s);
+    while (n && (s[n-1] == ' ' || s[n-1] == '\r')) s[--n] = 0;
+    return s;
+}
+
+static void head(Buf *b, const char *title, const char *desc) {
+    bs(b, "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+          "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>");
+    besc(b, title, strlen(title));
+    bs(b, " · cx API</title>\n<meta name=\"description\" content=\"");
+    besc(b, desc, strlen(desc));
+    bs(b, "\">\n<link rel=\"stylesheet\" href=\"../docs.css\">\n</head>\n<body class=\"pkg\">\n"
+          "<header class=\"top\"><div class=\"wrap\">\n"
+          "  <a class=\"brand\" href=\"/\">openc99 <small>/ cx</small></a>\n"
+          "  <nav aria-label=\"Sections\"><a href=\"../\" aria-current=\"page\">API docs</a>"
+          "<a href=\"https://github.com/partnernetsoftware/cx-pkgs\">cx-pkgs</a>"
+          "<a href=\"https://github.com/partnernetsoftware/cx/releases/latest\">Get cx.com</a></nav>\n"
+          "</div></header>\n");
+}
+
+static int render(const char *md_path, const char *layer, const char *pkg, int *nfn) {
+    size_t len;
+    char *src = read_file(md_path, &len);
+    if (!src) return fail(md_path, "not-readable");
+    /* lines */
+    int nl = 0, cap = 1024;
+    char **L = malloc(sizeof(char *) * cap);
+    for (char *p = src; *p;) {
+        char *e = strchr(p, '\n');
+        if (nl == cap) { cap *= 2; L = realloc(L, sizeof(char *) * cap); }
+        L[nl++] = p;
+        if (!e) break;
+        *e = 0;
+        p = e + 1;
+    }
+    char title[256], summary[512] = "";
+    snprintf(title, sizeof title, "%s/%s", layer, pkg);
+    Buf toc = {0}, body = {0};
+    int in_code = 0, in_table = 0, in_para = 0, h2open = 0, row = 0;
+    for (int i = 0; i < nl; i++) {
+        char *l = L[i];
+        size_t ll = strlen(l);
+        if (ll && l[ll-1] == '\r') l[--ll] = 0;
+        if (in_code) {
+            if (starts(l, "```")) { bs(&body, "</code></pre>\n"); in_code = 0; continue; }
+            besc(&body, l, ll);
+            bs(&body, "\n");
+            continue;
+        }
+        int is_row = l[0] == '|';
+        if (in_table && !is_row) { bs(&body, "</tbody></table></div>\n"); in_table = 0; }
+        if (in_para && (!*l || is_row || l[0] == '#' || starts(l, "```") || starts(l, "<!--"))) {
+            bs(&body, "</p>\n");
+            in_para = 0;
+        }
+        if (!*l || starts(l, "<!--")) continue;
+        if (starts(l, "```")) { bs(&body, "<pre class=\"code\"><code>"); in_code = 1; continue; }
+        if (starts(l, "# ")) {
+            bs(&body, "<h1>"); inline_md(&body, l + 2, ll - 2); bs(&body, "</h1>\n");
+            continue;
+        }
+        if (starts(l, "## ") || starts(l, "### ")) {
+            int h3 = l[2] == '#';
+            const char *t = l + (h3 ? 4 : 3);
+            Buf id = {0};
+            slug(&id, t, strlen(t));
+            if (!h3) {
+                if (h2open) bs(&toc, "</ul></li>\n");
+                bs(&toc, "<li><a href=\"#"); bs(&toc, id.p ? id.p : ""); bs(&toc, "\">");
+                besc(&toc, t, strlen(t)); bs(&toc, "</a><ul>\n");
+                h2open = 1;
+            } else if (strcmp(t, "Constants and types")) {
+                bs(&toc, "<li><a href=\"#"); bs(&toc, id.p ? id.p : ""); bs(&toc, "\">");
+                besc(&toc, t, strlen(t)); bs(&toc, "</a></li>\n");
+                (*nfn)++;
+            }
+            bs(&body, h3 ? "<h3 id=\"" : "<h2 id=\""); bs(&body, id.p ? id.p : ""); bs(&body, "\">");
+            if (h3 && strcmp(t, "Constants and types")) { bs(&body, "<a class=\"self\" href=\"#"); bs(&body, id.p ? id.p : ""); bs(&body, "\">"); }
+            besc(&body, t, strlen(t));
+            if (h3 && strcmp(t, "Constants and types")) bs(&body, "</a>");
+            bs(&body, h3 ? "</h3>\n" : "</h2>\n");
+            free(id.p);
+            continue;
+        }
+        if (is_row) {
+            char *c[16];
+            char *copy = strdup(l);
+            int n = cells(copy, c, 16);
+            if (!in_table) {
+                bs(&body, "<div class=\"table-scroll\"><table><thead><tr>");
+                for (int k = 0; k < n; k++) { bs(&body, "<th>"); char *t = trim(c[k]); inline_md(&body, t, strlen(t)); bs(&body, "</th>"); }
+                bs(&body, "</tr></thead><tbody>\n");
+                in_table = 1;
+                row = 0;
+                free(copy);
+                continue;
+            }
+            if (row++ == 0 && n && starts(trim(c[0]), "---")) { free(copy); continue; }
+            char *first = trim(c[0]);
+            size_t fl = strlen(first);
+            if (fl > 2 && first[0] == '`' && first[fl-1] == '`') {
+                int idok = 1;
+                for (size_t k = 1; k + 1 < fl; k++) if (!ident(first[k])) idok = 0;
+                if (idok) { bs(&body, "<tr id=\""); slug(&body, first + 1, fl - 2); bs(&body, "\">"); }
+                else bs(&body, "<tr>");
+            } else bs(&body, "<tr>");
+            for (int k = 0; k < n; k++) { bs(&body, "<td>"); char *t = trim(c[k]); inline_md(&body, t, strlen(t)); bs(&body, "</td>"); }
+            bs(&body, "</tr>\n");
+            free(copy);
+            continue;
+        }
+        if (!in_para) { bs(&body, "<p>"); in_para = 1; }
+        else bs(&body, "\n");
+        inline_md(&body, l, ll);
+        if (!*summary && !starts(l, "Guide:") && !starts(l, "Source:"))
+            snprintf(summary, sizeof summary, "%s", l);
+    }
+    if (in_code) bs(&body, "</code></pre>\n");
+    if (in_para) bs(&body, "</p>\n");
+    if (in_table) bs(&body, "</tbody></table></div>\n");
+    if (h2open) bs(&toc, "</ul></li>\n");
+
+    Buf page = {0};
+    char desc[700];
+    snprintf(desc, sizeof desc, "API reference for the cx %s package %s.", layer, pkg);
+    head(&page, title, desc);
+    bs(&page, "<main class=\"wrap docs-pkg\">\n<p class=\"crumbs\"><a href=\"../\">API docs</a> / ");
+    besc(&page, title, strlen(title));
+    bs(&page, "</p>\n<div class=\"pkg-grid\">\n<nav class=\"toc\" aria-label=\"Modules and functions\"><ul>\n");
+    bs(&page, toc.p ? toc.p : "");
+    bs(&page, "</ul></nav>\n<article>\n");
+    bs(&page, body.p ? body.p : "");
+    bs(&page, "</article>\n</div>\n</main>\n<footer class=\"foot\"><div class=\"wrap\">Generated from "
+              "<a href=\"https://github.com/partnernetsoftware/cx-pkgs/tree/");
+    bs(&page, commit);
+    bs(&page, "/docs/api\">cx-pkgs docs/api</a> at <code>");
+    bput(&page, commit, strlen(commit) > 12 ? 12 : strlen(commit));
+    bs(&page, "</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>\n</body>\n</html>\n");
+
+    char out[512];
+    snprintf(out, sizeof out, "docs/p/%s-%s.html", layer, pkg);
+    int bad = write_file(out, page.p, page.n);
+    free(page.p); free(body.p); free(toc.p); free(L); free(src);
+    return bad;
+}
+
+static int remember_md(const char *path, int dir, void *unused) {
+    (void)unused;
+    if (dir || !ends(path, ".md") || ends(path, "/README.md")) return 0;
+    if (nmds == MAXPAGES) return fail(path, "page-limit");
+    mds[nmds++] = strdup(path);
+    return 0;
+}
+
+static char *stale[MAXPAGES * 2];
+static int nstale;
+
+static int find_stale(const char *path, int dir, void *unused) {
+    (void)unused;
+    if (dir) return 0;
+    for (int i = 0; i < nwritten; i++) if (!strcmp(written[i], path)) return 0;
+    if (nstale < MAXPAGES * 2) stale[nstale++] = strdup(path);
+    return 0;
+}
+
+static int cmp_str(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
+
+int main(int argc, char **argv) {
+    if (argc != 3) {
+        fprintf(stderr, "usage: cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit>\n");
+        return 2;
+    }
+    pkgs_root = argv[1];
+    commit = argv[2];
+    for (const char *c = commit; *c; c++)
+        if (!((*c >= '0' && *c <= '9') || (*c >= 'a' && *c <= 'f'))) return fail(commit, "commit-not-hex");
+    if (strlen(commit) < 7) return fail(commit, "commit-too-short");
+
+    char api[1024], ix[1024];
+    snprintf(api, sizeof api, "%s/docs/api", pkgs_root);
+    snprintf(ix, sizeof ix, "%s/index.tsv", api);
+    size_t ixn;
+    char *index = read_file(ix, &ixn);
+    if (!index) return fail(ix, "not-readable");
+    if (!starts(index, "kind\tname\tmodule\tlayer\tpkg\tsig\tsummary\terr\tplat\tsrc\n")) return fail(ix, "unknown-header");
+    if (write_file("docs/data/index.tsv", index, ixn)) return 1;
+
+    if (sy_walk_paths(api, remember_md, 0)) return fail(api, "directory-walk");
+    qsort(mds, nmds, sizeof mds[0], cmp_str);
+    int pages = 0, fns = 0;
+    for (int i = 0; i < nmds; i++) {
+        /* <api>/<layer>/<pkg>.md */
+        const char *rel = mds[i] + strlen(api) + 1;
+        const char *sl = strchr(rel, '/');
+        if (!sl || strchr(sl + 1, '/')) return fail(mds[i], "unexpected-layout");
+        char layer[64], pkg[128];
+        snprintf(layer, sizeof layer, "%.*s", (int)(sl - rel), rel);
+        snprintf(pkg, sizeof pkg, "%.*s", (int)strlen(sl + 1) - 3, sl + 1);
+        for (const char *c = pkg; *c; c++) if (!ident(*c) && *c != '-') return fail(mds[i], "package-name");
+        if (strcmp(layer, "std") && strcmp(layer, "pkgs")) return fail(mds[i], "layer-name");
+        if (render(mds[i], layer, pkg, &fns)) return 1;
+        pages++;
+    }
+    if (!pages) return fail(api, "no-pages");
+
+    long rows = 0;
+    for (size_t i = 0; i < ixn; i++) rows += index[i] == '\n';
+    char meta[512];
+    int mn = snprintf(meta, sizeof meta, "commit\tpages\tfunctions\trows\n%s\t%d\t%d\t%ld\n", commit, pages, fns, rows - 1);
+    if (write_file("docs/data/build.tsv", meta, mn)) return 1;
+
+    sy_walk_paths("docs/p", find_stale, 0);
+    for (int i = 0; i < nstale; i++) if (sy_unlink(stale[i])) return fail(stale[i], "remove-stale");
+    printf("BUILD_DOCS PASS commit=%s pages=%d functions=%d rows=%ld removed=%d\n", commit, pages, fns, rows - 1, nstale);
+    return 0;
+}

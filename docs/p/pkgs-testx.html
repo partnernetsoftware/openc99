@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/testx · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package testx.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/testx</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#testxcheck">testx.check</a><ul>
+<li><a href="#tk_begin">tk_begin</a></li>
+<li><a href="#tk_ok">tk_ok</a></li>
+<li><a href="#tk_failed">tk_failed</a></li>
+<li><a href="#tk_passed">tk_passed</a></li>
+<li><a href="#tk_has">tk_has</a></li>
+<li><a href="#tk_line">tk_line</a></li>
+<li><a href="#tk_cmd_init">tk_cmd_init</a></li>
+<li><a href="#tk_exec">tk_exec</a></li>
+<li><a href="#tk_driver">tk_driver</a></li>
+<li><a href="#tk_build">tk_build</a></li>
+<li><a href="#tk_run">tk_run</a></li>
+<li><a href="#tk_runm">tk_runm</a></li>
+<li><a href="#tk_rc">tk_rc</a></li>
+<li><a href="#tk_outn">tk_outn</a></li>
+<li><a href="#tk_out">tk_out</a></li>
+<li><a href="#tk_err">tk_err</a></li>
+<li><a href="#tk_timed_out">tk_timed_out</a></li>
+<li><a href="#tk_truncated">tk_truncated</a></li>
+<li><a href="#tk_scratch">tk_scratch</a></li>
+<li><a href="#tk_write">tk_write</a></li>
+<li><a href="#tk_cases_init">tk_cases_init</a></li>
+<li><a href="#tk_case">tk_case</a></li>
+<li><a href="#tk_cleanup">tk_cleanup</a></li>
+<li><a href="#tk_end">tk_end</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>testx — <code>pkgs/testx</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/README.md"><code>pkgs/testx/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#testxcheck"><code>testx.check</code></a></td><td><code>#pragma cx use testx.check</code></td><td>0.2.11</td><td>-</td><td>-</td><td>Minimal assertion and test check helper</td></tr>
+</tbody></table></div>
+<h2 id="testxcheck">testx.check</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx"><code>pkgs/testx/check.cx</code></a></p>
+<p>Minimal assertion and test check helper</p>
+<p>testx.check: the shared skeleton of check programs (prefix tk_).</p>
+<p>Output contract, byte-compatible with the hand-written ck() most checks carried:
+  tk_ok(cond, NAME)   prints &quot;PASS\t&lt;prefix&gt;NAME&quot; or &quot;FAIL\t&lt;prefix&gt;NAME&quot; and counts it
+  tk_end(MARKER, X)   removes every scratch directory (a removal that fails is its own named
+                      &quot;FAIL\t&lt;prefix&gt;scratch-cleanup\tDIR&quot; line and counts), then prints
+                      &quot;MARKER\tfailed=N&quot; (plus &quot;\tX&quot; when X is not 0) and returns 1 when N &gt; 0, else 0
+tk_has / tk_line are substring / whole-line tests that treat a 0 haystack as &quot;absent&quot;.
+tk_run / tk_runm run an argv (no shell) through sysx.run px_run with a deadline in milliseconds
+(the whole tree is killed past it, code 124); the output stays here, NUL-terminated, borrowed by
+tk_out()/tk_err() until the next run.  tk_exec does the same for a tk_cmd (cwd, stdin file,
+environment additions, memory limit), and tk_build compiles a source with $CX_DRIVER, so checks
+need no /bin/sh.  tk_scratch makes a unique directory under the temp root
+that tk_end deletes; tk_write writes a file below it, making parent directories.
+tk_cases_init/tk_case: &quot;--cases NAME;NAME&quot; (',' also separates) selects groups; without the
+option every group runs.  A name not matching any tk_case call is not detected here.</p>
+<p>Ownership: module-private state (counters, last run, scratch list) lives for the process; a check
+is a process, so nothing is handed out.  Only L0 sy_/tx_/mm_ interfaces and the implicit runtime
+(cx_write, cx_rmtree, cx_fmt) are used: no #include, no libc call, no platform #if.
+Scratch removal goes through the guard cx_rmtree.  The guard refuses every deletion on Windows
+(fail closed); a directory that tk_scratch made, one entry below the temp root recorded when it
+was made (compared byte for byte), is then removed with sy_remove_all, which removes links and
+Windows junctions as links and never enters their targets.  Any other refused path stays a
+cleanup failure.  README.md: the guard should handle Windows itself (to do).</p>
+<h3 id="tk_begin"><a class="self" href="#tk_begin">tk_begin</a></h3>
+<pre class="code"><code>void tk_begin(const char *prefix)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L47">source</a></p>
+<h3 id="tk_ok"><a class="self" href="#tk_ok">tk_ok</a></h3>
+<pre class="code"><code>int tk_ok(int cond, const char *name)
+</code></pre>
+<p>A failed case also prints the last command run (tk_run / tk_exec): its status and the start of
+its output, so a failure on a remote runner can be read from the log. Output only; the verdict
+is COND's. Verdict and INFO lines go straight to descriptor 1, one write per line, so a log
+shows every case up to the moment a run is killed (a buffered line would die with it).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L68">source</a></p>
+<h3 id="tk_failed"><a class="self" href="#tk_failed">tk_failed</a></h3>
+<pre class="code"><code>int tk_failed(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L83">source</a></p>
+<h3 id="tk_passed"><a class="self" href="#tk_passed">tk_passed</a></h3>
+<pre class="code"><code>int tk_passed(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L84">source</a></p>
+<h3 id="tk_has"><a class="self" href="#tk_has">tk_has</a></h3>
+<pre class="code"><code>int tk_has(const char *hay, const char *needle)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L86">source</a></p>
+<h3 id="tk_line"><a class="self" href="#tk_line">tk_line</a></h3>
+<pre class="code"><code>int tk_line(const char *hay, const char *line)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L91">source</a></p>
+<h3 id="tk_cmd_init"><a class="self" href="#tk_cmd_init">tk_cmd_init</a></h3>
+<pre class="code"><code>void tk_cmd_init(tk_cmd *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L130">source</a></p>
+<h3 id="tk_exec"><a class="self" href="#tk_exec">tk_exec</a></h3>
+<pre class="code"><code>int tk_exec(const tk_cmd *c)
+</code></pre>
+<p>run C: its exit code (128+sig, 124 past the deadline), or -errno when it could not run;
+stdout and stderr in tk_out() / tk_err() until the next run</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L138">source</a></p>
+<h3 id="tk_driver"><a class="self" href="#tk_driver">tk_driver</a></h3>
+<pre class="code"><code>const char *tk_driver(void)
+</code></pre>
+<p>the compiler checks build with: $CX_DRIVER, else &quot;cx&quot;</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L155">source</a></p>
+<h3 id="tk_build"><a class="self" href="#tk_build">tk_build</a></h3>
+<pre class="code"><code>int tk_build(const char *src, const char *out)
+</code></pre>
+<p>Compile SRC to OUT with tk_driver() (85 s): 0, or the compiler's exit status (its messages in
+tk_err()). A driver the system cannot execute directly (-ENOEXEC: an APE cx.com on POSIX) is
+run as &quot;sh DRIVER&quot;; where /usr/bin/codesign exists (macOS) OUT is signed ad hoc, as a built
+binary must be before it runs there.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L164">source</a></p>
+<h3 id="tk_run"><a class="self" href="#tk_run">tk_run</a></h3>
+<pre class="code"><code>int tk_run(char **argv, const char *cwd, long deadline_ms)
+</code></pre>
+<p>exit code (128+sig, 124 past the deadline), or -errno when the child could not run</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L185">source</a></p>
+<h3 id="tk_runm"><a class="self" href="#tk_runm">tk_runm</a></h3>
+<pre class="code"><code>int tk_runm(char **argv, const char *cwd, long deadline_ms)
+</code></pre>
+<p>the same with stderr merged into tk_out()</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L187">source</a></p>
+<h3 id="tk_rc"><a class="self" href="#tk_rc">tk_rc</a></h3>
+<pre class="code"><code>int tk_rc(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L189">source</a></p>
+<h3 id="tk_outn"><a class="self" href="#tk_outn">tk_outn</a></h3>
+<pre class="code"><code>long tk_outn(void)
+</code></pre>
+<p>the bytes of tk_out(), which may hold NUL bytes of binary output</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L191">source</a></p>
+<h3 id="tk_out"><a class="self" href="#tk_out">tk_out</a></h3>
+<pre class="code"><code>const char *tk_out(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L192">source</a></p>
+<h3 id="tk_err"><a class="self" href="#tk_err">tk_err</a></h3>
+<pre class="code"><code>const char *tk_err(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L193">source</a></p>
+<h3 id="tk_timed_out"><a class="self" href="#tk_timed_out">tk_timed_out</a></h3>
+<pre class="code"><code>int tk_timed_out(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L194">source</a></p>
+<h3 id="tk_truncated"><a class="self" href="#tk_truncated">tk_truncated</a></h3>
+<pre class="code"><code>int tk_truncated(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L195">source</a></p>
+<h3 id="tk_scratch"><a class="self" href="#tk_scratch">tk_scratch</a></h3>
+<pre class="code"><code>int tk_scratch(const char *tag, char *dir, long cap)
+</code></pre>
+<p>a new empty directory sy_tmpdir()/TAG-XXXXXX into DIR; 0 or -errno</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L198">source</a></p>
+<h3 id="tk_write"><a class="self" href="#tk_write">tk_write</a></h3>
+<pre class="code"><code>int tk_write(const char *dir, const char *rel, const char *text)
+</code></pre>
+<p>DIR/REL := TEXT, parent directories made; 0 or -errno</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L216">source</a></p>
+<h3 id="tk_cases_init"><a class="self" href="#tk_cases_init">tk_cases_init</a></h3>
+<pre class="code"><code>void tk_cases_init(int argc, char **argv)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L228">source</a></p>
+<h3 id="tk_case"><a class="self" href="#tk_case">tk_case</a></h3>
+<pre class="code"><code>int tk_case(const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L234">source</a></p>
+<h3 id="tk_cleanup"><a class="self" href="#tk_cleanup">tk_cleanup</a></h3>
+<pre class="code"><code>int tk_cleanup(void)
+</code></pre>
+<p>remove every scratch directory; each failure is a named FAIL line and counts; returns failures.
+A program built into the directory may stay locked for a moment after it exited (Windows
+keeps the image open while a scanner reads it), so the removal is tried up to 20 times,
+100 ms apart, before it counts as failed.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L271">source</a></p>
+<h3 id="tk_end"><a class="self" href="#tk_end">tk_end</a></h3>
+<pre class="code"><code>int tk_end(const char *marker, const char *extra)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/testx/check.cx#L292">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="tk_cmd"><td><code>tk_cmd</code></td><td>type</td><td><code>typedef struct tk_cmd</code></td><td>What a check runs, without a shell: tk_exec takes the place of &quot;/bin/sh -c 'exec ...</td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/proc · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package proc.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/proc</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#procpsparse">proc.psparse</a><ul>
+<li><a href="#ps_parse">ps_parse</a></li>
+</ul></li>
+<li><a href="#procsysprofile">proc.sysprofile</a><ul>
+<li><a href="#sp_load">sp_load</a></li>
+<li><a href="#sp_memory">sp_memory</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>proc — <code>pkgs/proc</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#procpsparse"><code>proc.psparse</code></a></td><td><code>#pragma cx use proc.psparse</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/proc/check-psparse.cx</code></td><td>Pure parser for ps output into process samples</td></tr>
+<tr><td><a href="#procsysprofile"><code>proc.sysprofile</code></a></td><td><code>#pragma cx use proc.sysprofile</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/proc/check-sysprofile.cx</code></td><td>Pure parser for sysctl vm.loadavg and vm_stat output</td></tr>
+</tbody></table></div>
+<h2 id="procpsparse">proc.psparse</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/proc/psparse.cx"><code>pkgs/proc/psparse.cx</code></a></p>
+<p>Pure parser for ps output into process samples</p>
+<h3 id="ps_parse"><a class="self" href="#ps_parse">ps_parse</a></h3>
+<pre class="code"><code>int ps_parse(const char *s, long n, PsSample *out, int max)
+</code></pre>
+<p>Parse S[0..n) into OUT.  Returns the number of samples written (at most MAX).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/proc/psparse.cx#L56">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="pssample"><td><code>PsSample</code></td><td>type</td><td><code>typedef struct PsSample</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="procsysprofile">proc.sysprofile</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/proc/sysprofile.cx"><code>pkgs/proc/sysprofile.cx</code></a></p>
+<p>Pure parser for sysctl vm.loadavg and vm_stat output</p>
+<h3 id="sp_load"><a class="self" href="#sp_load">sp_load</a></h3>
+<pre class="code"><code>void sp_load(const char *text, long n, SpLoad *out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/proc/sysprofile.cx#L71">source</a></p>
+<h3 id="sp_memory"><a class="self" href="#sp_memory">sp_memory</a></h3>
+<pre class="code"><code>void sp_memory(const char *text, long n, SpMem *out)
+</code></pre>
+<p>memory: page size (default 16384), then the wanted &quot;Name:  count.&quot; lines.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/proc/sysprofile.cx#L98">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="spload"><td><code>SpLoad</code></td><td>type</td><td><code>typedef struct SpLoad</code></td><td></td></tr>
+<tr id="spmem"><td><code>SpMem</code></td><td>type</td><td><code>typedef struct SpMem</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>

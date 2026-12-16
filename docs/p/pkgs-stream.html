@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/stream · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package stream.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/stream</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#streamrw">stream.rw</a><ul>
+<li><a href="#xs_reader_fd">xs_reader_fd</a></li>
+<li><a href="#xs_reader_mem">xs_reader_mem</a></li>
+<li><a href="#xs_read">xs_read</a></li>
+<li><a href="#xs_read_full">xs_read_full</a></li>
+<li><a href="#xs_read_line">xs_read_line</a></li>
+<li><a href="#xs_reader_count">xs_reader_count</a></li>
+<li><a href="#xs_reader_close">xs_reader_close</a></li>
+<li><a href="#xs_writer_fd">xs_writer_fd</a></li>
+<li><a href="#xs_writer_buf">xs_writer_buf</a></li>
+<li><a href="#xs_write">xs_write</a></li>
+<li><a href="#xs_flush">xs_flush</a></li>
+<li><a href="#xs_writer_count">xs_writer_count</a></li>
+<li><a href="#xs_writer_close">xs_writer_close</a></li>
+<li><a href="#xs_copy">xs_copy</a></li>
+<li><a href="#xs_pipe_pair">xs_pipe_pair</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>stream — <code>pkgs/stream</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#streamrw"><code>stream.rw</code></a></td><td><code>#pragma cx use stream.rw</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Buffered stream reader and writer</td></tr>
+</tbody></table></div>
+<h2 id="streamrw">stream.rw</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx"><code>pkgs/stream/rw.cx</code></a></p>
+<p>Buffered stream reader and writer</p>
+<h3 id="xs_reader_fd"><a class="self" href="#xs_reader_fd">xs_reader_fd</a></h3>
+<pre class="code"><code>int xs_reader_fd(int *r, int fd, long bufcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L164">source</a></p>
+<h3 id="xs_reader_mem"><a class="self" href="#xs_reader_mem">xs_reader_mem</a></h3>
+<pre class="code"><code>int xs_reader_mem(int *r, const unsigned char *p, int64_t n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L171">source</a></p>
+<h3 id="xs_read"><a class="self" href="#xs_read">xs_read</a></h3>
+<pre class="code"><code>int64_t xs_read(int r, void *buf, int64_t n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L214">source</a></p>
+<h3 id="xs_read_full"><a class="self" href="#xs_read_full">xs_read_full</a></h3>
+<pre class="code"><code>int xs_read_full(int r, void *buf, int64_t n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L241">source</a></p>
+<h3 id="xs_read_line"><a class="self" href="#xs_read_line">xs_read_line</a></h3>
+<pre class="code"><code>int xs_read_line(int r, mg_buf *line, long max)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L256">source</a></p>
+<h3 id="xs_reader_count"><a class="self" href="#xs_reader_count">xs_reader_count</a></h3>
+<pre class="code"><code>int64_t xs_reader_count(int r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L305">source</a></p>
+<h3 id="xs_reader_close"><a class="self" href="#xs_reader_close">xs_reader_close</a></h3>
+<pre class="code"><code>int xs_reader_close(int r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L311">source</a></p>
+<h3 id="xs_writer_fd"><a class="self" href="#xs_writer_fd">xs_writer_fd</a></h3>
+<pre class="code"><code>int xs_writer_fd(int *w, int fd, long bufcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L327">source</a></p>
+<h3 id="xs_writer_buf"><a class="self" href="#xs_writer_buf">xs_writer_buf</a></h3>
+<pre class="code"><code>int xs_writer_buf(int *w, mg_buf *dst, int64_t limit)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L334">source</a></p>
+<h3 id="xs_write"><a class="self" href="#xs_write">xs_write</a></h3>
+<pre class="code"><code>int xs_write(int w, const void *p, int64_t n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L359">source</a></p>
+<h3 id="xs_flush"><a class="self" href="#xs_flush">xs_flush</a></h3>
+<pre class="code"><code>int xs_flush(int w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L405">source</a></p>
+<h3 id="xs_writer_count"><a class="self" href="#xs_writer_count">xs_writer_count</a></h3>
+<pre class="code"><code>int64_t xs_writer_count(int w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L412">source</a></p>
+<h3 id="xs_writer_close"><a class="self" href="#xs_writer_close">xs_writer_close</a></h3>
+<pre class="code"><code>int xs_writer_close(int w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L418">source</a></p>
+<h3 id="xs_copy"><a class="self" href="#xs_copy">xs_copy</a></h3>
+<pre class="code"><code>int xs_copy(int r, int w, int64_t limit, int64_t *copied)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L438">source</a></p>
+<h3 id="xs_pipe_pair"><a class="self" href="#xs_pipe_pair">xs_pipe_pair</a></h3>
+<pre class="code"><code>int xs_pipe_pair(int *r, int *w, long bufcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/pkgs/stream/rw.cx#L469">source</a></p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/5add5cafc61ea0b5f42b14a6d21c8db1bbb01723/docs/api">cx-pkgs docs/api</a> at <code>5add5cafc61e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+</body>
+</html>
