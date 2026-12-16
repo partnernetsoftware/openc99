@@ -191,7 +191,9 @@ static void head(Buf *b, const char *title, const char *desc) {
     bs(b, "\">\n<link rel=\"stylesheet\" href=\"../docs.css\">\n</head>\n<body class=\"pkg\">\n"
           "<header class=\"top\"><div class=\"wrap\">\n"
           "  <a class=\"brand\" href=\"/\">openc99 <small>/ cx</small></a>\n"
-          "  <nav aria-label=\"Sections\"><a href=\"../\" aria-current=\"page\">API docs</a>"
+          "  <nav aria-label=\"Sections\"><form class=\"hsearch\" action=\"../\" role=\"search\">"
+          "<input name=\"q\" type=\"search\" placeholder=\"Search the API  /\" aria-label=\"Search the API\"></form>"
+          "<a href=\"../\" aria-current=\"page\">API docs</a>"
           "<a href=\"https://github.com/partnernetsoftware/cx-pkgs\">cx-pkgs</a>"
           "<a href=\"https://github.com/partnernetsoftware/cx/releases/latest\">Get cx.com</a></nav>\n"
           "</div></header>\n");
@@ -314,7 +316,16 @@ static int render(const char *md_path, const char *layer, const char *pkg, int *
     bs(&page, commit);
     bs(&page, "/docs/api\">cx-pkgs docs/api</a> at <code>");
     bput(&page, commit, strlen(commit) > 12 ? 12 : strlen(commit));
-    bs(&page, "</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>\n</body>\n</html>\n");
+    bs(&page, "</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>\n"
+              "<script>\n/* mark the current symbol in the sidebar; / focuses the header search */\n"
+              "(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');\n"
+              "function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');\n"
+              "var a=location.hash&&toc.querySelector('a[href=\"'+location.hash.replace(/\"/g,'')+'\"]');\n"
+              "if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();\n"
+              "if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}\n"
+              "addEventListener('hashchange',mark);mark();\n"
+              "addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();\n"
+              "</script>\n</body>\n</html>\n");
 
     char out[512];
     snprintf(out, sizeof out, "docs/p/%s-%s.html", layer, pkg);
