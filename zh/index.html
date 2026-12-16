@@ -34,6 +34,8 @@ nav a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .lang a,.lang span{font:500 12px var(--display);color:var(--muted);padding:5px 10px}
 .lang [aria-current]{background:var(--ink);color:var(--bg)}
+.lang button{font:500 12px var(--display);background:transparent;color:var(--muted);border:0;padding:5px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 
 .hero{padding:56px 0 40px}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
@@ -113,9 +115,9 @@ footer a{color:var(--muted)}
 <main>
 <section class="hero"><div class="wrap">
   <div>
-    <p class="eyebrow">单文件 · C99 · 无需工具链</p>
+    <p class="eyebrow">单文件 · C99 · #pragma cx 模块 · 无需工具链</p>
     <h1>单文件 C99 编译器，默认直接运行你的程序。</h1>
-    <p class="lead">cx 在内存中编译 C99 和 .cx 方言并直接运行。它也能为六个目标平台写出原生可执行文件，自带启动代码和标准库，并能编译自身。</p>
+    <p class="lead">cx 在内存中编译 C99 和 .cx 方言（模块用 <code>#pragma cx</code> 导入）并直接运行。它也能为六个目标平台写出原生可执行文件，自带启动代码和标准库，并能编译自身。</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/latest">获取 cx.com</a>
       <a class="btn" href="#install">查看安装方法</a>
@@ -124,29 +126,38 @@ footer a{color:var(--muted)}
   <div class="term">
     <div class="bar tabs" role="tablist" aria-label="Examples" hidden>
       <button type="button" role="tab" id="tab-cx" aria-selected="true" aria-controls="pane-cx">hello.cx</button>
+      <button type="button" role="tab" id="tab-mod" aria-selected="false" aria-controls="pane-mod" tabindex="-1">greet.cx</button>
       <button type="button" role="tab" id="tab-c" aria-selected="false" aria-controls="pane-c" tabindex="-1">hello.c</button>
     </div>
 <pre class="code" role="tabpanel" id="pane-cx" aria-labelledby="tab-cx"><span class="c">/* hello.cx */</span>
+#pragma cx use greet::greet
+
 int main(int argc, char **argv) {
-    (void)argv;
-    const char msg[] = "hello from cx";
-    long n = (long)(sizeof msg - 1);
-    printf("%s (len=%ld, argc=%d)\\n", msg, n, argc);
+    greet(argc &gt; 1 ? argv[1] : "cx");
     return 0;
 }
 
-<span class="p">$ </span>cx hello.cx one two
-hello from cx (len=13, argc=3)</pre>
+<span class="p">$ </span>cx hello.cx openc99
+hello, openc99 (7 chars)</pre>
+<pre class="code" role="tabpanel" id="pane-mod" aria-labelledby="tab-mod"><span class="c">/* greet.cx : a module beside hello.cx */</span>
+#pragma cx module greet
+
+void greet(const char *who) {
+    printf("hello, %s (%ld chars)\n", who, (long)strlen(who));
+}
+
+<span class="p">$ </span>cx check hello.cx</pre>
 <pre class="code" role="tabpanel" id="pane-c" aria-labelledby="tab-c"><span class="c">/* hello.c : plain C99 */</span>
 #include &lt;stdio.h&gt;
 int main(int argc, char **argv) {
-    printf("hello from cx\\n");
+    printf("hello from cx\n");
     return 0;
 }
 
 <span class="p">$ </span>cx hello.c
 hello from cx</pre>
-    <p class="note" id="note-cx">.cx 方言带有隐式 prelude，所以这个例子无需 #include。文件名之后的参数传给程序。</p>
+    <p class="note" id="note-cx"><code>#pragma cx use</code> 代替 <code>#include</code> 导入模块，或只导入其中一个函数。标准前导已预先载入。文件名之后的参数传给程序。</p>
+    <p class="note" id="note-mod"><code>#pragma cx module</code> 声明一个以文件名命名的可复用单元。模块构成无环图，由 <code>cx check</code> 校验。cx-pkgs 中的包也用同样方式导入，例如 <code>#pragma cx use text.text::tx_len</code>。</p>
     <p class="note" id="note-c">普通 C99 代码可直接编译运行。不是源文件的参数传给程序。</p>
   </div>
 </div></section>
@@ -228,7 +239,7 @@ hello from cx</pre>
 
 <script>
 (function(){
-  var bar=document.querySelector(".bar.tabs"),keys=["cx","c"];
+  var bar=document.querySelector(".bar.tabs"),keys=["cx","mod","c"];
   function tab(k,focus){
     keys.forEach(function(x){
       var t=document.getElementById("tab-"+x),on=x===k;
@@ -241,7 +252,8 @@ hello from cx</pre>
   keys.forEach(function(x){document.getElementById("tab-"+x).onclick=function(){tab(x)}});
   bar.addEventListener("keydown",function(e){
     if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
-      tab(document.getElementById("tab-c").getAttribute("aria-selected")==="true"?"cx":"c",true);
+      var i=keys.findIndex(function(x){return document.getElementById("tab-"+x).getAttribute("aria-selected")==="true"});
+      tab(keys[(i+(e.key==="ArrowRight"?1:keys.length-1))%keys.length],true);
     }
   });
   bar.hidden=false;tab("cx");
