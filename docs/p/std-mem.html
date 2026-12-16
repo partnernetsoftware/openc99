@@ -94,7 +94,7 @@
 </ul></nav>
 <article>
 <h1>mem — <code>std/mem</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/README.md"><code>std/mem/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/README.md"><code>std/mem/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#memarena"><code>mem.arena</code></a></td><td><code>#pragma cx use mem.arena</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 <tr><td><a href="#membuftype"><code>mem.buftype</code></a></td><td><code>#pragma cx use mem.buftype</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
@@ -106,81 +106,81 @@
 <tr><td><a href="#memvec"><code>mem.vec</code></a></td><td><code>#pragma cx use mem.vec</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="memarena">mem.arena</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/arena.cx"><code>std/mem/arena.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/arena.cx"><code>std/mem/arena.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="ar_new"><a class="self" href="#ar_new">ar_new</a></h3>
 <pre class="code"><code>int ar_new(long limit)
 </code></pre>
 <p>New arena allowed to hold at most limit payload bytes (1 .. 1&lt;&lt;40); returns its handle or 0.</p>
-<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/arena.cx#L21">source</a></p>
+<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/arena.cx#L21">source</a></p>
 <h3 id="ar_alloc"><a class="self" href="#ar_alloc">ar_alloc</a></h3>
 <pre class="code"><code>void *ar_alloc(int a, long n)
 </code></pre>
 <p>A zeroed block of n bytes (1 .. limit) from arena a, aligned to 16, or 0.</p>
-<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/arena.cx#L29">source</a></p>
+<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/arena.cx#L29">source</a></p>
 <h3 id="ar_dup"><a class="self" href="#ar_dup">ar_dup</a></h3>
 <pre class="code"><code>char *ar_dup(int a, const char *src, long n)
 </code></pre>
 <p>A copy of src[0..n) in arena a, followed by one NUL byte; 0 on failure.</p>
-<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/arena.cx#L53">source</a></p>
+<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/arena.cx#L53">source</a></p>
 <h3 id="ar_drop"><a class="self" href="#ar_drop">ar_drop</a></h3>
 <pre class="code"><code>int ar_drop(int a)
 </code></pre>
 <p>Frees every block of arena a and retires the handle; returns 0, or 1 for a bad handle.</p>
-<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/arena.cx#L64">source</a></p>
+<p>Errors: <code>returns-null-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/arena.cx#L64">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ar_chunk"><td><code>ar_chunk</code></td><td>type</td><td><code>typedef struct ar_chunk { struct ar_chunk *next; long used, cap; } ar_chunk</code></td><td>L0 memory: arenas (plans/cx-layers.md).</td></tr>
 </tbody></table></div>
 <h2 id="membuftype">mem.buftype</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/buftype.cx"><code>std/mem/buftype.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/buftype.cx"><code>std/mem/buftype.cx</code></a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="mg_buf"><td><code>mg_buf</code></td><td>type</td><td><code>typedef struct { unsigned char *data; long len, cap; } mg_buf</code></td><td>Shared buffer representation, with no allocator or host dependency.</td></tr>
 </tbody></table></div>
 <h2 id="membytes">mem.bytes</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/bytes.cx"><code>std/mem/bytes.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/bytes.cx"><code>std/mem/bytes.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="mm_copy"><a class="self" href="#mm_copy">mm_copy</a></h3>
 <pre class="code"><code>int mm_copy(void *dst, long dcap, const void *src, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/bytes.cx#L32">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/bytes.cx#L32">source</a></p>
 <h3 id="mm_move"><a class="self" href="#mm_move">mm_move</a></h3>
 <pre class="code"><code>int mm_move(void *dst, long dcap, const void *src, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/bytes.cx#L39">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/bytes.cx#L39">source</a></p>
 <h3 id="mm_fill"><a class="self" href="#mm_fill">mm_fill</a></h3>
 <pre class="code"><code>int mm_fill(void *dst, long dcap, int byte, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/bytes.cx#L46">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/bytes.cx#L46">source</a></p>
 <h3 id="mm_same"><a class="self" href="#mm_same">mm_same</a></h3>
 <pre class="code"><code>int mm_same(const void *a, const void *b, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/bytes.cx#L53">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/bytes.cx#L53">source</a></p>
 <h3 id="mm_cmp"><a class="self" href="#mm_cmp">mm_cmp</a></h3>
 <pre class="code"><code>int mm_cmp(const void *a, const void *b, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/bytes.cx#L60">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/bytes.cx#L60">source</a></p>
 <h2 id="memgrow">mem.grow</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx"><code>std/mem/grow.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx"><code>std/mem/grow.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="mg_init"><a class="self" href="#mg_init">mg_init</a></h3>
 <pre class="code"><code>void mg_init(mg_buf *b)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L60">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L60">source</a></p>
 <h3 id="mg_reserve"><a class="self" href="#mg_reserve">mg_reserve</a></h3>
 <pre class="code"><code>int mg_reserve(mg_buf *b, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L82">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L82">source</a></p>
 <h3 id="mg_push"><a class="self" href="#mg_push">mg_push</a></h3>
 <pre class="code"><code>int mg_push(mg_buf *b, int c)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L88">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L88">source</a></p>
 <h3 id="mg_append"><a class="self" href="#mg_append">mg_append</a></h3>
 <pre class="code"><code>int mg_append(mg_buf *b, const void *p, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L96">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L96">source</a></p>
 <h3 id="mg_free"><a class="self" href="#mg_free">mg_free</a></h3>
 <pre class="code"><code>void mg_free(mg_buf *b)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L125">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L125">source</a></p>
 <h3 id="mg_move"><a class="self" href="#mg_move">mg_move</a></h3>
 <pre class="code"><code>int mg_move(mg_buf *dst, mg_buf *src)
 </code></pre>
@@ -188,14 +188,14 @@
 assignment: the live destination is released before the overwrite).  SRC is
 then zeroed, so a later mg_free(SRC) is a no-op and DST is the sole owner.
 dst == src is a no-op.  0, or -EINVAL for a null argument (neither changed).</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L135">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L135">source</a></p>
 <h3 id="mg_clear"><a class="self" href="#mg_clear">mg_clear</a></h3>
 <pre class="code"><code>int mg_clear(mg_buf *b)
 </code></pre>
 <p>Drop every byte but keep the block (Vec::clear).  len goes to 0 and the
 allocation is retained, so a grow/clear/regrow cycle does not reallocate.
 O(1).  0, or -EINVAL when b is null.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L147">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L147">source</a></p>
 <h3 id="mg_pop"><a class="self" href="#mg_pop">mg_pop</a></h3>
 <pre class="code"><code>int mg_pop(mg_buf *b, int *c)
 </code></pre>
@@ -203,14 +203,14 @@ O(1).  0, or -EINVAL when b is null.</p>
 pointer, so nothing dangles; len decreases by one and the block is untouched
 (no shrink).  0, -EINVAL when b or c is null, -ENOENT when empty.  O(1), no
 allocation.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L157">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L157">source</a></p>
 <h3 id="mg_truncate"><a class="self" href="#mg_truncate">mg_truncate</a></h3>
 <pre class="code"><code>int mg_truncate(mg_buf *b, long n)
 </code></pre>
 <p>Shorten to n bytes (Vec::truncate).  Bytes after n are dropped; n &lt; 0 or n &gt;
 len is refused and the buffer is unchanged.  The block is not shrunk, so this
 is O(1).  0, -EINVAL (null b), -ERANGE (n outside 0..=len).</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L168">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L168">source</a></p>
 <h3 id="mg_insert"><a class="self" href="#mg_insert">mg_insert</a></h3>
 <pre class="code"><code>int mg_insert(mg_buf *b, long index, int c)
 </code></pre>
@@ -218,80 +218,80 @@ is O(1).  0, -EINVAL (null b), -ERANGE (n outside 0..=len).</p>
 be 0..=len; inserting at len is an append.  The block may grow (doubling).
 O(len - index).  0, -EINVAL (null b), -ERANGE (bad index), -ENOMEM (allocation
 failure); b is unchanged on every failure.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L179">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L179">source</a></p>
 <h3 id="mg_remove"><a class="self" href="#mg_remove">mg_remove</a></h3>
 <pre class="code"><code>int mg_remove(mg_buf *b, long index, int *c)
 </code></pre>
 <p>Remove the byte at INDEX into *C, shifting the tail left (Vec::remove).
 INDEX must be 0..len-1; the block is not shrunk.  O(len - index).  0, -EINVAL
 (null b or c), -ERANGE (bad index, which includes any index on an empty b).</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L193">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L193">source</a></p>
 <h3 id="mg_take"><a class="self" href="#mg_take">mg_take</a></h3>
 <pre class="code"><code>int mg_take(mg_buf *b, unsigned char **data, long *len, long *cap)
 </code></pre>
 <p>Hand the block back to the caller: *data, *len, *cap receive the fields and the
 buffer is zeroed.  The caller now owns the block and frees it with mm_free.
 This is Rust's Vec::into_raw_parts.  0, or -EINVAL (nothing changed).</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/grow.cx#L206">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/grow.cx#L206">source</a></p>
 <h2 id="memheap">mem.heap</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/heap.cx"><code>std/mem/heap.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/heap.cx"><code>std/mem/heap.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="mm_alloc"><a class="self" href="#mm_alloc">mm_alloc</a></h3>
 <pre class="code"><code>void *mm_alloc(long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/heap.cx#L25">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/heap.cx#L25">source</a></p>
 <h3 id="mm_zalloc"><a class="self" href="#mm_zalloc">mm_zalloc</a></h3>
 <pre class="code"><code>void *mm_zalloc(long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/heap.cx#L30">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/heap.cx#L30">source</a></p>
 <h3 id="mm_grow"><a class="self" href="#mm_grow">mm_grow</a></h3>
 <pre class="code"><code>void *mm_grow(void *p, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/heap.cx#L35">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/heap.cx#L35">source</a></p>
 <h3 id="mm_free"><a class="self" href="#mm_free">mm_free</a></h3>
 <pre class="code"><code>void mm_free(void *p)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/heap.cx#L40">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/heap.cx#L40">source</a></p>
 <h3 id="mm_strdup"><a class="self" href="#mm_strdup">mm_strdup</a></h3>
 <pre class="code"><code>char *mm_strdup(const char *s)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/heap.cx#L44">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/heap.cx#L44">source</a></p>
 <h2 id="memmap">mem.map</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx"><code>std/mem/map.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx"><code>std/mem/map.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="mm_map_new"><a class="self" href="#mm_map_new">mm_map_new</a></h3>
 <pre class="code"><code>int mm_map_new(int *m)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L60">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L60">source</a></p>
 <h3 id="mm_map_set"><a class="self" href="#mm_map_set">mm_map_set</a></h3>
 <pre class="code"><code>int mm_map_set(int m, const char *key, long kn, void *val, void **old)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L76">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L76">source</a></p>
 <h3 id="mm_map_get"><a class="self" href="#mm_map_get">mm_map_get</a></h3>
 <pre class="code"><code>int mm_map_get(int m, const char *key, long kn, void **val)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L111">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L111">source</a></p>
 <h3 id="mm_map_del"><a class="self" href="#mm_map_del">mm_map_del</a></h3>
 <pre class="code"><code>int mm_map_del(int m, const char *key, long kn, void **old)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L121">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L121">source</a></p>
 <h3 id="mm_map_len"><a class="self" href="#mm_map_len">mm_map_len</a></h3>
 <pre class="code"><code>long mm_map_len(int m)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L135">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L135">source</a></p>
 <h3 id="mm_map_next"><a class="self" href="#mm_map_next">mm_map_next</a></h3>
 <pre class="code"><code>int mm_map_next(int m, long *cursor, const char **key, long *kn, void **val)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L141">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L141">source</a></p>
 <h3 id="mm_map_free"><a class="self" href="#mm_map_free">mm_map_free</a></h3>
 <pre class="code"><code>int mm_map_free(int m)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/map.cx#L153">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/map.cx#L153">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="mm_ment"><td><code>mm_ment</code></td><td>type</td><td><code>typedef struct { char *key; long kn; unsigned long h; void *val; } mm_ment</code></td><td></td></tr>
 <tr id="mm_mapt"><td><code>mm_mapt</code></td><td>type</td><td><code>typedef struct { mm_ment *e; long n, cap; } mm_mapt</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="memslice">mem.slice</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx"><code>std/mem/slice.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx"><code>std/mem/slice.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="ms_none"><a class="self" href="#ms_none">ms_none</a></h3>
 <pre class="code"><code>ms_slice ms_none(void)
 </code></pre>
@@ -299,126 +299,126 @@ This is Rust's Vec::into_raw_parts.  0, or -EINVAL (nothing changed).</p>
 is -1, so it is never equal to an empty slice (length 0) and ms_is_none names it.
 Invalid arguments to ms_span produce this, so a caller can tell &quot;no value&quot; from
 &quot;an empty borrow&quot;.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L65">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L65">source</a></p>
 <h3 id="ms_is_none"><a class="self" href="#ms_is_none">ms_is_none</a></h3>
 <pre class="code"><code>int ms_is_none(const ms_slice *s)
 </code></pre>
 <p>1 when S is absent (ms_none), 0 when it is a real borrow (even empty).</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L72">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L72">source</a></p>
 <h3 id="ms_span"><a class="self" href="#ms_span">ms_span</a></h3>
 <pre class="code"><code>ms_slice ms_span(const unsigned char *p, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L76">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L76">source</a></p>
 <h3 id="ms_of"><a class="self" href="#ms_of">ms_of</a></h3>
 <pre class="code"><code>ms_slice ms_of(const mg_buf *b)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L83">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L83">source</a></p>
 <h3 id="ms_len"><a class="self" href="#ms_len">ms_len</a></h3>
 <pre class="code"><code>long ms_len(const ms_slice *s)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L90">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L90">source</a></p>
 <h3 id="ms_at"><a class="self" href="#ms_at">ms_at</a></h3>
 <pre class="code"><code>int ms_at(const ms_slice *s, long off, long n, ms_slice *out)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L94">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L94">source</a></p>
 <h3 id="ms_eq"><a class="self" href="#ms_eq">ms_eq</a></h3>
 <pre class="code"><code>int ms_eq(const ms_slice *a, const ms_slice *b)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L108">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L108">source</a></p>
 <h3 id="ms_find"><a class="self" href="#ms_find">ms_find</a></h3>
 <pre class="code"><code>long ms_find(const ms_slice *s, const ms_slice *needle)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L112">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L112">source</a></p>
 <h3 id="ms_rfind"><a class="self" href="#ms_rfind">ms_rfind</a></h3>
 <pre class="code"><code>long ms_rfind(const ms_slice *s, const ms_slice *needle)
 </code></pre>
 <p>Offset of the last occurrence of NEEDLE in S, or -1 (Rust slice::rfind).  An
 empty needle is found at s-&gt;n.  Same span contract as ms_find.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L123">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L123">source</a></p>
 <h3 id="ms_contains"><a class="self" href="#ms_contains">ms_contains</a></h3>
 <pre class="code"><code>int ms_contains(const ms_slice *s, const ms_slice *needle)
 </code></pre>
 <p>1 when NEEDLE occurs inside S (Rust slice::contains).  An empty needle is
 contained in every slice, including empty.  Same contract as ms_find &gt;= 0.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L133">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L133">source</a></p>
 <h3 id="ms_starts_with"><a class="self" href="#ms_starts_with">ms_starts_with</a></h3>
 <pre class="code"><code>int ms_starts_with(const ms_slice *s, const ms_slice *p)
 </code></pre>
 <p>1 when S begins with P (Rust slice::starts_with).  An empty P matches every
 slice, including empty.  Same contract as tx_prefix.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L140">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L140">source</a></p>
 <h3 id="ms_ends_with"><a class="self" href="#ms_ends_with">ms_ends_with</a></h3>
 <pre class="code"><code>int ms_ends_with(const ms_slice *s, const ms_slice *p)
 </code></pre>
 <p>1 when S ends with P (Rust slice::ends_with).  An empty P matches every
 slice, including empty.  Same contract as tx_suffix.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L147">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L147">source</a></p>
 <h3 id="ms_mut_of"><a class="self" href="#ms_mut_of">ms_mut_of</a></h3>
 <pre class="code"><code>ms_slice_mut ms_mut_of(mg_buf *b)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L161">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L161">source</a></p>
 <h3 id="ms_mut_len"><a class="self" href="#ms_mut_len">ms_mut_len</a></h3>
 <pre class="code"><code>long ms_mut_len(const ms_slice_mut *s)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L168">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L168">source</a></p>
 <h3 id="ms_mut_at"><a class="self" href="#ms_mut_at">ms_mut_at</a></h3>
 <pre class="code"><code>int ms_mut_at(const ms_slice_mut *s, long off, long n, ms_slice_mut *out)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L172">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L172">source</a></p>
 <h3 id="ms_mut_fill"><a class="self" href="#ms_mut_fill">ms_mut_fill</a></h3>
 <pre class="code"><code>int ms_mut_fill(ms_slice_mut *s, int byte)
 </code></pre>
 <p>Fill the whole mutable slice with BYTE &amp; 255. 0, or -EINVAL on a bad slice.</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L181">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L181">source</a></p>
 <h3 id="ms_mut_copy"><a class="self" href="#ms_mut_copy">ms_mut_copy</a></h3>
 <pre class="code"><code>int ms_mut_copy(ms_slice_mut *dst, const ms_slice *src)
 </code></pre>
 <p>Copy the immutable SRC into DST (both must be the same length). 0, -EINVAL (null
 or negative length), -ERANGE (length mismatch).</p>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/slice.cx#L190">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/slice.cx#L190">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ms_slice"><td><code>ms_slice</code></td><td>type</td><td><code>typedef struct { const unsigned char *p; long n; } ms_slice</code></td><td></td></tr>
 <tr id="ms_slice_mut"><td><code>ms_slice_mut</code></td><td>type</td><td><code>typedef struct { unsigned char *p; long n; } ms_slice_mut</code></td><td>A mutable slice borrows writable bytes it still does not own: it is a non-const pointer + length, so writes are bounds-checked.</td></tr>
 </tbody></table></div>
 <h2 id="memvec">mem.vec</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx"><code>std/mem/vec.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx"><code>std/mem/vec.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="mm_alloc_n"><a class="self" href="#mm_alloc_n">mm_alloc_n</a></h3>
 <pre class="code"><code>void *mm_alloc_n(long count, long size)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L42">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L42">source</a></p>
 <h3 id="mm_find"><a class="self" href="#mm_find">mm_find</a></h3>
 <pre class="code"><code>long mm_find(const void *h, long hn, const void *needle, long nn)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L48">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L48">source</a></p>
 <h3 id="mm_vec_init"><a class="self" href="#mm_vec_init">mm_vec_init</a></h3>
 <pre class="code"><code>void mm_vec_init(mm_vec *v, long elem)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L61">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L61">source</a></p>
 <h3 id="mm_vec_reserve"><a class="self" href="#mm_vec_reserve">mm_vec_reserve</a></h3>
 <pre class="code"><code>int mm_vec_reserve(mm_vec *v, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L67">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L67">source</a></p>
 <h3 id="mm_vec_push"><a class="self" href="#mm_vec_push">mm_vec_push</a></h3>
 <pre class="code"><code>int mm_vec_push(mm_vec *v, const void *item)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L87">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L87">source</a></p>
 <h3 id="mm_vec_pop"><a class="self" href="#mm_vec_pop">mm_vec_pop</a></h3>
 <pre class="code"><code>int mm_vec_pop(mm_vec *v, void *item)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L101">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L101">source</a></p>
 <h3 id="mm_vec_at"><a class="self" href="#mm_vec_at">mm_vec_at</a></h3>
 <pre class="code"><code>void *mm_vec_at(const mm_vec *v, long i)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L109">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L109">source</a></p>
 <h3 id="mm_vec_truncate"><a class="self" href="#mm_vec_truncate">mm_vec_truncate</a></h3>
 <pre class="code"><code>int mm_vec_truncate(mm_vec *v, long n)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L114">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L114">source</a></p>
 <h3 id="mm_vec_free"><a class="self" href="#mm_vec_free">mm_vec_free</a></h3>
 <pre class="code"><code>void mm_vec_free(mm_vec *v)
 </code></pre>
-<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/std/mem/vec.cx#L120">source</a></p>
+<p>Errors: <code>returns-null-or-neg-on-oom</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/std/mem/vec.cx#L120">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="mm_vec"><td><code>mm_vec</code></td><td>type</td><td><code>typedef struct { void *data; long len; long cap; long elem; } mm_vec</code></td><td></td></tr>
@@ -426,7 +426,7 @@ or negative length), -ERANGE (length mismatch).</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/docs/api">cx-pkgs docs/api</a> at <code>ddcdae122758</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

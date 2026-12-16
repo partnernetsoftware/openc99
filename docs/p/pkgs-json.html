@@ -27,12 +27,12 @@
 </ul></nav>
 <article>
 <h1>json — <code>pkgs/json</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/README.md"><code>pkgs/json/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/README.md"><code>pkgs/json/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#jsonjson"><code>json.json</code></a></td><td><code>#pragma cx use json.json</code></td><td>0.1.0</td><td>mem.heap,mem.bytes,text.text</td><td><code>pkgs/json/check-json.cx</code></td><td>Bounded JSON parser and emitter (depth/node caps, byte-offset errors, big numbers, unicode escapes)</td></tr>
 </tbody></table></div>
 <h2 id="jsonjson">json.json</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx"><code>pkgs/json/json.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx"><code>pkgs/json/json.cx</code></a></p>
 <p>Bounded JSON parser and emitter (depth/node caps, byte-offset errors, big numbers, unicode escapes)</p>
 <p>bounded JSON parser and emitter (prefix js_).</p>
 <p>Explicit depth cap (JS_MAX_DEPTH = 64) and node cap; errors include byte offset.
@@ -42,27 +42,27 @@ Zero libc, no global mutable state; caller owns JsDoc (js_doc_init / js_doc_free
 <h3 id="js_doc_init"><a class="self" href="#js_doc_init">js_doc_init</a></h3>
 <pre class="code"><code>int js_doc_init(JsDoc *doc, int max_nodes)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx#L50">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx#L50">source</a></p>
 <h3 id="js_doc_free"><a class="self" href="#js_doc_free">js_doc_free</a></h3>
 <pre class="code"><code>void js_doc_free(JsDoc *doc)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx#L61">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx#L61">source</a></p>
 <h3 id="js_parse"><a class="self" href="#js_parse">js_parse</a></h3>
 <pre class="code"><code>int js_parse(JsDoc *doc, const char *src, long len, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx#L414">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx#L414">source</a></p>
 <h3 id="js_obj_get"><a class="self" href="#js_obj_get">js_obj_get</a></h3>
 <pre class="code"><code>int js_obj_get(const JsDoc *doc, int obj_id, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx#L431">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx#L431">source</a></p>
 <h3 id="js_arr_get"><a class="self" href="#js_arr_get">js_arr_get</a></h3>
 <pre class="code"><code>int js_arr_get(const JsDoc *doc, int arr_id, int idx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx#L445">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx#L445">source</a></p>
 <h3 id="js_print"><a class="self" href="#js_print">js_print</a></h3>
 <pre class="code"><code>void js_print(const JsDoc *doc, int id, int compact, int depth)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/943928138d15c44a4352f618edca8bc436302abe/pkgs/json/json.cx#L479">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/json/json.cx#L479">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="js_null"><td><code>JS_NULL</code></td><td>const</td><td><code>JS_NULL = 0</code></td><td></td></tr>
@@ -83,7 +83,7 @@ Zero libc, no global mutable state; caller owns JsDoc (js_doc_init / js_doc_free
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/943928138d15c44a4352f618edca8bc436302abe/docs/api">cx-pkgs docs/api</a> at <code>943928138d15</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/docs/api">cx-pkgs docs/api</a> at <code>ddcdae122758</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
