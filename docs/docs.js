@@ -149,6 +149,7 @@
         p.names.push(r.module);
         /* the package's own module (json.json, kv.kv) speaks for it; otherwise list module names */
         if (r.module.split('.').pop() === r.pkg.split('/')[1] && r.summary) p.sum = r.summary;
+        if (!p.first && r.summary) p.first = r.summary;
       }
       if (r.kind === 'fn') p.fns++;
     });
@@ -159,8 +160,8 @@
         .map(function (k) {
           var p = pk[k], d = k.split('/');
           return '<a href="/docs/p/' + d[0] + '-' + d[1] + '.html"><b>' + esc(k) + '</b><span>' +
-            esc(T('mods', { n: p.mods })) + ' · ' + esc(T('fns', { n: p.fns })) + '</span>' +
-            '<p>' + esc(p.sum || p.names.join(' · ')) + '</p></a>';
+            esc(T(p.mods === 1 ? 'mod1' : 'mods', { n: p.mods })) + ' · ' + esc(T(p.fns === 1 ? 'fn1' : 'fns', { n: p.fns })) + '</span>' +
+            '<p>' + esc(p.sum || (p.mods === 1 && p.first) || p.names.join(' · ')) + '</p></a>';
         }).join('') + '</div>';
     }).join('');
   }
