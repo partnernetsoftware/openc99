@@ -96,6 +96,16 @@ ol.steps li::marker{font-family:var(--display);color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+.st{display:inline-block;font:500 11px var(--display);padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:var(--ok)}
+.st.wip{color:#a15c00}
+.st.plan{color:var(--muted)}
+@media (prefers-color-scheme:dark){.st.wip{color:#e3a44a}}
+table.sf td,table.cmp td{font-size:14px;vertical-align:top}
+table.sf td:first-child,td.rowh{font-weight:500}
+table.cmp{min-width:640px}
+table.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.h2b{margin-top:44px}
 </style>
 </head>
 <body>
@@ -103,6 +113,8 @@ footer a{color:var(--muted)}
   <a class="brand" href="/">openc99 <small>/ cx</small></a>
   <nav aria-label="Sections">
     <a href="#how">How it works</a>
+    <a href="#modules">Modules</a>
+    <a href="#safety">Safety</a>
     <a href="#targets">Targets</a>
     <a href="#install">Install</a>
     <a href="#trust">Trust</a>
@@ -176,6 +188,54 @@ hello from cx</pre>
       <div class="step alt"><span class="tag">with -o</span><h3>Build</h3><p>Write an ELF, Mach-O or PE executable for this host, or for another target with -b.</p></div>
     </div>
   </div>
+</div></section>
+
+<section class="block" id="modules"><div class="wrap">
+  <h2>Modules with #pragma cx</h2>
+  <p class="sub">In the .cx dialect, modules take the place of header files. Every dependency is written down, and the compiler checks the whole graph.</p>
+  <div class="facts">
+    <div class="fact"><h3>Explicit imports</h3><p><code>#pragma cx use pkg.mod</code> imports a module's public surface; <code>::fn</code> imports one function and <code>as</code> renames it. A function you did not import cannot be called, even if a dependency uses it.</p></div>
+    <div class="fact"><h3>Acyclic by rule</h3><p>The module graph must be acyclic. <code>cx check</code> validates the graph, symbol visibility and layer rules without producing a binary.</p></div>
+    <div class="fact"><h3>Locked dependencies</h3><p><code>cx.toml</code> and <code>cx.lock</code> resolve packages from cx-pkgs with SHA-256 lock verification. <code>cx pkg fetch</code>, <code>check</code> and <code>update</code> manage them.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="safety"><div class="wrap">
+  <h2>Memory safety, one rule at a time</h2>
+  <p class="sub">cx keeps C semantics and adds checks one rule at a time, following a written safety model. Each row says what ships today and what is still planned.</p>
+  <div class="table-scroll"><table class="sf">
+    <thead><tr><th>Error</th><th>Status</th><th>What cx does</th></tr></thead>
+    <tbody>
+      <tr><td>Returning the address of a local variable</td><td><span class="st ok">shipped</span></td><td>Refused at compile time (<code>CXM-E290</code>).</td></tr>
+      <tr><td>Array index out of bounds, constant index</td><td><span class="st ok">shipped</span></td><td>Refused at compile time.</td></tr>
+      <tr><td>Array index out of bounds, run-time index</td><td><span class="st ok">shipped</span></td><td>Fixed-size arrays: the program traps before the access.</td></tr>
+      <tr><td>Freeing the same local pointer twice</td><td><span class="st ok">shipped</span></td><td>Refused at compile time.</td></tr>
+      <tr><td>Heap use-after-free, double free, invalid free</td><td><span class="st ok">shipped, Linux</span></td><td>Detected at run time with <code>cx run --check</code> (exit code 120). Executables from <code>cx build</code> do not carry these checks.</td></tr>
+      <tr><td>Reading uninitialized memory</td><td><span class="st wip">in progress</span></td><td>Rule defined in the safety model; not yet enforced in general.</td></tr>
+      <tr><td>Heap buffer overflow</td><td><span class="st plan">planned</span></td><td>Guard-page detection is planned.</td></tr>
+      <tr><td>Borrow and alias checking</td><td><span class="st plan">planned</span></td><td>Specified for a checked safe-module subset; not implemented yet.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note cross">Checked with cx 0.5.131: compile-time refusals on all six targets, run-time checks on Linux x86_64. Details: <a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">safety model</a> and each release's Known issues.</p>
+
+  <h2 class="h2b" id="rust">cx and Rust</h2>
+  <p class="sub">Rust proves memory safety at compile time for safe code. cx starts from C and adds checks while staying a single file. This table shows where each stands today.</p>
+  <div class="table-scroll"><table class="cmp">
+    <thead><tr><th></th><th>cx</th><th>Rust</th></tr></thead>
+    <tbody>
+      <tr><td class="rowh">Language</td><td>C99, plus the .cx dialect</td><td>Rust</td></tr>
+      <tr><td class="rowh">Install</td><td>One file, <code>cx.com</code>. No external toolchain.</td><td><code>rustup</code> installs rustc, cargo and the standard library. Some targets also need a system linker.</td></tr>
+      <tr><td class="rowh">Run a source file</td><td><code>cx file.c</code> compiles in memory and runs.</td><td><code>cargo run</code> builds into <code>target/</code>, then runs.</td></tr>
+      <tr><td class="rowh">Cross-compile</td><td><code>-b</code> picks one of six targets from the same binary.</td><td>Add the target with <code>rustup target add</code>; macOS and Windows targets usually need the platform linker or SDK.</td></tr>
+      <tr><td class="rowh">Modules</td><td><code>#pragma cx use</code>, acyclic module graph, imports per function.</td><td><code>mod</code> and <code>use</code>; crate dependencies are acyclic.</td></tr>
+      <tr><td class="rowh">Packages</td><td>cx-pkgs, <code>cx.toml</code> and <code>cx.lock</code> with SHA-256.</td><td>crates.io, <code>Cargo.toml</code> and <code>Cargo.lock</code> with checksums.</td></tr>
+      <tr><td class="rowh">Pointer to a dead local</td><td>Refused at compile time.</td><td>Refused at compile time by the borrow checker.</td></tr>
+      <tr><td class="rowh">Out-of-bounds index</td><td>Constant: refused. Run time: trap (fixed-size arrays).</td><td>Constant: refused by a deny-by-default lint. Run time: panic.</td></tr>
+      <tr><td class="rowh">Use-after-free, double free</td><td>Local double free refused; heap cases detected at run time with <code>cx run --check</code> on Linux.</td><td>Prevented at compile time by ownership in safe Rust.</td></tr>
+      <tr><td class="rowh">Aliasing and data races</td><td>Planned.</td><td>Prevented at compile time in safe Rust.</td></tr>
+      <tr><td class="rowh">Using existing C code</td><td>It is C99: C sources compile directly.</td><td>Through FFI declarations, called in <code>unsafe</code> blocks.</td></tr>
+    </tbody>
+  </table></div>
 </div></section>
 
 <section class="block" id="targets"><div class="wrap">
