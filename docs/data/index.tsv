@@ -1,4 +1,81 @@
 kind	name	module	layer	pkg	sig	summary	err	plat	src
+module	libc.cx_darwin_dirent	libc.cx_darwin_dirent	base	base/libc	built in, no #pragma cx use	Darwin getdirentries64 emits INODE64 records (XNU sys/dirent.h).			std/libc/cx_darwin_dirent.cx
+fn	opendir	libc.cx_darwin_dirent	base	base/libc	void *opendir(const char *path)				std/libc/cx_darwin_dirent.cx:11
+fn	readdir	libc.cx_darwin_dirent	base	base/libc	struct dirent *readdir(void *dp)				std/libc/cx_darwin_dirent.cx:21
+fn	closedir	libc.cx_darwin_dirent	base	base/libc	int closedir(void *dp)				std/libc/cx_darwin_dirent.cx:47
+module	libc.cx_env_edit	libc.cx_env_edit	base	base/libc	built in, no #pragma cx use				std/libc/cx_env_edit.cx
+fn	setenv	libc.cx_env_edit	base	base/libc	int setenv(const char *name, const char *val, int overwrite)				std/libc/cx_env_edit.cx:15
+fn	unsetenv	libc.cx_env_edit	base	base/libc	int unsetenv(const char *name)				std/libc/cx_env_edit.cx:38
+module	libc.cx_env_lookup	libc.cx_env_lookup	base	base/libc	built in, no #pragma cx use				std/libc/cx_env_lookup.cx
+fn	getenv	libc.cx_env_lookup	base	base/libc	char *getenv(const char *name)				std/libc/cx_env_lookup.cx:1
+module	libc.cx_perror_linux	libc.cx_perror_linux	base	base/libc	built in, no #pragma cx use	C-locale messages indexed by the Linux x86_64 errno ABI.			std/libc/cx_perror_linux.cx
+fn	perror	libc.cx_perror_linux	base	base/libc	void perror(const char *prefix)				std/libc/cx_perror_linux.cx:39
+module	libc.cx_process_strings	libc.cx_process_strings	base	base/libc	built in, no #pragma cx use				std/libc/cx_process_strings.cx
+fn	usleep	libc.cx_process_strings	base	base/libc	int usleep(unsigned int usec)				std/libc/cx_process_strings.cx:1
+fn	sleep	libc.cx_process_strings	base	base/libc	unsigned int sleep(unsigned int sec)				std/libc/cx_process_strings.cx:2
+fn	strcat	libc.cx_process_strings	base	base/libc	char *strcat(char *dst, const char *src)				std/libc/cx_process_strings.cx:3
+fn	strncat	libc.cx_process_strings	base	base/libc	char *strncat(char *dst, const char *src, size_t n)				std/libc/cx_process_strings.cx:4
+fn	execl	libc.cx_process_strings	base	base/libc	int execl(const char *path, const char *a0, const char *a1, const char *a2, const char *a3, const char *a4)				std/libc/cx_process_strings.cx:5
+module	libc.cx_stdout_linux	libc.cx_stdout_linux	base	base/libc	built in, no #pragma cx use	Linux x86_64 stdio output.			std/libc/cx_stdout_linux.cx
+fn	fflush	libc.cx_stdout_linux	base	base/libc	int fflush(FILE *stream)				std/libc/cx_stdout_linux.cx:29
+fn	puts	libc.cx_stdout_linux	base	base/libc	int puts(const char *s)				std/libc/cx_stdout_linux.cx:58
+fn	putchar	libc.cx_stdout_linux	base	base/libc	int putchar(int c)				std/libc/cx_stdout_linux.cx:63
+module	libc.cx_time_fmt	libc.cx_time_fmt	base	base/libc	built in, no #pragma cx use				std/libc/cx_time_fmt.cx
+fn	gmtime_r	libc.cx_time_fmt	base	base/libc	struct tm *gmtime_r(const long *timep, struct tm *res)				std/libc/cx_time_fmt.cx:11
+type	CxTzRule	libc.cx_time_fmt	base	base/libc	struct CxTzRule				std/libc/cx_time_fmt.cx:62
+fn	localtime_r	libc.cx_time_fmt	base	base/libc	struct tm *localtime_r(const long *timep, struct tm *res)				std/libc/cx_time_fmt.cx:353
+fn	timegm	libc.cx_time_fmt	base	base/libc	long timegm(struct tm *tm)				std/libc/cx_time_fmt.cx:365
+fn	mktime	libc.cx_time_fmt	base	base/libc	long mktime(struct tm *tm)				std/libc/cx_time_fmt.cx:375
+fn	strftime	libc.cx_time_fmt	base	base/libc	size_t strftime(char *out, size_t cap, const char *fmt, const struct tm *tm)				std/libc/cx_time_fmt.cx:448
+module	libc.file_core	libc.file_core	base	base/libc	built in, no #pragma cx use	Portable L1 FILE* codec and core stdio (shared by x86_64 and arm64).			std/libc/file_core.cx
+fn	fopen	libc.file_core	base	base/libc	FILE *fopen(const char *path, const char *mode)				std/libc/file_core.cx:20
+fn	fdopen	libc.file_core	base	base/libc	FILE *fdopen(int fd, const char *mode)				std/libc/file_core.cx:30
+fn	fclose	libc.file_core	base	base/libc	int fclose(FILE *f)				std/libc/file_core.cx:36
+fn	fwrite	libc.file_core	base	base/libc	size_t fwrite(const void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:42
+fn	fread	libc.file_core	base	base/libc	size_t fread(void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:50
+fn	fgetc	libc.file_core	base	base/libc	int fgetc(FILE *f)				std/libc/file_core.cx:58
+fn	getchar	libc.file_core	base	base/libc	int getchar(void)				std/libc/file_core.cx:68
+fn	ungetc	libc.file_core	base	base/libc	int ungetc(int c, FILE *f)				std/libc/file_core.cx:70
+fn	feof	libc.file_core	base	base/libc	int feof(FILE *f)				std/libc/file_core.cx:80
+fn	clearerr	libc.file_core	base	base/libc	void clearerr(FILE *f)				std/libc/file_core.cx:86
+fn	rewind	libc.file_core	base	base/libc	void rewind(FILE *f)				std/libc/file_core.cx:91
+fn	fseek	libc.file_core	base	base/libc	int fseek(FILE *f, long off, int whence)				std/libc/file_core.cx:99
+fn	ftell	libc.file_core	base	base/libc	long ftell(FILE *f)				std/libc/file_core.cx:106
+fn	ferror	libc.file_core	base	base/libc	int ferror(FILE *f)				std/libc/file_core.cx:112
+fn	fputc	libc.file_core	base	base/libc	int fputc(int c, FILE *f)				std/libc/file_core.cx:114
+fn	fputs	libc.file_core	base	base/libc	int fputs(const char *s, FILE *f)				std/libc/file_core.cx:121
+fn	fgets	libc.file_core	base	base/libc	char *fgets(char *buf, int n, FILE *f)				std/libc/file_core.cx:129
+fn	remove	libc.file_core	base	base/libc	int remove(const char *path)				std/libc/file_core.cx:144
+module	libc.inttypes	libc.inttypes	base	base/libc	built in, no #pragma cx use				std/libc/inttypes.cx
+type	imaxdiv_t	libc.inttypes	base	base/libc	typedef struct imaxdiv_t				std/libc/inttypes.cx:17
+fn	imaxabs	libc.inttypes	base	base/libc	intmax_t imaxabs(intmax_t j)				std/libc/inttypes.cx:19
+fn	imaxdiv	libc.inttypes	base	base/libc	imaxdiv_t imaxdiv(intmax_t numer, intmax_t denom)				std/libc/inttypes.cx:23
+fn	imax_digit	libc.inttypes	base	base/libc	int imax_digit(unsigned char c)				std/libc/inttypes.cx:30
+fn	imax_parse	libc.inttypes	base	base/libc	uintmax_t imax_parse(const char *s, char **end, int base, int uns, int *negative)				std/libc/inttypes.cx:37
+fn	strtoimax	libc.inttypes	base	base/libc	intmax_t strtoimax(const char *nptr, char **endptr, int base)				std/libc/inttypes.cx:71
+fn	strtoumax	libc.inttypes	base	base/libc	uintmax_t strtoumax(const char *nptr, char **endptr, int base)				std/libc/inttypes.cx:77
+module	libc.locale	libc.locale	base	base/libc	built in, no #pragma cx use				std/libc/locale.cx
+type	lconv	libc.locale	base	base/libc	struct lconv				std/libc/locale.cx:9
+type	lconv	libc.locale	base	base/libc	struct lconv				std/libc/locale.cx:45
+fn	setlocale	libc.locale	base	base/libc	char *setlocale(int category, const char *locale)				std/libc/locale.cx:49
+module	libc.snprintf	libc.snprintf	base	base/libc	built in, no #pragma cx use	Portable L1 snprintf (shared by x86_64 and arm64 backends).			std/libc/snprintf.cx
+fn	vsnprintf	libc.snprintf	base	base/libc	int vsnprintf(char *dst, size_t cap, const char *fmt, va_list ap)	std/libc/snprintf.cx -- Portable L1 snprintf (shared by x86_64 and arm64 backends).			std/libc/snprintf.cx:10
+fn	snprintf	libc.snprintf	base	base/libc	int snprintf(char *dst, size_t cap, const char *fmt, ...)				std/libc/snprintf.cx:141
+module	libc.sscanf	libc.sscanf	base	base/libc	built in, no #pragma cx use	Portable L1 sscanf (shared by x86_64 and arm64 backends).			std/libc/sscanf.cx
+fn	sscanf	libc.sscanf	base	base/libc	int sscanf(const char *s, const char *fmt, ...)	std/libc/sscanf.cx -- Portable L1 sscanf (shared by x86_64 and arm64 backends).			std/libc/sscanf.cx:2
+module	libc.string_extra	libc.string_extra	base	base/libc	built in, no #pragma cx use				std/libc/string_extra.cx
+fn	strdup	libc.string_extra	base	base/libc	char *strdup(const char *s)				std/libc/string_extra.cx:1
+fn	strncpy	libc.string_extra	base	base/libc	char *strncpy(char *dst, const char *src, size_t n)				std/libc/string_extra.cx:11
+fn	strcspn	libc.string_extra	base	base/libc	size_t strcspn(const char *s, const char *rej)				std/libc/string_extra.cx:17
+fn	strspn	libc.string_extra	base	base/libc	size_t strspn(const char *s, const char *acc)				std/libc/string_extra.cx:27
+fn	strtok	libc.string_extra	base	base/libc	char *strtok(char *s, const char *delim)				std/libc/string_extra.cx:39
+fn	bsearch	libc.string_extra	base	base/libc	void *bsearch(const void *key, const void *base, size_t nmemb, size_t size, int (*cmp)(const void *, const void *))				std/libc/string_extra.cx:52
+fn	mkdtemp	libc.string_extra	base	base/libc	char *mkdtemp(char *tmpl)				std/libc/string_extra.cx:80
+module	libc.strpbrk	libc.strpbrk	base	base/libc	built in, no #pragma cx use	Portable L1 strpbrk (shared by x86_64 and arm64 backends).			std/libc/strpbrk.cx
+fn	strpbrk	libc.strpbrk	base	base/libc	char *strpbrk(const char *s, const char *acc)	std/libc/strpbrk.cx -- Portable L1 strpbrk (shared by x86_64 and arm64 backends).			std/libc/strpbrk.cx:2
+module	libc.strtol	libc.strtol	base	base/libc	built in, no #pragma cx use				std/libc/strtol.cx
+fn	strtol	libc.strtol	base	base/libc	long strtol(const char *s, void **endp, int base)				std/libc/strtol.cx:1
+fn	strtoul	libc.strtol	base	base/libc	unsigned long strtoul(const char *s, void **endp, int base)				std/libc/strtol.cx:23
 module	archive.tar	archive.tar	pkgs	pkgs/archive	#pragma cx use archive.tar	USTAR tar archive reader and writer			pkgs/archive/tar.cx
 const	TAR_BLOCK_SIZE	archive.tar	pkgs	pkgs/archive	TAR_BLOCK_SIZE = 512				pkgs/archive/tar.cx:15
 const	TAR_TYPE_REG	archive.tar	pkgs	pkgs/archive	TAR_TYPE_REG = '0'				pkgs/archive/tar.cx:16
@@ -458,48 +535,64 @@ fn	h2c_info	http.h2client	pkgs	pkgs/http	int h2c_info(H2c *c, unsigned sid, H2cI
 fn	h2c_read	http.h2client	pkgs	pkgs/http	long h2c_read(H2c *c, unsigned sid, unsigned char *buf, long cap)				pkgs/http/h2client.cx:786
 fn	h2c_release	http.h2client	pkgs	pkgs/http	void h2c_release(H2c *c, unsigned sid)				pkgs/http/h2client.cx:800
 fn	h2c_goaway	http.h2client	pkgs	pkgs/http	int h2c_goaway(H2c *c)				pkgs/http/h2client.cx:809
+module	http.hcclock	http.hcclock	pkgs	pkgs/http	#pragma cx use http.hcclock	The http package's one entry to time and blocking waits (fixture clock seam)			pkgs/http/hcclock.cx
+fn	hck_now_ms	http.hcclock	pkgs	pkgs/http	long hck_now_ms(void)	Monotonic milliseconds; only differences are meaningful.			pkgs/http/hcclock.cx:68
+fn	hck_now_ns	http.hcclock	pkgs	pkgs/http	int64_t hck_now_ns(void)	Monotonic nanoseconds, the clock of sy_deadline_t; -1 when it cannot be read.			pkgs/http/hcclock.cx:71
+fn	hck_deadline_in	http.hcclock	pkgs	pkgs/http	sy_deadline_t hck_deadline_in(long ms)	A deadline MS milliseconds from now on the clock in use.			pkgs/http/hcclock.cx:74
+fn	hck_epoch	http.hcclock	pkgs	pkgs/http	long hck_epoch(void)	Changes whenever a clock is installed or removed: a value saved under one clock is stale.			pkgs/http/hcclock.cx:82
+fn	hck_same_epoch	http.hcclock	pkgs	pkgs/http	int hck_same_epoch(long epoch)	1 when the clock in use is still the one of EPOCH (an earlier hck_epoch()); else 0, and hck_test_error() reads "fixture clock changed" until the next install or removal.			pkgs/http/hcclock.cx:89
+fn	hck_test_error	http.hcclock	pkgs	pkgs/http	const char *hck_test_error(void)	The sticky fixture-clock failure ("fixture clock stalled", "fixture clock bad record"), or 0.			pkgs/http/hcclock.cx:96
+fn	hc_test_set_clock	http.hcclock	pkgs	pkgs/http	int hc_test_set_clock(int wake_fd)	Install the fixture clock reading records from WAKE_FD, or (WAKE_FD -1) return to the real clock.			pkgs/http/hcclock.cx:100
+fn	hc_test_advance	http.hcclock	pkgs	pkgs/http	int hc_test_advance(long ms)	Fixture clock only: MS milliseconds (0 or more) pass for this process at once, as when a client callback runs that long.			pkgs/http/hcclock.cx:119
+fn	hc_test_transfer_lag	http.hcclock	pkgs	pkgs/http	int hc_test_transfer_lag(long ms)	Fixture clock only: the next send or receive of hck_send_until / hck_recv_until that moves bytes takes MS milliseconds (0 or more): virtual time grows by MS after the bytes have moved, as when the sys...			pkgs/http/hcclock.cx:128
+fn	hc_test_receive_lag	http.hcclock	pkgs	pkgs/http	int hc_test_receive_lag(long total, long ms)	Fixture clock only: the receive of hck_recv_until that brings the bytes received since the install to TOTAL (1 or more) or past it takes MS milliseconds (0 or more), as a slow system call would; one r...			pkgs/http/hcclock.cx:139
+fn	hck_readable	http.hcclock	pkgs	pkgs/http	int hck_readable(int fd, long ms)	1 when FD is readable within MS milliseconds (MS < 0: no limit), 0 on timeout, -errno.			pkgs/http/hcclock.cx:230
+fn	hck_send_until	http.hcclock	pkgs	pkgs/http	long hck_send_until(int fd, const void *buf, long n, sy_deadline_t d)	Send up to N bytes of BUF on FD before D: bytes sent, -ETIMEDOUT, or -errno.			pkgs/http/hcclock.cx:265
+fn	hck_recv_until	http.hcclock	pkgs	pkgs/http	long hck_recv_until(int fd, void *buf, long n, sy_deadline_t d)	Receive up to N bytes into BUF from FD before D: bytes, 0 at EOF, -ETIMEDOUT, or -errno.			pkgs/http/hcclock.cx:270
+fn	hck_connect_until	http.hcclock	pkgs	pkgs/http	int hck_connect_until(const sy_addr_t *a, sy_deadline_t d)	Connect a TCP socket to A before D: the nonblocking descriptor, or -errno (-ETIMEDOUT), as sy_tcp_connect_until.			pkgs/http/hcclock.cx:276
+fn	hck_connect	http.hcclock	pkgs	pkgs/http	int hck_connect(const sy_addr_t *a, long ms)	Connect a TCP socket to A within MS milliseconds: the blocking descriptor, or -errno (-ETIMEDOUT).			pkgs/http/hcclock.cx:295
 module	http.httpc	http.httpc	pkgs	pkgs/http	#pragma cx use http.httpc	HTTP/1.1 + HTTPS client (chunked, streaming, timeouts); pool speaks HTTP/2			pkgs/http/httpc.cx
-const	HC_DEF_CONN_MS	http.httpc	pkgs	pkgs/http	HC_DEF_CONN_MS = 5000				pkgs/http/httpc.cx:34
-const	HC_DEF_HDR_MS	http.httpc	pkgs	pkgs/http	HC_DEF_HDR_MS = 15000				pkgs/http/httpc.cx:35
-const	HC_DEF_IDLE_MS	http.httpc	pkgs	pkgs/http	HC_DEF_IDLE_MS = 30000				pkgs/http/httpc.cx:36
-const	HC_DEF_MAX_HDR	http.httpc	pkgs	pkgs/http	HC_DEF_MAX_HDR = 65536				pkgs/http/httpc.cx:37
-const	HC_DEF_MAX_BODY	http.httpc	pkgs	pkgs/http	HC_DEF_MAX_BODY = 16 * 1024 * 1024				pkgs/http/httpc.cx:38
-type	HcReq	http.httpc	pkgs	pkgs/http	typedef struct HcReq				pkgs/http/httpc.cx:58
-type	HcResp	http.httpc	pkgs	pkgs/http	typedef struct HcResp				pkgs/http/httpc.cx:66
-const	HC_WIRE_SEND_HEAD	http.httpc	pkgs	pkgs/http	HC_WIRE_SEND_HEAD = 1				pkgs/http/httpc.cx:78
-const	HC_WIRE_SEND_BODY	http.httpc	pkgs	pkgs/http	HC_WIRE_SEND_BODY				pkgs/http/httpc.cx:79
-const	HC_WIRE_RECV_BODY	http.httpc	pkgs	pkgs/http	HC_WIRE_RECV_BODY				pkgs/http/httpc.cx:80
-type	HcStreamOptions	http.httpc	pkgs	pkgs/http	typedef struct HcStreamOptions				pkgs/http/httpc.cx:98
-fn	hc_resp_free	http.httpc	pkgs	pkgs/http	void hc_resp_free(HcResp *r)				pkgs/http/httpc.cx:178
-fn	hc_hdr_get	http.httpc	pkgs	pkgs/http	int hc_hdr_get(const char *raw_hdrs, long raw_hdrs_len, const char *name, char *out, long cap)	Case-insensitive lookup of the first matching header value in raw_hdrs.			pkgs/http/httpc.cx:187
-type	HcBuf	http.httpc	pkgs	pkgs/http	typedef struct HcBuf				pkgs/http/httpc.cx:218
-type	HcParsedHdr	http.httpc	pkgs	pkgs/http	typedef struct HcParsedHdr				pkgs/http/httpc.cx:387
-type	HcSlot	http.httpc	pkgs	pkgs/http	typedef struct HcSlot	Pool hand-off for one exchange.			pkgs/http/httpc.cx:401
-fn	hc_stream_ex	http.httpc	pkgs	pkgs/http	int hc_stream_ex(const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1046
-fn	hc_stream_until	http.httpc	pkgs	pkgs/http	int hc_stream_until(const HcReq *req, const HcStreamOptions *options, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Plain HTTP only: one numeric target and no resolver.			pkgs/http/httpc.cx:1055
-fn	hc_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_stream_trusted(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Borrow a published CA snapshot only for this HTTPS call.			pkgs/http/httpc.cx:1067
-fn	hc_stream_trusted_until	http.httpc	pkgs	pkgs/http	int hc_stream_trusted_until(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Absolute HTTPS stream with one numeric target and a borrowed CA snapshot.			pkgs/http/httpc.cx:1080
-fn	hc_stream	http.httpc	pkgs	pkgs/http	int hc_stream(const HcReq *req, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1091
-type	HcDoCtx	http.httpc	pkgs	pkgs/http	typedef struct HcDoCtx				pkgs/http/httpc.cx:1099
-fn	hc_do	http.httpc	pkgs	pkgs/http	int hc_do(const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1120
-const	HC_POOL_PER_ORIGIN_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_PER_ORIGIN_DEF = 4				pkgs/http/httpc.cx:1169
-const	HC_POOL_TOTAL_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_TOTAL_DEF = 16				pkgs/http/httpc.cx:1170
-const	HC_POOL_IDLE_DEF_MS	http.httpc	pkgs	pkgs/http	HC_POOL_IDLE_DEF_MS = 30000				pkgs/http/httpc.cx:1171
-const	HC_POOL_REQ_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_REQ_DEF = 100				pkgs/http/httpc.cx:1172
-const	HC_POOL_PINS_MAX	http.httpc	pkgs	pkgs/http	HC_POOL_PINS_MAX = 64				pkgs/http/httpc.cx:1173
-const	HC_POOL_KEY	http.httpc	pkgs	pkgs/http	HC_POOL_KEY = 8 + HC_URL_HOST_CAP + 8 + 64 + 2 * 32 + 8				pkgs/http/httpc.cx:1174
-type	HcPoolOpts	http.httpc	pkgs	pkgs/http	typedef struct HcPoolOpts				pkgs/http/httpc.cx:1184
-type	HcPoolStats	http.httpc	pkgs	pkgs/http	typedef struct { long dials, reuses, retries, closed_unclean, evicted_idle, evicted_cap; } HcPoolStats				pkgs/http/httpc.cx:1186
-type	HcPoolConn	http.httpc	pkgs	pkgs/http	typedef struct HcPoolConn				pkgs/http/httpc.cx:1196
-type	HcPool	http.httpc	pkgs	pkgs/http	struct HcPool				pkgs/http/httpc.cx:1198
-type	HcPool	http.httpc	pkgs	pkgs/http	typedef struct HcPool HcPool				pkgs/http/httpc.cx:1204
-fn	hc_pool_new	http.httpc	pkgs	pkgs/http	int hc_pool_new(const HcPoolOpts *opts, HcPool **out)				pkgs/http/httpc.cx:1231
-fn	hc_pool_free	http.httpc	pkgs	pkgs/http	void hc_pool_free(HcPool *p)	In a forked child the descriptors are closed without writing: the TLS state belongs to the parent.			pkgs/http/httpc.cx:1266
-fn	hc_pool_stats	http.httpc	pkgs	pkgs/http	void hc_pool_stats(const HcPool *p, HcPoolStats *out)				pkgs/http/httpc.cx:1275
-type	HcpH2Fields	http.httpc	pkgs	pkgs/http	typedef struct { char *mem; const char **names, **values; int n; } HcpH2Fields	Request fields as HTTP/2 names and values.			pkgs/http/httpc.cx:1454
-fn	hc_pool_stream	http.httpc	pkgs	pkgs/http	int hc_pool_stream(HcPool *p, const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1701
-fn	hc_pool_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_pool_stream_trusted(HcPool *p, const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1706
-fn	hc_pool_do	http.httpc	pkgs	pkgs/http	int hc_pool_do(HcPool *p, const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1716
+const	HC_DEF_CONN_MS	http.httpc	pkgs	pkgs/http	HC_DEF_CONN_MS = 5000				pkgs/http/httpc.cx:35
+const	HC_DEF_HDR_MS	http.httpc	pkgs	pkgs/http	HC_DEF_HDR_MS = 15000				pkgs/http/httpc.cx:36
+const	HC_DEF_IDLE_MS	http.httpc	pkgs	pkgs/http	HC_DEF_IDLE_MS = 30000				pkgs/http/httpc.cx:37
+const	HC_DEF_MAX_HDR	http.httpc	pkgs	pkgs/http	HC_DEF_MAX_HDR = 65536				pkgs/http/httpc.cx:38
+const	HC_DEF_MAX_BODY	http.httpc	pkgs	pkgs/http	HC_DEF_MAX_BODY = 16 * 1024 * 1024				pkgs/http/httpc.cx:39
+type	HcReq	http.httpc	pkgs	pkgs/http	typedef struct HcReq				pkgs/http/httpc.cx:59
+type	HcResp	http.httpc	pkgs	pkgs/http	typedef struct HcResp				pkgs/http/httpc.cx:67
+const	HC_WIRE_SEND_HEAD	http.httpc	pkgs	pkgs/http	HC_WIRE_SEND_HEAD = 1				pkgs/http/httpc.cx:79
+const	HC_WIRE_SEND_BODY	http.httpc	pkgs	pkgs/http	HC_WIRE_SEND_BODY				pkgs/http/httpc.cx:80
+const	HC_WIRE_RECV_BODY	http.httpc	pkgs	pkgs/http	HC_WIRE_RECV_BODY				pkgs/http/httpc.cx:81
+type	HcStreamOptions	http.httpc	pkgs	pkgs/http	typedef struct HcStreamOptions				pkgs/http/httpc.cx:99
+fn	hc_resp_free	http.httpc	pkgs	pkgs/http	void hc_resp_free(HcResp *r)				pkgs/http/httpc.cx:179
+fn	hc_hdr_get	http.httpc	pkgs	pkgs/http	int hc_hdr_get(const char *raw_hdrs, long raw_hdrs_len, const char *name, char *out, long cap)	Case-insensitive lookup of the first matching header value in raw_hdrs.			pkgs/http/httpc.cx:188
+type	HcBuf	http.httpc	pkgs	pkgs/http	typedef struct HcBuf				pkgs/http/httpc.cx:219
+type	HcParsedHdr	http.httpc	pkgs	pkgs/http	typedef struct HcParsedHdr				pkgs/http/httpc.cx:388
+type	HcSlot	http.httpc	pkgs	pkgs/http	typedef struct HcSlot	Pool hand-off for one exchange.			pkgs/http/httpc.cx:402
+fn	hc_stream_ex	http.httpc	pkgs	pkgs/http	int hc_stream_ex(const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1072
+fn	hc_stream_until	http.httpc	pkgs	pkgs/http	int hc_stream_until(const HcReq *req, const HcStreamOptions *options, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Plain HTTP only: one numeric target and no resolver.			pkgs/http/httpc.cx:1081
+fn	hc_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_stream_trusted(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Borrow a published CA snapshot only for this HTTPS call.			pkgs/http/httpc.cx:1093
+fn	hc_stream_trusted_until	http.httpc	pkgs	pkgs/http	int hc_stream_trusted_until(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Absolute HTTPS stream with one numeric target and a borrowed CA snapshot.			pkgs/http/httpc.cx:1106
+fn	hc_stream	http.httpc	pkgs	pkgs/http	int hc_stream(const HcReq *req, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1117
+type	HcDoCtx	http.httpc	pkgs	pkgs/http	typedef struct HcDoCtx				pkgs/http/httpc.cx:1125
+fn	hc_do	http.httpc	pkgs	pkgs/http	int hc_do(const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1146
+const	HC_POOL_PER_ORIGIN_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_PER_ORIGIN_DEF = 4				pkgs/http/httpc.cx:1195
+const	HC_POOL_TOTAL_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_TOTAL_DEF = 16				pkgs/http/httpc.cx:1196
+const	HC_POOL_IDLE_DEF_MS	http.httpc	pkgs	pkgs/http	HC_POOL_IDLE_DEF_MS = 30000				pkgs/http/httpc.cx:1197
+const	HC_POOL_REQ_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_REQ_DEF = 100				pkgs/http/httpc.cx:1198
+const	HC_POOL_PINS_MAX	http.httpc	pkgs	pkgs/http	HC_POOL_PINS_MAX = 64				pkgs/http/httpc.cx:1199
+const	HC_POOL_KEY	http.httpc	pkgs	pkgs/http	HC_POOL_KEY = 8 + HC_URL_HOST_CAP + 8 + 64 + 2 * 32 + 8				pkgs/http/httpc.cx:1200
+type	HcPoolOpts	http.httpc	pkgs	pkgs/http	typedef struct HcPoolOpts				pkgs/http/httpc.cx:1210
+type	HcPoolStats	http.httpc	pkgs	pkgs/http	typedef struct { long dials, reuses, retries, closed_unclean, evicted_idle, evicted_cap; } HcPoolStats				pkgs/http/httpc.cx:1212
+type	HcPoolConn	http.httpc	pkgs	pkgs/http	typedef struct HcPoolConn				pkgs/http/httpc.cx:1223
+type	HcPool	http.httpc	pkgs	pkgs/http	struct HcPool				pkgs/http/httpc.cx:1225
+type	HcPool	http.httpc	pkgs	pkgs/http	typedef struct HcPool HcPool				pkgs/http/httpc.cx:1231
+fn	hc_pool_new	http.httpc	pkgs	pkgs/http	int hc_pool_new(const HcPoolOpts *opts, HcPool **out)				pkgs/http/httpc.cx:1258
+fn	hc_pool_free	http.httpc	pkgs	pkgs/http	void hc_pool_free(HcPool *p)	In a forked child the descriptors are closed without writing: the TLS state belongs to the parent.			pkgs/http/httpc.cx:1293
+fn	hc_pool_stats	http.httpc	pkgs	pkgs/http	void hc_pool_stats(const HcPool *p, HcPoolStats *out)				pkgs/http/httpc.cx:1302
+type	HcpH2Fields	http.httpc	pkgs	pkgs/http	typedef struct { char *mem; const char **names, **values; int n; } HcpH2Fields	Request fields as HTTP/2 names and values.			pkgs/http/httpc.cx:1488
+fn	hc_pool_stream	http.httpc	pkgs	pkgs/http	int hc_pool_stream(HcPool *p, const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1740
+fn	hc_pool_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_pool_stream_trusted(HcPool *p, const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1745
+fn	hc_pool_do	http.httpc	pkgs	pkgs/http	int hc_pool_do(HcPool *p, const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1755
 module	http.httperr	http.httperr	pkgs	pkgs/http	#pragma cx use http.httperr	Unified HTTP/TLS error codes and strerror			pkgs/http/httperr.cx
 const	HC_OK	http.httperr	pkgs	pkgs/http	HC_OK = 0				pkgs/http/httperr.cx:8
 const	HC_EINVAL	http.httperr	pkgs	pkgs/http	HC_EINVAL = -1				pkgs/http/httperr.cx:9
@@ -568,27 +661,27 @@ type	PcKind	http.pageclass	pkgs	pkgs/http	typedef enum PcKind				pkgs/http/pagec
 fn	pc_classify	http.pageclass	pkgs	pkgs/http	PcKind pc_classify(const char *html, long n, int status)	The classification.			pkgs/http/pageclass.cx:72
 fn	pc_name	http.pageclass	pkgs	pkgs/http	const char *pc_name(PcKind k)	The name the .ts returns, for printing and for comparison.			pkgs/http/pageclass.cx:115
 module	http.tlsconn	http.tlsconn	pkgs	pkgs/http	#pragma cx use http.tlsconn	High-level TLS 1.3 client connection over sysx.net			pkgs/http/tlsconn.cx
-const	HC_TLS_REC_CAP	http.tlsconn	pkgs	pkgs/http	HC_TLS_REC_CAP = 16640				pkgs/http/tlsconn.cx:25
-const	HC_TLS_APP_MAX	http.tlsconn	pkgs	pkgs/http	HC_TLS_APP_MAX = 16000				pkgs/http/tlsconn.cx:26
-const	HC_TLS_HS_CAP	http.tlsconn	pkgs	pkgs/http	HC_TLS_HS_CAP = 32768				pkgs/http/tlsconn.cx:27
-type	HcTlsConn	http.tlsconn	pkgs	pkgs/http	typedef struct HcTlsConn				pkgs/http/tlsconn.cx:39
-type	HctGate	http.tlsconn	pkgs	pkgs/http	typedef struct HctGate				pkgs/http/tlsconn.cx:75
-fn	hc_tls_handshake_identity	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_identity(HcTlsConn *tc, int fd, const cs_x509_identity *peer, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)				pkgs/http/tlsconn.cx:397
-fn	hc_tls_handshake_until	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_until(HcTlsConn *tc, int fd, const cs_x509_identity *peer, sy_deadline_t until, int timeout_rc, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)	Borrow an already connected, nonblocking FD for one handshake.			pkgs/http/tlsconn.cx:406
-fn	hc_tls_handshake_until_alpn	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_until_alpn(HcTlsConn *tc, int fd, const cs_x509_identity *peer, sy_deadline_t until, int timeout_rc, const char *const *pins, int npins, const HcTrustStore *ts, const char *const *alpn, int nalpn, char *err, long errcap)	hc_tls_handshake_until with an ALPN offer of ALPN[0..NALPN) in preference order (for example "h2", "http/1.1").			pkgs/http/tlsconn.cx:421
-fn	hc_tls_handshake_identity_alpn	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_identity_alpn(HcTlsConn *tc, int fd, const cs_x509_identity *peer, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, const char *const *alpn, int nalpn, char *err, long errcap)	hc_tls_handshake_identity with the same ALPN offer as hc_tls_handshake_until_alpn.			pkgs/http/tlsconn.cx:436
-fn	hc_tls_alpn	http.tlsconn	pkgs	pkgs/http	long hc_tls_alpn(const HcTlsConn *tc, char *out, long cap)	The negotiated ALPN protocol as a C string in OUT[0..CAP): its length, 0 when none was negotiated (the peer speaks HTTP/1.1), or HC_EINVAL when it does not fit.			pkgs/http/tlsconn.cx:450
-fn	hc_tls_handshake	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake(HcTlsConn *tc, int fd, const char *host, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)				pkgs/http/tlsconn.cx:461
-fn	hc_tls_write_all	http.tlsconn	pkgs	pkgs/http	int hc_tls_write_all(HcTlsConn *tc, const void *buf, long n)				pkgs/http/tlsconn.cx:468
-fn	hc_tls_read	http.tlsconn	pkgs	pkgs/http	long hc_tls_read(HcTlsConn *tc, void *buf, long cap, long timeout_ms, int timeout_rc)	Read decrypted application data into BUF[0..CAP).			pkgs/http/tlsconn.cx:489
-fn	hc_tls_close	http.tlsconn	pkgs	pkgs/http	void hc_tls_close(HcTlsConn *tc)				pkgs/http/tlsconn.cx:566
-type	HcIoBudget	http.tlsconn	pkgs	pkgs/http	typedef struct HcIoBudget	Initialize with {total, total, HC_ETIMEOUT_TOTAL, 0}.			pkgs/http/tlsconn.cx:589
-fn	hc_io_budget_phase	http.tlsconn	pkgs	pkgs/http	int hc_io_budget_phase(HcIoBudget *b, long phase_ms, int phase_timeout)				pkgs/http/tlsconn.cx:612
-fn	hc_io_budget_tick	http.tlsconn	pkgs	pkgs/http	int hc_io_budget_tick(HcIoBudget *b, int progressed)				pkgs/http/tlsconn.cx:634
-fn	hc_tls_idle	http.tlsconn	pkgs	pkgs/http	int hc_tls_idle(const HcTlsConn *tc)	1 when the connection is open and holds no unread plaintext: safe to idle in a pool.			pkgs/http/tlsconn.cx:639
-fn	hc_tls_discard	http.tlsconn	pkgs	pkgs/http	void hc_tls_discard(HcTlsConn *tc)	Destroy local state without touching the borrowed descriptor or the wire.			pkgs/http/tlsconn.cx:644
-fn	hc_tls_write_until	http.tlsconn	pkgs	pkgs/http	int hc_tls_write_until(HcTlsConn *tc, const void *buf, long n, HcIoBudget *b)	Send application data on a borrowed nonblocking, authenticated connection.			pkgs/http/tlsconn.cx:672
-fn	hc_tls_read_until	http.tlsconn	pkgs	pkgs/http	long hc_tls_read_until(HcTlsConn *tc, void *buf, long cap, HcIoBudget *b)	Cached plaintext and control records do not renew the receive gate.			pkgs/http/tlsconn.cx:721
+const	HC_TLS_REC_CAP	http.tlsconn	pkgs	pkgs/http	HC_TLS_REC_CAP = 16640				pkgs/http/tlsconn.cx:26
+const	HC_TLS_APP_MAX	http.tlsconn	pkgs	pkgs/http	HC_TLS_APP_MAX = 16000				pkgs/http/tlsconn.cx:27
+const	HC_TLS_HS_CAP	http.tlsconn	pkgs	pkgs/http	HC_TLS_HS_CAP = 32768				pkgs/http/tlsconn.cx:28
+type	HcTlsConn	http.tlsconn	pkgs	pkgs/http	typedef struct HcTlsConn				pkgs/http/tlsconn.cx:40
+type	HctGate	http.tlsconn	pkgs	pkgs/http	typedef struct HctGate				pkgs/http/tlsconn.cx:76
+fn	hc_tls_handshake_identity	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_identity(HcTlsConn *tc, int fd, const cs_x509_identity *peer, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)				pkgs/http/tlsconn.cx:402
+fn	hc_tls_handshake_until	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_until(HcTlsConn *tc, int fd, const cs_x509_identity *peer, sy_deadline_t until, int timeout_rc, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)	Borrow an already connected, nonblocking FD for one handshake.			pkgs/http/tlsconn.cx:411
+fn	hc_tls_handshake_until_alpn	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_until_alpn(HcTlsConn *tc, int fd, const cs_x509_identity *peer, sy_deadline_t until, int timeout_rc, const char *const *pins, int npins, const HcTrustStore *ts, const char *const *alpn, int nalpn, char *err, long errcap)	hc_tls_handshake_until with an ALPN offer of ALPN[0..NALPN) in preference order (for example "h2", "http/1.1").			pkgs/http/tlsconn.cx:426
+fn	hc_tls_handshake_identity_alpn	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake_identity_alpn(HcTlsConn *tc, int fd, const cs_x509_identity *peer, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, const char *const *alpn, int nalpn, char *err, long errcap)	hc_tls_handshake_identity with the same ALPN offer as hc_tls_handshake_until_alpn.			pkgs/http/tlsconn.cx:441
+fn	hc_tls_alpn	http.tlsconn	pkgs	pkgs/http	long hc_tls_alpn(const HcTlsConn *tc, char *out, long cap)	The negotiated ALPN protocol as a C string in OUT[0..CAP): its length, 0 when none was negotiated (the peer speaks HTTP/1.1), or HC_EINVAL when it does not fit.			pkgs/http/tlsconn.cx:455
+fn	hc_tls_handshake	http.tlsconn	pkgs	pkgs/http	int hc_tls_handshake(HcTlsConn *tc, int fd, const char *host, long timeout_ms, const char *const *pins, int npins, const HcTrustStore *ts, char *err, long errcap)				pkgs/http/tlsconn.cx:466
+fn	hc_tls_write_all	http.tlsconn	pkgs	pkgs/http	int hc_tls_write_all(HcTlsConn *tc, const void *buf, long n)				pkgs/http/tlsconn.cx:473
+fn	hc_tls_read	http.tlsconn	pkgs	pkgs/http	long hc_tls_read(HcTlsConn *tc, void *buf, long cap, long timeout_ms, int timeout_rc)	Read decrypted application data into BUF[0..CAP).			pkgs/http/tlsconn.cx:494
+fn	hc_tls_close	http.tlsconn	pkgs	pkgs/http	void hc_tls_close(HcTlsConn *tc)				pkgs/http/tlsconn.cx:571
+type	HcIoBudget	http.tlsconn	pkgs	pkgs/http	typedef struct HcIoBudget	Initialize with {total, total, HC_ETIMEOUT_TOTAL, 0}.			pkgs/http/tlsconn.cx:594
+fn	hc_io_budget_phase	http.tlsconn	pkgs	pkgs/http	int hc_io_budget_phase(HcIoBudget *b, long phase_ms, int phase_timeout)				pkgs/http/tlsconn.cx:617
+fn	hc_io_budget_tick	http.tlsconn	pkgs	pkgs/http	int hc_io_budget_tick(HcIoBudget *b, int progressed)				pkgs/http/tlsconn.cx:639
+fn	hc_tls_idle	http.tlsconn	pkgs	pkgs/http	int hc_tls_idle(const HcTlsConn *tc)	1 when the connection is open and holds no unread plaintext: safe to idle in a pool.			pkgs/http/tlsconn.cx:644
+fn	hc_tls_discard	http.tlsconn	pkgs	pkgs/http	void hc_tls_discard(HcTlsConn *tc)	Destroy local state without touching the borrowed descriptor or the wire.			pkgs/http/tlsconn.cx:649
+fn	hc_tls_write_until	http.tlsconn	pkgs	pkgs/http	int hc_tls_write_until(HcTlsConn *tc, const void *buf, long n, HcIoBudget *b)	Send application data on a borrowed nonblocking, authenticated connection.			pkgs/http/tlsconn.cx:678
+fn	hc_tls_read_until	http.tlsconn	pkgs	pkgs/http	long hc_tls_read_until(HcTlsConn *tc, void *buf, long cap, HcIoBudget *b)	Cached plaintext and control records do not renew the receive gate.			pkgs/http/tlsconn.cx:727
 module	http.x509chain	http.x509chain	pkgs	pkgs/http	#pragma cx use http.x509chain	X.509 certificate chain and CA bundle verifier			pkgs/http/x509chain.cx
 const	HC_MAX_CHAIN_CERTS	http.x509chain	pkgs	pkgs/http	HC_MAX_CHAIN_CERTS = 8				pkgs/http/x509chain.cx:29
 const	HC_MAX_CERT_DER	http.x509chain	pkgs	pkgs/http	HC_MAX_CERT_DER = 8192				pkgs/http/x509chain.cx:30
@@ -606,9 +699,9 @@ fn	hc_trust_load_pem_strict	http.x509chain	pkgs	pkgs/http	int hc_trust_load_pem_
 fn	hc_trust_load_system	http.x509chain	pkgs	pkgs/http	int hc_trust_load_system(HcTrustStore *ts)	Add the operating system's trusted roots (sys.roots) to TS: the system PEM bundle where there is one, else the system store.			pkgs/http/x509chain.cx:206
 fn	hc_trust_load_file	http.x509chain	pkgs	pkgs/http	int hc_trust_load_file(HcTrustStore *ts, const char *path)	Load a PEM CA bundle file from disk into TS.			pkgs/http/x509chain.cx:232
 fn	hc_trust_snapshot_load	http.x509chain	pkgs	pkgs/http	int hc_trust_snapshot_load(const char *path, HcTrustSnapshot **out)	The caller owns the published snapshot.			pkgs/http/x509chain.cx:360
-fn	hc_trust_snapshot_free	http.x509chain	pkgs	pkgs/http	void hc_trust_snapshot_free(HcTrustSnapshot *snapshot)				pkgs/http/x509chain.cx:390
-fn	hc_verify_chain_identity	http.x509chain	pkgs	pkgs/http	int hc_verify_chain_identity(const unsigned char *const *ders, const long *derlens, int ncerts, const cs_x509_identity *peer, long now_s, const char *const *pins, int npins, const HcTrustStore *ts)	Verify a peer certificate chain (ders[0] = leaf, ders[1..ncerts-1] = intermediates/root).			pkgs/http/x509chain.cx:465
-fn	hc_verify_chain	http.x509chain	pkgs	pkgs/http	int hc_verify_chain(const unsigned char *const *ders, const long *derlens, int ncerts, const char *host, long now_s, const char *const *pins, int npins, const HcTrustStore *ts)				pkgs/http/x509chain.cx:593
+fn	hc_trust_snapshot_free	http.x509chain	pkgs	pkgs/http	void hc_trust_snapshot_free(HcTrustSnapshot *snapshot)				pkgs/http/x509chain.cx:393
+fn	hc_verify_chain_identity	http.x509chain	pkgs	pkgs/http	int hc_verify_chain_identity(const unsigned char *const *ders, const long *derlens, int ncerts, const cs_x509_identity *peer, long now_s, const char *const *pins, int npins, const HcTrustStore *ts)	Verify a peer certificate chain (ders[0] = leaf, ders[1..ncerts-1] = intermediates/root).			pkgs/http/x509chain.cx:468
+fn	hc_verify_chain	http.x509chain	pkgs	pkgs/http	int hc_verify_chain(const unsigned char *const *ders, const long *derlens, int ncerts, const char *host, long now_s, const char *const *pins, int npins, const HcTrustStore *ts)				pkgs/http/x509chain.cx:596
 module	ignore.ignore	ignore.ignore	pkgs	pkgs/ignore	#pragma cx use ignore.ignore	Reusable .gitignore rule loader and matcher (root/nested, negation, dir-only)			pkgs/ignore/ignore.cx
 type	IgRule	ignore.ignore	pkgs	pkgs/ignore	typedef struct IgRule				pkgs/ignore/ignore.cx:26
 type	IgSet	ignore.ignore	pkgs	pkgs/ignore	typedef struct IgSet				pkgs/ignore/ignore.cx:32
@@ -1380,7 +1473,7 @@ const	PX_KEY_NONE	proxy.pemkey	pkgs	pkgs/proxy	PX_KEY_NONE = 0				pkgs/proxy/pem
 const	PX_KEY_P256	proxy.pemkey	pkgs	pkgs/proxy	PX_KEY_P256 = 1				pkgs/proxy/pemkey.cx:25
 const	PX_KEY_ED25519	proxy.pemkey	pkgs	pkgs/proxy	PX_KEY_ED25519 = 2				pkgs/proxy/pemkey.cx:26
 const	PX_TLS_MAX_CERTS	proxy.pemkey	pkgs	pkgs/proxy	PX_TLS_MAX_CERTS = 8				pkgs/proxy/pemkey.cx:30
-const	PX_TLS_MAX_CERT_DER	proxy.pemkey	pkgs	pkgs/proxy	PX_TLS_MAX_CERT_DER = 4096				pkgs/proxy/pemkey.cx:31
+const	PX_TLS_MAX_CERT_DER	proxy.pemkey	pkgs	pkgs/proxy	PX_TLS_MAX_CERT_DER = 8192	one certificate: the HTTPS client's limit (HC_MAX_CERT_DER)			pkgs/proxy/pemkey.cx:31
 const	PX_TLS_MAX_CHAIN_DER	proxy.pemkey	pkgs	pkgs/proxy	PX_TLS_MAX_CHAIN_DER = 16384				pkgs/proxy/pemkey.cx:32
 const	PX_TLS_MAX_PEM_FILE	proxy.pemkey	pkgs	pkgs/proxy	PX_TLS_MAX_PEM_FILE = 65536				pkgs/proxy/pemkey.cx:33
 type	px_tls_cred	proxy.pemkey	pkgs	pkgs/proxy	typedef struct px_tls_cred				pkgs/proxy/pemkey.cx:44
@@ -1779,18 +1872,21 @@ const	PX_TLSS_MAX_PLAIN	proxy.tlsserver	pkgs	pkgs/proxy	PX_TLSS_MAX_PLAIN = 1638
 const	PX_TLSS_MAX_CIPHER	proxy.tlsserver	pkgs	pkgs/proxy	PX_TLSS_MAX_CIPHER = 16384 + 256				pkgs/proxy/tlsserver.cx:63
 const	PX_TLSS_TAG	proxy.tlsserver	pkgs	pkgs/proxy	PX_TLSS_TAG = 16				pkgs/proxy/tlsserver.cx:64
 type	px_tlss_keys	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct px_tlss_keys				pkgs/proxy/tlsserver.cx:73
-type	px_tlss_test_hooks	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct px_tlss_test_hooks	Optional deterministic test hooks (zero in production; used only for RFC 8448 vector tests).			pkgs/proxy/tlsserver.cx:80
-type	px_tls_srv	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct px_tls_srv				pkgs/proxy/tlsserver.cx:119
-type	tlss_ch_info	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct tlss_ch_info				pkgs/proxy/tlsserver.cx:295
-fn	px_tlss_init	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_init(px_tls_srv *s, const px_tls_cred *cred)				pkgs/proxy/tlsserver.cx:790
-fn	px_tlss_set_groups	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_set_groups(px_tls_srv *s, const unsigned *groups, int n)	Key exchange preference: N (1 or 2) of 0x001d (x25519) and 0x0017 (secp256r1), most preferred first.			pkgs/proxy/tlsserver.cx:801
-fn	px_tlss_set_alpn_list	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_set_alpn_list(px_tls_srv *s, const char *const *protos, int n)	Strict ALPN: N (1..4) protocols, most preferred first, each 1..31 bytes.			pkgs/proxy/tlsserver.cx:815
-fn	px_tlss_set_hooks	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_set_hooks(px_tls_srv *s, const unsigned char srv_priv[32], const unsigned char srv_rand[32])				pkgs/proxy/tlsserver.cx:831
-fn	px_tlss_set_alpn	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_set_alpn(px_tls_srv *s, const char *proto)				pkgs/proxy/tlsserver.cx:838
-fn	px_tlss_free	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_free(px_tls_srv *s)				pkgs/proxy/tlsserver.cx:850
-fn	px_tlss_feed_net	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_feed_net(px_tls_srv *s, const unsigned char *in, long in_len, long *consumed, unsigned char *tx_out, long tx_cap, long *tx_len, unsigned char *app_out, long app_cap, long *app_len)	Feed raw TCP bytes from client.			pkgs/proxy/tlsserver.cx:863
-fn	px_tlss_seal_app	proxy.tlsserver	pkgs	pkgs/proxy	long px_tlss_seal_app(px_tls_srv *s, const unsigned char *plain, long len, unsigned char *out, long out_cap)				pkgs/proxy/tlsserver.cx:1102
-fn	px_tlss_seal_close	proxy.tlsserver	pkgs	pkgs/proxy	long px_tlss_seal_close(px_tls_srv *s, unsigned char *out, long out_cap)				pkgs/proxy/tlsserver.cx:1119
+type	px_tlss_test_hooks	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct px_tlss_test_hooks	Optional deterministic test hooks (zero in production; used only for RFC 8448 vector tests).			pkgs/proxy/tlsserver.cx:83
+type	px_tls_srv	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct px_tls_srv				pkgs/proxy/tlsserver.cx:123
+type	tlss_ch_info	proxy.tlsserver	pkgs	pkgs/proxy	typedef struct tlss_ch_info				pkgs/proxy/tlsserver.cx:300
+fn	px_tlss_init	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_init(px_tls_srv *s, const px_tls_cred *cred)				pkgs/proxy/tlsserver.cx:819
+fn	px_tlss_set_groups	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_set_groups(px_tls_srv *s, const unsigned *groups, int n)	Key exchange preference: N (1 or 2) of 0x001d (x25519) and 0x0017 (secp256r1), most preferred first.			pkgs/proxy/tlsserver.cx:830
+fn	px_tlss_set_suite	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_set_suite(px_tls_srv *s, int suite)	Cipher suite preference: SUITE (PX_TLSS_SUITE_AES128_GCM or PX_TLSS_SUITE_CHACHA20) is chosen whenever the client offers it; 0 restores the client's order (the default).			pkgs/proxy/tlsserver.cx:844
+fn	px_tlss_set_alpn_list	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_set_alpn_list(px_tls_srv *s, const char *const *protos, int n)	Strict ALPN: N (1..4) protocols, most preferred first, each 1..31 bytes.			pkgs/proxy/tlsserver.cx:853
+fn	px_tlss_set_hooks	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_set_hooks(px_tls_srv *s, const unsigned char srv_priv[32], const unsigned char srv_rand[32])				pkgs/proxy/tlsserver.cx:869
+fn	px_tlss_set_test_identity	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_set_test_identity(px_tls_srv *s, const unsigned char *cert, long cert_len, unsigned cv_alg, const unsigned char *cv, long cv_len)	Test only (a client's refusal paths): present CERT (DER, CERT_LEN bytes) as the only certificate and send the CertificateVerify CV_ALG with the CV_LEN bytes CV instead of signing, as a server that doe...			pkgs/proxy/tlsserver.cx:880
+fn	px_tlss_set_alpn	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_set_alpn(px_tls_srv *s, const char *proto)				pkgs/proxy/tlsserver.cx:889
+fn	px_tlss_free	proxy.tlsserver	pkgs	pkgs/proxy	void px_tlss_free(px_tls_srv *s)				pkgs/proxy/tlsserver.cx:901
+fn	px_tlss_feed_net	proxy.tlsserver	pkgs	pkgs/proxy	int px_tlss_feed_net(px_tls_srv *s, const unsigned char *in, long in_len, long *consumed, unsigned char *tx_out, long tx_cap, long *tx_len, unsigned char *app_out, long app_cap, long *app_len)	Feed raw TCP bytes from client.			pkgs/proxy/tlsserver.cx:914
+fn	px_tlss_seal_app	proxy.tlsserver	pkgs	pkgs/proxy	long px_tlss_seal_app(px_tls_srv *s, const unsigned char *plain, long len, unsigned char *out, long out_cap)				pkgs/proxy/tlsserver.cx:1153
+fn	px_tlss_seal_ticket	proxy.tlsserver	pkgs	pkgs/proxy	long px_tlss_seal_ticket(px_tls_srv *s, const unsigned char *msg, long len, unsigned char *out, long out_cap)	Seal one NewSessionTicket (RFC 8446 sec.4.6.1) MSG of LEN bytes, the whole handshake message (type 4, 24-bit length, body), as a record into OUT.			pkgs/proxy/tlsserver.cx:1174
+fn	px_tlss_seal_close	proxy.tlsserver	pkgs	pkgs/proxy	long px_tlss_seal_close(px_tls_srv *s, unsigned char *out, long out_cap)				pkgs/proxy/tlsserver.cx:1180
 module	proxy.trojan	proxy.trojan	pkgs	pkgs/proxy	#pragma cx use proxy.trojan	Clean-room Trojan request and UDP frame codec with constant-time multi-user SHA-224 auth			pkgs/proxy/trojan.cx
 type	px_trojan_auth_t	proxy.trojan	pkgs	pkgs/proxy	typedef struct { unsigned char hex[PX_TROJAN_MAX_USERS][PX_TROJAN_HEX_LEN]; int n; } px_trojan_auth_t				pkgs/proxy/trojan.cx:40
 type	px_trojan_req_t	proxy.trojan	pkgs	pkgs/proxy	typedef struct { int cmd; char host[256]; int port; } px_trojan_req_t				pkgs/proxy/trojan.cx:41
@@ -2164,30 +2260,30 @@ fn	sy_trace_count	sysx.trace	pkgs	pkgs/sysx	int sy_trace_count(void)	Distinct pa
 fn	sy_trace_path	sysx.trace	pkgs	pkgs/sysx	const char *sy_trace_path(int i)	The I-th observed absolute path (0 out of range); lives until the next follow.			pkgs/sysx/trace.cx:261
 module	testx.check	testx.check	pkgs	pkgs/testx	#pragma cx use testx.check	Minimal assertion and test check helper			pkgs/testx/check.cx
 fn	tk_begin	testx.check	pkgs	pkgs/testx	void tk_begin(const char *prefix)				pkgs/testx/check.cx:47
-fn	tk_ok	testx.check	pkgs	pkgs/testx	int tk_ok(int cond, const char *name)	A failed case also prints the last command run (tk_run / tk_exec): its status and the start of its output, so a failure on a remote runner can be read from the log.			pkgs/testx/check.cx:68
-fn	tk_failed	testx.check	pkgs	pkgs/testx	int tk_failed(void)				pkgs/testx/check.cx:83
-fn	tk_passed	testx.check	pkgs	pkgs/testx	int tk_passed(void)				pkgs/testx/check.cx:84
-fn	tk_has	testx.check	pkgs	pkgs/testx	int tk_has(const char *hay, const char *needle)				pkgs/testx/check.cx:86
-fn	tk_line	testx.check	pkgs	pkgs/testx	int tk_line(const char *hay, const char *line)				pkgs/testx/check.cx:91
-type	tk_cmd	testx.check	pkgs	pkgs/testx	typedef struct tk_cmd	What a check runs, without a shell: tk_exec takes the place of "/bin/sh -c 'exec ...			pkgs/testx/check.cx:128
-fn	tk_cmd_init	testx.check	pkgs	pkgs/testx	void tk_cmd_init(tk_cmd *c)				pkgs/testx/check.cx:130
-fn	tk_exec	testx.check	pkgs	pkgs/testx	int tk_exec(const tk_cmd *c)	run C: its exit code (128+sig, 124 past the deadline), or -errno when it could not run; stdout and stderr in tk_out() / tk_err() until the next run			pkgs/testx/check.cx:138
-fn	tk_driver	testx.check	pkgs	pkgs/testx	const char *tk_driver(void)	the compiler checks build with: $CX_DRIVER, else "cx"			pkgs/testx/check.cx:155
-fn	tk_build	testx.check	pkgs	pkgs/testx	int tk_build(const char *src, const char *out)	Compile SRC to OUT with tk_driver() (85 s): 0, or the compiler's exit status (its messages in tk_err()).			pkgs/testx/check.cx:164
-fn	tk_run	testx.check	pkgs	pkgs/testx	int tk_run(char **argv, const char *cwd, long deadline_ms)	exit code (128+sig, 124 past the deadline), or -errno when the child could not run			pkgs/testx/check.cx:185
-fn	tk_runm	testx.check	pkgs	pkgs/testx	int tk_runm(char **argv, const char *cwd, long deadline_ms)	the same with stderr merged into tk_out()			pkgs/testx/check.cx:187
-fn	tk_rc	testx.check	pkgs	pkgs/testx	int tk_rc(void)				pkgs/testx/check.cx:189
-fn	tk_outn	testx.check	pkgs	pkgs/testx	long tk_outn(void)	the bytes of tk_out(), which may hold NUL bytes of binary output			pkgs/testx/check.cx:191
-fn	tk_out	testx.check	pkgs	pkgs/testx	const char *tk_out(void)				pkgs/testx/check.cx:192
-fn	tk_err	testx.check	pkgs	pkgs/testx	const char *tk_err(void)				pkgs/testx/check.cx:193
-fn	tk_timed_out	testx.check	pkgs	pkgs/testx	int tk_timed_out(void)				pkgs/testx/check.cx:194
-fn	tk_truncated	testx.check	pkgs	pkgs/testx	int tk_truncated(void)				pkgs/testx/check.cx:195
-fn	tk_scratch	testx.check	pkgs	pkgs/testx	int tk_scratch(const char *tag, char *dir, long cap)	a new empty directory sy_tmpdir()/TAG-XXXXXX into DIR; 0 or -errno			pkgs/testx/check.cx:198
-fn	tk_write	testx.check	pkgs	pkgs/testx	int tk_write(const char *dir, const char *rel, const char *text)	DIR/REL := TEXT, parent directories made; 0 or -errno			pkgs/testx/check.cx:216
-fn	tk_cases_init	testx.check	pkgs	pkgs/testx	void tk_cases_init(int argc, char **argv)				pkgs/testx/check.cx:228
-fn	tk_case	testx.check	pkgs	pkgs/testx	int tk_case(const char *name)				pkgs/testx/check.cx:234
-fn	tk_cleanup	testx.check	pkgs	pkgs/testx	int tk_cleanup(void)	remove every scratch directory; each failure is a named FAIL line and counts; returns failures.			pkgs/testx/check.cx:271
-fn	tk_end	testx.check	pkgs	pkgs/testx	int tk_end(const char *marker, const char *extra)				pkgs/testx/check.cx:292
+fn	tk_ok	testx.check	pkgs	pkgs/testx	int tk_ok(int cond, const char *name)	A failed case also prints the last command run (tk_run / tk_exec): its status and the start of its output, so a failure on a remote runner can be read from the log.			pkgs/testx/check.cx:75
+fn	tk_failed	testx.check	pkgs	pkgs/testx	int tk_failed(void)				pkgs/testx/check.cx:90
+fn	tk_passed	testx.check	pkgs	pkgs/testx	int tk_passed(void)				pkgs/testx/check.cx:91
+fn	tk_has	testx.check	pkgs	pkgs/testx	int tk_has(const char *hay, const char *needle)				pkgs/testx/check.cx:93
+fn	tk_line	testx.check	pkgs	pkgs/testx	int tk_line(const char *hay, const char *line)				pkgs/testx/check.cx:98
+type	tk_cmd	testx.check	pkgs	pkgs/testx	typedef struct tk_cmd	What a check runs, without a shell: tk_exec takes the place of "/bin/sh -c 'exec ...			pkgs/testx/check.cx:135
+fn	tk_cmd_init	testx.check	pkgs	pkgs/testx	void tk_cmd_init(tk_cmd *c)				pkgs/testx/check.cx:137
+fn	tk_exec	testx.check	pkgs	pkgs/testx	int tk_exec(const tk_cmd *c)	run C: its exit code (128+sig, 124 past the deadline), or -errno when it could not run; stdout and stderr in tk_out() / tk_err() until the next run			pkgs/testx/check.cx:145
+fn	tk_driver	testx.check	pkgs	pkgs/testx	const char *tk_driver(void)	the compiler checks build with: $CX_DRIVER, else "cx"			pkgs/testx/check.cx:162
+fn	tk_build	testx.check	pkgs	pkgs/testx	int tk_build(const char *src, const char *out)	Compile SRC to OUT with tk_driver() (85 s): 0, or the compiler's exit status (its messages in tk_err()).			pkgs/testx/check.cx:171
+fn	tk_run	testx.check	pkgs	pkgs/testx	int tk_run(char **argv, const char *cwd, long deadline_ms)	exit code (128+sig, 124 past the deadline), or -errno when the child could not run			pkgs/testx/check.cx:192
+fn	tk_runm	testx.check	pkgs	pkgs/testx	int tk_runm(char **argv, const char *cwd, long deadline_ms)	the same with stderr merged into tk_out()			pkgs/testx/check.cx:194
+fn	tk_rc	testx.check	pkgs	pkgs/testx	int tk_rc(void)				pkgs/testx/check.cx:196
+fn	tk_outn	testx.check	pkgs	pkgs/testx	long tk_outn(void)	the bytes of tk_out(), which may hold NUL bytes of binary output			pkgs/testx/check.cx:198
+fn	tk_out	testx.check	pkgs	pkgs/testx	const char *tk_out(void)				pkgs/testx/check.cx:199
+fn	tk_err	testx.check	pkgs	pkgs/testx	const char *tk_err(void)				pkgs/testx/check.cx:200
+fn	tk_timed_out	testx.check	pkgs	pkgs/testx	int tk_timed_out(void)				pkgs/testx/check.cx:201
+fn	tk_truncated	testx.check	pkgs	pkgs/testx	int tk_truncated(void)				pkgs/testx/check.cx:202
+fn	tk_scratch	testx.check	pkgs	pkgs/testx	int tk_scratch(const char *tag, char *dir, long cap)	a new empty directory sy_tmpdir()/TAG-XXXXXX into DIR; 0 or -errno			pkgs/testx/check.cx:205
+fn	tk_write	testx.check	pkgs	pkgs/testx	int tk_write(const char *dir, const char *rel, const char *text)	DIR/REL := TEXT, parent directories made; 0 or -errno			pkgs/testx/check.cx:223
+fn	tk_cases_init	testx.check	pkgs	pkgs/testx	void tk_cases_init(int argc, char **argv)				pkgs/testx/check.cx:235
+fn	tk_case	testx.check	pkgs	pkgs/testx	int tk_case(const char *name)				pkgs/testx/check.cx:241
+fn	tk_cleanup	testx.check	pkgs	pkgs/testx	int tk_cleanup(void)	remove every scratch directory; each failure is a named FAIL line and counts; returns failures.			pkgs/testx/check.cx:278
+fn	tk_end	testx.check	pkgs	pkgs/testx	int tk_end(const char *marker, const char *extra)				pkgs/testx/check.cx:299
 module	textx.build	textx.build	pkgs	pkgs/textx	#pragma cx use textx.build	String builder			pkgs/textx/build.cx
 type	sb	textx.build	pkgs	pkgs/textx	typedef struct sb sb				pkgs/textx/build.cx:28
 fn	sb_new	textx.build	pkgs	pkgs/textx	sb *sb_new(void)				pkgs/textx/build.cx:34
@@ -2482,16 +2578,6 @@ fn	core_run_budget	core.transition	std	std/core	int core_run_budget(long long st
 fn	core_run_key	core.transition	std	std/core	int core_run_key(int mode, int stack_n, int stack_top, long long i, long long end, int byte, long long r)		returns-neg-on-error	all	std/core/transition.cx:55
 fn	core_run_stop	core.transition	std	std/core	int core_run_stop(const char *reason, int nx, const char **out)		returns-neg-on-error	all	std/core/transition.cx:60
 fn	core_run_take	core.transition	std	std/core	int core_run_take(int status)		returns-neg-on-error	all	std/core/transition.cx:66
-module	libc.inttypes	libc.inttypes	std	std/libc	#pragma cx use libc.inttypes				std/libc/inttypes.cx
-type	imaxdiv_t	libc.inttypes	std	std/libc	typedef struct imaxdiv_t				std/libc/inttypes.cx:17
-fn	imaxabs	libc.inttypes	std	std/libc	intmax_t imaxabs(intmax_t j)		pure-no-error	all	std/libc/inttypes.cx:19
-fn	imaxdiv	libc.inttypes	std	std/libc	imaxdiv_t imaxdiv(intmax_t numer, intmax_t denom)		pure-no-error	all	std/libc/inttypes.cx:23
-fn	strtoimax	libc.inttypes	std	std/libc	intmax_t strtoimax(const char *nptr, char **endptr, int base)		sets-errno-on-range	all	std/libc/inttypes.cx:71
-fn	strtoumax	libc.inttypes	std	std/libc	uintmax_t strtoumax(const char *nptr, char **endptr, int base)		sets-errno-on-range	all	std/libc/inttypes.cx:77
-module	libc.locale	libc.locale	std	std/libc	#pragma cx use libc.locale				std/libc/locale.cx
-type	lconv	libc.locale	std	std/libc	struct lconv				std/libc/locale.cx:9
-type	lconv	libc.locale	std	std/libc	struct lconv				std/libc/locale.cx:45
-fn	setlocale	libc.locale	std	std/libc	char *setlocale(int category, const char *locale)		returns-null-on-unsupported-locale	all	std/libc/locale.cx:49
 module	mem.arena	mem.arena	std	std/mem	#pragma cx use mem.arena				std/mem/arena.cx
 type	ar_chunk	mem.arena	std	std/mem	typedef struct ar_chunk { struct ar_chunk *next; long used, cap; } ar_chunk	L0 memory: arenas (plans/cx-layers.md).			std/mem/arena.cx:15
 fn	ar_new	mem.arena	std	std/mem	int ar_new(long limit)	New arena allowed to hold at most limit payload bytes (1 ..	returns-null-on-oom	all	std/mem/arena.cx:21
@@ -2673,8 +2759,8 @@ const	SY_K_NAME	sys.errkind	std	std/sys	SY_K_NAME	name resolution; no normalized
 const	SY_K_OTHER	sys.errkind	std	std/sys	SY_K_OTHER	every code not listed above			std/sys/errkind.cx:27
 fn	sy_err_kind	sys.errkind	std	std/sys	int sy_err_kind(int e)	The SY_K_* class of E, given as errno (E > 0) or as a sy_* -errno (E < 0).	returns-class-no-error	all	std/sys/errkind.cx:32
 module	sys.fd	sys.fd	std	std/sys	#pragma cx use sys.fd				std/sys/fd.cx
-fn	sy_dup	sys.fd	std	std/sys	int sy_dup(int fd)		returns-neg-errno	linux,macos,windows	std/sys/fd.cx:41
-fn	sy_dup2	sys.fd	std	std/sys	int sy_dup2(int oldfd, int newfd)		returns-neg-errno	linux,macos,windows	std/sys/fd.cx:45
+fn	sy_dup	sys.fd	std	std/sys	int sy_dup(int fd)		returns-neg-errno	linux,macos,windows	std/sys/fd.cx:37
+fn	sy_dup2	sys.fd	std	std/sys	int sy_dup2(int oldfd, int newfd)		returns-neg-errno	linux,macos,windows	std/sys/fd.cx:41
 module	sys.ffi	sys.ffi	std	std/sys	#pragma cx use sys.ffi				std/sys/ffi.cx
 const	SY_FFI_VOID	sys.ffi	std	std/sys	SY_FFI_VOID = 0				std/sys/ffi.cx:40
 const	SY_FFI_POINTER	sys.ffi	std	std/sys	SY_FFI_POINTER = 5				std/sys/ffi.cx:41
@@ -2722,23 +2808,23 @@ fn	sy_disk_avail_mb	sys.fs	std	std/sys	long sy_disk_avail_mb(const char *path)	U
 fn	sy_lstat	sys.fs	std	std/sys	int sy_lstat(const char *path, sy_stat_t *out)	lstat PATH without following the final component.	returns-neg-errno	all	std/sys/fs.cx:967
 fn	sy_lstatat	sys.fs	std	std/sys	int sy_lstatat(int dfd, const char *rel, sy_stat_t *out)	Metadata for nonempty relative REL from DFD.	returns-neg-errno	all	std/sys/fs.cx:991
 fn	sy_is_reg	sys.fs	std	std/sys	int sy_is_reg(const char *path)	1 when PATH is a regular file, 0 when it exists and is not, -ENOENT when absent, otherwise -errno.	returns-neg-errno	all	std/sys/fs.cx:998
-fn	sy_rename	sys.fs	std	std/sys	int sy_rename(const char *from, const char *to)	Rename FROM to TO.	returns-neg-errno	all	std/sys/fs.cx:1029
-fn	sy_unlink	sys.fs	std	std/sys	int sy_unlink(const char *path)	Unlink PATH.	returns-neg-errno	all	std/sys/fs.cx:1035
-fn	sy_rmdir	sys.fs	std	std/sys	int sy_rmdir(const char *path)	Remove the empty directory PATH (Rust std::fs::remove_dir).	returns-neg-errno	all	std/sys/fs.cx:1044
-fn	sy_symlink	sys.fs	std	std/sys	int sy_symlink(const char *target, const char *link)	Make LINK a symbolic link holding TARGET (not checked: a dangling link is allowed).	returns-neg-errno	all	std/sys/fs.cx:1064
-fn	sy_readlink	sys.fs	std	std/sys	long sy_readlink(const char *path, char *dst, long cap)	Read the target PATH of the symbolic link PATH into DST (Rust std::fs::read_link).	returns-neg-errno	all	std/sys/fs.cx:1090
-fn	sy_exists	sys.fs	std	std/sys	int sy_exists(const char *path)	1 when PATH exists, 0 only when it does not (ENOENT), -errno for every other failure (ENOTDIR, EACCES, ...) and for an empty PATH: those are not "absent".	returns-neg-errno	all	std/sys/fs.cx:1116
-fn	sy_access	sys.fs	std	std/sys	int sy_access(const char *path, int mode)	Test PATH's accessibility for MODE (R_OK|W_OK|X_OK or F_OK, the prelude's flags; Rust std::fs::metadata's permission half).	returns-neg-errno	all	std/sys/fs.cx:1136
-fn	sy_mkdir_all	sys.fs	std	std/sys	int sy_mkdir_all(const char *path, int mode)	mkdir -p (Rust create_dir_all; Node mkdir recursive).	returns-neg-errno	all	std/sys/fs.cx:1160
-fn	sy_read_file	sys.fs	std	std/sys	int sy_read_file(const char *path, unsigned char **out, int64_t *n, int64_t max)	Read all of PATH into a new buffer (*OUT, free with mm_free; one 0 byte follows the data and is not counted in *N).	returns-neg-errno	all	std/sys/fs.cx:1192
-fn	sy_write_file	sys.fs	std	std/sys	int sy_write_file(const char *path, const void *buf, int64_t n, int mode)	Create or truncate PATH (MODE when created) and write N bytes.	returns-neg-errno	all	std/sys/fs.cx:1257
-fn	sy_append_file	sys.fs	std	std/sys	int sy_append_file(const char *path, const void *buf, int64_t n, int mode)	Append N bytes to PATH, creating it with MODE.	returns-neg-errno	all	std/sys/fs.cx:1262
-fn	sy_write_atomic	sys.fs	std	std/sys	int sy_write_atomic(const char *path, const void *buf, int64_t n, int mode)	Replace PATH with N bytes: write a sibling temporary, fsync, rename over PATH.	returns-neg-errno	all	std/sys/fs.cx:1292
-fn	sy_mkdtemp	sys.fs	std	std/sys	int sy_mkdtemp(const char *dir, const char *prefix, char *path, int cap)	Make a fresh directory (mode 0700) DIR/PREFIXxxxxxxxx and write its path into PATH (CAP bytes).	returns-neg-errno	all	std/sys/fs.cx:1315
-fn	sy_privdir_open	sys.fs	std	std/sys	int sy_privdir_open(const char *path, int create)	Open (and optionally create) a private directory by walking components without following symlinks/reparse points and verifying owner + 0700 / private ACL.	returns-neg-errno	all	std/sys/fs.cx:1977
-fn	sy_privdir_open_file	sys.fs	std	std/sys	int sy_privdir_open_file(int dirfd, const char *name, int write_mode)	Open a single-component regular file inside a capability directory handle.	returns-neg-errno	all	std/sys/fs.cx:1984
-fn	sy_privdir_publish	sys.fs	std	std/sys	int sy_privdir_publish(int dirfd, const char *tmpname, const char *dstname)	Atomically replace DSTNAME with TMPNAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:1990
-fn	sy_privdir_unlink	sys.fs	std	std/sys	int sy_privdir_unlink(int dirfd, const char *name)	Unlink a single-component entry NAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:1996
+fn	sy_rename	sys.fs	std	std/sys	int sy_rename(const char *from, const char *to)	Rename FROM to TO.	returns-neg-errno	all	std/sys/fs.cx:1047
+fn	sy_unlink	sys.fs	std	std/sys	int sy_unlink(const char *path)	Unlink PATH.	returns-neg-errno	all	std/sys/fs.cx:1053
+fn	sy_rmdir	sys.fs	std	std/sys	int sy_rmdir(const char *path)	Remove the empty directory PATH (Rust std::fs::remove_dir).	returns-neg-errno	all	std/sys/fs.cx:1062
+fn	sy_symlink	sys.fs	std	std/sys	int sy_symlink(const char *target, const char *link)	Make LINK a symbolic link holding TARGET (not checked: a dangling link is allowed).	returns-neg-errno	all	std/sys/fs.cx:1082
+fn	sy_readlink	sys.fs	std	std/sys	long sy_readlink(const char *path, char *dst, long cap)	Read the target PATH of the symbolic link PATH into DST (Rust std::fs::read_link).	returns-neg-errno	all	std/sys/fs.cx:1108
+fn	sy_exists	sys.fs	std	std/sys	int sy_exists(const char *path)	1 when PATH exists, 0 only when it does not (ENOENT), -errno for every other failure (ENOTDIR, EACCES, ...) and for an empty PATH: those are not "absent".	returns-neg-errno	all	std/sys/fs.cx:1134
+fn	sy_access	sys.fs	std	std/sys	int sy_access(const char *path, int mode)	Test PATH's accessibility for MODE (R_OK|W_OK|X_OK or F_OK, the prelude's flags; Rust std::fs::metadata's permission half).	returns-neg-errno	all	std/sys/fs.cx:1154
+fn	sy_mkdir_all	sys.fs	std	std/sys	int sy_mkdir_all(const char *path, int mode)	mkdir -p (Rust create_dir_all; Node mkdir recursive).	returns-neg-errno	all	std/sys/fs.cx:1178
+fn	sy_read_file	sys.fs	std	std/sys	int sy_read_file(const char *path, unsigned char **out, int64_t *n, int64_t max)	Read all of PATH into a new buffer (*OUT, free with mm_free; one 0 byte follows the data and is not counted in *N).	returns-neg-errno	all	std/sys/fs.cx:1210
+fn	sy_write_file	sys.fs	std	std/sys	int sy_write_file(const char *path, const void *buf, int64_t n, int mode)	Create or truncate PATH (MODE when created) and write N bytes.	returns-neg-errno	all	std/sys/fs.cx:1275
+fn	sy_append_file	sys.fs	std	std/sys	int sy_append_file(const char *path, const void *buf, int64_t n, int mode)	Append N bytes to PATH, creating it with MODE.	returns-neg-errno	all	std/sys/fs.cx:1280
+fn	sy_write_atomic	sys.fs	std	std/sys	int sy_write_atomic(const char *path, const void *buf, int64_t n, int mode)	Replace PATH with N bytes: write a sibling temporary, fsync, rename over PATH.	returns-neg-errno	all	std/sys/fs.cx:1310
+fn	sy_mkdtemp	sys.fs	std	std/sys	int sy_mkdtemp(const char *dir, const char *prefix, char *path, int cap)	Make a fresh directory (mode 0700) DIR/PREFIXxxxxxxxx and write its path into PATH (CAP bytes).	returns-neg-errno	all	std/sys/fs.cx:1333
+fn	sy_privdir_open	sys.fs	std	std/sys	int sy_privdir_open(const char *path, int create)	Open (and optionally create) a private directory by walking components without following symlinks/reparse points and verifying owner + 0700 / private ACL.	returns-neg-errno	all	std/sys/fs.cx:2014
+fn	sy_privdir_open_file	sys.fs	std	std/sys	int sy_privdir_open_file(int dirfd, const char *name, int write_mode)	Open a single-component regular file inside a capability directory handle.	returns-neg-errno	all	std/sys/fs.cx:2021
+fn	sy_privdir_publish	sys.fs	std	std/sys	int sy_privdir_publish(int dirfd, const char *tmpname, const char *dstname)	Atomically replace DSTNAME with TMPNAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:2027
+fn	sy_privdir_unlink	sys.fs	std	std/sys	int sy_privdir_unlink(int dirfd, const char *name)	Unlink a single-component entry NAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:2033
 module	sys.guard	sys.guard	std	std/sys	#pragma cx use sys.guard				std/sys/guard.cx
 fn	sy_guard	sys.guard	std	std/sys	int sy_guard(void (*fn)(void *), void *ud)		returns-neg-errno	all	std/sys/guard.cx:22
 fn	sy_guard_fail	sys.guard	std	std/sys	void sy_guard_fail(void)		returns-neg-errno	all	std/sys/guard.cx:36
@@ -2795,11 +2881,11 @@ fn	sy_ll_add_path	sys.landlock	std	std/sys	int sy_ll_add_path(int ruleset_fd, co
 fn	sy_ll_no_new_privs	sys.landlock	std	std/sys	int sy_ll_no_new_privs(void)		returns-neg-errno	linux,macos	std/sys/landlock.cx:135
 fn	sy_ll_restrict_self	sys.landlock	std	std/sys	int sy_ll_restrict_self(int ruleset_fd)		returns-neg-errno	linux,macos	std/sys/landlock.cx:141
 module	sys.mem	sys.mem	std	std/sys	#pragma cx use sys.mem				std/sys/mem.cx
-fn	sy_map_none	sys.mem	std	std/sys	int sy_map_none(void **out, long n)	Map N bytes of anonymous private memory, no access, into *OUT.	returns-neg-errno	all	std/sys/mem.cx:145
-fn	sy_unmap	sys.mem	std	std/sys	int sy_unmap(void *p, long n)	Drop a mapping from sy_map_none.	returns-neg-errno	all	std/sys/mem.cx:152
-fn	sy_protect_rw	sys.mem	std	std/sys	int sy_protect_rw(void *p, long n)	Allow read and write on N bytes at P.	returns-neg-errno	all	std/sys/mem.cx:158
-fn	sy_protect_rx	sys.mem	std	std/sys	int sy_protect_rx(void *p, long n)	Allow read and execute on N bytes at P.	returns-neg-errno	all	std/sys/mem.cx:164
-fn	sy_map_file	sys.mem	std	std/sys	int sy_map_file(int fd, long n, long max, void **out)	Map the first N bytes of open file FD privately into *OUT: readable, and writable copy-on-write (stores never reach the file).	returns-neg-errno	all	std/sys/mem.cx:235
+fn	sy_map_none	sys.mem	std	std/sys	int sy_map_none(void **out, long n)	Map N bytes of anonymous private memory, no access, into *OUT.	returns-neg-errno	all	std/sys/mem.cx:138
+fn	sy_unmap	sys.mem	std	std/sys	int sy_unmap(void *p, long n)	Drop a mapping from sy_map_none.	returns-neg-errno	all	std/sys/mem.cx:145
+fn	sy_protect_rw	sys.mem	std	std/sys	int sy_protect_rw(void *p, long n)	Allow read and write on N bytes at P.	returns-neg-errno	all	std/sys/mem.cx:151
+fn	sy_protect_rx	sys.mem	std	std/sys	int sy_protect_rx(void *p, long n)	Allow read and execute on N bytes at P.	returns-neg-errno	all	std/sys/mem.cx:157
+fn	sy_map_file	sys.mem	std	std/sys	int sy_map_file(int fd, long n, long max, void **out)	Map the first N bytes of open file FD privately into *OUT: readable, and writable copy-on-write (stores never reach the file).	returns-neg-errno	all	std/sys/mem.cx:226
 module	sys.net	sys.net	std	std/sys	#pragma cx use sys.net				std/sys/net.cx
 fn	sy_tcp_listen	sys.net	std	std/sys	int sy_tcp_listen(int port, int backlog)	Listen on 127.0.0.1:PORT (0: any free port, see sy_tcp_port).	returns-neg-errno	all	std/sys/net.cx:193
 fn	sy_tcp_port	sys.net	std	std/sys	int sy_tcp_port(int fd)	The port FD is bound to, or -errno.	returns-neg-errno	all	std/sys/net.cx:209
@@ -2842,8 +2928,8 @@ fn	sy_snm_sendto	sys.netmsg	std	std/sys	long sy_snm_sendto(int fd, const void *b
 fn	sy_snm_recvfrom	sys.netmsg	std	std/sys	long sy_snm_recvfrom(int fd, void *buf, long n, unsigned char *sa, int *salen, int *flags)	Receive one datagram into BUF (room N).	returns-neg-errno	linux,macos	std/sys/netmsg.cx:66
 fn	sy_snm_recvmsg	sys.netmsg	std	std/sys	long sy_snm_recvmsg(int fd, void *msg, int flags)	Raw recvmsg(2) on FD with the caller's LP64 56-byte msghdr MSG (7 longs: name, namelen, iov, iovlen, control, controllen, flags; the kernel updates namelen, controllen and flags in place) and recvmsg ...	returns-neg-errno	linux,macos	std/sys/netmsg.cx:83
 module	sys.netnb	sys.netnb	std	std/sys	#pragma cx use sys.netnb				std/sys/netnb.cx
-fn	sy_snb_get	sys.netnb	std	std/sys	int sy_snb_get(int fd)	1 when FD is non-blocking, 0 when blocking, or -errno (-EBADF, -ENOSYS on osx/win).	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:39
-fn	sy_snb_set_nonblock	sys.netnb	std	std/sys	int sy_snb_set_nonblock(int fd, int on)	Turn the non-blocking flag of FD on (ON nonzero) or off, keeping the other status flags.	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:49
+fn	sy_snb_get	sys.netnb	std	std/sys	int sy_snb_get(int fd)	1 when FD is non-blocking, 0 when blocking, or -errno (-EBADF, -ENOSYS on Windows).	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:41
+fn	sy_snb_set_nonblock	sys.netnb	std	std/sys	int sy_snb_set_nonblock(int fd, int on)	Turn the non-blocking flag of FD on (ON nonzero) or off, keeping the other status flags.	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:51
 module	sys.netpoll	sys.netpoll	std	std/sys	#pragma cx use sys.netpoll				std/sys/netpoll.cx
 const	SY_SP_SO_REUSEPORT	sys.netpoll	std	std/sys	SY_SP_SO_REUSEPORT = 1	Names for sy_sock_optnum.			std/sys/netpoll.cx:45
 const	SY_SP_SO_BROADCAST	sys.netpoll	std	std/sys	SY_SP_SO_BROADCAST = 5	Names for sy_sock_optnum.			std/sys/netpoll.cx:46
@@ -2945,15 +3031,15 @@ fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	ret
 fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:933
 fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:985
 fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:991
-fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:999
-fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1031
-fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1037
-fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1045
-fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1054
-fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1065
-const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1073
-const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1074
-fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1081
+fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:998
+fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1034
+fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1040
+fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1048
+fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1057
+fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1068
+const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1076
+const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1077
+fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1084
 module	sys.proc	sys.proc	std	std/sys	#pragma cx use sys.proc				std/sys/proc.cx
 fn	sy_atspawn	sys.proc	std	std/sys	int sy_atspawn(void (*fn)(void))		returns-neg-errno	all	std/sys/proc.cx:135
 fn	sy_run	sys.proc	std	std/sys	int sy_run(char **argv, char *out, int cap, int *cut)		returns-neg-errno	all	std/sys/proc.cx:203
@@ -2963,63 +3049,63 @@ fn	sy_fork_session	sys.proc	std	std/sys	int sy_fork_session(int (*fn)(void *), v
 const	SY_SPAWN_STDERR_SPLIT	sys.proc	std	std/sys	SY_SPAWN_STDERR_SPLIT = 1	stderr into its own pipe (*err_fd), not merged into *out_fd			std/sys/proc.cx:308
 const	SY_SPAWN_STDIN_INHERIT	sys.proc	std	std/sys	SY_SPAWN_STDIN_INHERIT = 2	keep the caller's stdin instead of /dev/null			std/sys/proc.cx:309
 const	SY_SPAWN_NO_PATH	sys.proc	std	std/sys	SY_SPAWN_NO_PATH = 4	argv[0] is a path: execv, not looked up on PATH			std/sys/proc.cx:310
-fn	sy_pipe	sys.proc	std	std/sys	int sy_pipe(int fds[2])		returns-neg-errno	all	std/sys/proc.cx:334
-fn	sy_fork	sys.proc	std	std/sys	int sy_fork(void)		returns-neg-errno	all	std/sys/proc.cx:351
-fn	sy_execve	sys.proc	std	std/sys	int sy_execve(const char *path, char **argv, char **envp)		returns-neg-errno	all	std/sys/proc.cx:368
-fn	sy_pipe2	sys.proc	std	std/sys	int sy_pipe2(int fds[2], int flags)		returns-neg-errno	all	std/sys/proc.cx:400
-const	SY_STDIO_INHERIT	sys.proc	std	std/sys	SY_STDIO_INHERIT = -1	keep the caller's descriptor			std/sys/proc.cx:408
-const	SY_STDIO_NULL	sys.proc	std	std/sys	SY_STDIO_NULL = -2	/dev/null			std/sys/proc.cx:409
-const	SY_STDIO_PIPE	sys.proc	std	std/sys	SY_STDIO_PIPE = -3	a pipe; the parent's end comes back in sy_child_t			std/sys/proc.cx:410
-const	SY_SPAWN_ERR_TO_OUT	sys.proc	std	std/sys	SY_SPAWN_ERR_TO_OUT = 8	stderr is stdout's descriptor (after the stdout setup)			std/sys/proc.cx:411
-type	sy_spawn_t	sys.proc	std	std/sys	typedef struct sy_spawn_t				std/sys/proc.cx:423
-type	sy_child_t	sys.proc	std	std/sys	typedef struct sy_child_t				std/sys/proc.cx:432
-type	sy_exit_t	sys.proc	std	std/sys	typedef struct { int exited; int code; int sig; int timed_out; int raw; } sy_exit_t				std/sys/proc.cx:434
-fn	sy_spawn_init	sys.proc	std	std/sys	void sy_spawn_init(sy_spawn_t *o)	All inherit, no deadline.	returns-neg-errno	all	std/sys/proc.cx:437
-fn	sy_spawn_mem_limit_kind	sys.proc	std	std/sys	int sy_spawn_mem_limit_kind(void)		returns-neg-errno	all	std/sys/proc.cx:455
-fn	sy_exit_decode	sys.proc	std	std/sys	int sy_exit_decode(int raw, sy_exit_t *st)	A wait status taken apart.	returns-neg-errno	all	std/sys/proc.cx:471
-fn	sy_exit_code	sys.proc	std	std/sys	int sy_exit_code(const sy_exit_t *st)	The shell's view: the code, 128+sig for a signal, 124 for a timeout.	returns-neg-errno	all	std/sys/proc.cx:478
-type	SypOwnSlot	sys.proc	std	std/sys	typedef struct SypOwnSlot				std/sys/proc.cx:569
-type	sy_proc_test_slot_t	sys.proc	std	std/sys	typedef struct { int state; int pid; int pgid; unsigned gen; } sy_proc_test_slot_t				std/sys/proc.cx:576
-type	sy_proc_test_ev_t	sys.proc	std	std/sys	typedef struct { int kind; int slot; int pid; int rc; int extra; } sy_proc_test_ev_t				std/sys/proc.cx:577
-const	SYP_EV_ATEXIT_ARM	sys.proc	std	std/sys	SYP_EV_ATEXIT_ARM = 1				std/sys/proc.cx:579
-const	SYP_EV_RESERVE	sys.proc	std	std/sys	SYP_EV_RESERVE = 2				std/sys/proc.cx:580
-const	SYP_EV_SETUP	sys.proc	std	std/sys	SYP_EV_SETUP = 3				std/sys/proc.cx:581
-const	SYP_EV_FORK	sys.proc	std	std/sys	SYP_EV_FORK = 4				std/sys/proc.cx:582
-const	SYP_EV_COMMIT	sys.proc	std	std/sys	SYP_EV_COMMIT = 5				std/sys/proc.cx:583
-const	SYP_EV_HANDSHAKE	sys.proc	std	std/sys	SYP_EV_HANDSHAKE = 6				std/sys/proc.cx:584
-const	SYP_EV_DRAIN_KILL	sys.proc	std	std/sys	SYP_EV_DRAIN_KILL = 7				std/sys/proc.cx:585
-const	SYP_EV_DRAIN_WAIT	sys.proc	std	std/sys	SYP_EV_DRAIN_WAIT = 8				std/sys/proc.cx:586
-type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsite; int pid; int count; int err; } syp_test_inj_t				std/sys/proc.cx:595
-fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:756
-fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:819
-fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:1386
-fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:1438
-fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:1491
-fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:1510
-fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:1547
-fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:1576
-fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1629
-fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1635
-fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:1655
-fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:1663
-fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:1707
-fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:1715
-fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:1762
-type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:1764
-fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:1807
-fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:1823
-fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:1845
-fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:1863
-fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:1872
-fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:1874
-fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:1884
-fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:1893
-fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:1900
-fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:1901
-fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:1906
-fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:1910
-fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:1913
-fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:1926
+fn	sy_pipe	sys.proc	std	std/sys	int sy_pipe(int fds[2])		returns-neg-errno	all	std/sys/proc.cx:333
+fn	sy_fork	sys.proc	std	std/sys	int sy_fork(void)		returns-neg-errno	all	std/sys/proc.cx:350
+fn	sy_execve	sys.proc	std	std/sys	int sy_execve(const char *path, char **argv, char **envp)		returns-neg-errno	all	std/sys/proc.cx:367
+fn	sy_pipe2	sys.proc	std	std/sys	int sy_pipe2(int fds[2], int flags)		returns-neg-errno	all	std/sys/proc.cx:399
+const	SY_STDIO_INHERIT	sys.proc	std	std/sys	SY_STDIO_INHERIT = -1	keep the caller's descriptor			std/sys/proc.cx:407
+const	SY_STDIO_NULL	sys.proc	std	std/sys	SY_STDIO_NULL = -2	/dev/null			std/sys/proc.cx:408
+const	SY_STDIO_PIPE	sys.proc	std	std/sys	SY_STDIO_PIPE = -3	a pipe; the parent's end comes back in sy_child_t			std/sys/proc.cx:409
+const	SY_SPAWN_ERR_TO_OUT	sys.proc	std	std/sys	SY_SPAWN_ERR_TO_OUT = 8	stderr is stdout's descriptor (after the stdout setup)			std/sys/proc.cx:410
+type	sy_spawn_t	sys.proc	std	std/sys	typedef struct sy_spawn_t				std/sys/proc.cx:422
+type	sy_child_t	sys.proc	std	std/sys	typedef struct sy_child_t				std/sys/proc.cx:431
+type	sy_exit_t	sys.proc	std	std/sys	typedef struct { int exited; int code; int sig; int timed_out; int raw; } sy_exit_t				std/sys/proc.cx:433
+fn	sy_spawn_init	sys.proc	std	std/sys	void sy_spawn_init(sy_spawn_t *o)	All inherit, no deadline.	returns-neg-errno	all	std/sys/proc.cx:436
+fn	sy_spawn_mem_limit_kind	sys.proc	std	std/sys	int sy_spawn_mem_limit_kind(void)		returns-neg-errno	all	std/sys/proc.cx:454
+fn	sy_exit_decode	sys.proc	std	std/sys	int sy_exit_decode(int raw, sy_exit_t *st)	A wait status taken apart.	returns-neg-errno	all	std/sys/proc.cx:470
+fn	sy_exit_code	sys.proc	std	std/sys	int sy_exit_code(const sy_exit_t *st)	The shell's view: the code, 128+sig for a signal, 124 for a timeout.	returns-neg-errno	all	std/sys/proc.cx:477
+type	SypOwnSlot	sys.proc	std	std/sys	typedef struct SypOwnSlot				std/sys/proc.cx:568
+type	sy_proc_test_slot_t	sys.proc	std	std/sys	typedef struct { int state; int pid; int pgid; unsigned gen; } sy_proc_test_slot_t				std/sys/proc.cx:575
+type	sy_proc_test_ev_t	sys.proc	std	std/sys	typedef struct { int kind; int slot; int pid; int rc; int extra; } sy_proc_test_ev_t				std/sys/proc.cx:576
+const	SYP_EV_ATEXIT_ARM	sys.proc	std	std/sys	SYP_EV_ATEXIT_ARM = 1				std/sys/proc.cx:578
+const	SYP_EV_RESERVE	sys.proc	std	std/sys	SYP_EV_RESERVE = 2				std/sys/proc.cx:579
+const	SYP_EV_SETUP	sys.proc	std	std/sys	SYP_EV_SETUP = 3				std/sys/proc.cx:580
+const	SYP_EV_FORK	sys.proc	std	std/sys	SYP_EV_FORK = 4				std/sys/proc.cx:581
+const	SYP_EV_COMMIT	sys.proc	std	std/sys	SYP_EV_COMMIT = 5				std/sys/proc.cx:582
+const	SYP_EV_HANDSHAKE	sys.proc	std	std/sys	SYP_EV_HANDSHAKE = 6				std/sys/proc.cx:583
+const	SYP_EV_DRAIN_KILL	sys.proc	std	std/sys	SYP_EV_DRAIN_KILL = 7				std/sys/proc.cx:584
+const	SYP_EV_DRAIN_WAIT	sys.proc	std	std/sys	SYP_EV_DRAIN_WAIT = 8				std/sys/proc.cx:585
+type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsite; int pid; int count; int err; } syp_test_inj_t				std/sys/proc.cx:594
+fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:755
+fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:818
+fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:1426
+fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:1478
+fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:1531
+fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:1550
+fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:1587
+fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:1616
+fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1669
+fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1675
+fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:1695
+fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:1703
+fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:1747
+fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:1755
+fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:1802
+type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:1804
+fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:1847
+fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:1863
+fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:1885
+fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:1903
+fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:1912
+fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:1914
+fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:1924
+fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:1933
+fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:1940
+fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:1941
+fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:1946
+fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:1950
+fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:1953
+fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:1966
 module	sys.refusals	sys.refusals	std	std/sys	#pragma cx use sys.refusals				std/sys/refusals.cx
 const	SY_REFUSAL_NONE	sys.refusals	std	std/sys	SY_REFUSAL_NONE = 0	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:16
 const	SY_REFUSAL_FS_FDATASYNC_WIN	sys.refusals	std	std/sys	SY_REFUSAL_FS_FDATASYNC_WIN = 1	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:17
@@ -3735,13 +3821,13 @@ const	sn_osx_arm64_syp_pty_grant_hi	sys.sysnums	std	std/sys	sn_osx_arm64_syp_pty
 const	sn_win_x86_64_syp_pty_grant_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_pty_grant_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:625
 const	sn_win_arm64_syp_pty_grant_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_pty_grant_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:626
 const	sn_fallback_syp_pty_grant_hi	sys.sysnums	std	std/sys	sn_fallback_syp_pty_grant_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:627
-const	sn_lnx_x86_64_syp_utimes_hi	sys.sysnums	std	std/sys	sn_lnx_x86_64_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:628
-const	sn_lnx_arm64_syp_utimes_hi	sys.sysnums	std	std/sys	sn_lnx_arm64_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:629
-const	sn_osx_x86_64_syp_utimes_hi	sys.sysnums	std	std/sys	sn_osx_x86_64_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:630
-const	sn_osx_arm64_syp_utimes_hi	sys.sysnums	std	std/sys	sn_osx_arm64_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:631
-const	sn_win_x86_64_syp_utimes_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:632
-const	sn_win_arm64_syp_utimes_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:633
-const	sn_fallback_syp_utimes_hi	sys.sysnums	std	std/sys	sn_fallback_syp_utimes_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:634
+const	sn_lnx_x86_64_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_lnx_x86_64_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:628
+const	sn_lnx_arm64_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_lnx_arm64_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:629
+const	sn_osx_x86_64_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_osx_x86_64_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:630
+const	sn_osx_arm64_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_osx_arm64_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:631
+const	sn_win_x86_64_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:632
+const	sn_win_arm64_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:633
+const	sn_fallback_syp_setattrlist_hi	sys.sysnums	std	std/sys	sn_fallback_syp_setattrlist_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:634
 const	sn_lnx_x86_64_syp_mkfifo_hi	sys.sysnums	std	std/sys	sn_lnx_x86_64_syp_mkfifo_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:635
 const	sn_lnx_arm64_syp_mkfifo_hi	sys.sysnums	std	std/sys	sn_lnx_arm64_syp_mkfifo_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:636
 const	sn_osx_x86_64_syp_mkfifo_hi	sys.sysnums	std	std/sys	sn_osx_x86_64_syp_mkfifo_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:637
@@ -3803,17 +3889,20 @@ fn	sy_tty_raw	sys.tty	std	std/sys	int sy_tty_raw(sy_tty_t *t)	Turn the modes in 
 fn	sy_tty_size	sys.tty	std	std/sys	int sy_tty_size(int fd, int *rows, int *cols)	The size of the terminal on FD in character cells.	returns-neg-errno	linux,macos	std/sys/tty.cx:115
 fn	sy_tty_noecho	sys.tty	std	std/sys	int sy_tty_noecho(int fd, int on)	Toggle terminal echo on FD while preserving canonical line editing and all other termios flags (for password prompts).	returns-neg-errno	linux,macos	std/sys/tty.cx:124
 module	sys.winbridge	sys.winbridge	std	std/sys	#pragma cx use sys.winbridge				std/sys/winbridge.cx
-fn	sy_win_addr0	sys.winbridge	std	std/sys	unsigned long long sy_win_addr0(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:168
-fn	sy_win_addr1	sys.winbridge	std	std/sys	unsigned long long sy_win_addr1(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:169
-fn	sy_win_addr3	sys.winbridge	std	std/sys	unsigned long long sy_win_addr3(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:170
-fn	sy_win_hostcall	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:171
-fn	sy_win_hostcall12	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall12(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:172
-fn	sy_win_sym	sys.winbridge	std	std/sys	unsigned long long sy_win_sym(const char *name)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:173
-fn	sy_win_call4	sys.winbridge	std	std/sys	unsigned long long sy_win_call4(unsigned long long fn, unsigned long long a0, unsigned long long a1, unsigned long long a2, unsigned long long a3)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:174
-fn	sy_win_fail	sys.winbridge	std	std/sys	int sy_win_fail(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:175
-fn	sy_win_ft2unix	sys.winbridge	std	std/sys	long sy_win_ft2unix(const void *ft_ptr)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:176
-fn	sy_win_dup	sys.winbridge	std	std/sys	int sy_win_dup(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:177
-fn	sy_win_environ	sys.winbridge	std	std/sys	char **sy_win_environ(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:178
+fn	sy_win_addr0	sys.winbridge	std	std/sys	unsigned long long sy_win_addr0(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:237
+fn	sy_win_addr1	sys.winbridge	std	std/sys	unsigned long long sy_win_addr1(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:238
+fn	sy_win_addr3	sys.winbridge	std	std/sys	unsigned long long sy_win_addr3(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:239
+fn	sy_win_hostcall	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:240
+fn	sy_win_hostcall12	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall12(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:241
+fn	sy_win_sym	sys.winbridge	std	std/sys	unsigned long long sy_win_sym(const char *name)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:242
+fn	sy_win_call4	sys.winbridge	std	std/sys	unsigned long long sy_win_call4(unsigned long long fn, unsigned long long a0, unsigned long long a1, unsigned long long a2, unsigned long long a3)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:243
+fn	sy_win_fail	sys.winbridge	std	std/sys	int sy_win_fail(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:244
+fn	sy_win_ft2unix	sys.winbridge	std	std/sys	long sy_win_ft2unix(const void *ft_ptr)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:245
+fn	sy_win_dup	sys.winbridge	std	std/sys	int sy_win_dup(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:246
+fn	sy_win_fd_handle	sys.winbridge	std	std/sys	unsigned long long sy_win_fd_handle(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:247
+fn	sy_win_dup2	sys.winbridge	std	std/sys	int sy_win_dup2(int fd, int nfd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:248
+fn	sy_win_pipe	sys.winbridge	std	std/sys	int sy_win_pipe(int *fds)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:249
+fn	sy_win_environ	sys.winbridge	std	std/sys	char **sy_win_environ(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:250
 module	text.codec	text.codec	std	std/text	#pragma cx use text.codec				std/text/codec.cx
 fn	tx_utf8_put	text.codec	std	std/text	int tx_utf8_put(char *dst, long cap, unsigned cp)	Encode CP into DST.	returns-len-or-neg-on-error	all	std/text/codec.cx:31
 fn	tx_utf8_count	text.codec	std	std/text	long tx_utf8_count(const char *s, long n)	Number of code points in S[0..N).	returns-len-or-neg-on-error	all	std/text/codec.cx:78
@@ -3879,3 +3968,189 @@ fn	tx_trim	text.text	std	std/text	int tx_trim(const char *s, long n, long *off, 
 module	text.utf8	text.utf8	std	std/text	#pragma cx use text.utf8				std/text/utf8.cx
 fn	tx_utf8_valid	text.utf8	std	std/text	int tx_utf8_valid(const char *s, long n, long *bad)	1 when S[0..N) is well-formed UTF-8 (*BAD, if non-null, is N), 0 when not (*BAD is the offset of the first bad byte; a truncated sequence is reported at its lead byte), -EINVAL for a null S with N > 0...	returns-bool-or-len	all	std/text/utf8.cx:33
 fn	tx_utf8_next	text.utf8	std	std/text	int tx_utf8_next(const char *s, long n, long *pos, unsigned *cp)	Decode the next code point of S[0..N) at *POS: 1 with *CP set and *POS advanced, 0 when POS == N (end), -EILSEQ for malformed input (*POS and *CP untouched), -EINVAL for a null S/POS/CP, N < 0, or *PO...	returns-bool-or-len	all	std/text/utf8.cx:48
+module	base.builtins	base.builtins	base	base/builtins	built in, no #pragma cx use	Compiler builtins and C11/GCC atomics, with support per target.			cx:facts/builtins-support.tsv
+builtin	asm_file_extern_label	builtin.asm	base	base/builtins	asm_file_extern_label	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	asm_compiler_barrier	builtin.asm	base	base/builtins	asm_compiler_barrier	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	asm_inline_general	builtin.asm	base	base/builtins	asm_inline_general	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_offsetof	builtin.builtin	base	base/builtins	__builtin_offsetof	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__builtin_expect	builtin.builtin	base	base/builtins	__builtin_expect	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__builtin_expect_with_probability	builtin.builtin	base	base/builtins	__builtin_expect_with_probability	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__has_builtin	builtin.builtin	base	base/builtins	__has_builtin	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_clz	builtin.builtin	base	base/builtins	__builtin_clz	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_ctz	builtin.builtin	base	base/builtins	__builtin_ctz	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_popcount	builtin.builtin	base	base/builtins	__builtin_popcount	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_bswap16	builtin.builtin	base	base/builtins	__builtin_bswap16	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_bswap32	builtin.builtin	base	base/builtins	__builtin_bswap32	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_bswap64	builtin.builtin	base	base/builtins	__builtin_bswap64	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_unreachable	builtin.builtin	base	base/builtins	__builtin_unreachable	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_trap	builtin.builtin	base	base/builtins	__builtin_trap	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_add_overflow	builtin.builtin	base	base/builtins	__builtin_add_overflow	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_sub_overflow	builtin.builtin	base	base/builtins	__builtin_sub_overflow	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_mul_overflow	builtin.builtin	base	base/builtins	__builtin_mul_overflow	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__builtin_readcyclecounter	builtin.builtin	base	base/builtins	__builtin_readcyclecounter	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	__atomic_load_n	builtin.atomic	base	base/builtins	__atomic_load_n	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_store_n	builtin.atomic	base	base/builtins	__atomic_store_n	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_exchange_n	builtin.atomic	base	base/builtins	__atomic_exchange_n	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_compare_exchange_n	builtin.atomic	base	base/builtins	__atomic_compare_exchange_n	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_load	builtin.atomic	base	base/builtins	__atomic_load	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_store	builtin.atomic	base	base/builtins	__atomic_store	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_exchange	builtin.atomic	base	base/builtins	__atomic_exchange	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_compare_exchange	builtin.atomic	base	base/builtins	__atomic_compare_exchange	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_test_and_set	builtin.atomic	base	base/builtins	__atomic_test_and_set	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_clear	builtin.atomic	base	base/builtins	__atomic_clear	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_thread_fence	builtin.atomic	base	base/builtins	__atomic_thread_fence	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_signal_fence	builtin.atomic	base	base/builtins	__atomic_signal_fence	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_always_lock_free	builtin.atomic	base	base/builtins	__atomic_always_lock_free	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_is_lock_free	builtin.atomic	base	base/builtins	__atomic_is_lock_free	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_fetch_add	builtin.atomic	base	base/builtins	__atomic_fetch_add	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_fetch_sub	builtin.atomic	base	base/builtins	__atomic_fetch_sub	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_fetch_and	builtin.atomic	base	base/builtins	__atomic_fetch_and	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_fetch_or	builtin.atomic	base	base/builtins	__atomic_fetch_or	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_fetch_xor	builtin.atomic	base	base/builtins	__atomic_fetch_xor	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_fetch_nand	builtin.atomic	base	base/builtins	__atomic_fetch_nand	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_add_fetch	builtin.atomic	base	base/builtins	__atomic_add_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_sub_fetch	builtin.atomic	base	base/builtins	__atomic_sub_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_and_fetch	builtin.atomic	base	base/builtins	__atomic_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_or_fetch	builtin.atomic	base	base/builtins	__atomic_or_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_xor_fetch	builtin.atomic	base	base/builtins	__atomic_xor_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__atomic_nand_fetch	builtin.atomic	base	base/builtins	__atomic_nand_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_fetch_and_add	builtin.atomic	base	base/builtins	__sync_fetch_and_add	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_fetch_and_sub	builtin.atomic	base	base/builtins	__sync_fetch_and_sub	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_fetch_and_and	builtin.atomic	base	base/builtins	__sync_fetch_and_and	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_fetch_and_or	builtin.atomic	base	base/builtins	__sync_fetch_and_or	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_fetch_and_xor	builtin.atomic	base	base/builtins	__sync_fetch_and_xor	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_fetch_and_nand	builtin.atomic	base	base/builtins	__sync_fetch_and_nand	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_add_and_fetch	builtin.atomic	base	base/builtins	__sync_add_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_sub_and_fetch	builtin.atomic	base	base/builtins	__sync_sub_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_and_and_fetch	builtin.atomic	base	base/builtins	__sync_and_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_or_and_fetch	builtin.atomic	base	base/builtins	__sync_or_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_xor_and_fetch	builtin.atomic	base	base/builtins	__sync_xor_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_nand_and_fetch	builtin.atomic	base	base/builtins	__sync_nand_and_fetch	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_bool_compare_and_swap	builtin.atomic	base	base/builtins	__sync_bool_compare_and_swap	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_val_compare_and_swap	builtin.atomic	base	base/builtins	__sync_val_compare_and_swap	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_lock_test_and_set	builtin.atomic	base	base/builtins	__sync_lock_test_and_set	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_lock_release	builtin.atomic	base	base/builtins	__sync_lock_release	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	__sync_synchronize	builtin.atomic	base	base/builtins	__sync_synchronize	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	_Atomic	builtin.stdatomic	base	base/builtins	_Atomic	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	stdatomic.h	builtin.stdatomic	base	base/builtins	stdatomic.h	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_init	builtin.stdatomic	base	base/builtins	atomic_init	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_is_lock_free	builtin.stdatomic	base	base/builtins	atomic_is_lock_free	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	kill_dependency	builtin.stdatomic	base	base/builtins	kill_dependency	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_thread_fence	builtin.stdatomic	base	base/builtins	atomic_thread_fence	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_signal_fence	builtin.stdatomic	base	base/builtins	atomic_signal_fence	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_load	builtin.stdatomic	base	base/builtins	atomic_load	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_load_explicit	builtin.stdatomic	base	base/builtins	atomic_load_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_store	builtin.stdatomic	base	base/builtins	atomic_store	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_store_explicit	builtin.stdatomic	base	base/builtins	atomic_store_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_exchange	builtin.stdatomic	base	base/builtins	atomic_exchange	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_exchange_explicit	builtin.stdatomic	base	base/builtins	atomic_exchange_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_compare_exchange_strong	builtin.stdatomic	base	base/builtins	atomic_compare_exchange_strong	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_compare_exchange_strong_explicit	builtin.stdatomic	base	base/builtins	atomic_compare_exchange_strong_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_compare_exchange_weak	builtin.stdatomic	base	base/builtins	atomic_compare_exchange_weak	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_compare_exchange_weak_explicit	builtin.stdatomic	base	base/builtins	atomic_compare_exchange_weak_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_add	builtin.stdatomic	base	base/builtins	atomic_fetch_add	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_add_explicit	builtin.stdatomic	base	base/builtins	atomic_fetch_add_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_sub	builtin.stdatomic	base	base/builtins	atomic_fetch_sub	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_sub_explicit	builtin.stdatomic	base	base/builtins	atomic_fetch_sub_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_and	builtin.stdatomic	base	base/builtins	atomic_fetch_and	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_and_explicit	builtin.stdatomic	base	base/builtins	atomic_fetch_and_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_or	builtin.stdatomic	base	base/builtins	atomic_fetch_or	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_or_explicit	builtin.stdatomic	base	base/builtins	atomic_fetch_or_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_xor	builtin.stdatomic	base	base/builtins	atomic_fetch_xor	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_fetch_xor_explicit	builtin.stdatomic	base	base/builtins	atomic_fetch_xor_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_flag_test_and_set	builtin.stdatomic	base	base/builtins	atomic_flag_test_and_set	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_flag_test_and_set_explicit	builtin.stdatomic	base	base/builtins	atomic_flag_test_and_set_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_flag_clear	builtin.stdatomic	base	base/builtins	atomic_flag_clear	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	atomic_flag_clear_explicit	builtin.stdatomic	base	base/builtins	atomic_flag_clear_explicit	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+module	base.posix	base.posix	base	base/posix	built in, no #pragma cx use	POSIX subset with evidence per target, and the host libc mapping.			cx:facts/posix-features.tsv
+posix	POSIX-DIRENT-DIRECTORY	posix	base	base/posix	<dirent.h>	<dirent.h>: opendir,readdir,closedir			cx:facts/posix-features.tsv
+posix	POSIX-ENV-UPDATE	posix	base	base/posix	<stdlib.h>	<stdlib.h>: setenv,getenv,unsetenv			cx:facts/posix-features.tsv
+posix	POSIX-FCNTL-INVALID-FD	posix	base	base/posix	<fcntl.h>	<fcntl.h>: fcntl			cx:facts/posix-features.tsv
+posix	POSIX-FCNTL-OPEN	posix	base	base/posix	<fcntl.h>	<fcntl.h>: open			cx:facts/posix-features.tsv
+posix	POSIX-FCNTL-OPENAT	posix	base	base/posix	<fcntl.h>	<fcntl.h>: openat			cx:facts/posix-features.tsv
+posix	POSIX-POLL-READINESS	posix	base	base/posix	<poll.h>	<poll.h>: poll			cx:facts/posix-features.tsv
+posix	POSIX-SOCKET-IO	posix	base	base/posix	<sys/socket.h>	<sys/socket.h>: connect,recv			cx:facts/posix-features.tsv
+posix	POSIX-STAT-ERRORS	posix	base	base/posix	<sys/stat.h>	<sys/stat.h>: stat,fstat,lstat,chmod			cx:facts/posix-features.tsv
+posix	POSIX-STAT-FIFO	posix	base	base/posix	<sys/stat.h>	<sys/stat.h>: mkfifo,stat			cx:facts/posix-features.tsv
+posix	POSIX-STAT-MKDIR	posix	base	base/posix	<sys/stat.h>	<sys/stat.h>: mkdir			cx:facts/posix-features.tsv
+posix	POSIX-STDIO-FLUSH-EBADF	posix	base	base/posix	<stdio.h>	<stdio.h>: fflush			cx:facts/posix-features.tsv
+posix	POSIX-STDIO-RENAME	posix	base	base/posix	<stdio.h>	<stdio.h>: rename			cx:facts/posix-features.tsv
+posix	POSIX-TIME-MONOTONIC	posix	base	base/posix	<time.h>	<time.h>: clock_gettime,nanosleep			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-CWD	posix	base	base/posix	<unistd.h>	<unistd.h>: getcwd			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-DUP	posix	base	base/posix	<unistd.h>	<unistd.h>: dup,dup2			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-EXEC	posix	base	base/posix	<unistd.h>	<unistd.h>: execv			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-FORK	posix	base	base/posix	<unistd.h>	<unistd.h>: fork			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-ISATTY	posix	base	base/posix	<unistd.h>	<unistd.h>: isatty			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-LSEEK	posix	base	base/posix	<unistd.h>	<unistd.h>: lseek			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-PATH-ERRORS	posix	base	base/posix	<unistd.h>	<unistd.h>: unlink,rmdir,chdir			cx:facts/posix-features.tsv
+posix	POSIX-UNISTD-PIPE-IO	posix	base	base/posix	<unistd.h>	<unistd.h>: pipe,read,write,close			cx:facts/posix-features.tsv
+posix	POSIX-WAIT-CHILD	posix	base	base/posix	<sys/wait.h>	<sys/wait.h>: waitpid			cx:facts/posix-features.tsv
+fn	stdin	libc	base	base/posix	stdin	libc function; host symbol glibc stdin, Darwin __stdinp.			cx:facts/libc-bridge.tsv
+fn	stdout	libc	base	base/posix	stdout	libc function; host symbol glibc stdout, Darwin __stdoutp.			cx:facts/libc-bridge.tsv
+fn	stderr	libc	base	base/posix	stderr	libc function; host symbol glibc stderr, Darwin __stderrp.			cx:facts/libc-bridge.tsv
+fn	environ	libc	base	base/posix	environ	libc function; host symbol glibc environ, Darwin -.			cx:facts/libc-bridge.tsv
+fn	read	libc	base	base/posix	read	libc function; host symbol glibc read, Darwin read.			cx:facts/libc-bridge.tsv
+fn	write	libc	base	base/posix	write	libc function; host symbol glibc write, Darwin write.			cx:facts/libc-bridge.tsv
+fn	close	libc	base	base/posix	close	libc function; host symbol glibc close, Darwin close.			cx:facts/libc-bridge.tsv
+fn	lseek	libc	base	base/posix	lseek	libc function; host symbol glibc lseek, Darwin lseek.			cx:facts/libc-bridge.tsv
+fn	isatty	libc	base	base/posix	isatty	libc function; host symbol glibc isatty, Darwin isatty.			cx:facts/libc-bridge.tsv
+fn	open	libc	base	base/posix	open	libc function; host symbol glibc open, Darwin open.			cx:facts/libc-bridge.tsv
+fn	openat	libc	base	base/posix	openat	libc function; host symbol glibc openat, Darwin openat.			cx:facts/libc-bridge.tsv
+fn	fcntl	libc	base	base/posix	fcntl	libc function; host symbol glibc fcntl, Darwin fcntl.			cx:facts/libc-bridge.tsv
+fn	poll	libc	base	base/posix	poll	libc function; host symbol glibc poll, Darwin poll.			cx:facts/libc-bridge.tsv
+fn	getcwd	libc	base	base/posix	getcwd	libc function; host symbol glibc getcwd, Darwin getcwd.			cx:facts/libc-bridge.tsv
+fn	chdir	libc	base	base/posix	chdir	libc function; host symbol glibc chdir, Darwin chdir.			cx:facts/libc-bridge.tsv
+fn	access	libc	base	base/posix	access	libc function; host symbol glibc access, Darwin access.			cx:facts/libc-bridge.tsv
+fn	chmod	libc	base	base/posix	chmod	libc function; host symbol glibc chmod, Darwin chmod.			cx:facts/libc-bridge.tsv
+fn	mkdir	libc	base	base/posix	mkdir	libc function; host symbol glibc mkdir, Darwin mkdir.			cx:facts/libc-bridge.tsv
+fn	mkdirat	libc	base	base/posix	mkdirat	libc function; host symbol glibc mkdirat, Darwin mkdirat.			cx:facts/libc-bridge.tsv
+fn	mkfifo	libc	base	base/posix	mkfifo	libc function; host symbol glibc mkfifo, Darwin mkfifo.			cx:facts/libc-bridge.tsv
+fn	mkstemp	libc	base	base/posix	mkstemp	libc function; host symbol glibc mkstemp, Darwin mkstemp.			cx:facts/libc-bridge.tsv
+fn	rmdir	libc	base	base/posix	rmdir	libc function; host symbol glibc rmdir, Darwin rmdir.			cx:facts/libc-bridge.tsv
+fn	unlink	libc	base	base/posix	unlink	libc function; host symbol glibc unlink, Darwin unlink.			cx:facts/libc-bridge.tsv
+fn	unlinkat	libc	base	base/posix	unlinkat	libc function; host symbol glibc unlinkat, Darwin unlinkat.			cx:facts/libc-bridge.tsv
+fn	rename	libc	base	base/posix	rename	libc function; host symbol glibc rename, Darwin rename.			cx:facts/libc-bridge.tsv
+fn	renameat	libc	base	base/posix	renameat	libc function; host symbol glibc renameat, Darwin renameat.			cx:facts/libc-bridge.tsv
+fn	readlink	libc	base	base/posix	readlink	libc function; host symbol glibc readlink, Darwin readlink.			cx:facts/libc-bridge.tsv
+fn	realpath	libc	base	base/posix	realpath	libc function; host symbol glibc realpath, Darwin realpath$DARWIN_EXTSN.			cx:facts/libc-bridge.tsv
+fn	ftruncate	libc	base	base/posix	ftruncate	libc function; host symbol glibc ftruncate, Darwin ftruncate.			cx:facts/libc-bridge.tsv
+fn	fsync	libc	base	base/posix	fsync	libc function; host symbol glibc fsync, Darwin fsync.			cx:facts/libc-bridge.tsv
+fn	fdatasync	libc	base	base/posix	fdatasync	libc function; host symbol glibc fdatasync, Darwin -.			cx:facts/libc-bridge.tsv
+fn	stat	libc	base	base/posix	stat	libc function; host symbol glibc stat, Darwin stat$INODE64.			cx:facts/libc-bridge.tsv
+fn	lstat	libc	base	base/posix	lstat	libc function; host symbol glibc lstat, Darwin lstat$INODE64.			cx:facts/libc-bridge.tsv
+fn	fstat	libc	base	base/posix	fstat	libc function; host symbol glibc fstat, Darwin fstat$INODE64.			cx:facts/libc-bridge.tsv
+fn	statvfs	libc	base	base/posix	statvfs	libc function; host symbol glibc statvfs, Darwin -.			cx:facts/libc-bridge.tsv
+fn	statfs	libc	base	base/posix	statfs	libc function; host symbol glibc -, Darwin statfs$INODE64.			cx:facts/libc-bridge.tsv
+fn	getpid	libc	base	base/posix	getpid	libc function; host symbol glibc getpid, Darwin getpid.			cx:facts/libc-bridge.tsv
+fn	getuid	libc	base	base/posix	getuid	libc function; host symbol glibc getuid, Darwin getuid.			cx:facts/libc-bridge.tsv
+fn	geteuid	libc	base	base/posix	geteuid	libc function; host symbol glibc geteuid, Darwin geteuid.			cx:facts/libc-bridge.tsv
+fn	getgid	libc	base	base/posix	getgid	libc function; host symbol glibc getgid, Darwin getgid.			cx:facts/libc-bridge.tsv
+fn	getegid	libc	base	base/posix	getegid	libc function; host symbol glibc getegid, Darwin getegid.			cx:facts/libc-bridge.tsv
+fn	clock_gettime	libc	base	base/posix	clock_gettime	libc function; host symbol glibc clock_gettime, Darwin clock_gettime.			cx:facts/libc-bridge.tsv
+fn	nanosleep	libc	base	base/posix	nanosleep	libc function; host symbol glibc nanosleep, Darwin nanosleep.			cx:facts/libc-bridge.tsv
+fn	utimes	libc	base	base/posix	utimes	libc function; host symbol glibc utimes, Darwin utimes.			cx:facts/libc-bridge.tsv
+fn	malloc	libc	base	base/posix	malloc	libc function; host symbol glibc malloc, Darwin malloc.			cx:facts/libc-bridge.tsv
+fn	calloc	libc	base	base/posix	calloc	libc function; host symbol glibc calloc, Darwin calloc.			cx:facts/libc-bridge.tsv
+fn	realloc	libc	base	base/posix	realloc	libc function; host symbol glibc realloc, Darwin realloc.			cx:facts/libc-bridge.tsv
+fn	free	libc	base	base/posix	free	libc function; host symbol glibc free, Darwin free.			cx:facts/libc-bridge.tsv
+fn	memchr	libc	base	base/posix	memchr	libc function; host symbol glibc memchr, Darwin memchr.			cx:facts/libc-bridge.tsv
+fn	memcmp	libc	base	base/posix	memcmp	libc function; host symbol glibc memcmp, Darwin memcmp.			cx:facts/libc-bridge.tsv
+fn	memcpy	libc	base	base/posix	memcpy	libc function; host symbol glibc memcpy, Darwin memcpy.			cx:facts/libc-bridge.tsv
+fn	memset	libc	base	base/posix	memset	libc function; host symbol glibc memset, Darwin memset.			cx:facts/libc-bridge.tsv
+fn	strcmp	libc	base	base/posix	strcmp	libc function; host symbol glibc strcmp, Darwin strcmp.			cx:facts/libc-bridge.tsv
+fn	strncmp	libc	base	base/posix	strncmp	libc function; host symbol glibc strncmp, Darwin strncmp.			cx:facts/libc-bridge.tsv
+fn	strlen	libc	base	base/posix	strlen	libc function; host symbol glibc strlen, Darwin strlen.			cx:facts/libc-bridge.tsv
+fn	exit	libc	base	base/posix	exit	libc function; host symbol glibc exit, Darwin exit.			cx:facts/libc-bridge.tsv
+fn	_exit	libc	base	base/posix	_exit	libc function; host symbol glibc _exit, Darwin _exit.			cx:facts/libc-bridge.tsv
+fn	abort	libc	base	base/posix	abort	libc function; host symbol glibc abort, Darwin abort.			cx:facts/libc-bridge.tsv
+fn	atexit	libc	base	base/posix	atexit	libc function; host symbol glibc atexit, Darwin atexit.			cx:facts/libc-bridge.tsv
+fn	printf	libc	base	base/posix	printf	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	fprintf	libc	base	base/posix	fprintf	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	vfprintf	libc	base	base/posix	vfprintf	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	sprintf	libc	base	base/posix	sprintf	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	strerror	libc	base	base/posix	strerror	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	qsort	libc	base	base/posix	qsort	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+module	base.internal	base.internal	base	base/internal	std only	Intrinsics and the dock pragma that only std may use.			cx:spec/cx-language-spec.md
+intrinsic	__syscall6	internal	base	base/internal	__syscall6(nr, ...)	std only: raw system call by number.			cx-pkgs:std/sys/dl.cx
+intrinsic	__hostcall12	internal	base	base/internal	__hostcall12(fn, ...)	std only: legacy host-call intrinsic.			cx-pkgs:std/sys/winbridge.cx
+intrinsic	dock	internal	base	base/internal	#pragma cx dock	std only: marks a host-interop unit.			cx:spec/cx-language-spec.md

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>base/posix · cx API</title>
+<meta name="description" content="API reference for the cx base package posix.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / base/posix</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#features">Features</a><ul>
+</ul></li>
+<li><a href="#notes">Notes</a><ul>
+</ul></li>
+<li><a href="#hostlibcmapping">Host libc mapping</a><ul>
+</ul></li>
+</ul></nav>
+<article>
+<h1>posix — <code>base/posix</code></h1>
+<p>The POSIX subset cx carries, with the evidence per target from <a href="https://github.com/partnernetsoftware/cx/blob/c84490e7d508fec1a14914bbb59140b20305dad7/facts/posix-features.tsv"><code>facts/posix-features.tsv</code></a>: <code>native</code> ran on that target, <code>emulated</code> ran under emulation, <code>mapped</code> names a test without a run on this snapshot, <code>unverified</code> has no evidence, <code>refused</code>/<code>gap</code>/<code>excluded</code> are recorded exceptions. No claim of full POSIX compliance.</p>
+<h2 id="features">Features</h2>
+<div class="table-scroll"><table><thead><tr><th>Feature</th><th>Header</th><th>Functions</th><th>Linux x64</th><th>Linux arm64</th><th>macOS x64</th><th>macOS arm64</th><th>Win x64</th><th>Win arm64</th></tr></thead><tbody>
+<tr id="posix-dirent-directory"><td><code>POSIX-DIRENT-DIRECTORY</code></td><td><code>&lt;dirent.h&gt;</code></td><td><code>opendir</code>, <code>readdir</code>, <code>closedir</code></td><td>unverified</td><td>unverified</td><td>mapped</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-env-update"><td><code>POSIX-ENV-UPDATE</code></td><td><code>&lt;stdlib.h&gt;</code></td><td><code>setenv</code>, <code>getenv</code>, <code>unsetenv</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>mapped</td><td>mapped</td></tr>
+<tr id="posix-fcntl-invalid-fd"><td><code>POSIX-FCNTL-INVALID-FD</code></td><td><code>&lt;fcntl.h&gt;</code></td><td><code>fcntl</code></td><td>unverified</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-fcntl-open"><td><code>POSIX-FCNTL-OPEN</code></td><td><code>&lt;fcntl.h&gt;</code></td><td><code>open</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-fcntl-openat"><td><code>POSIX-FCNTL-OPENAT</code></td><td><code>&lt;fcntl.h&gt;</code></td><td><code>openat</code></td><td>unverified</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-poll-readiness"><td><code>POSIX-POLL-READINESS</code></td><td><code>&lt;poll.h&gt;</code></td><td><code>poll</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-socket-io"><td><code>POSIX-SOCKET-IO</code></td><td><code>&lt;sys/socket.h&gt;</code></td><td><code>connect</code>, <code>recv</code></td><td>unverified</td><td>emulated</td><td>mapped</td><td>mapped</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-stat-errors"><td><code>POSIX-STAT-ERRORS</code></td><td><code>&lt;sys/stat.h&gt;</code></td><td><code>stat</code>, <code>fstat</code>, <code>lstat</code>, <code>chmod</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-stat-fifo"><td><code>POSIX-STAT-FIFO</code></td><td><code>&lt;sys/stat.h&gt;</code></td><td><code>mkfifo</code>, <code>stat</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-stat-mkdir"><td><code>POSIX-STAT-MKDIR</code></td><td><code>&lt;sys/stat.h&gt;</code></td><td><code>mkdir</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-stdio-flush-ebadf"><td><code>POSIX-STDIO-FLUSH-EBADF</code></td><td><code>&lt;stdio.h&gt;</code></td><td><code>fflush</code></td><td>native</td><td>emulated</td><td>gap</td><td>gap</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-stdio-rename"><td><code>POSIX-STDIO-RENAME</code></td><td><code>&lt;stdio.h&gt;</code></td><td><code>rename</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-time-monotonic"><td><code>POSIX-TIME-MONOTONIC</code></td><td><code>&lt;time.h&gt;</code></td><td><code>clock_gettime</code>, <code>nanosleep</code></td><td>native</td><td>refused</td><td>mapped</td><td>mapped</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-unistd-cwd"><td><code>POSIX-UNISTD-CWD</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>getcwd</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-unistd-dup"><td><code>POSIX-UNISTD-DUP</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>dup</code>, <code>dup2</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-unistd-exec"><td><code>POSIX-UNISTD-EXEC</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>execv</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-unistd-fork"><td><code>POSIX-UNISTD-FORK</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>fork</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-unistd-isatty"><td><code>POSIX-UNISTD-ISATTY</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>isatty</code></td><td>native</td><td>emulated</td><td>mapped</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-unistd-lseek"><td><code>POSIX-UNISTD-LSEEK</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>lseek</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-unistd-path-errors"><td><code>POSIX-UNISTD-PATH-ERRORS</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>unlink</code>, <code>rmdir</code>, <code>chdir</code></td><td>native</td><td>emulated</td><td>unverified</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
+<tr id="posix-unistd-pipe-io"><td><code>POSIX-UNISTD-PIPE-IO</code></td><td><code>&lt;unistd.h&gt;</code></td><td><code>pipe</code>, <code>read</code>, <code>write</code>, <code>close</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+<tr id="posix-wait-child"><td><code>POSIX-WAIT-CHILD</code></td><td><code>&lt;sys/wait.h&gt;</code></td><td><code>waitpid</code></td><td>native</td><td>emulated</td><td>mapped</td><td>mapped</td><td>excluded</td><td>excluded</td></tr>
+</tbody></table></div>
+<h2 id="notes">Notes</h2>
+<div class="table-scroll"><table><thead><tr><th>Feature</th><th>Note</th></tr></thead><tbody>
+<tr id="posix-dirent-directory"><td><code>POSIX-DIRENT-DIRECTORY</code></td><td>Darwin x86_64 fixture scans multiple kernel buffers and checks ENOTDIR; its Darwin dirent layout is not Linux evidence.</td></tr>
+<tr id="posix-env-update"><td><code>POSIX-ENV-UPDATE</code></td><td>Overwrite, no-overwrite and unset in one process. Windows oracle has a checked-in expected transcript fallback, not a UCRT POSIX claim.</td></tr>
+<tr id="posix-fcntl-invalid-fd"><td><code>POSIX-FCNTL-INVALID-FD</code></td><td>F_GETFL on descriptor -1 must fail with EBADF; no claim about locking, arbitrary commands, or Windows fcntl.</td></tr>
+<tr id="posix-fcntl-open"><td><code>POSIX-FCNTL-OPEN</code></td><td>Linux opens /dev/null read-only; the mapped Darwin probes check ENOTDIR on a non-directory prefix.</td></tr>
+<tr id="posix-fcntl-openat"><td><code>POSIX-FCNTL-OPENAT</code></td><td>Relative path with invalid directory descriptor yields EBADF; no successful directory-relative open claimed.</td></tr>
+<tr id="posix-poll-readiness"><td><code>POSIX-POLL-READINESS</code></td><td>Two-entry pollfd array, a negative ignored descriptor, and POLLIN on /dev/null with zero timeout.</td></tr>
+<tr id="posix-socket-io"><td><code>POSIX-SOCKET-IO</code></td><td>EBADF for connect on descriptor -1 and nonblocking recv checks on a local socket pair, not network interoperability.</td></tr>
+<tr id="posix-stat-errors"><td><code>POSIX-STAT-ERRORS</code></td><td>Linux missing path, bad descriptor and non-directory prefix checks; no general struct stat layout claim.</td></tr>
+<tr id="posix-stat-fifo"><td><code>POSIX-STAT-FIFO</code></td><td>Create and identify a FIFO in a private temporary directory; no FIFO I/O semantics claimed.</td></tr>
+<tr id="posix-stat-mkdir"><td><code>POSIX-STAT-MKDIR</code></td><td>Create a subdirectory and round-trip a regular file inside it; Windows skip is specific to the POSIX form of mkdir.</td></tr>
+<tr id="posix-stdio-flush-ebadf"><td><code>POSIX-STDIO-FLUSH-EBADF</code></td><td>Descriptor error and stream recovery probe; the Darwin ratchet records different pending-byte behavior, not a missing function.</td></tr>
+<tr id="posix-stdio-rename"><td><code>POSIX-STDIO-RENAME</code></td><td>Missing source yields ENOENT; atomic replacement and cross-filesystem behavior are not claimed.</td></tr>
+<tr id="posix-time-monotonic"><td><code>POSIX-TIME-MONOTONIC</code></td><td>Invalid clock ID and bounded monotonic sleep; Linux ARM64 input was rejected near the timespec declaration.</td></tr>
+<tr id="posix-unistd-cwd"><td><code>POSIX-UNISTD-CWD</code></td><td>Absolute caller-buffer result, short-buffer ERANGE and zero-size EINVAL on Linux.</td></tr>
+<tr id="posix-unistd-dup"><td><code>POSIX-UNISTD-DUP</code></td><td>Linux EBADF cases only; Linux-specific dup3 is not part of the claim.</td></tr>
+<tr id="posix-unistd-exec"><td><code>POSIX-UNISTD-EXEC</code></td><td>Execute /bin/true and /bin/sh with an explicit argv after fork; QEMU run used host executables.</td></tr>
+<tr id="posix-unistd-fork"><td><code>POSIX-UNISTD-FORK</code></td><td>One child that exits and is reaped; no multithreaded fork behavior claimed.</td></tr>
+<tr id="posix-unistd-isatty"><td><code>POSIX-UNISTD-ISATTY</code></td><td>Linux distinguishes bad descriptors and non-terminal pipe descriptors; Darwin test maps only the bad descriptor case.</td></tr>
+<tr id="posix-unistd-lseek"><td><code>POSIX-UNISTD-LSEEK</code></td><td>Invalid descriptor with SEEK_SET yields EBADF; no sparse-file or wide-offset claim.</td></tr>
+<tr id="posix-unistd-path-errors"><td><code>POSIX-UNISTD-PATH-ERRORS</code></td><td>Linux missing path and non-directory prefix checks only.</td></tr>
+<tr id="posix-unistd-pipe-io"><td><code>POSIX-UNISTD-PIPE-IO</code></td><td>Transfer two bytes through a pipe and close both ends; Linux-specific pipe2 is not part of the claim.</td></tr>
+<tr id="posix-wait-child"><td><code>POSIX-WAIT-CHILD</code></td><td>Child identity and exit status; a separate Linux ARM64 fixture also checks EINTR and ECHILD.</td></tr>
+</tbody></table></div>
+<h2 id="hostlibcmapping">Host libc mapping</h2>
+<p>The libc names a program uses and the host symbol each one maps to, from <a href="https://github.com/partnernetsoftware/cx/blob/c84490e7d508fec1a14914bbb59140b20305dad7/facts/libc-bridge.tsv"><code>facts/libc-bridge.tsv</code></a>. <code>-</code> means no host symbol: cx provides it itself.</p>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>glibc</th><th>musl</th><th>Darwin x86_64</th><th>Darwin arm64</th><th>Windows</th><th>Variadic</th><th>Errors</th></tr></thead><tbody>
+<tr id="stdin"><td><code>stdin</code></td><td>stdin</td><td>stdin</td><td>__stdinp</td><td>__stdinp</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="stdout"><td><code>stdout</code></td><td>stdout</td><td>stdout</td><td>__stdoutp</td><td>__stdoutp</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="stderr"><td><code>stderr</code></td><td>stderr</td><td>stderr</td><td>__stderrp</td><td>__stderrp</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="environ"><td><code>environ</code></td><td>environ</td><td>environ</td><td>-</td><td>-</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="getenv"><td><code>getenv</code></td><td>getenv</td><td>getenv</td><td>getenv</td><td>getenv</td><td>-</td><td>no</td><td>optional</td></tr>
+<tr id="setenv"><td><code>setenv</code></td><td>setenv</td><td>setenv</td><td>setenv</td><td>setenv</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="unsetenv"><td><code>unsetenv</code></td><td>unsetenv</td><td>unsetenv</td><td>unsetenv</td><td>unsetenv</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="read"><td><code>read</code></td><td>read</td><td>read</td><td>read</td><td>read</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="write"><td><code>write</code></td><td>write</td><td>write</td><td>write</td><td>write</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="close"><td><code>close</code></td><td>close</td><td>close</td><td>close</td><td>close</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="lseek"><td><code>lseek</code></td><td>lseek</td><td>lseek</td><td>lseek</td><td>lseek</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="isatty"><td><code>isatty</code></td><td>isatty</td><td>isatty</td><td>isatty</td><td>isatty</td><td>-</td><td>no</td><td>zero-false</td></tr>
+<tr id="open"><td><code>open</code></td><td>open</td><td>open</td><td>open</td><td>open</td><td>-</td><td>yes</td><td>minus1</td></tr>
+<tr id="openat"><td><code>openat</code></td><td>openat</td><td>openat</td><td>openat</td><td>openat</td><td>-</td><td>yes</td><td>minus1</td></tr>
+<tr id="fcntl"><td><code>fcntl</code></td><td>fcntl</td><td>fcntl</td><td>fcntl</td><td>fcntl</td><td>-</td><td>yes</td><td>command</td></tr>
+<tr id="poll"><td><code>poll</code></td><td>poll</td><td>poll</td><td>poll</td><td>poll</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="fopen"><td><code>fopen</code></td><td>fopen</td><td>fopen</td><td>fopen$DARWIN_EXTSN</td><td>fopen$DARWIN_EXTSN</td><td>-</td><td>no</td><td>null</td></tr>
+<tr id="fclose"><td><code>fclose</code></td><td>fclose</td><td>fclose</td><td>fclose</td><td>fclose</td><td>-</td><td>no</td><td>eof</td></tr>
+<tr id="fread"><td><code>fread</code></td><td>fread</td><td>fread</td><td>fread</td><td>fread</td><td>-</td><td>no</td><td>count</td></tr>
+<tr id="fwrite"><td><code>fwrite</code></td><td>fwrite</td><td>fwrite</td><td>fwrite</td><td>fwrite</td><td>-</td><td>no</td><td>count</td></tr>
+<tr id="feof"><td><code>feof</code></td><td>feof</td><td>feof</td><td>feof</td><td>feof</td><td>-</td><td>no</td><td>status</td></tr>
+<tr id="ferror"><td><code>ferror</code></td><td>ferror</td><td>ferror</td><td>ferror</td><td>ferror</td><td>-</td><td>no</td><td>status</td></tr>
+<tr id="fflush"><td><code>fflush</code></td><td>fflush</td><td>fflush</td><td>fflush</td><td>fflush</td><td>-</td><td>no</td><td>eof</td></tr>
+<tr id="fgets"><td><code>fgets</code></td><td>fgets</td><td>fgets</td><td>fgets</td><td>fgets</td><td>-</td><td>no</td><td>stream-null</td></tr>
+<tr id="fputs"><td><code>fputs</code></td><td>fputs</td><td>fputs</td><td>fputs</td><td>fputs</td><td>-</td><td>no</td><td>eof</td></tr>
+<tr id="puts"><td><code>puts</code></td><td>puts</td><td>puts</td><td>puts</td><td>puts</td><td>-</td><td>no</td><td>eof</td></tr>
+<tr id="fseek"><td><code>fseek</code></td><td>fseek</td><td>fseek</td><td>fseek</td><td>fseek</td><td>-</td><td>no</td><td>nonzero</td></tr>
+<tr id="ftell"><td><code>ftell</code></td><td>ftell</td><td>ftell</td><td>ftell</td><td>ftell</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="opendir"><td><code>opendir</code></td><td>opendir</td><td>opendir</td><td>opendir$INODE64</td><td>opendir</td><td>-</td><td>no</td><td>null</td></tr>
+<tr id="readdir"><td><code>readdir</code></td><td>readdir</td><td>readdir</td><td>readdir$INODE64</td><td>readdir</td><td>-</td><td>no</td><td>dir-entry</td></tr>
+<tr id="closedir"><td><code>closedir</code></td><td>closedir</td><td>closedir</td><td>closedir</td><td>closedir</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="getcwd"><td><code>getcwd</code></td><td>getcwd</td><td>getcwd</td><td>getcwd</td><td>getcwd</td><td>-</td><td>no</td><td>null</td></tr>
+<tr id="chdir"><td><code>chdir</code></td><td>chdir</td><td>chdir</td><td>chdir</td><td>chdir</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="access"><td><code>access</code></td><td>access</td><td>access</td><td>access</td><td>access</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="chmod"><td><code>chmod</code></td><td>chmod</td><td>chmod</td><td>chmod</td><td>chmod</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="mkdir"><td><code>mkdir</code></td><td>mkdir</td><td>mkdir</td><td>mkdir</td><td>mkdir</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="mkdirat"><td><code>mkdirat</code></td><td>mkdirat</td><td>mkdirat</td><td>mkdirat</td><td>mkdirat</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="mkfifo"><td><code>mkfifo</code></td><td>mkfifo</td><td>mkfifo</td><td>mkfifo</td><td>mkfifo</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="mkstemp"><td><code>mkstemp</code></td><td>mkstemp</td><td>mkstemp</td><td>mkstemp</td><td>mkstemp</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="rmdir"><td><code>rmdir</code></td><td>rmdir</td><td>rmdir</td><td>rmdir</td><td>rmdir</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="unlink"><td><code>unlink</code></td><td>unlink</td><td>unlink</td><td>unlink</td><td>unlink</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="unlinkat"><td><code>unlinkat</code></td><td>unlinkat</td><td>unlinkat</td><td>unlinkat</td><td>unlinkat</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="rename"><td><code>rename</code></td><td>rename</td><td>rename</td><td>rename</td><td>rename</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="renameat"><td><code>renameat</code></td><td>renameat</td><td>renameat</td><td>renameat</td><td>renameat</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="readlink"><td><code>readlink</code></td><td>readlink</td><td>readlink</td><td>readlink</td><td>readlink</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="realpath"><td><code>realpath</code></td><td>realpath</td><td>realpath</td><td>realpath$DARWIN_EXTSN</td><td>realpath$DARWIN_EXTSN</td><td>-</td><td>no</td><td>null</td></tr>
+<tr id="ftruncate"><td><code>ftruncate</code></td><td>ftruncate</td><td>ftruncate</td><td>ftruncate</td><td>ftruncate</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="fsync"><td><code>fsync</code></td><td>fsync</td><td>fsync</td><td>fsync</td><td>fsync</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="fdatasync"><td><code>fdatasync</code></td><td>fdatasync</td><td>fdatasync</td><td>-</td><td>-</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="stat"><td><code>stat</code></td><td>stat</td><td>stat</td><td>stat$INODE64</td><td>stat</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="lstat"><td><code>lstat</code></td><td>lstat</td><td>lstat</td><td>lstat$INODE64</td><td>lstat</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="fstat"><td><code>fstat</code></td><td>fstat</td><td>fstat</td><td>fstat$INODE64</td><td>fstat</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="statvfs"><td><code>statvfs</code></td><td>statvfs</td><td>statvfs</td><td>-</td><td>-</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="statfs"><td><code>statfs</code></td><td>-</td><td>-</td><td>statfs$INODE64</td><td>statfs</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="getpid"><td><code>getpid</code></td><td>getpid</td><td>getpid</td><td>getpid</td><td>getpid</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="getuid"><td><code>getuid</code></td><td>getuid</td><td>getuid</td><td>getuid</td><td>getuid</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="geteuid"><td><code>geteuid</code></td><td>geteuid</td><td>geteuid</td><td>geteuid</td><td>geteuid</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="getgid"><td><code>getgid</code></td><td>getgid</td><td>getgid</td><td>getgid</td><td>getgid</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="getegid"><td><code>getegid</code></td><td>getegid</td><td>getegid</td><td>getegid</td><td>getegid</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="clock_gettime"><td><code>clock_gettime</code></td><td>clock_gettime</td><td>clock_gettime</td><td>clock_gettime</td><td>clock_gettime</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="nanosleep"><td><code>nanosleep</code></td><td>nanosleep</td><td>nanosleep</td><td>nanosleep</td><td>nanosleep</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="gmtime_r"><td><code>gmtime_r</code></td><td>gmtime_r</td><td>gmtime_r</td><td>gmtime_r</td><td>gmtime_r</td><td>-</td><td>no</td><td>null</td></tr>
+<tr id="localtime_r"><td><code>localtime_r</code></td><td>localtime_r</td><td>localtime_r</td><td>localtime_r</td><td>localtime_r</td><td>-</td><td>no</td><td>null</td></tr>
+<tr id="strftime"><td><code>strftime</code></td><td>strftime</td><td>strftime</td><td>strftime</td><td>strftime</td><td>-</td><td>no</td><td>zero-ambiguous</td></tr>
+<tr id="utimes"><td><code>utimes</code></td><td>utimes</td><td>utimes</td><td>utimes</td><td>utimes</td><td>-</td><td>no</td><td>minus1</td></tr>
+<tr id="malloc"><td><code>malloc</code></td><td>malloc</td><td>malloc</td><td>malloc</td><td>malloc</td><td>-</td><td>no</td><td>alloc</td></tr>
+<tr id="calloc"><td><code>calloc</code></td><td>calloc</td><td>calloc</td><td>calloc</td><td>calloc</td><td>-</td><td>no</td><td>alloc</td></tr>
+<tr id="realloc"><td><code>realloc</code></td><td>realloc</td><td>realloc</td><td>realloc</td><td>realloc</td><td>-</td><td>no</td><td>alloc</td></tr>
+<tr id="free"><td><code>free</code></td><td>free</td><td>free</td><td>free</td><td>free</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="memchr"><td><code>memchr</code></td><td>memchr</td><td>memchr</td><td>memchr</td><td>memchr</td><td>-</td><td>no</td><td>optional</td></tr>
+<tr id="memcmp"><td><code>memcmp</code></td><td>memcmp</td><td>memcmp</td><td>memcmp</td><td>memcmp</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="memcpy"><td><code>memcpy</code></td><td>memcpy</td><td>memcpy</td><td>memcpy</td><td>memcpy</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="memset"><td><code>memset</code></td><td>memset</td><td>memset</td><td>memset</td><td>memset</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="strcmp"><td><code>strcmp</code></td><td>strcmp</td><td>strcmp</td><td>strcmp</td><td>strcmp</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="strncmp"><td><code>strncmp</code></td><td>strncmp</td><td>strncmp</td><td>strncmp</td><td>strncmp</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="strlen"><td><code>strlen</code></td><td>strlen</td><td>strlen</td><td>strlen</td><td>strlen</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="exit"><td><code>exit</code></td><td>exit</td><td>exit</td><td>exit</td><td>exit</td><td>-</td><td>no</td><td>noreturn</td></tr>
+<tr id="_exit"><td><code>_exit</code></td><td>_exit</td><td>_exit</td><td>_exit</td><td>_exit</td><td>-</td><td>no</td><td>noreturn</td></tr>
+<tr id="abort"><td><code>abort</code></td><td>abort</td><td>abort</td><td>abort</td><td>abort</td><td>-</td><td>no</td><td>noreturn</td></tr>
+<tr id="atexit"><td><code>atexit</code></td><td>atexit</td><td>atexit</td><td>atexit</td><td>atexit</td><td>-</td><td>no</td><td>registration</td></tr>
+<tr id="perror"><td><code>perror</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="printf"><td><code>printf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>format</td></tr>
+<tr id="fprintf"><td><code>fprintf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>format</td></tr>
+<tr id="vfprintf"><td><code>vfprintf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>no</td><td>format</td></tr>
+<tr id="sprintf"><td><code>sprintf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>format</td></tr>
+<tr id="snprintf"><td><code>snprintf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>format</td></tr>
+<tr id="vsnprintf"><td><code>vsnprintf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>no</td><td>format</td></tr>
+<tr id="sscanf"><td><code>sscanf</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>matches</td></tr>
+<tr id="strerror"><td><code>strerror</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>no</td><td>value</td></tr>
+<tr id="qsort"><td><code>qsort</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>no</td><td>value</td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/c84490e7d508fec1a14914bbb59140b20305dad7/facts">cx</a> at <code>c84490e7d508</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

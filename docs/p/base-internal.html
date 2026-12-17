@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>base/internal · cx API</title>
+<meta name="description" content="API reference for the cx base package internal.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / base/internal</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+</ul></nav>
+<article>
+<h1>internal — <code>base/internal</code></h1>
+<p>Std only. These reach the host directly. Applications, pkgs and ports must not use them: they go through std (<code>sys.*</code>) or the libc instead. They are listed so the layering is complete.</p>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>What it does</th><th>Where std uses it</th></tr></thead><tbody>
+<tr id="__syscall6"><td><code>__syscall6</code></td><td>intrinsic</td><td>Raw system call by number with register arguments.</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/sys/dl.cx"><code>std/sys/dl.cx</code></a></td></tr>
+<tr id="__hostcall12"><td><code>__hostcall12</code></td><td>intrinsic</td><td>Legacy host-call intrinsic from unisacc; on Windows std calls host functions through function pointers instead.</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/sys/winbridge.cx"><code>std/sys/winbridge.cx</code></a></td></tr>
+<tr id="dock"><td><code>dock</code></td><td>pragma</td><td><code>#pragma cx dock</code> marks a unit as a host-interop boundary (cx language spec CX-M-3).</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/sys/time.cx"><code>std/sys/time.cx</code></a></td></tr>
+</tbody></table></div>
+<p>The language spec: <a href="https://github.com/partnernetsoftware/cx/blob/c84490e7d508fec1a14914bbb59140b20305dad7/spec/cx-language-spec.md"><code>spec/cx-language-spec.md</code></a>, section CX-M-3 Host docking and layering.</p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/c84490e7d508fec1a14914bbb59140b20305dad7/facts">cx</a> at <code>c84490e7d508</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

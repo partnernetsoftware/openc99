@@ -27,14 +27,14 @@
 <tr><td><a href="#fmtnumfmt"><code>fmt.numfmt</code></a></td><td><code>#pragma cx use fmt.numfmt</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Compact human-readable number formatting</td></tr>
 </tbody></table></div>
 <h2 id="fmtnumfmt">fmt.numfmt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/fmt/numfmt.cx"><code>pkgs/fmt/numfmt.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/fmt/numfmt.cx"><code>pkgs/fmt/numfmt.cx</code></a></p>
 <p>Compact human-readable number formatting</p>
 <h3 id="nf_to_fixed"><a class="self" href="#nf_to_fixed">nf_to_fixed</a></h3>
 <pre class="code"><code>int nf_to_fixed(double x, int digits, char *out, long cap)
 </code></pre>
 <p>Number.prototype.toFixed(DIGITS) into OUT.  0, or -1 when |x| &gt;= 1e21
 (the spec switches to exponential there) or DIGITS is outside 0..20.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/fmt/numfmt.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/fmt/numfmt.cx#L95">source</a></p>
 <h3 id="nf_fmt_num"><a class="self" href="#nf_fmt_num">nf_fmt_num</a></h3>
 <pre class="code"><code>int nf_fmt_num(double x, int digits, char *out, long cap)
 </code></pre>
@@ -42,11 +42,11 @@
 trailing zeros and a trailing point, and &quot;0&quot; when nothing is left.
 Note the JS this reproduces: String.replace(/\.?0+$/, &quot;&quot;) applies to the WHOLE
 string, so &quot;100.00&quot; becomes &quot;1&quot; — not a typo in this port, the .ts does it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/fmt/numfmt.cx#L123">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/fmt/numfmt.cx#L123">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/docs/api">cx-pkgs docs/api</a> at <code>ddcdae122758</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/docs/api">cx-pkgs docs/api</a> at <code>c8b358e64ecf</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

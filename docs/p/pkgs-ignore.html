@@ -29,12 +29,12 @@
 </ul></nav>
 <article>
 <h1>ignore — <code>pkgs/ignore</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/README.md"><code>pkgs/ignore/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/README.md"><code>pkgs/ignore/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#ignoreignore"><code>ignore.ignore</code></a></td><td><code>#pragma cx use ignore.ignore</code></td><td>0.1.0</td><td>fsx.fs,mem.heap,mem.bytes,text.text</td><td><code>pkgs/ignore/check-ignore.cx</code></td><td>Reusable .gitignore rule loader and matcher (root/nested, negation, dir-only)</td></tr>
 </tbody></table></div>
 <h2 id="ignoreignore">ignore.ignore</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx"><code>pkgs/ignore/ignore.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx"><code>pkgs/ignore/ignore.cx</code></a></p>
 <p>Reusable .gitignore rule loader and matcher (root/nested, negation, dir-only)</p>
 <p>reusable .gitignore rule loader and matcher (prefix ig_).</p>
 <p>Supports:
@@ -47,35 +47,35 @@
 <h3 id="ig_init"><a class="self" href="#ig_init">ig_init</a></h3>
 <pre class="code"><code>int ig_init(IgSet *set, int cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L34">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L34">source</a></p>
 <h3 id="ig_free"><a class="self" href="#ig_free">ig_free</a></h3>
 <pre class="code"><code>void ig_free(IgSet *set)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L44">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L44">source</a></p>
 <h3 id="ig_clear"><a class="self" href="#ig_clear">ig_clear</a></h3>
 <pre class="code"><code>void ig_clear(IgSet *set)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L52">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L52">source</a></p>
 <h3 id="ig_add_line"><a class="self" href="#ig_add_line">ig_add_line</a></h3>
 <pre class="code"><code>int ig_add_line(IgSet *set, const char *base_rel, const char *line, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L65">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L65">source</a></p>
 <h3 id="ig_load_buf"><a class="self" href="#ig_load_buf">ig_load_buf</a></h3>
 <pre class="code"><code>int ig_load_buf(IgSet *set, const char *base_rel, const char *buf, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L93">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L93">source</a></p>
 <h3 id="ig_load_file"><a class="self" href="#ig_load_file">ig_load_file</a></h3>
 <pre class="code"><code>int ig_load_file(IgSet *set, const char *gi_path, const char *base_rel)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L107">source</a></p>
 <h3 id="ig_load_tree"><a class="self" href="#ig_load_tree">ig_load_tree</a></h3>
 <pre class="code"><code>int ig_load_tree(IgSet *set, const char *root)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L116">source</a></p>
 <h3 id="ig_is_ignored"><a class="self" href="#ig_is_ignored">ig_is_ignored</a></h3>
 <pre class="code"><code>int ig_is_ignored(const IgSet *set, const char *rel)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/ignore/ignore.cx#L201">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/ignore/ignore.cx#L201">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="igrule"><td><code>IgRule</code></td><td>type</td><td><code>typedef struct IgRule</code></td><td></td></tr>
@@ -84,7 +84,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/docs/api">cx-pkgs docs/api</a> at <code>ddcdae122758</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/docs/api">cx-pkgs docs/api</a> at <code>c8b358e64ecf</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

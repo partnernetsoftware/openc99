@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>base/builtins · cx API</title>
+<meta name="description" content="API reference for the cx base package builtins.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / base/builtins</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#asm">asm</a><ul>
+</ul></li>
+<li><a href="#builtin">builtin</a><ul>
+</ul></li>
+<li><a href="#atomic">atomic</a><ul>
+</ul></li>
+<li><a href="#stdatomic">stdatomic</a><ul>
+</ul></li>
+</ul></nav>
+<article>
+<h1>builtins — <code>base/builtins</code></h1>
+<p>Compiler builtins, C11 <code>&lt;stdatomic.h&gt;</code> and GCC-style atomics. They need no <code>#pragma cx use</code> and no cx-pkgs checkout. Support per target comes from <a href="https://github.com/partnernetsoftware/cx/blob/c84490e7d508fec1a14914bbb59140b20305dad7/facts/builtins-support.tsv"><code>facts/builtins-support.tsv</code></a>; <code>refused</code> means the compiler rejects the construct on that target.</p>
+<h2 id="asm">asm</h2>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Linux x64</th><th>Linux arm64</th><th>macOS x64</th><th>macOS arm64</th><th>Win x64</th><th>Win arm64</th><th>Since</th></tr></thead><tbody>
+<tr id="asm_file_extern_label"><td><code>asm_file_extern_label</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.128</td></tr>
+<tr id="asm_compiler_barrier"><td><code>asm_compiler_barrier</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.128</td></tr>
+<tr id="asm_inline_general"><td><code>asm_inline_general</code></td><td>refused</td><td>refused</td><td>refused</td><td>refused</td><td>refused</td><td>refused</td><td>-</td></tr>
+</tbody></table></div>
+<h2 id="builtin">builtin</h2>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Linux x64</th><th>Linux arm64</th><th>macOS x64</th><th>macOS arm64</th><th>Win x64</th><th>Win arm64</th><th>Since</th></tr></thead><tbody>
+<tr id="__builtin_offsetof"><td><code>__builtin_offsetof</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.126</td></tr>
+<tr id="__builtin_expect"><td><code>__builtin_expect</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="__builtin_expect_with_probability"><td><code>__builtin_expect_with_probability</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="__has_builtin"><td><code>__has_builtin</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_clz"><td><code>__builtin_clz</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_ctz"><td><code>__builtin_ctz</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_popcount"><td><code>__builtin_popcount</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_bswap16"><td><code>__builtin_bswap16</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_bswap32"><td><code>__builtin_bswap32</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_bswap64"><td><code>__builtin_bswap64</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_unreachable"><td><code>__builtin_unreachable</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_trap"><td><code>__builtin_trap</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_add_overflow"><td><code>__builtin_add_overflow</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_sub_overflow"><td><code>__builtin_sub_overflow</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_mul_overflow"><td><code>__builtin_mul_overflow</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+<tr id="__builtin_readcyclecounter"><td><code>__builtin_readcyclecounter</code></td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>planned</td><td>v0.5.128</td></tr>
+</tbody></table></div>
+<h2 id="atomic">atomic</h2>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Linux x64</th><th>Linux arm64</th><th>macOS x64</th><th>macOS arm64</th><th>Win x64</th><th>Win arm64</th><th>Since</th></tr></thead><tbody>
+<tr id="__atomic_load_n"><td><code>__atomic_load_n</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_store_n"><td><code>__atomic_store_n</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_exchange_n"><td><code>__atomic_exchange_n</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_compare_exchange_n"><td><code>__atomic_compare_exchange_n</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_load"><td><code>__atomic_load</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_store"><td><code>__atomic_store</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_exchange"><td><code>__atomic_exchange</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_compare_exchange"><td><code>__atomic_compare_exchange</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_test_and_set"><td><code>__atomic_test_and_set</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_clear"><td><code>__atomic_clear</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_thread_fence"><td><code>__atomic_thread_fence</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_signal_fence"><td><code>__atomic_signal_fence</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_always_lock_free"><td><code>__atomic_always_lock_free</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_is_lock_free"><td><code>__atomic_is_lock_free</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_fetch_add"><td><code>__atomic_fetch_add</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_fetch_sub"><td><code>__atomic_fetch_sub</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_fetch_and"><td><code>__atomic_fetch_and</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_fetch_or"><td><code>__atomic_fetch_or</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_fetch_xor"><td><code>__atomic_fetch_xor</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_fetch_nand"><td><code>__atomic_fetch_nand</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_add_fetch"><td><code>__atomic_add_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_sub_fetch"><td><code>__atomic_sub_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_and_fetch"><td><code>__atomic_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_or_fetch"><td><code>__atomic_or_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_xor_fetch"><td><code>__atomic_xor_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__atomic_nand_fetch"><td><code>__atomic_nand_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_fetch_and_add"><td><code>__sync_fetch_and_add</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_fetch_and_sub"><td><code>__sync_fetch_and_sub</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_fetch_and_and"><td><code>__sync_fetch_and_and</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_fetch_and_or"><td><code>__sync_fetch_and_or</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_fetch_and_xor"><td><code>__sync_fetch_and_xor</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_fetch_and_nand"><td><code>__sync_fetch_and_nand</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_add_and_fetch"><td><code>__sync_add_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_sub_and_fetch"><td><code>__sync_sub_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_and_and_fetch"><td><code>__sync_and_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_or_and_fetch"><td><code>__sync_or_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_xor_and_fetch"><td><code>__sync_xor_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_nand_and_fetch"><td><code>__sync_nand_and_fetch</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_bool_compare_and_swap"><td><code>__sync_bool_compare_and_swap</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_val_compare_and_swap"><td><code>__sync_val_compare_and_swap</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_lock_test_and_set"><td><code>__sync_lock_test_and_set</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_lock_release"><td><code>__sync_lock_release</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+<tr id="__sync_synchronize"><td><code>__sync_synchronize</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.129</td></tr>
+</tbody></table></div>
+<h2 id="stdatomic">stdatomic</h2>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Linux x64</th><th>Linux arm64</th><th>macOS x64</th><th>macOS arm64</th><th>Win x64</th><th>Win arm64</th><th>Since</th></tr></thead><tbody>
+<tr id="_atomic"><td><code>_Atomic</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr><td><code>stdatomic.h</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_init"><td><code>atomic_init</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_is_lock_free"><td><code>atomic_is_lock_free</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="kill_dependency"><td><code>kill_dependency</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_thread_fence"><td><code>atomic_thread_fence</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_signal_fence"><td><code>atomic_signal_fence</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_load"><td><code>atomic_load</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_load_explicit"><td><code>atomic_load_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_store"><td><code>atomic_store</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_store_explicit"><td><code>atomic_store_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_exchange"><td><code>atomic_exchange</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_exchange_explicit"><td><code>atomic_exchange_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_compare_exchange_strong"><td><code>atomic_compare_exchange_strong</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_compare_exchange_strong_explicit"><td><code>atomic_compare_exchange_strong_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_compare_exchange_weak"><td><code>atomic_compare_exchange_weak</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_compare_exchange_weak_explicit"><td><code>atomic_compare_exchange_weak_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_add"><td><code>atomic_fetch_add</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_add_explicit"><td><code>atomic_fetch_add_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_sub"><td><code>atomic_fetch_sub</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_sub_explicit"><td><code>atomic_fetch_sub_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_and"><td><code>atomic_fetch_and</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_and_explicit"><td><code>atomic_fetch_and_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_or"><td><code>atomic_fetch_or</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_or_explicit"><td><code>atomic_fetch_or_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_xor"><td><code>atomic_fetch_xor</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_fetch_xor_explicit"><td><code>atomic_fetch_xor_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_flag_test_and_set"><td><code>atomic_flag_test_and_set</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_flag_test_and_set_explicit"><td><code>atomic_flag_test_and_set_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_flag_clear"><td><code>atomic_flag_clear</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+<tr id="atomic_flag_clear_explicit"><td><code>atomic_flag_clear_explicit</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>v0.5.130</td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/c84490e7d508fec1a14914bbb59140b20305dad7/facts">cx</a> at <code>c84490e7d508</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

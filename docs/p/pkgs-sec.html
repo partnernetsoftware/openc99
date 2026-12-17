@@ -26,7 +26,7 @@
 <tr><td><a href="#secredact"><code>sec.redact</code></a></td><td><code>#pragma cx use sec.redact</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/sec/check-redact.cx</code></td><td>Log and credential redaction (URL query/token/secret)</td></tr>
 </tbody></table></div>
 <h2 id="secredact">sec.redact</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/sec/redact.cx"><code>pkgs/sec/redact.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/sec/redact.cx"><code>pkgs/sec/redact.cx</code></a></p>
 <p>Log and credential redaction (URL query/token/secret)</p>
 <h3 id="rd_apply"><a class="self" href="#rd_apply">rd_apply</a></h3>
 <pre class="code"><code>long rd_apply(const char *in, char *out, long cap, int *which_failed)
@@ -35,7 +35,7 @@
 <p>Returns -1 rather than the input on failure: an unredacted return would be the
 one outcome that must not happen, so the caller gets a distinguishable error and
 the .ts's equivalent (a caught exception) writes &quot;&lt;REDACTION FAILED&gt;&quot;.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/pkgs/sec/redact.cx#L60">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/sec/redact.cx#L60">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="rdrule"><td><code>RdRule</code></td><td>type</td><td><code>typedef struct RdRule</code></td><td>Replacement rule, in application order.</td></tr>
@@ -43,7 +43,7 @@ the .ts's equivalent (a caught exception) writes &quot;&lt;REDACTION FAILED&gt;&
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ddcdae122758e8409089f98c5a0e2e6a8b18c71e/docs/api">cx-pkgs docs/api</a> at <code>ddcdae122758</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/docs/api">cx-pkgs docs/api</a> at <code>c8b358e64ecf</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
