@@ -30,14 +30,15 @@
 <h2>1. A pinned seed</h2>
 <p>The compiler that starts every build is fixed in <code>build/bootstrap-pin.tsv</code>: a published release tag, the asset name and its SHA-256. CI and the pre-push gates download that exact file and refuse it if the digest differs. No build starts from an unrecorded or locally modified compiler.</p>
 <h2>2. A self-hosting fixed point</h2>
-<p>From the seed, the gates build g1, then g2 with g1, then g3 with g2, and require g2 and g3 to be byte-identical (and g3 equal to g4). Any non-determinism or any change that only shows up after one more generation fails the push.</p>
+<p>From the seed, the gates build g1, then g2 with g1, then g3 with g2, and require g2 and g3 to be byte-identical. When the source has just changed what the compiler emits, g2 can still differ from g3; CI then builds g4 with g3 and requires g3 and g4 to be identical instead. Either way the build must reach a fixed point: a compiler that, compiled by itself, reproduces itself byte for byte. Any non-determinism, or any change that keeps moving from one generation to the next, fails the push.</p>
 <h2>3. A second path through a different compiler</h2>
-<p>The same source is also built by the host C compiler (<code>cc</code>), with no cx binary involved (<code>c-bootstrap</code> in <code>facts/prepush-gates.tsv</code>). Because cx is written in C, an independent compiler can build it.</p>
+<p>The same source is also built by the host C compiler (<code>cc</code>), with no cx binary involved (<code>c-bootstrap</code> in <code>facts/prepush-gates.tsv</code>, file list in <code>facts/seed-build.tsv</code>). The result must run and report the expected version. This works because the compiler source is C that an ordinary C compiler accepts, so cx does not depend on any earlier cx binary to exist.</p>
 <h2>4. Diverse double-compiling</h2>
 <p>David A. Wheeler's diverse double-compiling closes the loop. The compiler built by the host C compiler (step 3) compiles the cx source once more, and its output must be byte-identical to the self-hosted g3. A change hidden in the cx binary but absent from the source would have to be hidden in the independent host compiler in exactly the same way to pass.</p>
 <p>Gate: <code>ddc</code> in <code>facts/prepush-gates.tsv</code>, with a negative control that plants one changed byte in the self-hosted compiler and must fail.</p>
 <h2>What this does not cover</h2>
-<p>These checks show that the released compiler matches its source. They do not show that the source is free of mistakes; that is the job of the other gates (differential oracles, conformance, native runs on six targets). The host C compiler and the hardware are still trusted; using two unrelated host compilers reduces that trust further.</p>
+<p>These checks show that the released compiler matches its source. They do not show that the source is free of mistakes; that is the job of the other gates (differential oracles, conformance, native runs on six targets). The host C compiler and the hardware are still trusted: the check only shows that the cx binary and the host compiler agree. Repeating it with a second, unrelated host compiler would narrow that trust further; this is planned, not yet in the gates.</p>
+<p>Signing is a separate layer. It proves who published a file, not what the file does. The Windows release of <code>cx.com</code> is Authenticode-signed after the build and the six native runs are verified, and the signing step never re-signs or overwrites a public release (cx README, "Windows signing").</p>
 <p class="meta">Source: cx repository <a href="https://github.com/partnernetsoftware/cx/blob/main/docs/TRUSTING-TRUST.md"><code>docs/TRUSTING-TRUST.md</code></a>.</p>
 </article>
 </main>
