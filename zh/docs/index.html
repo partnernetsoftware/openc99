@@ -25,7 +25,12 @@
 <main>
 <section class="search-hero"><div class="wrap">
   <h1>cx API 参考</h1>
-  <p>cx-pkgs 中核心库 <code>std/</code> 与扩展包 <code>pkgs/</code> 的全部函数、类型与常量。内容由源码注释生成（英文）；搜索在本页内运行。</p>
+  <p>内置于 cx.com 的基座，以及 cx-pkgs 中核心库 <code>std/</code> 与扩展包 <code>pkgs/</code> 的全部函数、类型与常量。上层建立在下层之上。内容由源码注释生成（英文）；搜索在本页内运行。</p>
+  <div class="layers l5" aria-label="分层">
+    <div><b>apps · pkgs</b><span>cx-pkgs 中的包，用 <code>#pragma cx use</code> 导入。</span></div><div class="arr" aria-hidden="true">→</div>
+    <div><b>std</b><span>cx-pkgs 中的核心库：sys、mem、text、core、stream、safe。</span></div><div class="arr" aria-hidden="true">→</div>
+    <div><b>base</b><span>内置于 cx.com：libc、内建函数、POSIX 子集，无需 <code>#pragma cx use</code>。</span></div>
+  </div>
 </div></section>
 <div class="search"><div class="wrap">
   <label class="qbox" for="q">
@@ -36,7 +41,7 @@
   </label>
   <div class="filters">
     <div class="seg" role="group" aria-label="层" data-f="layer">
-      <button type="button" data-v="" aria-pressed="true">全部</button><button type="button" data-v="std" aria-pressed="false">std</button><button type="button" data-v="pkgs" aria-pressed="false">pkgs</button>
+      <button type="button" data-v="" aria-pressed="true">全部</button><button type="button" data-v="base" aria-pressed="false">base</button><button type="button" data-v="std" aria-pressed="false">std</button><button type="button" data-v="pkgs" aria-pressed="false">pkgs</button>
     </div>
     <div class="seg" role="group" aria-label="种类" data-f="kind">
       <button type="button" data-v="" aria-pressed="true">全部</button><button type="button" data-v="fn" aria-pressed="false">函数</button><button type="button" data-v="type" aria-pressed="false">类型</button><button type="button" data-v="const" aria-pressed="false">常量</button><button type="button" data-v="module" aria-pressed="false">模块</button>
@@ -56,6 +61,6 @@
 <footer class="foot"><div class="wrap" id="foot">由 <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/docs/api">cx-pkgs docs/api</a> 生成。搜索用 <a href="/docs/vendor/LICENSE-sql.js.txt">sql.js</a>（WebAssembly 版 SQLite，MIT）在本地运行。</div></footer>
 <script src="/docs/vendor/sql-wasm.js"></script>
 <script src="/docs/docs.js"
-  data-t-count="{n} 条结果 · {ms} 毫秒 · {engine}" data-t-more="只显示前 {n} 条，请缩小搜索范围。" data-t-std="核心库（std）" data-t-pkgs="扩展包（pkgs）" data-t-mods="{n} 个模块" data-t-mod1="{n} 个模块" data-t-fn1="{n} 个函数" data-t-fns="{n} 个函数" data-t-built="构建自 cx-pkgs {commit}：{rows} 个符号，{pages} 个包。"></script>
+  data-t-count="{n} 条结果 · {ms} 毫秒 · {engine}" data-t-more="只显示前 {n} 条，请缩小搜索范围。" data-t-base="基座（内置于 cx.com）" data-t-std="核心库（std）" data-t-pkgs="扩展包（pkgs）" data-t-mods="{n} 个模块" data-t-mod1="{n} 个模块" data-t-fn1="{n} 个函数" data-t-fns="{n} 个函数" data-t-built="构建自 cx-pkgs {commit}：{rows} 个符号，{pages} 个包。"></script>
 </body>
 </html>

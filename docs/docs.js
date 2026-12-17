@@ -16,7 +16,7 @@
   var q = $('q'), stat = $('stat'), list = $('results'), more = $('more'), empty = $('empty'),
       browse = $('browse'), pkgSel = $('pkg');
   var IDX = [], DB = null, state = { q: '', layer: '', kind: '', pkg: '' }, sel = -1;
-  var KORD = { module: 0, fn: 1, type: 2, 'const': 3 };
+  var KORD = { module: 0, fn: 1, builtin: 1, posix: 2, intrinsic: 2, type: 2, 'const': 3 };
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -48,7 +48,7 @@
     db.run('create table api(id integer primary key,kind text,korder int,layer text,pkg text,lname text,h text)');
     var st = db.prepare('insert into api values(?,?,?,?,?,?,?)');
     db.run('begin');
-    IDX.forEach(function (r) { st.run([r.id, r.kind, KORD[r.kind], r.layer, r.pkg, r.lname, r.h]); });
+    IDX.forEach(function (r) { st.run([r.id, r.kind, KORD[r.kind] === undefined ? 3 : KORD[r.kind], r.layer, r.pkg, r.lname, r.h]); });
     db.run('commit');
     st.free();
     db.run('create index api_kind on api(kind,layer,pkg)');
@@ -66,7 +66,7 @@
     tk.forEach(function (t) { sql += ' and instr(h,?)>0'; args.push(t); });
     var c = DB.prepare('select count(*)' + sql); c.bind(args); c.step();
     var total = c.get()[0]; c.free();
-    var t0 = tk[0];
+    var t0 = tk[0] || '';
     var st = DB.prepare('select id' + sql + ' order by case when lname=? then 0 when substr(lname,1,length(?))=? then 1' +
       ' when instr(lname,?)>0 then 2 else 3 end, korder, length(lname), lname limit ' + LIMIT);
     st.bind(args.concat([t0, t0, t0, t0]));
@@ -77,7 +77,7 @@
   }
 
   function searchJs(tk) {
-    var t0 = tk[0], all = IDX.filter(function (r) {
+    var t0 = tk[0] || '', all = IDX.filter(function (r) {
       return (!state.layer || r.layer === state.layer) && (!state.kind || r.kind === state.kind) &&
         (!state.pkg || r.pkg === state.pkg) && tk.every(function (t) { return r.h.indexOf(t) >= 0; });
     });
@@ -85,7 +85,7 @@
       return r.lname === t0 ? 0 : r.lname.indexOf(t0) === 0 ? 1 : r.lname.indexOf(t0) >= 0 ? 2 : 3;
     };
     all.sort(function (a, b) {
-      return rank(a) - rank(b) || KORD[a.kind] - KORD[b.kind] || a.lname.length - b.lname.length ||
+      return rank(a) - rank(b) || (KORD[a.kind] === undefined ? 3 : KORD[a.kind]) - (KORD[b.kind] === undefined ? 3 : KORD[b.kind]) || a.lname.length - b.lname.length ||
         (a.lname < b.lname ? -1 : a.lname > b.lname ? 1 : 0);
     });
     return { total: all.length, rows: all.slice(0, LIMIT) };
@@ -151,11 +151,11 @@
         if (r.module.split('.').pop() === r.pkg.split('/')[1] && r.summary) p.sum = r.summary;
         if (!p.first && r.summary) p.first = r.summary;
       }
-      if (r.kind === 'fn') p.fns++;
+      if (r.kind === 'fn' || r.kind === 'builtin' || r.kind === 'intrinsic') p.fns++;
     });
     var keys = Object.keys(pk).sort();
     pkgSel.innerHTML += keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join('');
-    browse.innerHTML = ['std', 'pkgs'].map(function (layer) {
+    browse.innerHTML = ['base', 'std', 'pkgs'].map(function (layer) {
       return '<h2>' + esc(T(layer, {})) + '</h2><div class="grid">' + keys.filter(function (k) { return pk[k].layer === layer; })
         .map(function (k) {
           var p = pk[k], d = k.split('/');

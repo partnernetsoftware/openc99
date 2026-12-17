@@ -199,10 +199,19 @@ static void head(Buf *b, const char *title, const char *desc) {
           "</div></header>\n");
 }
 
+static const char *foot_html;  /* where the page's Markdown came from, for the footer */
+
+static int render_src(char *src, const char *layer, const char *pkg, int *nfn);
+
 static int render(const char *md_path, const char *layer, const char *pkg, int *nfn) {
     size_t len;
     char *src = read_file(md_path, &len);
     if (!src) return fail(md_path, "not-readable");
+    return render_src(src, layer, pkg, nfn);
+}
+
+/* Renders Markdown text (owned, freed here) to docs/p/<layer>-<pkg>.html. */
+static int render_src(char *src, const char *layer, const char *pkg, int *nfn) {
     /* lines */
     int nl = 0, cap = 1024;
     char **L = malloc(sizeof(char *) * cap);
@@ -281,7 +290,7 @@ static int render(const char *md_path, const char *layer, const char *pkg, int *
             size_t fl = strlen(first);
             if (fl > 2 && first[0] == '`' && first[fl-1] == '`') {
                 int idok = 1;
-                for (size_t k = 1; k + 1 < fl; k++) if (!ident(first[k])) idok = 0;
+                for (size_t k = 1; k + 1 < fl; k++) if (!ident(first[k]) && first[k] != '-') idok = 0;
                 if (idok) { bs(&body, "<tr id=\""); slug(&body, first + 1, fl - 2); bs(&body, "\">"); }
                 else bs(&body, "<tr>");
             } else bs(&body, "<tr>");
@@ -311,12 +320,16 @@ static int render(const char *md_path, const char *layer, const char *pkg, int *
     bs(&page, toc.p ? toc.p : "");
     bs(&page, "</ul></nav>\n<article>\n");
     bs(&page, body.p ? body.p : "");
-    bs(&page, "</article>\n</div>\n</main>\n<footer class=\"foot\"><div class=\"wrap\">Generated from "
-              "<a href=\"https://github.com/partnernetsoftware/cx-pkgs/tree/");
-    bs(&page, commit);
-    bs(&page, "/docs/api\">cx-pkgs docs/api</a> at <code>");
-    bput(&page, commit, strlen(commit) > 12 ? 12 : strlen(commit));
-    bs(&page, "</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>\n"
+    bs(&page, "</article>\n</div>\n</main>\n<footer class=\"foot\"><div class=\"wrap\">");
+    if (foot_html) bs(&page, foot_html);
+    else {
+        bs(&page, "Generated from <a href=\"https://github.com/partnernetsoftware/cx-pkgs/tree/");
+        bs(&page, commit);
+        bs(&page, "/docs/api\">cx-pkgs docs/api</a> at <code>");
+        bput(&page, commit, strlen(commit) > 12 ? 12 : strlen(commit));
+        bs(&page, "</code>. Edit the source comments in cx-pkgs, not this page.");
+    }
+    bs(&page, "</div></footer>\n"
               "<script>\n/* mark the current symbol in the sidebar; / focuses the header search */\n"
               "(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');\n"
               "function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');\n"
@@ -353,11 +366,207 @@ static int find_stale(const char *path, int dir, void *unused) {
     return 0;
 }
 
+
+/* ---- base layer pages from the cx repository's fact tables ---- */
+
+static const char *cx_root, *cx_commit;
+
+/* Reads a TSV file into rows of fields; '#' lines and the header are skipped. */
+static int tsv(const char *rel, char ***cells, int *ncols, int *nrows) {
+    char path[1024];
+    snprintf(path, sizeof path, "%s/%s", cx_root, rel);
+    char *t = read_file(path, 0);
+    if (!t) return fail(path, "not-readable");
+    int cap = 256, n = 0, cols = 0, head = 1;
+    char **rows = malloc(sizeof(char *) * cap);
+    for (char *l = t; l && *l;) {
+        char *e = strchr(l, '\n');
+        if (e) *e = 0;
+        if (*l && *l != '#') {
+            if (head) {
+                cols = 1;
+                for (char *c = l; *c; c++) cols += *c == '\t';
+                head = 0;
+            } else {
+                if (n == cap) { cap *= 2; rows = realloc(rows, sizeof(char *) * cap); }
+                rows[n++] = l;
+            }
+        }
+        l = e ? e + 1 : 0;
+    }
+    char **c = calloc((size_t)(n ? n : 1) * cols, sizeof(char *));
+    for (int r = 0; r < n; r++) {
+        char *f = rows[r];
+        for (int k = 0; k < cols; k++) {
+            c[r * cols + k] = f ? f : "";
+            char *tab = f ? strchr(f, '\t') : 0;
+            if (tab) { *tab = 0; f = tab + 1; } else f = 0;
+        }
+    }
+    free(rows);
+    *cells = c; *ncols = cols; *nrows = n;
+    return 0;
+}
+
+static void md_cell(Buf *b, const char *s) {
+    for (; *s; s++) {
+        if (*s == '|') bs(b, "\\|");
+        else bput(b, s, 1);
+    }
+}
+
+static void cxlink(Buf *b, const char *rel) {
+    bs(b, "[`"); bs(b, rel); bs(b, "`](https://github.com/partnernetsoftware/cx/blob/");
+    bs(b, cx_commit); bs(b, "/"); bs(b, rel); bs(b, ")");
+}
+
+static void ix_row(Buf *ix, const char *kind, const char *name, const char *module, const char *pkg,
+                   const char *sig, const char *summary, const char *plat, const char *src) {
+    const char *f[10] = { kind, name, module, "base", pkg, sig, summary, "", plat, src };
+    for (int i = 0; i < 10; i++) {
+        for (const char *c = f[i]; *c; c++) { char ch = (*c == '\t' || *c == '\n') ? ' ' : *c; bput(ix, &ch, 1); }
+        bs(ix, i == 9 ? "\n" : "\t");
+    }
+}
+
+static const char *TGT[6] = { "Linux x64", "Linux arm64", "macOS x64", "macOS arm64", "Win x64", "Win arm64" };
+
+static int gen_base(Buf *ix, const char *index, int *pages, int *fns) {
+    char **c; int cols, n;
+    char foot[1024];
+    snprintf(foot, sizeof foot, "Generated from the fact tables of <a href=\"https://github.com/partnernetsoftware/cx/tree/%s/facts\">cx</a> "
+             "at <code>%.12s</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.", cx_commit, cx_commit);
+    foot_html = foot;
+
+    /* builtins and atomics */
+    if (tsv("facts/builtins-support.tsv", &c, &cols, &n)) return 1;
+    if (cols < 10) return fail("facts/builtins-support.tsv", "columns");
+    {
+        Buf m = {0};
+        bs(&m, "# builtins — `base/builtins`\n\nCompiler builtins, C11 `<stdatomic.h>` and GCC-style atomics. They need no `#pragma cx use` and no "
+               "cx-pkgs checkout. Support per target comes from ");
+        cxlink(&m, "facts/builtins-support.tsv");
+        bs(&m, "; `refused` means the compiler rejects the construct on that target.\n");
+        ix_row(ix, "module", "base.builtins", "base.builtins", "base/builtins", "built in, no #pragma cx use",
+               "Compiler builtins and C11/GCC atomics, with support per target.", "", "cx:facts/builtins-support.tsv");
+        const char *cat = "";
+        for (int r = 0; r < n; r++) {
+            char **f = c + r * cols;
+            if (strcmp(f[1], cat)) {
+                cat = f[1];
+                bs(&m, "\n## "); bs(&m, cat); bs(&m, "\n\n| Name |");
+                for (int k = 0; k < 6; k++) { bs(&m, " "); bs(&m, TGT[k]); bs(&m, " |"); }
+                bs(&m, " Since |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n");
+            }
+            bs(&m, "| `"); bs(&m, f[0]); bs(&m, "` |");
+            int ok = 0;
+            char plat[128] = "";
+            for (int k = 0; k < 6; k++) {
+                int sup = !strcmp(f[3 + k], "supported");
+                ok += sup;
+                bs(&m, " "); bs(&m, sup ? "✓" : f[3 + k]); bs(&m, " |");
+                if (sup) { if (*plat) strcat(plat, ","); strcat(plat, (const char *[]){"lnx/x86_64","lnx/arm64","osx/x86_64","osx/arm64","win/x86_64","win/arm64"}[k]); }
+            }
+            bs(&m, " "); bs(&m, f[9]); bs(&m, " |\n");
+            char mod[128], sum[160];
+            snprintf(mod, sizeof mod, "builtin.%s", f[1]);
+            snprintf(sum, sizeof sum, "Supported on %d of 6 targets.", ok);
+            ix_row(ix, "builtin", f[0], mod, "base/builtins", f[0], sum, plat, "cx:facts/builtins-support.tsv");
+        }
+        if (render_src(m.p, "base", "builtins", fns)) return 1;
+        (*pages)++;
+    }
+
+    /* POSIX subset and the host libc mapping */
+    {
+        Buf m = {0}, notes = {0};
+        bs(&m, "# posix — `base/posix`\n\nThe POSIX subset cx carries, with the evidence per target from ");
+        cxlink(&m, "facts/posix-features.tsv");
+        bs(&m, ": `native` ran on that target, `emulated` ran under emulation, `mapped` names a test without a run on "
+               "this snapshot, `unverified` has no evidence, `refused`/`gap`/`excluded` are recorded exceptions. No claim of full "
+               "POSIX compliance.\n\n## Features\n\n| Feature | Header | Functions |");
+        for (int k = 0; k < 6; k++) { bs(&m, " "); bs(&m, TGT[k]); bs(&m, " |"); }
+        bs(&m, "\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n");
+        ix_row(ix, "module", "base.posix", "base.posix", "base/posix", "built in, no #pragma cx use",
+               "POSIX subset with evidence per target, and the host libc mapping.", "", "cx:facts/posix-features.tsv");
+        if (tsv("facts/posix-features.tsv", &c, &cols, &n)) return 1;
+        if (cols < 10) return fail("facts/posix-features.tsv", "columns");
+        for (int r = 0; r < n; r++) {
+            char **f = c + r * cols;
+            bs(&m, "| `"); bs(&m, f[0]); bs(&m, "` | `"); bs(&m, f[1]); bs(&m, "` | ");
+            for (char *a = f[2]; *a;) {
+                char *e = strchr(a, ',');
+                bs(&m, "`"); bput(&m, a, e ? (size_t)(e - a) : strlen(a)); bs(&m, e ? "`, " : "`");
+                a = e ? e + 1 : a + strlen(a);
+            }
+            bs(&m, " |");
+            for (int k = 0; k < 6; k++) {
+                const char *v = f[3 + k], *colon = strchr(v, ':');
+                bs(&m, " "); bput(&m, v, colon ? (size_t)(colon - v) : strlen(v)); bs(&m, " |");
+            }
+            bs(&m, "\n");
+            if (*f[9] && strcmp(f[9], "-")) {
+                bs(&notes, "| `"); bs(&notes, f[0]); bs(&notes, "` | "); md_cell(&notes, f[9]); bs(&notes, " |\n");
+            }
+            char sum[300];
+            snprintf(sum, sizeof sum, "%s: %s", f[1], f[2]);
+            ix_row(ix, "posix", f[0], "posix", "base/posix", f[1], sum, "", "cx:facts/posix-features.tsv");
+        }
+        if (notes.p) { bs(&m, "\n## Notes\n\n| Feature | Note |\n| --- | --- |\n"); bs(&m, notes.p); }
+        bs(&m, "\n## Host libc mapping\n\nThe libc names a program uses and the host symbol each one maps to, from ");
+        cxlink(&m, "facts/libc-bridge.tsv");
+        bs(&m, ". `-` means no host symbol: cx provides it itself.\n\n"
+               "| Name | glibc | musl | Darwin x86_64 | Darwin arm64 | Windows | Variadic | Errors |\n"
+               "| --- | --- | --- | --- | --- | --- | --- | --- |\n");
+        if (tsv("facts/libc-bridge.tsv", &c, &cols, &n)) return 1;
+        if (cols < 11) return fail("facts/libc-bridge.tsv", "columns");
+        for (int r = 0; r < n; r++) {
+            char **f = c + r * cols;
+            if (!strncmp(f[0], "__", 2) || !strncmp(f[0], "cx_", 3)) continue;
+            bs(&m, "| `"); bs(&m, f[0]); bs(&m, "` |");
+            for (int k = 1; k <= 5; k++) { bs(&m, " "); bs(&m, f[k]); bs(&m, " |"); }
+            bs(&m, " "); bs(&m, strcmp(f[7], "0") ? "yes" : "no"); bs(&m, " | "); bs(&m, f[9]); bs(&m, " |\n");
+            /* names the libc page already lists keep that entry */
+            char probe[160];
+            snprintf(probe, sizeof probe, "\nfn\t%s\tlibc.", f[0]);
+            if (strstr(index, probe)) continue;
+            char sum[300];
+            snprintf(sum, sizeof sum, "libc function; host symbol glibc %s, Darwin %s.", f[1], f[3]);
+            ix_row(ix, "fn", f[0], "libc", "base/posix", f[0], sum, "", "cx:facts/libc-bridge.tsv");
+        }
+        if (render_src(m.p, "base", "posix", fns)) return 1;
+        (*pages)++;
+    }
+
+    /* intrinsics and dock: std only */
+    {
+        Buf m = {0};
+        bs(&m, "# internal — `base/internal`\n\nStd only. These reach the host directly. Applications, pkgs and ports must not use them: "
+               "they go through std (`sys.*`) or the libc instead. They are listed so the layering is complete.\n\n"
+               "| Name | Kind | What it does | Where std uses it |\n| --- | --- | --- | --- |\n"
+               "| `__syscall6` | intrinsic | Raw system call by number with register arguments. | [`std/sys/dl.cx`](../../../std/sys/dl.cx) |\n"
+               "| `__hostcall12` | intrinsic | Legacy host-call intrinsic from unisacc; on Windows std calls host functions through function pointers instead. | [`std/sys/winbridge.cx`](../../../std/sys/winbridge.cx) |\n"
+               "| `dock` | pragma | `#pragma cx dock` marks a unit as a host-interop boundary (cx language spec CX-M-3). | [`std/sys/time.cx`](../../../std/sys/time.cx) |\n\n"
+               "The language spec: ");
+        cxlink(&m, "spec/cx-language-spec.md");
+        bs(&m, ", section CX-M-3 Host docking and layering.\n");
+        ix_row(ix, "module", "base.internal", "base.internal", "base/internal", "std only",
+               "Intrinsics and the dock pragma that only std may use.", "", "cx:spec/cx-language-spec.md");
+        ix_row(ix, "intrinsic", "__syscall6", "internal", "base/internal", "__syscall6(nr, ...)", "std only: raw system call by number.", "", "cx-pkgs:std/sys/dl.cx");
+        ix_row(ix, "intrinsic", "__hostcall12", "internal", "base/internal", "__hostcall12(fn, ...)", "std only: legacy host-call intrinsic.", "", "cx-pkgs:std/sys/winbridge.cx");
+        ix_row(ix, "intrinsic", "dock", "internal", "base/internal", "#pragma cx dock", "std only: marks a host-interop unit.", "", "cx:spec/cx-language-spec.md");
+        if (render_src(m.p, "base", "internal", fns)) return 1;
+        (*pages)++;
+    }
+    foot_html = 0;
+    return 0;
+}
+
 static int cmp_str(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
 
 int main(int argc, char **argv) {
-    if (argc != 3) {
-        fprintf(stderr, "usage: cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit>\n");
+    if (argc != 3 && argc != 5) {
+        fprintf(stderr, "usage: cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit> [<cx checkout> <cx commit>]\n");
         return 2;
     }
     pkgs_root = argv[1];
@@ -373,7 +582,8 @@ int main(int argc, char **argv) {
     char *index = read_file(ix, &ixn);
     if (!index) return fail(ix, "not-readable");
     if (!starts(index, "kind\tname\tmodule\tlayer\tpkg\tsig\tsummary\terr\tplat\tsrc\n")) return fail(ix, "unknown-header");
-    if (write_file("docs/data/index.tsv", index, ixn)) return 1;
+    Buf ixall = {0};
+    bput(&ixall, index, ixn);
 
     if (sy_walk_paths(api, remember_md, 0)) return fail(api, "directory-walk");
     qsort(mds, nmds, sizeof mds[0], cmp_str);
@@ -387,11 +597,21 @@ int main(int argc, char **argv) {
         snprintf(layer, sizeof layer, "%.*s", (int)(sl - rel), rel);
         snprintf(pkg, sizeof pkg, "%.*s", (int)strlen(sl + 1) - 3, sl + 1);
         for (const char *c = pkg; *c; c++) if (!ident(*c) && *c != '-') return fail(mds[i], "package-name");
-        if (strcmp(layer, "std") && strcmp(layer, "pkgs")) return fail(mds[i], "layer-name");
+        if (strcmp(layer, "base") && strcmp(layer, "std") && strcmp(layer, "pkgs")) return fail(mds[i], "layer-name");
         if (render(mds[i], layer, pkg, &fns)) return 1;
         pages++;
     }
     if (!pages) return fail(api, "no-pages");
+    if (argc == 5) {
+        cx_root = argv[3];
+        cx_commit = argv[4];
+        for (const char *c = cx_commit; *c; c++)
+            if (!((*c >= '0' && *c <= '9') || (*c >= 'a' && *c <= 'f'))) return fail(cx_commit, "commit-not-hex");
+        if (strlen(cx_commit) < 7) return fail(cx_commit, "commit-too-short");
+        if (gen_base(&ixall, index, &pages, &fns)) return 1;
+    }
+    if (write_file("docs/data/index.tsv", ixall.p, ixall.n)) return 1;
+    index = ixall.p; ixn = ixall.n;
 
     long rows = 0;
     for (size_t i = 0; i < ixn; i++) rows += index[i] == '\n';
