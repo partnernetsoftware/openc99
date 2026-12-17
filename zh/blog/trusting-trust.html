@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>信任的信任：cx 怎样守住自己的自举 · openc99</title>
+<meta name="description" content="cx 用钉死的种子、自举不动点、宿主 C 编译器和多样化双重编译，防范自举编译器藏入源码里没有的改动。">
+<link rel="stylesheet" href="/docs/docs.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<link rel="alternate" hreflang="en" href="https://openc99.com/blog/trusting-trust.html">
+<link rel="alternate" hreflang="zh" href="https://openc99.com/zh/blog/trusting-trust.html">
+</head>
+<body data-lang="zh">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/zh/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections">
+    <a href="/zh/docs/">API 文档</a>
+    <a href="/zh/blog/" aria-current="page">博客</a>
+    <a href="https://github.com/partnernetsoftware/cx/releases/latest">获取 cx.com</a>
+    <div class="lang" role="group" aria-label="Language">
+      <a href="/blog/trusting-trust.html" hreflang="en" lang="en">EN</a> <span aria-current="page">中文</span>
+    </div>
+  </nav>
+</div></header>
+<main>
+<article class="post">
+<div class="meta">2026-12-18 · <a href="/zh/blog/">博客</a></div>
+<h1>信任的信任：cx 怎样守住自己的自举</h1>
+<p>cx 是自举的：<code>cx.com</code> 把 cx 编译器的源码编译成下一个 <code>cx.com</code>。 Ken Thompson 在 1984 年的《Reflections on Trusting Trust》里指出了这带来的风险：编译器的二进制 可以携带一处不在任何源文件里的改动，并在每次编译自己时把它重新放进去，所以读源码证明不了 二进制是干净的。cx 用四道检查回答这个问题。</p>
+<h2>1. 钉死的种子</h2>
+<p>每次构建的起点编译器固定在 <code>build/bootstrap-pin.tsv</code>：已发布的版本标签、资产名和 SHA-256。 CI 和推送前的门只下载这一个文件，摘要不符就拒绝。不会从未登记或本地改过的编译器开始构建。</p>
+<h2>2. 自举不动点</h2>
+<p>从种子出发，门依次构建 g1、用 g1 构建 g2、用 g2 构建 g3，要求 g2 与 g3 逐字节相同（g3 与 g4 也相同）。任何不确定性，或者只在多编一代后才显现的改动，都会让推送失败。</p>
+<h2>3. 经另一个编译器的第二条路</h2>
+<p>同一份源码还会由宿主 C 编译器（<code>cc</code>）构建，全程不经过任何 cx 二进制 （<code>facts/prepush-gates.tsv</code> 里的 <code>c-bootstrap</code>）。cx 用 C 写成，所以独立的编译器能构建它。</p>
+<h2>4. 多样化双重编译</h2>
+<p>David A. Wheeler 的多样化双重编译（DDC）把这个环闭合：由宿主 C 编译器构建出的编译器（第 3 步） 再编译一次 cx 源码，产物必须与自举得到的 g3 逐字节相同。藏在 cx 二进制里、源码里没有的改动， 要想通过，就必须以完全相同的方式也藏在那个独立的宿主编译器里。</p>
+<p>门：<code>facts/prepush-gates.tsv</code> 中的 <code>ddc</code>，带一个负控：在自举编译器里改一个字节，必须失败。</p>
+<h2>这些不能证明什么</h2>
+<p>这些检查证明发布的编译器与它的源码一致，不能证明源码本身没有错误，那是其他门的职责 （差分对照、一致性测试、六个目标上的原生运行）。宿主 C 编译器和硬件仍然是被信任的； 用两个互不相关的宿主编译器可以进一步降低这份信任。</p>
+<p class="meta">原文：cx 仓库 <a href="https://github.com/partnernetsoftware/cx/blob/main/docs/TRUSTING-TRUST_zh.md"><code>docs/TRUSTING-TRUST_zh.md</code></a>。</p>
+</article>
+</main>
+</body>
+</html>
