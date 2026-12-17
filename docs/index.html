@@ -25,7 +25,12 @@
 <main>
 <section class="search-hero"><div class="wrap">
   <h1>cx API reference</h1>
-  <p>Every function, type and constant in the core library <code>std/</code> and the extension packages <code>pkgs/</code> of cx-pkgs. Generated from the source comments; the search runs in this page.</p>
+  <p>Every function, type and constant in the base built into cx.com, the core library <code>std/</code> and the extension packages <code>pkgs/</code> of cx-pkgs. Each layer builds on the ones below it. Generated from the source comments; the search runs in this page.</p>
+  <div class="layers l5" aria-label="Layers">
+    <div><b>apps · pkgs</b><span>Packages from cx-pkgs, imported with <code>#pragma cx use</code>.</span></div><div class="arr" aria-hidden="true">→</div>
+    <div><b>std</b><span>Core library in cx-pkgs: sys, mem, text, core, stream, safe.</span></div><div class="arr" aria-hidden="true">→</div>
+    <div><b>base</b><span>Built into cx.com: libc, builtins, POSIX subset. No <code>#pragma cx use</code>.</span></div>
+  </div>
 </div></section>
 <div class="search"><div class="wrap">
   <label class="qbox" for="q">
@@ -36,7 +41,7 @@
   </label>
   <div class="filters">
     <div class="seg" role="group" aria-label="Layer" data-f="layer">
-      <button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="std" aria-pressed="false">std</button><button type="button" data-v="pkgs" aria-pressed="false">pkgs</button>
+      <button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="base" aria-pressed="false">base</button><button type="button" data-v="std" aria-pressed="false">std</button><button type="button" data-v="pkgs" aria-pressed="false">pkgs</button>
     </div>
     <div class="seg" role="group" aria-label="Kind" data-f="kind">
       <button type="button" data-v="" aria-pressed="true">All</button><button type="button" data-v="fn" aria-pressed="false">fn</button><button type="button" data-v="type" aria-pressed="false">type</button><button type="button" data-v="const" aria-pressed="false">const</button><button type="button" data-v="module" aria-pressed="false">module</button>
@@ -56,6 +61,6 @@
 <footer class="foot"><div class="wrap" id="foot">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/docs/api">cx-pkgs docs/api</a>. Search runs locally with <a href="/docs/vendor/LICENSE-sql.js.txt">sql.js</a> (SQLite in WebAssembly, MIT).</div></footer>
 <script src="/docs/vendor/sql-wasm.js"></script>
 <script src="/docs/docs.js"
-  data-t-count="{n} results · {ms} ms · {engine}" data-t-more="Showing the first {n}. Narrow the search to see the rest." data-t-std="Core library (std)" data-t-pkgs="Extension packages (pkgs)" data-t-mods="{n} modules" data-t-mod1="{n} module" data-t-fn1="{n} function" data-t-fns="{n} functions" data-t-built="Built from cx-pkgs {commit}: {rows} symbols, {pages} packages."></script>
+  data-t-count="{n} results · {ms} ms · {engine}" data-t-more="Showing the first {n}. Narrow the search to see the rest." data-t-base="Base (built into cx.com)" data-t-std="Core library (std)" data-t-pkgs="Extension packages (pkgs)" data-t-mods="{n} modules" data-t-mod1="{n} module" data-t-fn1="{n} function" data-t-fns="{n} functions" data-t-built="Built from cx-pkgs {commit}: {rows} symbols, {pages} packages."></script>
 </body>
 </html>

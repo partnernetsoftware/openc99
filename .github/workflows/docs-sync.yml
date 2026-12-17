@@ -1,7 +1,8 @@
 name: Sync API docs from cx-pkgs
 
 # Rebuilds /docs/data and /docs/p from cx-pkgs docs/api (generated there by
-# tools/gen-api-docs.cx) with tools/build_docs.cx, run by the latest cx release.
+# tools/gen-api-docs.cx) and the base layer from the cx fact tables, with
+# tools/build_docs.cx, run by the latest cx release.
 # Commits only when the index or a package page changed.
 on:
   schedule:
@@ -28,6 +29,13 @@ jobs:
           ref: main
           path: .cx-pkgs
           persist-credentials: false
+      # base layer pages come from the cx fact tables (facts/base-surface.tsv from v0.5.136)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: partnernetsoftware/cx
+          ref: main
+          path: .cx-src
+          persist-credentials: false
       - name: Fetch the latest cx release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,7 +49,8 @@ jobs:
         run: |
           set -euo pipefail
           export CX_CACHE_DIR="$RUNNER_TEMP/cx-cache"
-          timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)"
+          timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)" \
+            .cx-src "$(git -C .cx-src rev-parse HEAD)"
       - name: Commit when the docs changed
         run: |
           set -euo pipefail
