@@ -56,35 +56,35 @@
 <tr><td><a href="#safevec"><code>safe.vec</code></a></td><td><code>#pragma cx use safe.vec</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="safehandle">safe.handle</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx"><code>std/safe/handle.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx"><code>std/safe/handle.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="sf_arena_init"><a class="self" href="#sf_arena_init">sf_arena_init</a></h3>
 <pre class="code"><code>int sf_arena_init(CxArena *a, uint32_t cap)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_init</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L38">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_init</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L38">source</a></p>
 <h3 id="sf_arena_free"><a class="self" href="#sf_arena_free">sf_arena_free</a></h3>
 <pre class="code"><code>void sf_arena_free(CxArena *a)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_free</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L47">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_free</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L47">source</a></p>
 <h3 id="sf_arena_alloc"><a class="self" href="#sf_arena_alloc">sf_arena_alloc</a></h3>
 <pre class="code"><code>CxHandle sf_arena_alloc(CxArena *a, int64_t val)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_alloc</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L54">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_alloc</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L54">source</a></p>
 <h3 id="sf_arena_valid"><a class="self" href="#sf_arena_valid">sf_arena_valid</a></h3>
 <pre class="code"><code>int sf_arena_valid(const CxArena *a, CxHandle h)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_valid</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L70">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_valid</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L70">source</a></p>
 <h3 id="sf_arena_get"><a class="self" href="#sf_arena_get">sf_arena_get</a></h3>
 <pre class="code"><code>int64_t sf_arena_get(const CxArena *a, CxHandle h)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_get</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L75">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_get</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L75">source</a></p>
 <h3 id="sf_arena_set"><a class="self" href="#sf_arena_set">sf_arena_set</a></h3>
 <pre class="code"><code>void sf_arena_set(CxArena *a, CxHandle h, int64_t val)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_set</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L80">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_set</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L80">source</a></p>
 <h3 id="sf_arena_release"><a class="self" href="#sf_arena_release">sf_arena_release</a></h3>
 <pre class="code"><code>void sf_arena_release(CxArena *a, CxHandle h)
 </code></pre>
-<p>Errors: <code>P7 safe sf_arena_release</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/handle.cx#L85">source</a></p>
+<p>Errors: <code>P7 safe sf_arena_release</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/handle.cx#L85">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxhandle"><td><code>CxHandle</code></td><td>type</td><td><code>typedef struct CxHandle</code></td><td></td></tr>
@@ -92,79 +92,79 @@
 <tr id="cxarena"><td><code>CxArena</code></td><td>type</td><td><code>typedef struct CxArena</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="safeopt">safe.opt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/opt.cx"><code>std/safe/opt.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/opt.cx"><code>std/safe/opt.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="sf_opt_some"><a class="self" href="#sf_opt_some">sf_opt_some</a></h3>
 <pre class="code"><code>CxOptI64 sf_opt_some(int64_t v)
 </code></pre>
-<p>Errors: <code>P7 safe sf_opt_some</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/opt.cx#L23">source</a></p>
+<p>Errors: <code>P7 safe sf_opt_some</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/opt.cx#L23">source</a></p>
 <h3 id="sf_opt_none"><a class="self" href="#sf_opt_none">sf_opt_none</a></h3>
 <pre class="code"><code>CxOptI64 sf_opt_none(int err)
 </code></pre>
-<p>Errors: <code>P7 safe sf_opt_none</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/opt.cx#L27">source</a></p>
+<p>Errors: <code>P7 safe sf_opt_none</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/opt.cx#L27">source</a></p>
 <h3 id="sf_opt_is_some"><a class="self" href="#sf_opt_is_some">sf_opt_is_some</a></h3>
 <pre class="code"><code>int sf_opt_is_some(CxOptI64 o)
 </code></pre>
-<p>Errors: <code>P7 safe sf_opt_is_some</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/opt.cx#L31">source</a></p>
+<p>Errors: <code>P7 safe sf_opt_is_some</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/opt.cx#L31">source</a></p>
 <h3 id="sf_opt_unwrap"><a class="self" href="#sf_opt_unwrap">sf_opt_unwrap</a></h3>
 <pre class="code"><code>int64_t sf_opt_unwrap(CxOptI64 o)
 </code></pre>
-<p>Errors: <code>P7 safe sf_opt_unwrap</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/opt.cx#L33">source</a></p>
+<p>Errors: <code>P7 safe sf_opt_unwrap</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/opt.cx#L33">source</a></p>
 <h3 id="sf_opt_unwrap_or"><a class="self" href="#sf_opt_unwrap_or">sf_opt_unwrap_or</a></h3>
 <pre class="code"><code>int64_t sf_opt_unwrap_or(CxOptI64 o, int64_t fallback)
 </code></pre>
-<p>Errors: <code>P7 safe sf_opt_unwrap_or</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/opt.cx#L38">source</a></p>
+<p>Errors: <code>P7 safe sf_opt_unwrap_or</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/opt.cx#L38">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxopti64"><td><code>CxOptI64</code></td><td>type</td><td><code>typedef struct CxOptI64</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="safeslice">safe.slice</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/slice.cx"><code>std/safe/slice.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/slice.cx"><code>std/safe/slice.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="sf_slice_make"><a class="self" href="#sf_slice_make">sf_slice_make</a></h3>
 <pre class="code"><code>CxSliceI64 sf_slice_make(int64_t *ptr, size_t len)
 </code></pre>
-<p>Errors: <code>P7 safe sf_slice_make</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/slice.cx#L22">source</a></p>
+<p>Errors: <code>P7 safe sf_slice_make</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/slice.cx#L22">source</a></p>
 <h3 id="sf_slice_get"><a class="self" href="#sf_slice_get">sf_slice_get</a></h3>
 <pre class="code"><code>int64_t sf_slice_get(CxSliceI64 s, size_t idx)
 </code></pre>
-<p>Errors: <code>P7 safe sf_slice_get</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/slice.cx#L29">source</a></p>
+<p>Errors: <code>P7 safe sf_slice_get</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/slice.cx#L29">source</a></p>
 <h3 id="sf_slice_set"><a class="self" href="#sf_slice_set">sf_slice_set</a></h3>
 <pre class="code"><code>void sf_slice_set(CxSliceI64 s, size_t idx, int64_t v)
 </code></pre>
-<p>Errors: <code>P7 safe sf_slice_set</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/slice.cx#L34">source</a></p>
+<p>Errors: <code>P7 safe sf_slice_set</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/slice.cx#L34">source</a></p>
 <h3 id="sf_slice_sub"><a class="self" href="#sf_slice_sub">sf_slice_sub</a></h3>
 <pre class="code"><code>CxSliceI64 sf_slice_sub(CxSliceI64 s, size_t lo, size_t hi)
 </code></pre>
-<p>Errors: <code>P7 safe sf_slice_sub</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/slice.cx#L39">source</a></p>
+<p>Errors: <code>P7 safe sf_slice_sub</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/slice.cx#L39">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxslicei64"><td><code>CxSliceI64</code></td><td>type</td><td><code>typedef struct CxSliceI64</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="safevec">safe.vec</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx"><code>std/safe/vec.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx"><code>std/safe/vec.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="sf_vec_init"><a class="self" href="#sf_vec_init">sf_vec_init</a></h3>
 <pre class="code"><code>void sf_vec_init(CxVecI64 *v)
 </code></pre>
-<p>Errors: <code>P7 safe sf_vec_init</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx#L26">source</a></p>
+<p>Errors: <code>P7 safe sf_vec_init</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx#L26">source</a></p>
 <h3 id="sf_vec_free"><a class="self" href="#sf_vec_free">sf_vec_free</a></h3>
 <pre class="code"><code>void sf_vec_free(CxVecI64 *v)
 </code></pre>
-<p>Errors: <code>P7 safe sf_vec_free</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx#L30">source</a></p>
+<p>Errors: <code>P7 safe sf_vec_free</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx#L30">source</a></p>
 <h3 id="sf_vec_push"><a class="self" href="#sf_vec_push">sf_vec_push</a></h3>
 <pre class="code"><code>int sf_vec_push(CxVecI64 *v, int64_t val)
 </code></pre>
-<p>Errors: <code>P7 safe sf_vec_push</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx#L36">source</a></p>
+<p>Errors: <code>P7 safe sf_vec_push</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx#L36">source</a></p>
 <h3 id="sf_vec_get"><a class="self" href="#sf_vec_get">sf_vec_get</a></h3>
 <pre class="code"><code>int64_t sf_vec_get(const CxVecI64 *v, size_t idx)
 </code></pre>
-<p>Errors: <code>P7 safe sf_vec_get</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx#L49">source</a></p>
+<p>Errors: <code>P7 safe sf_vec_get</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx#L49">source</a></p>
 <h3 id="sf_vec_set"><a class="self" href="#sf_vec_set">sf_vec_set</a></h3>
 <pre class="code"><code>void sf_vec_set(CxVecI64 *v, size_t idx, int64_t val)
 </code></pre>
-<p>Errors: <code>P7 safe sf_vec_set</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx#L54">source</a></p>
+<p>Errors: <code>P7 safe sf_vec_set</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx#L54">source</a></p>
 <h3 id="sf_vec_pop"><a class="self" href="#sf_vec_pop">sf_vec_pop</a></h3>
 <pre class="code"><code>int64_t sf_vec_pop(CxVecI64 *v)
 </code></pre>
-<p>Errors: <code>P7 safe sf_vec_pop</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/std/safe/vec.cx#L59">source</a></p>
+<p>Errors: <code>P7 safe sf_vec_pop</code> · platforms: <code>all</code> · test: <code>std/check-safe.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/safe/vec.cx#L59">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxveci64"><td><code>CxVecI64</code></td><td>type</td><td><code>typedef struct CxVecI64</code></td><td></td></tr>
@@ -172,7 +172,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/docs/api">cx-pkgs docs/api</a> at <code>c8b358e64ecf</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

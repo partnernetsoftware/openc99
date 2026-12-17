@@ -11,11 +11,9 @@ fn	getenv	libc.cx_env_lookup	base	base/libc	char *getenv(const char *name)				st
 module	libc.cx_perror_linux	libc.cx_perror_linux	base	base/libc	built in, no #pragma cx use	C-locale messages indexed by the Linux x86_64 errno ABI.			std/libc/cx_perror_linux.cx
 fn	perror	libc.cx_perror_linux	base	base/libc	void perror(const char *prefix)				std/libc/cx_perror_linux.cx:39
 module	libc.cx_process_strings	libc.cx_process_strings	base	base/libc	built in, no #pragma cx use				std/libc/cx_process_strings.cx
-fn	usleep	libc.cx_process_strings	base	base/libc	int usleep(unsigned int usec)				std/libc/cx_process_strings.cx:1
-fn	sleep	libc.cx_process_strings	base	base/libc	unsigned int sleep(unsigned int sec)				std/libc/cx_process_strings.cx:2
-fn	strcat	libc.cx_process_strings	base	base/libc	char *strcat(char *dst, const char *src)				std/libc/cx_process_strings.cx:3
-fn	strncat	libc.cx_process_strings	base	base/libc	char *strncat(char *dst, const char *src, size_t n)				std/libc/cx_process_strings.cx:4
-fn	execl	libc.cx_process_strings	base	base/libc	int execl(const char *path, const char *a0, const char *a1, const char *a2, const char *a3, const char *a4)				std/libc/cx_process_strings.cx:5
+fn	strcat	libc.cx_process_strings	base	base/libc	char *strcat(char *dst, const char *src)				std/libc/cx_process_strings.cx:1
+fn	strncat	libc.cx_process_strings	base	base/libc	char *strncat(char *dst, const char *src, size_t n)				std/libc/cx_process_strings.cx:2
+fn	execl	libc.cx_process_strings	base	base/libc	int execl(const char *path, const char *a0, const char *a1, const char *a2, const char *a3, const char *a4)				std/libc/cx_process_strings.cx:3
 module	libc.cx_stdout_linux	libc.cx_stdout_linux	base	base/libc	built in, no #pragma cx use	Linux x86_64 stdio output.			std/libc/cx_stdout_linux.cx
 fn	fflush	libc.cx_stdout_linux	base	base/libc	int fflush(FILE *stream)				std/libc/cx_stdout_linux.cx:29
 fn	puts	libc.cx_stdout_linux	base	base/libc	int puts(const char *s)				std/libc/cx_stdout_linux.cx:58
@@ -28,24 +26,24 @@ fn	timegm	libc.cx_time_fmt	base	base/libc	long timegm(struct tm *tm)				std/libc
 fn	mktime	libc.cx_time_fmt	base	base/libc	long mktime(struct tm *tm)				std/libc/cx_time_fmt.cx:375
 fn	strftime	libc.cx_time_fmt	base	base/libc	size_t strftime(char *out, size_t cap, const char *fmt, const struct tm *tm)				std/libc/cx_time_fmt.cx:448
 module	libc.file_core	libc.file_core	base	base/libc	built in, no #pragma cx use	Portable L1 FILE* codec and core stdio (shared by x86_64 and arm64).			std/libc/file_core.cx
-fn	fopen	libc.file_core	base	base/libc	FILE *fopen(const char *path, const char *mode)				std/libc/file_core.cx:20
-fn	fdopen	libc.file_core	base	base/libc	FILE *fdopen(int fd, const char *mode)				std/libc/file_core.cx:30
-fn	fclose	libc.file_core	base	base/libc	int fclose(FILE *f)				std/libc/file_core.cx:36
-fn	fwrite	libc.file_core	base	base/libc	size_t fwrite(const void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:42
-fn	fread	libc.file_core	base	base/libc	size_t fread(void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:50
-fn	fgetc	libc.file_core	base	base/libc	int fgetc(FILE *f)				std/libc/file_core.cx:58
-fn	getchar	libc.file_core	base	base/libc	int getchar(void)				std/libc/file_core.cx:68
-fn	ungetc	libc.file_core	base	base/libc	int ungetc(int c, FILE *f)				std/libc/file_core.cx:70
-fn	feof	libc.file_core	base	base/libc	int feof(FILE *f)				std/libc/file_core.cx:80
-fn	clearerr	libc.file_core	base	base/libc	void clearerr(FILE *f)				std/libc/file_core.cx:86
-fn	rewind	libc.file_core	base	base/libc	void rewind(FILE *f)				std/libc/file_core.cx:91
-fn	fseek	libc.file_core	base	base/libc	int fseek(FILE *f, long off, int whence)				std/libc/file_core.cx:99
-fn	ftell	libc.file_core	base	base/libc	long ftell(FILE *f)				std/libc/file_core.cx:106
-fn	ferror	libc.file_core	base	base/libc	int ferror(FILE *f)				std/libc/file_core.cx:112
-fn	fputc	libc.file_core	base	base/libc	int fputc(int c, FILE *f)				std/libc/file_core.cx:114
-fn	fputs	libc.file_core	base	base/libc	int fputs(const char *s, FILE *f)				std/libc/file_core.cx:121
-fn	fgets	libc.file_core	base	base/libc	char *fgets(char *buf, int n, FILE *f)				std/libc/file_core.cx:129
-fn	remove	libc.file_core	base	base/libc	int remove(const char *path)				std/libc/file_core.cx:144
+fn	fopen	libc.file_core	base	base/libc	FILE *fopen(const char *path, const char *mode)				std/libc/file_core.cx:21
+fn	fdopen	libc.file_core	base	base/libc	FILE *fdopen(int fd, const char *mode)				std/libc/file_core.cx:31
+fn	fclose	libc.file_core	base	base/libc	int fclose(FILE *f)				std/libc/file_core.cx:37
+fn	fwrite	libc.file_core	base	base/libc	size_t fwrite(const void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:43
+fn	fread	libc.file_core	base	base/libc	size_t fread(void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:52
+fn	fgetc	libc.file_core	base	base/libc	int fgetc(FILE *f)				std/libc/file_core.cx:61
+fn	getchar	libc.file_core	base	base/libc	int getchar(void)				std/libc/file_core.cx:71
+fn	ungetc	libc.file_core	base	base/libc	int ungetc(int c, FILE *f)				std/libc/file_core.cx:73
+fn	feof	libc.file_core	base	base/libc	int feof(FILE *f)				std/libc/file_core.cx:83
+fn	clearerr	libc.file_core	base	base/libc	void clearerr(FILE *f)				std/libc/file_core.cx:89
+fn	rewind	libc.file_core	base	base/libc	void rewind(FILE *f)				std/libc/file_core.cx:95
+fn	fseek	libc.file_core	base	base/libc	int fseek(FILE *f, long off, int whence)				std/libc/file_core.cx:103
+fn	ftell	libc.file_core	base	base/libc	long ftell(FILE *f)				std/libc/file_core.cx:110
+fn	ferror	libc.file_core	base	base/libc	int ferror(FILE *f)				std/libc/file_core.cx:116
+fn	fputc	libc.file_core	base	base/libc	int fputc(int c, FILE *f)				std/libc/file_core.cx:118
+fn	fputs	libc.file_core	base	base/libc	int fputs(const char *s, FILE *f)				std/libc/file_core.cx:127
+fn	fgets	libc.file_core	base	base/libc	char *fgets(char *buf, int n, FILE *f)				std/libc/file_core.cx:137
+fn	remove	libc.file_core	base	base/libc	int remove(const char *path)				std/libc/file_core.cx:152
 module	libc.inttypes	libc.inttypes	base	base/libc	built in, no #pragma cx use				std/libc/inttypes.cx
 type	imaxdiv_t	libc.inttypes	base	base/libc	typedef struct imaxdiv_t				std/libc/inttypes.cx:17
 fn	imaxabs	libc.inttypes	base	base/libc	intmax_t imaxabs(intmax_t j)				std/libc/inttypes.cx:19
@@ -59,10 +57,10 @@ type	lconv	libc.locale	base	base/libc	struct lconv				std/libc/locale.cx:9
 type	lconv	libc.locale	base	base/libc	struct lconv				std/libc/locale.cx:45
 fn	setlocale	libc.locale	base	base/libc	char *setlocale(int category, const char *locale)				std/libc/locale.cx:49
 module	libc.snprintf	libc.snprintf	base	base/libc	built in, no #pragma cx use	Portable L1 snprintf (shared by x86_64 and arm64 backends).			std/libc/snprintf.cx
-fn	vsnprintf	libc.snprintf	base	base/libc	int vsnprintf(char *dst, size_t cap, const char *fmt, va_list ap)	std/libc/snprintf.cx -- Portable L1 snprintf (shared by x86_64 and arm64 backends).			std/libc/snprintf.cx:10
-fn	snprintf	libc.snprintf	base	base/libc	int snprintf(char *dst, size_t cap, const char *fmt, ...)				std/libc/snprintf.cx:141
-module	libc.sscanf	libc.sscanf	base	base/libc	built in, no #pragma cx use	Portable L1 sscanf (shared by x86_64 and arm64 backends).			std/libc/sscanf.cx
-fn	sscanf	libc.sscanf	base	base/libc	int sscanf(const char *s, const char *fmt, ...)	std/libc/sscanf.cx -- Portable L1 sscanf (shared by x86_64 and arm64 backends).			std/libc/sscanf.cx:2
+fn	vsnprintf	libc.snprintf	base	base/libc	int vsnprintf(char *dst, size_t cap, const char *fmt, va_list ap)	vsnprintf -- the formatter over a va_list; snprintf below is its variadic front end.			std/libc/snprintf.cx:14
+fn	snprintf	libc.snprintf	base	base/libc	int snprintf(char *dst, size_t cap, const char *fmt, ...)				std/libc/snprintf.cx:134
+module	libc.sscanf	libc.sscanf	base	base/libc	built in, no #pragma cx use	Portable L1 sscanf (x86_64 and arm64 backends).			std/libc/sscanf.cx
+fn	sscanf	libc.sscanf	base	base/libc	int sscanf(const char *s, const char *fmt, ...)				std/libc/sscanf.cx:39
 module	libc.string_extra	libc.string_extra	base	base/libc	built in, no #pragma cx use				std/libc/string_extra.cx
 fn	strdup	libc.string_extra	base	base/libc	char *strdup(const char *s)				std/libc/string_extra.cx:1
 fn	strncpy	libc.string_extra	base	base/libc	char *strncpy(char *dst, const char *src, size_t n)				std/libc/string_extra.cx:11
@@ -713,27 +711,46 @@ fn	ig_load_buf	ignore.ignore	pkgs	pkgs/ignore	int ig_load_buf(IgSet *set, const 
 fn	ig_load_file	ignore.ignore	pkgs	pkgs/ignore	int ig_load_file(IgSet *set, const char *gi_path, const char *base_rel)				pkgs/ignore/ignore.cx:107
 fn	ig_load_tree	ignore.ignore	pkgs	pkgs/ignore	int ig_load_tree(IgSet *set, const char *root)				pkgs/ignore/ignore.cx:116
 fn	ig_is_ignored	ignore.ignore	pkgs	pkgs/ignore	int ig_is_ignored(const IgSet *set, const char *rel)				pkgs/ignore/ignore.cx:201
-module	json.json	json.json	pkgs	pkgs/json	#pragma cx use json.json	Bounded JSON parser and emitter (depth/node caps, byte-offset errors, big numbers, unicode escapes)			pkgs/json/json.cx
-const	JS_NULL	json.json	pkgs	pkgs/json	JS_NULL = 0				pkgs/json/json.cx:14
-const	JS_BOOL	json.json	pkgs	pkgs/json	JS_BOOL = 1				pkgs/json/json.cx:15
-const	JS_NUM	json.json	pkgs	pkgs/json	JS_NUM = 2				pkgs/json/json.cx:16
-const	JS_STR	json.json	pkgs	pkgs/json	JS_STR = 3				pkgs/json/json.cx:17
-const	JS_ARRAY	json.json	pkgs	pkgs/json	JS_ARRAY = 4				pkgs/json/json.cx:18
-const	JS_OBJECT	json.json	pkgs	pkgs/json	JS_OBJECT = 5				pkgs/json/json.cx:19
-const	JS_MAX_DEPTH	json.json	pkgs	pkgs/json	JS_MAX_DEPTH = 64				pkgs/json/json.cx:23
-const	JS_E_SYNTAX	json.json	pkgs	pkgs/json	JS_E_SYNTAX = -1				pkgs/json/json.cx:24
-const	JS_E_DEPTH	json.json	pkgs	pkgs/json	JS_E_DEPTH = -2				pkgs/json/json.cx:25
-const	JS_E_NOMEM	json.json	pkgs	pkgs/json	JS_E_NOMEM = -3				pkgs/json/json.cx:26
-const	JS_E_BADARG	json.json	pkgs	pkgs/json	JS_E_BADARG = -4				pkgs/json/json.cx:27
-type	JsNode	json.json	pkgs	pkgs/json	typedef struct JsNode				pkgs/json/json.cx:41
-type	JsDoc	json.json	pkgs	pkgs/json	typedef struct JsDoc				pkgs/json/json.cx:48
-fn	js_doc_init	json.json	pkgs	pkgs/json	int js_doc_init(JsDoc *doc, int max_nodes)				pkgs/json/json.cx:50
-fn	js_doc_free	json.json	pkgs	pkgs/json	void js_doc_free(JsDoc *doc)				pkgs/json/json.cx:61
-type	JsParser	json.json	pkgs	pkgs/json	typedef struct JsParser				pkgs/json/json.cx:105
-fn	js_parse	json.json	pkgs	pkgs/json	int js_parse(JsDoc *doc, const char *src, long len, char *err, long errcap)				pkgs/json/json.cx:414
-fn	js_obj_get	json.json	pkgs	pkgs/json	int js_obj_get(const JsDoc *doc, int obj_id, const char *key)				pkgs/json/json.cx:431
-fn	js_arr_get	json.json	pkgs	pkgs/json	int js_arr_get(const JsDoc *doc, int arr_id, int idx)				pkgs/json/json.cx:445
-fn	js_print	json.json	pkgs	pkgs/json	void js_print(const JsDoc *doc, int id, int compact, int depth)				pkgs/json/json.cx:479
+module	json.json	json.json	pkgs	pkgs/json	#pragma cx use json.json	The JSON package: strict RFC 8259 parser to a js_val tree (exact number text, depth and node caps, byte-offset errors), emitter, builders and editing			pkgs/json/json.cx
+type	js_val	json.json	pkgs	pkgs/json	typedef struct js_val				pkgs/json/json.cx:50
+type	js_ps	json.json	pkgs	pkgs/json	typedef struct js_ps				pkgs/json/json.cx:54
+fn	js_free	json.json	pkgs	pkgs/json	void js_free(js_val *v)				pkgs/json/json.cx:97
+fn	js_parse_ex	json.json	pkgs	pkgs/json	js_val *js_parse_ex(const char *text, long len, int flags, int max_depth, long max_nodes, char *err, long errcap)				pkgs/json/json.cx:305
+fn	js_parse	json.json	pkgs	pkgs/json	js_val *js_parse(const char *text, long len, char *err, long errcap)				pkgs/json/json.cx:319
+fn	js_parse_keepdup	json.json	pkgs	pkgs/json	js_val *js_parse_keepdup(const char *text, long len, char *err, long errcap)				pkgs/json/json.cx:320
+fn	js_num_text	json.json	pkgs	pkgs/json	const char *js_num_text(const js_val *v, long *len)	Source text of a number parsed with JS_NUMTEXT (NUL-terminated; LEN may be 0), else 0.			pkgs/json/json.cx:322
+fn	js_kind	json.json	pkgs	pkgs/json	int js_kind(const js_val *v)				pkgs/json/json.cx:327
+fn	js_len	json.json	pkgs	pkgs/json	long js_len(const js_val *v)				pkgs/json/json.cx:328
+fn	js_at	json.json	pkgs	pkgs/json	js_val *js_at(const js_val *v, long i)				pkgs/json/json.cx:334
+fn	js_key	json.json	pkgs	pkgs/json	const char *js_key(const js_val *v, long i)	Key of member I of an object, or 0.			pkgs/json/json.cx:339
+fn	js_getn	json.json	pkgs	pkgs/json	js_val *js_getn(const js_val *v, const char *key, long kn)	Member KEY (first KN bytes) of object V; the last duplicate wins.			pkgs/json/json.cx:344
+fn	js_get	json.json	pkgs	pkgs/json	js_val *js_get(const js_val *v, const char *key)				pkgs/json/json.cx:351
+fn	js_str	json.json	pkgs	pkgs/json	const char *js_str(const js_val *v)				pkgs/json/json.cx:357
+fn	js_str_len	json.json	pkgs	pkgs/json	long js_str_len(const js_val *v)				pkgs/json/json.cx:358
+fn	js_num	json.json	pkgs	pkgs/json	double js_num(const js_val *v)				pkgs/json/json.cx:359
+fn	js_bool	json.json	pkgs	pkgs/json	int js_bool(const js_val *v)				pkgs/json/json.cx:360
+fn	js_path	json.json	pkgs	pkgs/json	js_val *js_path(const js_val *v, const char *path)	Dotted path: "a.b.0.c".			pkgs/json/json.cx:362
+fn	js_esc	json.json	pkgs	pkgs/json	int js_esc(char *dst, long cap, const char *s, long n, long *outlen)	Writes S (N bytes) as a JSON string body (no surrounding quotes) to DST, NUL-terminated.			pkgs/json/json.cx:383
+type	js_wr	json.json	pkgs	pkgs/json	typedef struct { unsigned char *o; long cap; long w; int over; int bad; } js_wr				pkgs/json/json.cx:427
+type	js_big	json.json	pkgs	pkgs/json	typedef struct { unsigned int d[JS_BIGW]; } js_big				pkgs/json/json.cx:428
+fn	js_emit	json.json	pkgs	pkgs/json	long js_emit(const js_val *v, unsigned char *out, long cap)				pkgs/json/json.cx:596
+fn	js_emit_pretty	json.json	pkgs	pkgs/json	long js_emit_pretty(const js_val *v, unsigned char *out, long cap)				pkgs/json/json.cx:597
+fn	js_mk_obj	json.json	pkgs	pkgs/json	js_val *js_mk_obj(void)				pkgs/json/json.cx:618
+fn	js_mk_arr	json.json	pkgs	pkgs/json	js_val *js_mk_arr(void)				pkgs/json/json.cx:619
+fn	js_mk_num	json.json	pkgs	pkgs/json	js_val *js_mk_num(double d)				pkgs/json/json.cx:620
+fn	js_mk_bool	json.json	pkgs	pkgs/json	js_val *js_mk_bool(int b)				pkgs/json/json.cx:621
+fn	js_mk_null	json.json	pkgs	pkgs/json	js_val *js_mk_null(void)				pkgs/json/json.cx:622
+fn	js_mk_str	json.json	pkgs	pkgs/json	js_val *js_mk_str(const char *s, long n)				pkgs/json/json.cx:623
+fn	js_obj_setn	json.json	pkgs	pkgs/json	int js_obj_setn(js_val *o, const char *key, long kn, js_val *child)				pkgs/json/json.cx:654
+fn	js_obj_set	json.json	pkgs	pkgs/json	int js_obj_set(js_val *o, const char *key, js_val *child)				pkgs/json/json.cx:667
+fn	js_arr_push	json.json	pkgs	pkgs/json	int js_arr_push(js_val *a, js_val *child)				pkgs/json/json.cx:673
+fn	js_clone	json.json	pkgs	pkgs/json	js_val *js_clone(const js_val *v)	js_clone(v): deep copy of the whole tree V, or 0 (V is 0, or out of memory: everything allocated so far is freed, nothing leaks).			pkgs/json/json.cx:685
+fn	js_obj_putn	json.json	pkgs	pkgs/json	int js_obj_putn(js_val *o, const char *key, long kn, js_val *child)				pkgs/json/json.cx:720
+fn	js_obj_put	json.json	pkgs	pkgs/json	int js_obj_put(js_val *o, const char *key, js_val *child)				pkgs/json/json.cx:730
+fn	js_obj_deln	json.json	pkgs	pkgs/json	int js_obj_deln(js_val *o, const char *key, long kn)				pkgs/json/json.cx:736
+fn	js_obj_del	json.json	pkgs	pkgs/json	int js_obj_del(js_val *o, const char *key)				pkgs/json/json.cx:747
+type	js_atree	json.json	pkgs	pkgs/json	typedef struct { const js_val **a; long n, cap; const js_val *path[JS_MAXDEPTH + 3]; } js_atree	js_assert_tree(v): debug check of the tree-ownership contract (no allocation inside the tree is touched).			pkgs/json/json.cx:758
+fn	js_assert_tree	json.json	pkgs	pkgs/json	int js_assert_tree(const js_val *v)				pkgs/json/json.cx:800
 module	kv.kv	kv.kv	pkgs	pkgs/kv	#pragma cx use kv.kv	Single-file copy-on-write B+ tree key-value store: snapshots, cursors, overflow values, freelist reuse, crash-consistent commits			pkgs/kv/kv.cx
 const	KV_PAGE	kv.kv	pkgs	pkgs/kv	KV_PAGE = 4096				pkgs/kv/kv.cx:33
 const	KV_HDR	kv.kv	pkgs	pkgs/kv	KV_HDR = 24	page header: type, n, crc, txid, next			pkgs/kv/kv.cx:34
@@ -2108,7 +2125,7 @@ fn	rx_prefilter_set	regex.regex	pkgs	pkgs/regex	int rx_prefilter_set(const void 
 module	sec.redact	sec.redact	pkgs	pkgs/sec	#pragma cx use sec.redact	Log and credential redaction (URL query/token/secret)			pkgs/sec/redact.cx
 type	RdRule	sec.redact	pkgs	pkgs/sec	typedef struct RdRule	Replacement rule, in application order.			pkgs/sec/redact.cx:43
 fn	rd_apply	sec.redact	pkgs	pkgs/sec	long rd_apply(const char *in, char *out, long cap, int *which_failed)	Apply every rule to IN, writing into OUT.			pkgs/sec/redact.cx:60
-module	sqlite.db	sqlite.db	pkgs	pkgs/sqlite	#pragma cx use sqlite.db	SQLite3 wrapper via sys.ffi (unisacc only; requires dynamic FFI / uffi_*)			pkgs/sqlite/db.cx
+module	sqlite.db	sqlite.db	pkgs	pkgs/sqlite	#pragma cx use sqlite.db	SQLite3 wrapper via sys.ffi (libsqlite3 loaded at run time; does not build under cx 0.5.134, whose sys.ffi lacks the uffi_* bridge)			pkgs/sqlite/db.cx
 const	SQ_READONLY	sqlite.db	pkgs	pkgs/sqlite	SQ_READONLY = 1	ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).			pkgs/sqlite/db.cx:11
 const	SQ_INT	sqlite.db	pkgs	pkgs/sqlite	SQ_INT = 1	ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).			pkgs/sqlite/db.cx:12
 const	SQ_E_NOLIB	sqlite.db	pkgs	pkgs/sqlite	SQ_E_NOLIB = -1	libsqlite3 not loadable or a symbol missing			pkgs/sqlite/db.cx:13
@@ -2279,11 +2296,11 @@ fn	tk_err	testx.check	pkgs	pkgs/testx	const char *tk_err(void)				pkgs/testx/che
 fn	tk_timed_out	testx.check	pkgs	pkgs/testx	int tk_timed_out(void)				pkgs/testx/check.cx:201
 fn	tk_truncated	testx.check	pkgs	pkgs/testx	int tk_truncated(void)				pkgs/testx/check.cx:202
 fn	tk_scratch	testx.check	pkgs	pkgs/testx	int tk_scratch(const char *tag, char *dir, long cap)	a new empty directory sy_tmpdir()/TAG-XXXXXX into DIR; 0 or -errno			pkgs/testx/check.cx:205
-fn	tk_write	testx.check	pkgs	pkgs/testx	int tk_write(const char *dir, const char *rel, const char *text)	DIR/REL := TEXT, parent directories made; 0 or -errno			pkgs/testx/check.cx:223
-fn	tk_cases_init	testx.check	pkgs	pkgs/testx	void tk_cases_init(int argc, char **argv)				pkgs/testx/check.cx:235
-fn	tk_case	testx.check	pkgs	pkgs/testx	int tk_case(const char *name)				pkgs/testx/check.cx:241
-fn	tk_cleanup	testx.check	pkgs	pkgs/testx	int tk_cleanup(void)	remove every scratch directory; each failure is a named FAIL line and counts; returns failures.			pkgs/testx/check.cx:278
-fn	tk_end	testx.check	pkgs	pkgs/testx	int tk_end(const char *marker, const char *extra)				pkgs/testx/check.cx:299
+fn	tk_write	testx.check	pkgs	pkgs/testx	int tk_write(const char *dir, const char *rel, const char *text)	DIR/REL := TEXT, parent directories made; 0 or -errno			pkgs/testx/check.cx:235
+fn	tk_cases_init	testx.check	pkgs	pkgs/testx	void tk_cases_init(int argc, char **argv)				pkgs/testx/check.cx:247
+fn	tk_case	testx.check	pkgs	pkgs/testx	int tk_case(const char *name)				pkgs/testx/check.cx:253
+fn	tk_cleanup	testx.check	pkgs	pkgs/testx	int tk_cleanup(void)	remove every scratch directory; each failure is a named FAIL line and counts; returns failures.			pkgs/testx/check.cx:290
+fn	tk_end	testx.check	pkgs	pkgs/testx	int tk_end(const char *marker, const char *extra)				pkgs/testx/check.cx:311
 module	textx.build	textx.build	pkgs	pkgs/textx	#pragma cx use textx.build	String builder			pkgs/textx/build.cx
 type	sb	textx.build	pkgs	pkgs/textx	typedef struct sb sb				pkgs/textx/build.cx:28
 fn	sb_new	textx.build	pkgs	pkgs/textx	sb *sb_new(void)				pkgs/textx/build.cx:34
@@ -2349,44 +2366,6 @@ fn	zl_feed	textx.inflate	pkgs	pkgs/textx	long zl_feed(zl_state *s, const unsigne
 module	textx.isotime	textx.isotime	pkgs	pkgs/textx	#pragma cx use textx.isotime	ISO 8601 timestamp parser and formatter			pkgs/textx/isotime.cx
 fn	tm_iso8601_ms	textx.isotime	pkgs	pkgs/textx	int tm_iso8601_ms(char *out, int cap, long long epoch_ms)				pkgs/textx/isotime.cx:60
 fn	tm_parse_iso8601	textx.isotime	pkgs	pkgs/textx	int tm_parse_iso8601(const char *s, long long *epoch_ms)				pkgs/textx/isotime.cx:106
-module	textx.json	textx.json	pkgs	pkgs/textx	#pragma cx use textx.json	JSON tree parser and emitter			pkgs/textx/json.cx
-type	js_val	textx.json	pkgs	pkgs/textx	typedef struct js_val				pkgs/textx/json.cx:44
-type	js_ps	textx.json	pkgs	pkgs/textx	typedef struct { const char *p; long n; long i; int depth; char *err; long errcap; int failed; int keepdup; } js_ps				pkgs/textx/json.cx:45
-fn	js_free	textx.json	pkgs	pkgs/textx	void js_free(js_val *v)				pkgs/textx/json.cx:73
-fn	js_parse	textx.json	pkgs	pkgs/textx	js_val *js_parse(const char *text, long len, char *err, long errcap)				pkgs/textx/json.cx:285
-fn	js_parse_keepdup	textx.json	pkgs	pkgs/textx	js_val *js_parse_keepdup(const char *text, long len, char *err, long errcap)				pkgs/textx/json.cx:286
-fn	js_kind	textx.json	pkgs	pkgs/textx	int js_kind(const js_val *v)				pkgs/textx/json.cx:287
-fn	js_len	textx.json	pkgs	pkgs/textx	long js_len(const js_val *v)				pkgs/textx/json.cx:288
-fn	js_at	textx.json	pkgs	pkgs/textx	js_val *js_at(const js_val *v, long i)				pkgs/textx/json.cx:294
-fn	js_key	textx.json	pkgs	pkgs/textx	const char *js_key(const js_val *v, long i)	Key of member I of an object, or 0.			pkgs/textx/json.cx:299
-fn	js_getn	textx.json	pkgs	pkgs/textx	js_val *js_getn(const js_val *v, const char *key, long kn)	Member KEY (first KN bytes) of object V; the last duplicate wins.			pkgs/textx/json.cx:304
-fn	js_get	textx.json	pkgs	pkgs/textx	js_val *js_get(const js_val *v, const char *key)				pkgs/textx/json.cx:311
-fn	js_str	textx.json	pkgs	pkgs/textx	const char *js_str(const js_val *v)				pkgs/textx/json.cx:317
-fn	js_str_len	textx.json	pkgs	pkgs/textx	long js_str_len(const js_val *v)				pkgs/textx/json.cx:318
-fn	js_num	textx.json	pkgs	pkgs/textx	double js_num(const js_val *v)				pkgs/textx/json.cx:319
-fn	js_bool	textx.json	pkgs	pkgs/textx	int js_bool(const js_val *v)				pkgs/textx/json.cx:320
-fn	js_path	textx.json	pkgs	pkgs/textx	js_val *js_path(const js_val *v, const char *path)	Dotted path: "a.b.0.c".			pkgs/textx/json.cx:322
-fn	js_esc	textx.json	pkgs	pkgs/textx	int js_esc(char *dst, long cap, const char *s, long n, long *outlen)	Writes S (N bytes) as a JSON string body (no surrounding quotes) to DST, NUL-terminated.			pkgs/textx/json.cx:343
-type	js_wr	textx.json	pkgs	pkgs/textx	typedef struct { unsigned char *o; long cap; long w; int over; int bad; } js_wr				pkgs/textx/json.cx:387
-type	js_big	textx.json	pkgs	pkgs/textx	typedef struct { unsigned int d[JS_BIGW]; } js_big				pkgs/textx/json.cx:388
-fn	js_emit	textx.json	pkgs	pkgs/textx	long js_emit(const js_val *v, unsigned char *out, long cap)				pkgs/textx/json.cx:556
-fn	js_emit_pretty	textx.json	pkgs	pkgs/textx	long js_emit_pretty(const js_val *v, unsigned char *out, long cap)				pkgs/textx/json.cx:557
-fn	js_mk_obj	textx.json	pkgs	pkgs/textx	js_val *js_mk_obj(void)				pkgs/textx/json.cx:578
-fn	js_mk_arr	textx.json	pkgs	pkgs/textx	js_val *js_mk_arr(void)				pkgs/textx/json.cx:579
-fn	js_mk_num	textx.json	pkgs	pkgs/textx	js_val *js_mk_num(double d)				pkgs/textx/json.cx:580
-fn	js_mk_bool	textx.json	pkgs	pkgs/textx	js_val *js_mk_bool(int b)				pkgs/textx/json.cx:581
-fn	js_mk_null	textx.json	pkgs	pkgs/textx	js_val *js_mk_null(void)				pkgs/textx/json.cx:582
-fn	js_mk_str	textx.json	pkgs	pkgs/textx	js_val *js_mk_str(const char *s, long n)				pkgs/textx/json.cx:583
-fn	js_obj_setn	textx.json	pkgs	pkgs/textx	int js_obj_setn(js_val *o, const char *key, long kn, js_val *child)				pkgs/textx/json.cx:614
-fn	js_obj_set	textx.json	pkgs	pkgs/textx	int js_obj_set(js_val *o, const char *key, js_val *child)				pkgs/textx/json.cx:627
-fn	js_arr_push	textx.json	pkgs	pkgs/textx	int js_arr_push(js_val *a, js_val *child)				pkgs/textx/json.cx:633
-fn	js_clone	textx.json	pkgs	pkgs/textx	js_val *js_clone(const js_val *v)	js_clone(v): deep copy of the whole tree V, or 0 (V is 0, or out of memory: everything allocated so far is freed, nothing leaks).			pkgs/textx/json.cx:645
-fn	js_obj_putn	textx.json	pkgs	pkgs/textx	int js_obj_putn(js_val *o, const char *key, long kn, js_val *child)				pkgs/textx/json.cx:680
-fn	js_obj_put	textx.json	pkgs	pkgs/textx	int js_obj_put(js_val *o, const char *key, js_val *child)				pkgs/textx/json.cx:690
-fn	js_obj_deln	textx.json	pkgs	pkgs/textx	int js_obj_deln(js_val *o, const char *key, long kn)				pkgs/textx/json.cx:696
-fn	js_obj_del	textx.json	pkgs	pkgs/textx	int js_obj_del(js_val *o, const char *key)				pkgs/textx/json.cx:707
-type	js_atree	textx.json	pkgs	pkgs/textx	typedef struct { const js_val **a; long n, cap; const js_val *path[JS_MAXDEPTH + 3]; } js_atree	js_assert_tree(v): debug check of the tree-ownership contract (no allocation inside the tree is touched).			pkgs/textx/json.cx:718
-fn	js_assert_tree	textx.json	pkgs	pkgs/textx	int js_assert_tree(const js_val *v)				pkgs/textx/json.cx:760
 module	textx.num	textx.num	pkgs	pkgs/textx	#pragma cx use textx.num	Compatibility stub for core text.num			pkgs/textx/num.cx
 module	textx.regex	textx.regex	pkgs	pkgs/textx	#pragma cx use textx.regex	Regular expression compiler and matcher			pkgs/textx/regex.cx
 const	RE_E_UTF8	textx.regex	pkgs	pkgs/textx	RE_E_UTF8 = -EILSEQ				pkgs/textx/regex.cx:58
@@ -2400,6 +2379,9 @@ fn	re_u16_of	textx.regex	pkgs	pkgs/textx	long re_u16_of(const char *s, long n, l
 fn	re_u16_at	textx.regex	pkgs	pkgs/textx	long re_u16_at(const char *s, long n, long u16idx)				pkgs/textx/regex.cx:620
 fn	re_expand	textx.regex	pkgs	pkgs/textx	long re_expand(const char *tpl, long tlen, const char *subj, long len, const long *caps, int ngroups, char *out, long cap)				pkgs/textx/regex.cx:641
 fn	re_replace	textx.regex	pkgs	pkgs/textx	long re_replace(const void *prog, const char *subj, long len, const char *tpl, long tlen, int all, char *out, long cap, void *work, long workcap, long steps_limit)				pkgs/textx/regex.cx:668
+module	textx.width	textx.width	pkgs	pkgs/textx	#pragma cx use textx.width	Terminal cell width of a code point (Unicode 17.0, unicode-width 0.2 rules); generated from facts/textx-width.tsv			pkgs/textx/width.cx
+fn	tw_unicode	textx.width	pkgs	pkgs/textx	const char *tw_unicode(void)	The Unicode version of the table (a function: callers in other modules cannot see TW_UNICODE).			pkgs/textx/width.cx:214
+fn	tw_cp_width	textx.width	pkgs	pkgs/textx	int tw_cp_width(long cp)				pkgs/textx/width.cx:218
 module	toml.semver	toml.semver	pkgs	pkgs/toml	#pragma cx use toml.semver	Semantic version parser and comparator			pkgs/toml/semver.cx
 type	semver_t	toml.semver	pkgs	pkgs/toml	typedef struct semver_t				pkgs/toml/semver.cx:15
 fn	semver_parse	toml.semver	pkgs	pkgs/toml	int semver_parse(const char *s, long len, semver_t *out)				pkgs/toml/semver.cx:40
@@ -2465,6 +2447,44 @@ fn	url_decode_form	url.url	pkgs	pkgs/url	long url_decode_form(const char *src, l
 fn	url_qiter_init	url.url	pkgs	pkgs/url	void url_qiter_init(url_qiter_t *it, const char *q, long qlen)				pkgs/url/url.cx:242
 fn	url_qiter_next	url.url	pkgs	pkgs/url	int url_qiter_next(url_qiter_t *it)				pkgs/url/url.cx:250
 fn	url_query_get	url.url	pkgs	pkgs/url	int url_query_get(const char *q, long qlen, const char *key, long keylen, long *val_off, long *val_len)				pkgs/url/url.cx:281
+module	vt.parse	vt.parse	pkgs	pkgs/vt	#pragma cx use vt.parse	DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation			pkgs/vt/parse.cx
+type	vt_csi	vt.parse	pkgs	pkgs/vt	typedef struct vt_csi	One CSI, DCS or ESC sequence.			pkgs/vt/parse.cx:38
+type	vt_handler	vt.parse	pkgs	pkgs/vt	typedef struct vt_handler	Callbacks; any may be 0.			pkgs/vt/parse.cx:50
+const	VT_GROUND	vt.parse	pkgs	pkgs/vt	VT_GROUND				pkgs/vt/parse.cx:53
+const	VT_DCS_ENTRY	vt.parse	pkgs	pkgs/vt	VT_DCS_ENTRY				pkgs/vt/parse.cx:54
+type	vt_parser	vt.parse	pkgs	pkgs/vt	typedef struct vt_parser				pkgs/vt/parse.cx:67
+fn	vt_parser_init	vt.parse	pkgs	pkgs/vt	void vt_parser_init(vt_parser *p)				pkgs/vt/parse.cx:69
+fn	vt_parse	vt.parse	pkgs	pkgs/vt	void vt_parse(vt_parser *p, const vt_handler *h, void *ctx, const void *buf, long len)				pkgs/vt/parse.cx:259
+fn	vt_parser_idle	vt.parse	pkgs	pkgs/vt	int vt_parser_idle(const vt_parser *p)	1 when the parser is in the ground state with no UTF-8 sequence pending.			pkgs/vt/parse.cx:281
+module	vt.screen	vt.screen	pkgs	pkgs/vt	#pragma cx use vt.screen	Terminal screen model: grid, cursor, scroll region, alternate screen, scrollback, SGR, replies			pkgs/vt/screen.cx
+const	VT_ATTR_BOLD	vt.screen	pkgs	pkgs/vt	VT_ATTR_BOLD = 1				pkgs/vt/screen.cx:35
+const	VT_ATTR_INVERSE	vt.screen	pkgs	pkgs/vt	VT_ATTR_INVERSE = 32				pkgs/vt/screen.cx:36
+const	VT_MODE_AUTOWRAP	vt.screen	pkgs	pkgs/vt	VT_MODE_AUTOWRAP = 1	vt_screen_mode			pkgs/vt/screen.cx:43
+const	VT_MODE_CURSOR_BLINK	vt.screen	pkgs	pkgs/vt	VT_MODE_CURSOR_BLINK	vt_screen_mode			pkgs/vt/screen.cx:44
+const	VT_MODE_ALT_SCREEN	vt.screen	pkgs	pkgs/vt	VT_MODE_ALT_SCREEN	vt_screen_mode			pkgs/vt/screen.cx:45
+type	vt_cell	vt.screen	pkgs	pkgs/vt	typedef struct vt_cell				pkgs/vt/screen.cx:54
+type	vt_row	vt.screen	pkgs	pkgs/vt	typedef struct vt_row				pkgs/vt/screen.cx:59
+type	vt_grid	vt.screen	pkgs	pkgs/vt	typedef struct vt_grid				pkgs/vt/screen.cx:67
+type	vt_screen	vt.screen	pkgs	pkgs/vt	typedef struct vt_screen				pkgs/vt/screen.cx:87
+fn	vt_screen_free	vt.screen	pkgs	pkgs/vt	void vt_screen_free(vt_screen *s)				pkgs/vt/screen.cx:851
+fn	vt_screen_new	vt.screen	pkgs	pkgs/vt	vt_screen *vt_screen_new(int rows, int cols, int scrollback)	0 when rows, cols or scrollback is out of range or memory runs out.			pkgs/vt/screen.cx:881
+fn	vt_screen_feed	vt.screen	pkgs	pkgs/vt	void vt_screen_feed(vt_screen *s, const void *buf, long len)				pkgs/vt/screen.cx:904
+fn	vt_screen_resize	vt.screen	pkgs	pkgs/vt	int vt_screen_resize(vt_screen *s, int rows, int cols)	Cut or pad rows and columns (no reflow); the cursor and the scroll region are clamped.			pkgs/vt/screen.cx:942
+fn	vt_screen_rows	vt.screen	pkgs	pkgs/vt	int vt_screen_rows(const vt_screen *s)				pkgs/vt/screen.cx:981
+fn	vt_screen_cols	vt.screen	pkgs	pkgs/vt	int vt_screen_cols(const vt_screen *s)				pkgs/vt/screen.cx:982
+fn	vt_screen_scrollback	vt.screen	pkgs	pkgs/vt	int vt_screen_scrollback(const vt_screen *s)				pkgs/vt/screen.cx:983
+fn	vt_screen_cell	vt.screen	pkgs	pkgs/vt	const vt_cell *vt_screen_cell(const vt_screen *s, int row, int col)	Row 0..rows-1 of the visible screen, or -1..-scrollback for history (-1 is the newest); 0 when out of range.			pkgs/vt/screen.cx:987
+fn	vt_screen_row_text	vt.screen	pkgs	pkgs/vt	long vt_screen_row_text(const vt_screen *s, int row, char *out, long cap)	The text of a row as UTF-8 (wide right halves skipped, empty cells as spaces, trailing spaces cut), NUL-terminated.			pkgs/vt/screen.cx:1015
+fn	vt_screen_cursor	vt.screen	pkgs	pkgs/vt	void vt_screen_cursor(const vt_screen *s, int *row, int *col, int *visible)	Cursor row and column; the column equals the width when a wrap is pending and autowrap is on (as vt100 reports it).			pkgs/vt/screen.cx:1033
+fn	vt_screen_mode	vt.screen	pkgs	pkgs/vt	int vt_screen_mode(const vt_screen *s, int mode)				pkgs/vt/screen.cx:1040
+fn	vt_screen_title	vt.screen	pkgs	pkgs/vt	const char *vt_screen_title(const vt_screen *s, long *len)	The window title (OSC 0 or 2) and its length; title_seq counts updates.			pkgs/vt/screen.cx:1058
+fn	vt_screen_title_seq	vt.screen	pkgs	pkgs/vt	long vt_screen_title_seq(const vt_screen *s)				pkgs/vt/screen.cx:1063
+fn	vt_screen_bell	vt.screen	pkgs	pkgs/vt	long vt_screen_bell(const vt_screen *s)				pkgs/vt/screen.cx:1064
+fn	vt_screen_unknown	vt.screen	pkgs	pkgs/vt	long vt_screen_unknown(const vt_screen *s)				pkgs/vt/screen.cx:1065
+fn	vt_screen_dropped	vt.screen	pkgs	pkgs/vt	long vt_screen_dropped(const vt_screen *s)				pkgs/vt/screen.cx:1066
+fn	vt_screen_take_reply	vt.screen	pkgs	pkgs/vt	long vt_screen_take_reply(vt_screen *s, char *out, long cap)	Move queued replies (DSR, DA) into OUT; returns the bytes moved.			pkgs/vt/screen.cx:1069
+fn	vt_screen_dirty	vt.screen	pkgs	pkgs/vt	int vt_screen_dirty(const vt_screen *s, int row)	1 when the row changed since the last vt_screen_clear_dirty.			pkgs/vt/screen.cx:1079
+fn	vt_screen_clear_dirty	vt.screen	pkgs	pkgs/vt	void vt_screen_clear_dirty(vt_screen *s)				pkgs/vt/screen.cx:1083
 module	workspace.cxrootwalk	workspace.cxrootwalk	pkgs	pkgs/workspace	#pragma cx use workspace.cxrootwalk	Walk ancestor directories to locate cxroot.tsv			pkgs/workspace/cxrootwalk.cx
 fn	cr_find_root	workspace.cxrootwalk	pkgs	pkgs/workspace	int cr_find_root(char *dst, long cap, const char *start)	Walk up from START until a directory contains cxroot.tsv; copy it to DST and return 1.			pkgs/workspace/cxrootwalk.cx:36
 module	workspace.driver	workspace.driver	pkgs	pkgs/workspace	#pragma cx use workspace.driver				pkgs/workspace/driver.cx
@@ -2881,11 +2901,11 @@ fn	sy_ll_add_path	sys.landlock	std	std/sys	int sy_ll_add_path(int ruleset_fd, co
 fn	sy_ll_no_new_privs	sys.landlock	std	std/sys	int sy_ll_no_new_privs(void)		returns-neg-errno	linux,macos	std/sys/landlock.cx:135
 fn	sy_ll_restrict_self	sys.landlock	std	std/sys	int sy_ll_restrict_self(int ruleset_fd)		returns-neg-errno	linux,macos	std/sys/landlock.cx:141
 module	sys.mem	sys.mem	std	std/sys	#pragma cx use sys.mem				std/sys/mem.cx
-fn	sy_map_none	sys.mem	std	std/sys	int sy_map_none(void **out, long n)	Map N bytes of anonymous private memory, no access, into *OUT.	returns-neg-errno	all	std/sys/mem.cx:138
-fn	sy_unmap	sys.mem	std	std/sys	int sy_unmap(void *p, long n)	Drop a mapping from sy_map_none.	returns-neg-errno	all	std/sys/mem.cx:145
-fn	sy_protect_rw	sys.mem	std	std/sys	int sy_protect_rw(void *p, long n)	Allow read and write on N bytes at P.	returns-neg-errno	all	std/sys/mem.cx:151
-fn	sy_protect_rx	sys.mem	std	std/sys	int sy_protect_rx(void *p, long n)	Allow read and execute on N bytes at P.	returns-neg-errno	all	std/sys/mem.cx:157
-fn	sy_map_file	sys.mem	std	std/sys	int sy_map_file(int fd, long n, long max, void **out)	Map the first N bytes of open file FD privately into *OUT: readable, and writable copy-on-write (stores never reach the file).	returns-neg-errno	all	std/sys/mem.cx:226
+fn	sy_map_none	sys.mem	std	std/sys	int sy_map_none(void **out, long n)	Map N bytes of anonymous private memory, no access, into *OUT.	returns-neg-errno	all	std/sys/mem.cx:191
+fn	sy_unmap	sys.mem	std	std/sys	int sy_unmap(void *p, long n)	Drop a mapping from sy_map_none.	returns-neg-errno	all	std/sys/mem.cx:198
+fn	sy_protect_rw	sys.mem	std	std/sys	int sy_protect_rw(void *p, long n)	Allow read and write on N bytes at P (sy_map_none memory only).	returns-neg-errno	all	std/sys/mem.cx:204
+fn	sy_protect_rx	sys.mem	std	std/sys	int sy_protect_rx(void *p, long n)	Allow read and execute on N bytes at P (sy_map_none memory only).	returns-neg-errno	all	std/sys/mem.cx:210
+fn	sy_map_file	sys.mem	std	std/sys	int sy_map_file(int fd, long n, long max, void **out)	Map the first N bytes of open file FD privately into *OUT: readable, and writable copy-on-write (stores never reach the file).	returns-neg-errno	all	std/sys/mem.cx:279
 module	sys.net	sys.net	std	std/sys	#pragma cx use sys.net				std/sys/net.cx
 fn	sy_tcp_listen	sys.net	std	std/sys	int sy_tcp_listen(int port, int backlog)	Listen on 127.0.0.1:PORT (0: any free port, see sy_tcp_port).	returns-neg-errno	all	std/sys/net.cx:193
 fn	sy_tcp_port	sys.net	std	std/sys	int sy_tcp_port(int fd)	The port FD is bound to, or -errno.	returns-neg-errno	all	std/sys/net.cx:209
@@ -2984,62 +3004,65 @@ type	sy_pollfd_t	sys.poll	std	std/sys	typedef struct { int fd; short events; sho
 fn	sy_poll	sys.poll	std	std/sys	int sy_poll(sy_pollfd_t *fds, int n, long ms)	Wait up to MS milliseconds (negative: forever) until one of the N entries of FDS is ready; N 0 just sleeps.	returns-neg-errno	linux,macos,windows	std/sys/poll.cx:62
 fn	sy_poll_until	sys.poll	std	std/sys	int sy_poll_until(sy_pollfd_t *fds, int n, sy_deadline_t d)	Wait for readiness strictly before the positive monotonic deadline D.	returns-neg-errno	linux,macos,windows	std/sys/poll.cx:80
 module	sys.posix	sys.posix	std	std/sys	#pragma cx use sys.posix				std/sys/posix.cx
-fn	sy_setpgid	sys.posix	std	std/sys	int sy_setpgid(int pid, int pgid)	Put process PID (0: this one) into process group PGID (0: the group whose id is PID, a new group led by it).	returns-neg-errno	all	std/sys/posix.cx:181
-fn	sy_at_fdcwd	sys.posix	std	std/sys	int sy_at_fdcwd(void)	The directory fd that means "relative to the current directory" for sy_openat/sy_linkat (-1 where these calls are unavailable).	returns-neg-errno	all	std/sys/posix.cx:188
-fn	sy_setsid	sys.posix	std	std/sys	long sy_setsid(void)	Start a new session (the caller becomes its leader, with no controlling tty).	returns-neg-errno	all	std/sys/posix.cx:192
-fn	sy_getpgid	sys.posix	std	std/sys	long sy_getpgid(int pid)	The process group of PID (0: this process), or -errno.	returns-neg-errno	all	std/sys/posix.cx:195
-fn	sy_child_subreaper	sys.posix	std	std/sys	int sy_child_subreaper(void)	Adopt orphaned descendants of this process.	returns-neg-errno	all	std/sys/posix.cx:199
-fn	sy_killpg	sys.posix	std	std/sys	int sy_killpg(int pgrp, int sig)	Send SIG to every process of group PGRP.	returns-neg-errno	all	std/sys/posix.cx:215
-fn	sy_socketpair	sys.posix	std	std/sys	int sy_socketpair(int sv[2])	A connected pair of AF_UNIX stream sockets into SV.	returns-neg-errno	all	std/sys/posix.cx:221
-fn	sy_tcgetpgrp	sys.posix	std	std/sys	long sy_tcgetpgrp(int fd)	The foreground process group of the terminal on FD, or -errno (-ENOTTY).	returns-neg-errno	all	std/sys/posix.cx:227
-fn	sy_tcsetpgrp	sys.posix	std	std/sys	int sy_tcsetpgrp(int fd, int pgrp)	Make PGRP the foreground process group of the terminal on FD.	returns-neg-errno	all	std/sys/posix.cx:234
-fn	sy_pty_open	sys.posix	std	std/sys	int sy_pty_open(int *master, char *name, int cap)	Open a new pseudo-terminal: the master side (opened read-write, not as a controlling terminal) goes to *MASTER and the slave's path ("/dev/pts/3", "/dev/ttys004") to NAME, NUL-terminated, at most CAP ...	returns-neg-errno	all	std/sys/posix.cx:245
-fn	sy_tty_make_ctty	sys.posix	std	std/sys	int sy_tty_make_ctty(int fd)	Make the terminal on FD the controlling terminal of this process, which must be a session leader without one (call sy_setsid first).	returns-neg-errno	all	std/sys/posix.cx:278
-fn	sy_openat	sys.posix	std	std/sys	int sy_openat(int dfd, const char *path, int flags, int mode)	openat(2): PATH relative to directory DFD (sy_at_fdcwd() for the cwd).	returns-neg-errno	all	std/sys/posix.cx:284
-fn	sy_readlinkat	sys.posix	std	std/sys	long sy_readlinkat(int dfd, const char *rel, char *dst, long cap)	Read the final symlink relative to DFD without resolving its target.	returns-neg-errno	all	std/sys/posix.cx:300
-fn	sy_openat_read_nofollow	sys.posix	std	std/sys	int sy_openat_read_nofollow(int dfd, const char *rel)	Open REL without following a final symlink.	returns-neg-errno	all	std/sys/posix.cx:314
-fn	sy_openat_dir_nofollow	sys.posix	std	std/sys	int sy_openat_dir_nofollow(int dfd, const char *name)	Open one child directory of borrowed DFD using O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC.	returns-neg-errno	all	std/sys/posix.cx:326
-fn	sy_open_dir_nofollow	sys.posix	std	std/sys	int sy_open_dir_nofollow(const char *path)	Open directory PATH without following a final symlink (O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC), normalizing trailing '/' so POSIX does not dereference a symlink before O_NOFOLLOW.	returns-neg-errno	all	std/sys/posix.cx:339
-fn	sy_linkat	sys.posix	std	std/sys	int sy_linkat(int oldd, const char *oldp, int newd, const char *newp, int flags)	linkat(2): a new hard link NEWP (in NEWD) to OLDP (in OLDD).	returns-neg-errno	all	std/sys/posix.cx:394
-fn	sy_mkdirat	sys.posix	std	std/sys	int sy_mkdirat(int dfd, const char *name, int mode)	mkdirat(2): directory NAME in DFD with MODE.	returns-neg-errno	all	std/sys/posix.cx:400
-fn	sy_unlinkat	sys.posix	std	std/sys	int sy_unlinkat(int dfd, const char *name, int dir)	unlinkat(2): remove NAME in DFD; DIR 1 removes an (empty) directory.	returns-neg-errno	all	std/sys/posix.cx:408
-fn	sy_dir_names	sys.posix	std	std/sys	int sy_dir_names(int dfd, char *out, int cap)	The entry names of the open directory DFD (without "." and ".."), each NUL-terminated, one after another in OUT.	returns-neg-errno	all	std/sys/posix.cx:419
-type	sy_tty_t	sys.posix	std	std/sys	typedef struct { unsigned char b[128]; } sy_tty_t	Terminal modes, saved and put back whole (the kernel's termios through its ioctl: TCGETS/TCSETS[F] on Linux, TIOCGETA/TIOCSETA[F] on macOS).			std/sys/posix.cx:454
-fn	sy_tty_get	sys.posix	std	std/sys	int sy_tty_get(int fd, sy_tty_t *t)	The modes of the terminal on FD into T.	returns-neg-errno	all	std/sys/posix.cx:463
-fn	sy_tty_set	sys.posix	std	std/sys	int sy_tty_set(int fd, const sy_tty_t *t, int flush)	Set the terminal on FD to T.	returns-neg-errno	all	std/sys/posix.cx:473
-fn	sy_tty_same	sys.posix	std	std/sys	int sy_tty_same(const sy_tty_t *a, const sy_tty_t *b)	1 when A and B hold the same modes.	returns-neg-errno	all	std/sys/posix.cx:479
-fn	sy_flock	sys.posix	std	std/sys	int sy_flock(int fd, int op)	flock(2) on FD: OP is 1 shared, 2 exclusive, 8 unlock, |4 not to wait.	returns-neg-errno	all	std/sys/posix.cx:606
-fn	sy_lockf	sys.posix	std	std/sys	int sy_lockf(int fd, int write, int wait)		returns-neg-errno	all	std/sys/posix.cx:628
-fn	sy_unlockf	sys.posix	std	std/sys	int sy_unlockf(int fd)		returns-neg-errno	all	std/sys/posix.cx:630
-fn	sy_trylock_ex	sys.posix	std	std/sys	int sy_trylock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:679
-fn	sy_unlock_ex	sys.posix	std	std/sys	int sy_unlock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:681
-type	sy_rlimit_t	sys.posix	std	std/sys	typedef struct sy_rlimit_t	Generic POSIX resource limits (rlimit).			std/sys/posix.cx:689
-const	SY_RLIM_CPU	sys.posix	std	std/sys	SY_RLIM_CPU = 0				std/sys/posix.cx:692
-const	SY_RLIM_FSIZE	sys.posix	std	std/sys	SY_RLIM_FSIZE = 1				std/sys/posix.cx:693
-const	SY_RLIM_DATA	sys.posix	std	std/sys	SY_RLIM_DATA = 2				std/sys/posix.cx:694
-const	SY_RLIM_STACK	sys.posix	std	std/sys	SY_RLIM_STACK = 3				std/sys/posix.cx:695
-const	SY_RLIM_CORE	sys.posix	std	std/sys	SY_RLIM_CORE = 4				std/sys/posix.cx:696
-const	SY_RLIM_AS	sys.posix	std	std/sys	SY_RLIM_AS = 5				std/sys/posix.cx:697
-const	SY_RLIM_NOFILE	sys.posix	std	std/sys	SY_RLIM_NOFILE = 6				std/sys/posix.cx:698
-fn	sy_getrlimit	sys.posix	std	std/sys	int sy_getrlimit(int res, sy_rlimit_t *out)		returns-neg-errno	all	std/sys/posix.cx:708
-fn	sy_setrlimit	sys.posix	std	std/sys	int sy_setrlimit(int res, const sy_rlimit_t *lim)		returns-neg-errno	all	std/sys/posix.cx:720
-fn	sy_rlimit_as	sys.posix	std	std/sys	long sy_rlimit_as(void)	Current RLIMIT_AS soft limit in bytes, -1 when unlimited (or no address-space limit on Windows), or negative -errno on syscall failure.	returns-neg-errno	all	std/sys/posix.cx:734
-type	sy_dir_t	sys.posix	std	std/sys	typedef struct { int h; int kind; long name_n; char name[256]; } sy_dir_t				std/sys/posix.cx:749
-fn	sy_dir_open	sys.posix	std	std/sys	int sy_dir_open(sy_dir_t *d, const char *path)	Open directory PATH for iteration with sy_dir_next.	returns-neg-errno	all	std/sys/posix.cx:899
-fn	sy_dir_next	sys.posix	std	std/sys	int sy_dir_next(sy_dir_t *d)	The next entry of D (not "." or ".."): 1 with D->name, D->name_n and D->kind set ('f' 'd' 'l' 's' 'p' or '?'), 0 at the end, -errno otherwise (-ENAMETOOLONG: the name is over 255 bytes; the entry is s...	returns-neg-errno	all	std/sys/posix.cx:916
-fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	returns-neg-errno	all	std/sys/posix.cx:922
-fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:933
-fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:985
-fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:991
-fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:998
-fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1034
-fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1040
-fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1048
-fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1057
-fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1068
-const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1076
-const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1077
-fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1084
+fn	sy_setpgid	sys.posix	std	std/sys	int sy_setpgid(int pid, int pgid)	Put process PID (0: this one) into process group PGID (0: the group whose id is PID, a new group led by it).	returns-neg-errno	all	std/sys/posix.cx:186
+fn	sy_at_fdcwd	sys.posix	std	std/sys	int sy_at_fdcwd(void)	The directory fd that means "relative to the current directory" for sy_openat/sy_linkat (-1 where these calls are unavailable).	returns-neg-errno	all	std/sys/posix.cx:193
+fn	sy_setsid	sys.posix	std	std/sys	long sy_setsid(void)	Start a new session (the caller becomes its leader, with no controlling tty).	returns-neg-errno	all	std/sys/posix.cx:197
+fn	sy_getpgid	sys.posix	std	std/sys	long sy_getpgid(int pid)	The process group of PID (0: this process), or -errno.	returns-neg-errno	all	std/sys/posix.cx:200
+fn	sy_child_subreaper	sys.posix	std	std/sys	int sy_child_subreaper(void)	Adopt orphaned descendants of this process.	returns-neg-errno	all	std/sys/posix.cx:204
+fn	sy_killpg	sys.posix	std	std/sys	int sy_killpg(int pgrp, int sig)	Send SIG to every process of group PGRP.	returns-neg-errno	all	std/sys/posix.cx:220
+fn	sy_socketpair	sys.posix	std	std/sys	int sy_socketpair(int sv[2])	A connected pair of AF_UNIX stream sockets into SV.	returns-neg-errno	all	std/sys/posix.cx:226
+fn	sy_tcgetpgrp	sys.posix	std	std/sys	long sy_tcgetpgrp(int fd)	The foreground process group of the terminal on FD, or -errno (-ENOTTY).	returns-neg-errno	all	std/sys/posix.cx:232
+fn	sy_tcsetpgrp	sys.posix	std	std/sys	int sy_tcsetpgrp(int fd, int pgrp)	Make PGRP the foreground process group of the terminal on FD.	returns-neg-errno	all	std/sys/posix.cx:239
+fn	sy_pty_open	sys.posix	std	std/sys	int sy_pty_open(int *master, char *name, int cap)	Open a new pseudo-terminal: the master side (opened read-write, not as a controlling terminal) goes to *MASTER and the slave's path ("/dev/pts/3", "/dev/ttys004") to NAME, NUL-terminated, at most CAP ...	returns-neg-errno	all	std/sys/posix.cx:249
+fn	sy_tty_make_ctty	sys.posix	std	std/sys	int sy_tty_make_ctty(int fd)	Make the terminal on FD the controlling terminal of this process, which must be a session leader without one (call sy_setsid first).	returns-neg-errno	all	std/sys/posix.cx:288
+type	SypWinsize	sys.posix	std	std/sys	typedef struct { unsigned short row, col, xpixel, ypixel; } SypWinsize	struct winsize: rows, columns, then two pixel sizes, four unsigned shorts on every target.			std/sys/posix.cx:294
+fn	sy_pty_resize	sys.posix	std	std/sys	int sy_pty_resize(int fd, int rows, int cols)	Set the window size of the terminal on FD (master or slave) to ROWS x COLS (TIOCSWINSZ); the kernel sends SIGWINCH to the terminal's foreground group when the size changes.	returns-neg-errno	all	std/sys/posix.cx:300
+fn	sy_pty_size	sys.posix	std	std/sys	int sy_pty_size(int fd, int *rows, int *cols)	The window size of the terminal on FD (TIOCGWINSZ) into *ROWS and *COLS.	returns-neg-errno	all	std/sys/posix.cx:310
+fn	sy_openat	sys.posix	std	std/sys	int sy_openat(int dfd, const char *path, int flags, int mode)	openat(2): PATH relative to directory DFD (sy_at_fdcwd() for the cwd).	returns-neg-errno	all	std/sys/posix.cx:323
+fn	sy_readlinkat	sys.posix	std	std/sys	long sy_readlinkat(int dfd, const char *rel, char *dst, long cap)	Read the final symlink relative to DFD without resolving its target.	returns-neg-errno	all	std/sys/posix.cx:339
+fn	sy_openat_read_nofollow	sys.posix	std	std/sys	int sy_openat_read_nofollow(int dfd, const char *rel)	Open REL without following a final symlink.	returns-neg-errno	all	std/sys/posix.cx:353
+fn	sy_openat_dir_nofollow	sys.posix	std	std/sys	int sy_openat_dir_nofollow(int dfd, const char *name)	Open one child directory of borrowed DFD using O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC.	returns-neg-errno	all	std/sys/posix.cx:365
+fn	sy_open_dir_nofollow	sys.posix	std	std/sys	int sy_open_dir_nofollow(const char *path)	Open directory PATH without following a final symlink (O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC), normalizing trailing '/' so POSIX does not dereference a symlink before O_NOFOLLOW.	returns-neg-errno	all	std/sys/posix.cx:378
+fn	sy_linkat	sys.posix	std	std/sys	int sy_linkat(int oldd, const char *oldp, int newd, const char *newp, int flags)	linkat(2): a new hard link NEWP (in NEWD) to OLDP (in OLDD).	returns-neg-errno	all	std/sys/posix.cx:433
+fn	sy_mkdirat	sys.posix	std	std/sys	int sy_mkdirat(int dfd, const char *name, int mode)	mkdirat(2): directory NAME in DFD with MODE.	returns-neg-errno	all	std/sys/posix.cx:439
+fn	sy_unlinkat	sys.posix	std	std/sys	int sy_unlinkat(int dfd, const char *name, int dir)	unlinkat(2): remove NAME in DFD; DIR 1 removes an (empty) directory.	returns-neg-errno	all	std/sys/posix.cx:447
+fn	sy_dir_names	sys.posix	std	std/sys	int sy_dir_names(int dfd, char *out, int cap)	The entry names of the open directory DFD (without "." and ".."), each NUL-terminated, one after another in OUT.	returns-neg-errno	all	std/sys/posix.cx:458
+type	sy_tty_t	sys.posix	std	std/sys	typedef struct { unsigned char b[128]; } sy_tty_t	Terminal modes, saved and put back whole (the kernel's termios through its ioctl: TCGETS/TCSETS[F] on Linux, TIOCGETA/TIOCSETA[F] on macOS).			std/sys/posix.cx:493
+fn	sy_tty_get	sys.posix	std	std/sys	int sy_tty_get(int fd, sy_tty_t *t)	The modes of the terminal on FD into T.	returns-neg-errno	all	std/sys/posix.cx:502
+fn	sy_tty_set	sys.posix	std	std/sys	int sy_tty_set(int fd, const sy_tty_t *t, int flush)	Set the terminal on FD to T.	returns-neg-errno	all	std/sys/posix.cx:512
+fn	sy_tty_same	sys.posix	std	std/sys	int sy_tty_same(const sy_tty_t *a, const sy_tty_t *b)	1 when A and B hold the same modes.	returns-neg-errno	all	std/sys/posix.cx:518
+fn	sy_flock	sys.posix	std	std/sys	int sy_flock(int fd, int op)	flock(2) on FD: OP is 1 shared, 2 exclusive, 8 unlock, |4 not to wait.	returns-neg-errno	all	std/sys/posix.cx:645
+fn	sy_lockf	sys.posix	std	std/sys	int sy_lockf(int fd, int write, int wait)		returns-neg-errno	all	std/sys/posix.cx:667
+fn	sy_unlockf	sys.posix	std	std/sys	int sy_unlockf(int fd)		returns-neg-errno	all	std/sys/posix.cx:669
+fn	sy_trylock_ex	sys.posix	std	std/sys	int sy_trylock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:718
+fn	sy_unlock_ex	sys.posix	std	std/sys	int sy_unlock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:720
+type	sy_rlimit_t	sys.posix	std	std/sys	typedef struct sy_rlimit_t	Generic POSIX resource limits (rlimit).			std/sys/posix.cx:728
+const	SY_RLIM_CPU	sys.posix	std	std/sys	SY_RLIM_CPU = 0				std/sys/posix.cx:731
+const	SY_RLIM_FSIZE	sys.posix	std	std/sys	SY_RLIM_FSIZE = 1				std/sys/posix.cx:732
+const	SY_RLIM_DATA	sys.posix	std	std/sys	SY_RLIM_DATA = 2				std/sys/posix.cx:733
+const	SY_RLIM_STACK	sys.posix	std	std/sys	SY_RLIM_STACK = 3				std/sys/posix.cx:734
+const	SY_RLIM_CORE	sys.posix	std	std/sys	SY_RLIM_CORE = 4				std/sys/posix.cx:735
+const	SY_RLIM_AS	sys.posix	std	std/sys	SY_RLIM_AS = 5				std/sys/posix.cx:736
+const	SY_RLIM_NOFILE	sys.posix	std	std/sys	SY_RLIM_NOFILE = 6				std/sys/posix.cx:737
+fn	sy_getrlimit	sys.posix	std	std/sys	int sy_getrlimit(int res, sy_rlimit_t *out)		returns-neg-errno	all	std/sys/posix.cx:747
+fn	sy_setrlimit	sys.posix	std	std/sys	int sy_setrlimit(int res, const sy_rlimit_t *lim)		returns-neg-errno	all	std/sys/posix.cx:759
+fn	sy_rlimit_as	sys.posix	std	std/sys	long sy_rlimit_as(void)	Current RLIMIT_AS soft limit in bytes, -1 when unlimited (or no address-space limit on Windows), or negative -errno on syscall failure.	returns-neg-errno	all	std/sys/posix.cx:773
+type	sy_dir_t	sys.posix	std	std/sys	typedef struct { int h; int kind; long name_n; char name[256]; } sy_dir_t				std/sys/posix.cx:788
+fn	sy_dir_open	sys.posix	std	std/sys	int sy_dir_open(sy_dir_t *d, const char *path)	Open directory PATH for iteration with sy_dir_next.	returns-neg-errno	all	std/sys/posix.cx:938
+fn	sy_dir_next	sys.posix	std	std/sys	int sy_dir_next(sy_dir_t *d)	The next entry of D (not "." or ".."): 1 with D->name, D->name_n and D->kind set ('f' 'd' 'l' 's' 'p' or '?'), 0 at the end, -errno otherwise (-ENAMETOOLONG: the name is over 255 bytes; the entry is s...	returns-neg-errno	all	std/sys/posix.cx:955
+fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	returns-neg-errno	all	std/sys/posix.cx:961
+fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:972
+fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:1024
+fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:1030
+fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:1037
+fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1073
+fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1079
+fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1087
+fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1096
+fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1107
+const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1115
+const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1116
+fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1123
 module	sys.proc	sys.proc	std	std/sys	#pragma cx use sys.proc				std/sys/proc.cx
 fn	sy_atspawn	sys.proc	std	std/sys	int sy_atspawn(void (*fn)(void))		returns-neg-errno	all	std/sys/proc.cx:135
 fn	sy_run	sys.proc	std	std/sys	int sy_run(char **argv, char *out, int cap, int *cut)		returns-neg-errno	all	std/sys/proc.cx:203
@@ -3057,55 +3080,56 @@ const	SY_STDIO_INHERIT	sys.proc	std	std/sys	SY_STDIO_INHERIT = -1	keep the calle
 const	SY_STDIO_NULL	sys.proc	std	std/sys	SY_STDIO_NULL = -2	/dev/null			std/sys/proc.cx:408
 const	SY_STDIO_PIPE	sys.proc	std	std/sys	SY_STDIO_PIPE = -3	a pipe; the parent's end comes back in sy_child_t			std/sys/proc.cx:409
 const	SY_SPAWN_ERR_TO_OUT	sys.proc	std	std/sys	SY_SPAWN_ERR_TO_OUT = 8	stderr is stdout's descriptor (after the stdout setup)			std/sys/proc.cx:410
-type	sy_spawn_t	sys.proc	std	std/sys	typedef struct sy_spawn_t				std/sys/proc.cx:422
-type	sy_child_t	sys.proc	std	std/sys	typedef struct sy_child_t				std/sys/proc.cx:431
-type	sy_exit_t	sys.proc	std	std/sys	typedef struct { int exited; int code; int sig; int timed_out; int raw; } sy_exit_t				std/sys/proc.cx:433
-fn	sy_spawn_init	sys.proc	std	std/sys	void sy_spawn_init(sy_spawn_t *o)	All inherit, no deadline.	returns-neg-errno	all	std/sys/proc.cx:436
-fn	sy_spawn_mem_limit_kind	sys.proc	std	std/sys	int sy_spawn_mem_limit_kind(void)		returns-neg-errno	all	std/sys/proc.cx:454
-fn	sy_exit_decode	sys.proc	std	std/sys	int sy_exit_decode(int raw, sy_exit_t *st)	A wait status taken apart.	returns-neg-errno	all	std/sys/proc.cx:470
-fn	sy_exit_code	sys.proc	std	std/sys	int sy_exit_code(const sy_exit_t *st)	The shell's view: the code, 128+sig for a signal, 124 for a timeout.	returns-neg-errno	all	std/sys/proc.cx:477
-type	SypOwnSlot	sys.proc	std	std/sys	typedef struct SypOwnSlot				std/sys/proc.cx:568
-type	sy_proc_test_slot_t	sys.proc	std	std/sys	typedef struct { int state; int pid; int pgid; unsigned gen; } sy_proc_test_slot_t				std/sys/proc.cx:575
-type	sy_proc_test_ev_t	sys.proc	std	std/sys	typedef struct { int kind; int slot; int pid; int rc; int extra; } sy_proc_test_ev_t				std/sys/proc.cx:576
-const	SYP_EV_ATEXIT_ARM	sys.proc	std	std/sys	SYP_EV_ATEXIT_ARM = 1				std/sys/proc.cx:578
-const	SYP_EV_RESERVE	sys.proc	std	std/sys	SYP_EV_RESERVE = 2				std/sys/proc.cx:579
-const	SYP_EV_SETUP	sys.proc	std	std/sys	SYP_EV_SETUP = 3				std/sys/proc.cx:580
-const	SYP_EV_FORK	sys.proc	std	std/sys	SYP_EV_FORK = 4				std/sys/proc.cx:581
-const	SYP_EV_COMMIT	sys.proc	std	std/sys	SYP_EV_COMMIT = 5				std/sys/proc.cx:582
-const	SYP_EV_HANDSHAKE	sys.proc	std	std/sys	SYP_EV_HANDSHAKE = 6				std/sys/proc.cx:583
-const	SYP_EV_DRAIN_KILL	sys.proc	std	std/sys	SYP_EV_DRAIN_KILL = 7				std/sys/proc.cx:584
-const	SYP_EV_DRAIN_WAIT	sys.proc	std	std/sys	SYP_EV_DRAIN_WAIT = 8				std/sys/proc.cx:585
-type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsite; int pid; int count; int err; } syp_test_inj_t				std/sys/proc.cx:594
-fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:755
-fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:818
-fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:1426
-fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:1478
-fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:1531
-fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:1550
-fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:1587
-fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:1616
-fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1669
-fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1675
-fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:1695
-fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:1703
-fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:1747
-fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:1755
-fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:1802
-type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:1804
-fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:1847
-fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:1863
-fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:1885
-fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:1903
-fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:1912
-fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:1914
-fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:1924
-fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:1933
-fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:1940
-fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:1941
-fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:1946
-fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:1950
-fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:1953
-fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:1966
+const	SY_SPAWN_PTY	sys.proc	std	std/sys	SY_SPAWN_PTY = 16	run in a new session on the terminal pty_fd (see sy_spawn_t)			std/sys/proc.cx:411
+type	sy_spawn_t	sys.proc	std	std/sys	typedef struct sy_spawn_t				std/sys/proc.cx:427
+type	sy_child_t	sys.proc	std	std/sys	typedef struct sy_child_t				std/sys/proc.cx:436
+type	sy_exit_t	sys.proc	std	std/sys	typedef struct { int exited; int code; int sig; int timed_out; int raw; } sy_exit_t				std/sys/proc.cx:438
+fn	sy_spawn_init	sys.proc	std	std/sys	void sy_spawn_init(sy_spawn_t *o)	All inherit, no deadline.	returns-neg-errno	all	std/sys/proc.cx:441
+fn	sy_spawn_mem_limit_kind	sys.proc	std	std/sys	int sy_spawn_mem_limit_kind(void)		returns-neg-errno	all	std/sys/proc.cx:459
+fn	sy_exit_decode	sys.proc	std	std/sys	int sy_exit_decode(int raw, sy_exit_t *st)	A wait status taken apart.	returns-neg-errno	all	std/sys/proc.cx:475
+fn	sy_exit_code	sys.proc	std	std/sys	int sy_exit_code(const sy_exit_t *st)	The shell's view: the code, 128+sig for a signal, 124 for a timeout.	returns-neg-errno	all	std/sys/proc.cx:482
+type	SypOwnSlot	sys.proc	std	std/sys	typedef struct SypOwnSlot				std/sys/proc.cx:585
+type	sy_proc_test_slot_t	sys.proc	std	std/sys	typedef struct { int state; int pid; int pgid; unsigned gen; } sy_proc_test_slot_t				std/sys/proc.cx:592
+type	sy_proc_test_ev_t	sys.proc	std	std/sys	typedef struct { int kind; int slot; int pid; int rc; int extra; } sy_proc_test_ev_t				std/sys/proc.cx:593
+const	SYP_EV_ATEXIT_ARM	sys.proc	std	std/sys	SYP_EV_ATEXIT_ARM = 1				std/sys/proc.cx:595
+const	SYP_EV_RESERVE	sys.proc	std	std/sys	SYP_EV_RESERVE = 2				std/sys/proc.cx:596
+const	SYP_EV_SETUP	sys.proc	std	std/sys	SYP_EV_SETUP = 3				std/sys/proc.cx:597
+const	SYP_EV_FORK	sys.proc	std	std/sys	SYP_EV_FORK = 4				std/sys/proc.cx:598
+const	SYP_EV_COMMIT	sys.proc	std	std/sys	SYP_EV_COMMIT = 5				std/sys/proc.cx:599
+const	SYP_EV_HANDSHAKE	sys.proc	std	std/sys	SYP_EV_HANDSHAKE = 6				std/sys/proc.cx:600
+const	SYP_EV_DRAIN_KILL	sys.proc	std	std/sys	SYP_EV_DRAIN_KILL = 7				std/sys/proc.cx:601
+const	SYP_EV_DRAIN_WAIT	sys.proc	std	std/sys	SYP_EV_DRAIN_WAIT = 8				std/sys/proc.cx:602
+type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsite; int pid; int count; int err; } syp_test_inj_t				std/sys/proc.cx:611
+fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:772
+fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:835
+fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:1455
+fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:1507
+fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:1560
+fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:1579
+fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:1616
+fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:1645
+fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1698
+fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1704
+fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:1724
+fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:1732
+fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:1776
+fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:1784
+fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:1831
+type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:1833
+fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:1876
+fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:1892
+fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:1914
+fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:1932
+fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:1941
+fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:1943
+fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:1953
+fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:1962
+fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:1969
+fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:1970
+fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:1975
+fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:1979
+fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:1982
+fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:1995
 module	sys.refusals	sys.refusals	std	std/sys	#pragma cx use sys.refusals				std/sys/refusals.cx
 const	SY_REFUSAL_NONE	sys.refusals	std	std/sys	SY_REFUSAL_NONE = 0	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:16
 const	SY_REFUSAL_FS_FDATASYNC_WIN	sys.refusals	std	std/sys	SY_REFUSAL_FS_FDATASYNC_WIN = 1	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:17
@@ -3863,6 +3887,20 @@ const	sn_osx_arm64_syp_shared_region_check_np_hi	sys.sysnums	std	std/sys	sn_osx_
 const	sn_win_x86_64_syp_shared_region_check_np_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_shared_region_check_np_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:667
 const	sn_win_arm64_syp_shared_region_check_np_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_shared_region_check_np_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:668
 const	sn_fallback_syp_shared_region_check_np_hi	sys.sysnums	std	std/sys	sn_fallback_syp_shared_region_check_np_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:669
+const	sn_lnx_x86_64_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_lnx_x86_64_syp_tiocswinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:670
+const	sn_lnx_arm64_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_lnx_arm64_syp_tiocswinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:671
+const	sn_osx_x86_64_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_osx_x86_64_syp_tiocswinsz_hi = 32776	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:672
+const	sn_osx_arm64_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_osx_arm64_syp_tiocswinsz_hi = 32776	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:673
+const	sn_win_x86_64_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_tiocswinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:674
+const	sn_win_arm64_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_tiocswinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:675
+const	sn_fallback_syp_tiocswinsz_hi	sys.sysnums	std	std/sys	sn_fallback_syp_tiocswinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:676
+const	sn_lnx_x86_64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_lnx_x86_64_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:677
+const	sn_lnx_arm64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_lnx_arm64_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:678
+const	sn_osx_x86_64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_osx_x86_64_syp_tiocgwinsz_hi = 16392	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:679
+const	sn_osx_arm64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_osx_arm64_syp_tiocgwinsz_hi = 16392	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:680
+const	sn_win_x86_64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:681
+const	sn_win_arm64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:682
+const	sn_fallback_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_fallback_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:683
 module	sys.time	sys.time	std	std/sys	#pragma cx use sys.time				std/sys/time.cx
 fn	sy_now_ms	sys.time	std	std/sys	long sy_now_ms(void)	Monotonic milliseconds from an arbitrary origin.	returns-neg-errno	all	std/sys/time.cx:119
 fn	sy_wall_s	sys.time	std	std/sys	long sy_wall_s(void)	Wall-clock seconds since the epoch, or -1.	returns-neg-errno	all	std/sys/time.cx:126

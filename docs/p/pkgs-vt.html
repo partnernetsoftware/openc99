@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/vt · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package vt.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/vt</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#vtparse">vt.parse</a><ul>
+<li><a href="#vt_parser_init">vt_parser_init</a></li>
+<li><a href="#vt_parse">vt_parse</a></li>
+<li><a href="#vt_parser_idle">vt_parser_idle</a></li>
+</ul></li>
+<li><a href="#vtscreen">vt.screen</a><ul>
+<li><a href="#vt_screen_free">vt_screen_free</a></li>
+<li><a href="#vt_screen_new">vt_screen_new</a></li>
+<li><a href="#vt_screen_feed">vt_screen_feed</a></li>
+<li><a href="#vt_screen_resize">vt_screen_resize</a></li>
+<li><a href="#vt_screen_rows">vt_screen_rows</a></li>
+<li><a href="#vt_screen_cols">vt_screen_cols</a></li>
+<li><a href="#vt_screen_scrollback">vt_screen_scrollback</a></li>
+<li><a href="#vt_screen_cell">vt_screen_cell</a></li>
+<li><a href="#vt_screen_row_text">vt_screen_row_text</a></li>
+<li><a href="#vt_screen_cursor">vt_screen_cursor</a></li>
+<li><a href="#vt_screen_mode">vt_screen_mode</a></li>
+<li><a href="#vt_screen_title">vt_screen_title</a></li>
+<li><a href="#vt_screen_title_seq">vt_screen_title_seq</a></li>
+<li><a href="#vt_screen_bell">vt_screen_bell</a></li>
+<li><a href="#vt_screen_unknown">vt_screen_unknown</a></li>
+<li><a href="#vt_screen_dropped">vt_screen_dropped</a></li>
+<li><a href="#vt_screen_take_reply">vt_screen_take_reply</a></li>
+<li><a href="#vt_screen_dirty">vt_screen_dirty</a></li>
+<li><a href="#vt_screen_clear_dirty">vt_screen_clear_dirty</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>vt — <code>pkgs/vt</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/README.md"><code>pkgs/vt/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#vtparse"><code>vt.parse</code></a></td><td><code>#pragma cx use vt.parse</code></td><td>0.1.0</td><td>-</td><td>-</td><td>DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation</td></tr>
+<tr><td><a href="#vtscreen"><code>vt.screen</code></a></td><td><code>#pragma cx use vt.screen</code></td><td>0.1.0</td><td>vt.parse,textx.width,mem.heap,mem.bytes</td><td>-</td><td>Terminal screen model: grid, cursor, scroll region, alternate screen, scrollback, SGR, replies</td></tr>
+</tbody></table></div>
+<h2 id="vtparse">vt.parse</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/parse.cx"><code>pkgs/vt/parse.cx</code></a></p>
+<p>DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation</p>
+<p>DEC/ANSI terminal input parser (plans/vt.md).</p>
+<p>The state machine is Paul Williams' DEC parser diagram (vt100.net/emu/dec_ansi_parser), the
+one the Rust vte crate implements, with these choices (all as vte does them):
+  - input is UTF-8; the ground state decodes it and bytes 0x80-0x9F are never C1 controls;
+  - DEL (0x7F) is ignored everywhere except inside an OSC payload, where it is kept;
+  - ':' is a parameter separator that marks the next value as a sub-parameter;
+  - private markers (0x3C-0x3F) and intermediates (0x20-0x2F) go to inter[] in arrival order.
+Invalid UTF-8 becomes U+FFFD by the maximal-subpart rule (Unicode 15 section 3.9): a lead byte
+that cannot start a sequence, or a prefix cut short by a byte that cannot continue it, is one
+U+FFFD; the cutting byte is then handled on its own. A sequence split across vt_parse calls
+decodes the same as one call.</p>
+<p>Caps, each with its over-cap rule: VT_MAX_PARAMS values (more set ignored and are dropped),
+values saturate at 65535, VT_MAX_INTER intermediates (more set ignored), VT_OSC_MAX bytes of
+OSC payload (more are dropped and the dispatch reports truncated). CAN and SUB abort any
+sequence without dispatching it (a DCS that was hooked is unhooked). An OSC ends on BEL or ESC
+(the ESC of ST); its payload goes to the osc callback, the '\' of ST is an ESC dispatch.
+The parser allocates nothing and touches no OS facility.</p>
+<h3 id="vt_parser_init"><a class="self" href="#vt_parser_init">vt_parser_init</a></h3>
+<pre class="code"><code>void vt_parser_init(vt_parser *p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/parse.cx#L69">source</a></p>
+<h3 id="vt_parse"><a class="self" href="#vt_parse">vt_parse</a></h3>
+<pre class="code"><code>void vt_parse(vt_parser *p, const vt_handler *h, void *ctx, const void *buf, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/parse.cx#L259">source</a></p>
+<h3 id="vt_parser_idle"><a class="self" href="#vt_parser_idle">vt_parser_idle</a></h3>
+<pre class="code"><code>int vt_parser_idle(const vt_parser *p)
+</code></pre>
+<p>1 when the parser is in the ground state with no UTF-8 sequence pending.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/parse.cx#L281">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vt_csi"><td><code>vt_csi</code></td><td>type</td><td><code>typedef struct vt_csi</code></td><td>One CSI, DCS or ESC sequence.</td></tr>
+<tr id="vt_handler"><td><code>vt_handler</code></td><td>type</td><td><code>typedef struct vt_handler</code></td><td>Callbacks; any may be 0.</td></tr>
+<tr id="vt_ground"><td><code>VT_GROUND</code></td><td>const</td><td><code>VT_GROUND</code></td><td></td></tr>
+<tr id="vt_dcs_entry"><td><code>VT_DCS_ENTRY</code></td><td>const</td><td><code>VT_DCS_ENTRY</code></td><td></td></tr>
+<tr id="vt_parser"><td><code>vt_parser</code></td><td>type</td><td><code>typedef struct vt_parser</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vtscreen">vt.screen</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx"><code>pkgs/vt/screen.cx</code></a></p>
+<p>Terminal screen model: grid, cursor, scroll region, alternate screen, scrollback, SGR, replies</p>
+<p>terminal screen model over vt.parse (plans/vt.md).</p>
+<p>Feed raw terminal output with vt_screen_feed; read cells, row text, cursor, title and modes
+back. Where the sequences overlap, the behaviour is that of MiniCon's vt100 0.16.2 screen
+(the reference the corpus in pkgs/vt/fixtures is checked against): the cursor column may
+equal the width (a pending wrap), a line wraps only when its last cell has contents, erases
+fill with the full current attributes, and inserted, scrolled-in and padded cells are default
+cells. Sequences vt100 ignores and xterm defines (IND, NEL, HTS, TBC, CHT, CBT, HPA, HPR, VPR,
+HVP, SCOSC, SCORC, IRM, LNM, DECSTR, DSR, DA, 1047, 1048, charsets) follow xterm.
+Anything else is counted by vt_screen_unknown and has no effect.</p>
+<p>A cell holds one base code point and at most one combining mark (cp2); more marks are dropped.
+width is 1 for a narrow or empty cell, 2 for the left half of a wide character, 0 for its
+right half. An empty cell has cp 0. Colours: 0 is the default, 0x01000000 | index for the
+256-colour palette, 0x02000000 | 0xRRGGBB for direct colour.</p>
+<p>Caps: rows and columns 1..VT_MAX_DIM, scrollback 0..VT_MAX_SCROLLBACK lines (a ring; when a
+line cannot be allocated it is dropped and counted), title VT_TITLE_MAX bytes (cut there),
+replies VT_REPLY_MAX bytes queued (more are dropped and counted).</p>
+<h3 id="vt_screen_free"><a class="self" href="#vt_screen_free">vt_screen_free</a></h3>
+<pre class="code"><code>void vt_screen_free(vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L851">source</a></p>
+<h3 id="vt_screen_new"><a class="self" href="#vt_screen_new">vt_screen_new</a></h3>
+<pre class="code"><code>vt_screen *vt_screen_new(int rows, int cols, int scrollback)
+</code></pre>
+<p>0 when rows, cols or scrollback is out of range or memory runs out.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L881">source</a></p>
+<h3 id="vt_screen_feed"><a class="self" href="#vt_screen_feed">vt_screen_feed</a></h3>
+<pre class="code"><code>void vt_screen_feed(vt_screen *s, const void *buf, long len)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L904">source</a></p>
+<h3 id="vt_screen_resize"><a class="self" href="#vt_screen_resize">vt_screen_resize</a></h3>
+<pre class="code"><code>int vt_screen_resize(vt_screen *s, int rows, int cols)
+</code></pre>
+<p>Cut or pad rows and columns (no reflow); the cursor and the scroll region are clamped.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L942">source</a></p>
+<h3 id="vt_screen_rows"><a class="self" href="#vt_screen_rows">vt_screen_rows</a></h3>
+<pre class="code"><code>int vt_screen_rows(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L981">source</a></p>
+<h3 id="vt_screen_cols"><a class="self" href="#vt_screen_cols">vt_screen_cols</a></h3>
+<pre class="code"><code>int vt_screen_cols(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L982">source</a></p>
+<h3 id="vt_screen_scrollback"><a class="self" href="#vt_screen_scrollback">vt_screen_scrollback</a></h3>
+<pre class="code"><code>int vt_screen_scrollback(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L983">source</a></p>
+<h3 id="vt_screen_cell"><a class="self" href="#vt_screen_cell">vt_screen_cell</a></h3>
+<pre class="code"><code>const vt_cell *vt_screen_cell(const vt_screen *s, int row, int col)
+</code></pre>
+<p>Row 0..rows-1 of the visible screen, or -1..-scrollback for history (-1 is the newest);
+0 when out of range.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L987">source</a></p>
+<h3 id="vt_screen_row_text"><a class="self" href="#vt_screen_row_text">vt_screen_row_text</a></h3>
+<pre class="code"><code>long vt_screen_row_text(const vt_screen *s, int row, char *out, long cap)
+</code></pre>
+<p>The text of a row as UTF-8 (wide right halves skipped, empty cells as spaces, trailing spaces
+cut), NUL-terminated. Returns the length, or the length needed (&gt;= cap) when OUT is too small,
+or -1 for a bad row.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1015">source</a></p>
+<h3 id="vt_screen_cursor"><a class="self" href="#vt_screen_cursor">vt_screen_cursor</a></h3>
+<pre class="code"><code>void vt_screen_cursor(const vt_screen *s, int *row, int *col, int *visible)
+</code></pre>
+<p>Cursor row and column; the column equals the width when a wrap is pending and autowrap is
+on (as vt100 reports it).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1033">source</a></p>
+<h3 id="vt_screen_mode"><a class="self" href="#vt_screen_mode">vt_screen_mode</a></h3>
+<pre class="code"><code>int vt_screen_mode(const vt_screen *s, int mode)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1040">source</a></p>
+<h3 id="vt_screen_title"><a class="self" href="#vt_screen_title">vt_screen_title</a></h3>
+<pre class="code"><code>const char *vt_screen_title(const vt_screen *s, long *len)
+</code></pre>
+<p>The window title (OSC 0 or 2) and its length; title_seq counts updates.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1058">source</a></p>
+<h3 id="vt_screen_title_seq"><a class="self" href="#vt_screen_title_seq">vt_screen_title_seq</a></h3>
+<pre class="code"><code>long vt_screen_title_seq(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1063">source</a></p>
+<h3 id="vt_screen_bell"><a class="self" href="#vt_screen_bell">vt_screen_bell</a></h3>
+<pre class="code"><code>long vt_screen_bell(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1064">source</a></p>
+<h3 id="vt_screen_unknown"><a class="self" href="#vt_screen_unknown">vt_screen_unknown</a></h3>
+<pre class="code"><code>long vt_screen_unknown(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1065">source</a></p>
+<h3 id="vt_screen_dropped"><a class="self" href="#vt_screen_dropped">vt_screen_dropped</a></h3>
+<pre class="code"><code>long vt_screen_dropped(const vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1066">source</a></p>
+<h3 id="vt_screen_take_reply"><a class="self" href="#vt_screen_take_reply">vt_screen_take_reply</a></h3>
+<pre class="code"><code>long vt_screen_take_reply(vt_screen *s, char *out, long cap)
+</code></pre>
+<p>Move queued replies (DSR, DA) into OUT; returns the bytes moved.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1069">source</a></p>
+<h3 id="vt_screen_dirty"><a class="self" href="#vt_screen_dirty">vt_screen_dirty</a></h3>
+<pre class="code"><code>int vt_screen_dirty(const vt_screen *s, int row)
+</code></pre>
+<p>1 when the row changed since the last vt_screen_clear_dirty.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1079">source</a></p>
+<h3 id="vt_screen_clear_dirty"><a class="self" href="#vt_screen_clear_dirty">vt_screen_clear_dirty</a></h3>
+<pre class="code"><code>void vt_screen_clear_dirty(vt_screen *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/vt/screen.cx#L1083">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vt_attr_bold"><td><code>VT_ATTR_BOLD</code></td><td>const</td><td><code>VT_ATTR_BOLD = 1</code></td><td></td></tr>
+<tr id="vt_attr_inverse"><td><code>VT_ATTR_INVERSE</code></td><td>const</td><td><code>VT_ATTR_INVERSE = 32</code></td><td></td></tr>
+<tr id="vt_mode_autowrap"><td><code>VT_MODE_AUTOWRAP</code></td><td>const</td><td><code>VT_MODE_AUTOWRAP = 1</code></td><td>vt_screen_mode</td></tr>
+<tr id="vt_mode_cursor_blink"><td><code>VT_MODE_CURSOR_BLINK</code></td><td>const</td><td><code>VT_MODE_CURSOR_BLINK</code></td><td>vt_screen_mode</td></tr>
+<tr id="vt_mode_alt_screen"><td><code>VT_MODE_ALT_SCREEN</code></td><td>const</td><td><code>VT_MODE_ALT_SCREEN</code></td><td>vt_screen_mode</td></tr>
+<tr id="vt_cell"><td><code>vt_cell</code></td><td>type</td><td><code>typedef struct vt_cell</code></td><td></td></tr>
+<tr id="vt_row"><td><code>vt_row</code></td><td>type</td><td><code>typedef struct vt_row</code></td><td></td></tr>
+<tr id="vt_grid"><td><code>vt_grid</code></td><td>type</td><td><code>typedef struct vt_grid</code></td><td></td></tr>
+<tr id="vt_screen"><td><code>vt_screen</code></td><td>type</td><td><code>typedef struct vt_screen</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

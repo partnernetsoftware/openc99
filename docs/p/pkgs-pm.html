@@ -32,38 +32,38 @@
 <tr><td><a href="#pmpm"><code>pm.pm</code></a></td><td><code>#pragma cx use pm.pm</code></td><td>0.1.0</td><td>col.graph,toml.semver,toml.toml</td><td><code>pkgs/pm/check-pm.cx</code></td><td>Package manager core</td></tr>
 </tbody></table></div>
 <h2 id="pmpm">pm.pm</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx"><code>pkgs/pm/pm.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx"><code>pkgs/pm/pm.cx</code></a></p>
 <p>Package manager core</p>
 <p>Package manifest (cx.toml) parser and dependency DAG resolver.
 Reuses toml.toml, toml.semver, and col.graph.</p>
 <h3 id="pm_manifest_free"><a class="self" href="#pm_manifest_free">pm_manifest_free</a></h3>
 <pre class="code"><code>void pm_manifest_free(pm_manifest_t *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L50">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L50">source</a></p>
 <h3 id="pm_manifest_parse"><a class="self" href="#pm_manifest_parse">pm_manifest_parse</a></h3>
 <pre class="code"><code>int pm_manifest_parse(pm_manifest_t *m, const char *src, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L56">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L56">source</a></p>
 <h3 id="pm_resolver_init"><a class="self" href="#pm_resolver_init">pm_resolver_init</a></h3>
 <pre class="code"><code>void pm_resolver_init(pm_resolver_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L149">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L149">source</a></p>
 <h3 id="pm_resolver_free"><a class="self" href="#pm_resolver_free">pm_resolver_free</a></h3>
 <pre class="code"><code>void pm_resolver_free(pm_resolver_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L154">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L154">source</a></p>
 <h3 id="pm_resolver_find"><a class="self" href="#pm_resolver_find">pm_resolver_find</a></h3>
 <pre class="code"><code>int pm_resolver_find(const pm_resolver_t *r, const char *name, long name_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L164">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L164">source</a></p>
 <h3 id="pm_resolver_add_manifest"><a class="self" href="#pm_resolver_add_manifest">pm_resolver_add_manifest</a></h3>
 <pre class="code"><code>int pm_resolver_add_manifest(pm_resolver_t *r, const char *src, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L175">source</a></p>
 <h3 id="pm_resolver_resolve"><a class="self" href="#pm_resolver_resolve">pm_resolver_resolve</a></h3>
 <pre class="code"><code>int pm_resolver_resolve(const pm_resolver_t *r, int *order, int cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/pkgs/pm/pm.cx#L206">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/pm/pm.cx#L206">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="pm_dep_t"><td><code>pm_dep_t</code></td><td>type</td><td><code>typedef struct pm_dep_t</code></td><td></td></tr>
@@ -73,7 +73,7 @@ Reuses toml.toml, toml.semver, and col.graph.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/c8b358e64ecf84e5ca9c0f96d96a213d4b919ad0/docs/api">cx-pkgs docs/api</a> at <code>c8b358e64ecf</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
