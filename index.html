@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://openc99.com/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/">
 <link rel="alternate" hreflang="zh" href="https://openc99.com/zh/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
 <style>
 /* openc99.com: one narrow column, mono headings, code blocks as the main visual. No web fonts, no CDN. */
 :root{--bg:#f4f6f5;--surface:#fff;--ink:#14201c;--muted:#56645f;--line:#d5ddd9;--accent:#1f4fd8;--accent-ink:#fff;--code-bg:#101815;--code-ink:#dfeae4;--code-dim:#7f918a;--ok:#17803d;
@@ -26,7 +27,9 @@ code{font-family:var(--display);font-size:.92em}
 
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{font:600 18px var(--display);display:flex;align-items:baseline;gap:8px;color:var(--ink);text-decoration:none}
+.brand{font:700 18px var(--display);display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.brand .mark{width:26px;height:26px;flex:none}
+.brand sup{font-size:9px;font-weight:400;margin-left:1px;vertical-align:top;position:relative;top:-2px}
 .brand small{font:400 12px var(--display);color:var(--muted)}
 nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
 nav a{color:var(--muted);text-decoration:none}
@@ -110,7 +113,7 @@ table.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transpar
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
   <nav aria-label="Sections">
     <a href="#how">How it works</a>
     <a href="#modules">Modules</a>
@@ -212,12 +215,12 @@ hello from cx</pre>
       <tr><td>Array index out of bounds, run-time index</td><td><span class="st ok">shipped</span></td><td>Fixed-size arrays: the program traps before the access.</td></tr>
       <tr><td>Freeing the same local pointer twice</td><td><span class="st ok">shipped</span></td><td>Refused at compile time.</td></tr>
       <tr><td>Heap use-after-free, double free, invalid free</td><td><span class="st ok">shipped, Linux</span></td><td>Detected at run time with <code>cx run --check</code> (exit code 120). Executables from <code>cx build</code> do not carry these checks.</td></tr>
-      <tr><td>Reading uninitialized memory</td><td><span class="st wip">in progress</span></td><td>Rule defined in the safety model; not yet enforced in general.</td></tr>
-      <tr><td>Heap buffer overflow</td><td><span class="st plan">planned</span></td><td>Guard-page detection is planned.</td></tr>
-      <tr><td>Borrow and alias checking</td><td><span class="st plan">planned</span></td><td>Specified for a checked safe-module subset; not implemented yet.</td></tr>
+      <tr><td>Reading uninitialized memory</td><td><span class="st ok">shipped, safe modules</span></td><td>In <code>#pragma cx safe</code> modules, reading a local variable before it is definitely initialized is refused at compile time (<code>CXM-E293</code>). Reads cx cannot prove are reported as warnings (<code>CXM-W293</code>).</td></tr>
+      <tr><td>Heap buffer overflow</td><td><span class="st ok">shipped, Linux</span></td><td>Detected at run time with <code>cx run --check</code>: a guard page after each block and canaries around it (exit code 120).</td></tr>
+      <tr><td>Borrow and alias checking</td><td><span class="st wip">partial</span></td><td>In <code>#pragma cx safe</code> modules, pointers declared with ownership marker types are checked at compile time: use after move, conflicting borrows, and borrows used after their owner is moved or out of scope (<code>CXM-E294</code> to <code>CXM-E297</code>).</td></tr>
     </tbody>
   </table></div>
-  <p class="note cross">Checked with cx 0.5.131: compile-time refusals on all six targets, run-time checks on Linux x86_64. Details: <a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">safety model</a> and each release's Known issues.</p>
+  <p class="note cross">Checked with cx 0.5.137: compile-time refusals on all six targets, run-time checks on Linux x86_64. Details: <a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">safety model</a> and each release's Known issues.</p>
 
   <h2 class="h2b" id="rust">cx and Rust</h2>
   <p class="sub">Rust proves memory safety at compile time for safe code. cx starts from C and adds checks while staying a single file. This table shows where each stands today.</p>
@@ -233,7 +236,7 @@ hello from cx</pre>
       <tr><td class="rowh">Pointer to a dead local</td><td>Refused at compile time.</td><td>Refused at compile time by the borrow checker.</td></tr>
       <tr><td class="rowh">Out-of-bounds index</td><td>Constant: refused. Run time: trap (fixed-size arrays).</td><td>Constant: refused by a deny-by-default lint. Run time: panic.</td></tr>
       <tr><td class="rowh">Use-after-free, double free</td><td>Local double free refused; heap cases detected at run time with <code>cx run --check</code> on Linux.</td><td>Prevented at compile time by ownership in safe Rust.</td></tr>
-      <tr><td class="rowh">Aliasing and data races</td><td>Planned.</td><td>Prevented at compile time in safe Rust.</td></tr>
+      <tr><td class="rowh">Aliasing and data races</td><td>Partial: borrow checks for ownership-marked pointers in safe modules. No data-race checks.</td><td>Prevented at compile time in safe Rust.</td></tr>
       <tr><td class="rowh">Using existing C code</td><td>It is C99: C sources compile directly.</td><td>Through FFI declarations, called in <code>unsafe</code> blocks.</td></tr>
     </tbody>
   </table></div>
