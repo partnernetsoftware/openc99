@@ -40,37 +40,37 @@
 <tr><td><a href="#colmap"><code>col.map</code></a></td><td><code>#pragma cx use col.map</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Hash map container</td></tr>
 </tbody></table></div>
 <h2 id="colgraph">col.graph</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/graph.cx"><code>pkgs/col/graph.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/graph.cx"><code>pkgs/col/graph.cx</code></a></p>
 <p>Directed graph and topological sort</p>
 <p>ext.col.graph: directed graph adjacency list, Kahn topological sort with cycle
 detection, and weighted DAG longest path / critical path.</p>
 <h3 id="col_graph_init"><a class="self" href="#col_graph_init">col_graph_init</a></h3>
 <pre class="code"><code>int col_graph_init(col_graph_t *g, int n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/graph.cx#L23">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/graph.cx#L23">source</a></p>
 <h3 id="col_graph_free"><a class="self" href="#col_graph_free">col_graph_free</a></h3>
 <pre class="code"><code>void col_graph_free(col_graph_t *g)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/graph.cx#L48">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/graph.cx#L48">source</a></p>
 <h3 id="col_graph_add_edge"><a class="self" href="#col_graph_add_edge">col_graph_add_edge</a></h3>
 <pre class="code"><code>int col_graph_add_edge(col_graph_t *g, int u, int v, long weight)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/graph.cx#L61">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/graph.cx#L61">source</a></p>
 <h3 id="col_graph_topo"><a class="self" href="#col_graph_topo">col_graph_topo</a></h3>
 <pre class="code"><code>int col_graph_topo(const col_graph_t *g, int *order, int cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/graph.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/graph.cx#L80">source</a></p>
 <h3 id="col_graph_critical_path"><a class="self" href="#col_graph_critical_path">col_graph_critical_path</a></h3>
 <pre class="code"><code>int col_graph_critical_path(const col_graph_t *g, long *dist, int *prev, int *end_node, long *max_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/graph.cx#L114">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/graph.cx#L114">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="col_edge_t"><td><code>col_edge_t</code></td><td>type</td><td><code>typedef struct col_edge_t</code></td><td></td></tr>
 <tr id="col_graph_t"><td><code>col_graph_t</code></td><td>type</td><td><code>typedef struct col_graph_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="colmap">col.map</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx"><code>pkgs/col/map.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx"><code>pkgs/col/map.cx</code></a></p>
 <p>Hash map container</p>
 <p>ext.col.map: open-addressing string-keyed hash map with automatic growth.
 Uses linear probing and tombstones. Keys are NUL-terminated strings copied and
@@ -78,31 +78,31 @@ owned by the map; values are long integers.</p>
 <h3 id="col_map_init"><a class="self" href="#col_map_init">col_map_init</a></h3>
 <pre class="code"><code>int col_map_init(col_map_t *m, long init_cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L59">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L59">source</a></p>
 <h3 id="col_map_free"><a class="self" href="#col_map_free">col_map_free</a></h3>
 <pre class="code"><code>void col_map_free(col_map_t *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L73">source</a></p>
 <h3 id="col_map_len"><a class="self" href="#col_map_len">col_map_len</a></h3>
 <pre class="code"><code>long col_map_len(const col_map_t *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L90">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L90">source</a></p>
 <h3 id="col_map_put"><a class="self" href="#col_map_put">col_map_put</a></h3>
 <pre class="code"><code>int col_map_put(col_map_t *m, const char *key, long val)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L117">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L117">source</a></p>
 <h3 id="col_map_get"><a class="self" href="#col_map_get">col_map_get</a></h3>
 <pre class="code"><code>int col_map_get(const col_map_t *m, const char *key, long *out_val)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L179">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L179">source</a></p>
 <h3 id="col_map_has"><a class="self" href="#col_map_has">col_map_has</a></h3>
 <pre class="code"><code>int col_map_has(const col_map_t *m, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L189">source</a></p>
 <h3 id="col_map_del"><a class="self" href="#col_map_del">col_map_del</a></h3>
 <pre class="code"><code>int col_map_del(col_map_t *m, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/col/map.cx#L194">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/col/map.cx#L194">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="col_slot_empty"><td><code>COL_SLOT_EMPTY</code></td><td>const</td><td><code>COL_SLOT_EMPTY = 0</code></td><td></td></tr>
@@ -114,7 +114,7 @@ owned by the map; values are long integers.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

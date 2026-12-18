@@ -87,52 +87,52 @@
 <tr><td><a href="#textxwidth"><code>textx.width</code></a></td><td><code>#pragma cx use textx.width</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Terminal cell width of a code point (Unicode 17.0, unicode-width 0.2 rules); generated from facts/textx-width.tsv</td></tr>
 </tbody></table></div>
 <h2 id="textxbuild">textx.build</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx"><code>pkgs/textx/build.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx"><code>pkgs/textx/build.cx</code></a></p>
 <p>String builder</p>
 <h3 id="sb_new"><a class="self" href="#sb_new">sb_new</a></h3>
 <pre class="code"><code>sb *sb_new(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L34">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L34">source</a></p>
 <h3 id="sb_free"><a class="self" href="#sb_free">sb_free</a></h3>
 <pre class="code"><code>void sb_free(sb *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L43">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L43">source</a></p>
 <h3 id="sb_len"><a class="self" href="#sb_len">sb_len</a></h3>
 <pre class="code"><code>long sb_len(const sb *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L49">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L49">source</a></p>
 <h3 id="sb_capacity"><a class="self" href="#sb_capacity">sb_capacity</a></h3>
 <pre class="code"><code>long sb_capacity(const sb *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L53">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L53">source</a></p>
 <h3 id="sb_clear"><a class="self" href="#sb_clear">sb_clear</a></h3>
 <pre class="code"><code>int sb_clear(sb *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L57">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L57">source</a></p>
 <h3 id="sb_reserve"><a class="self" href="#sb_reserve">sb_reserve</a></h3>
 <pre class="code"><code>int sb_reserve(sb *b, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L62">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L62">source</a></p>
 <h3 id="sb_truncate"><a class="self" href="#sb_truncate">sb_truncate</a></h3>
 <pre class="code"><code>int sb_truncate(sb *b, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L67">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L67">source</a></p>
 <h3 id="sb_putn"><a class="self" href="#sb_putn">sb_putn</a></h3>
 <pre class="code"><code>int sb_putn(sb *b, const char *s, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L72">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L72">source</a></p>
 <h3 id="sb_putc"><a class="self" href="#sb_putc">sb_putc</a></h3>
 <pre class="code"><code>int sb_putc(sb *b, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L77">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L77">source</a></p>
 <h3 id="sb_puts"><a class="self" href="#sb_puts">sb_puts</a></h3>
 <pre class="code"><code>int sb_puts(sb *b, const char *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L88">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L88">source</a></p>
 <h3 id="sb_cstr"><a class="self" href="#sb_cstr">sb_cstr</a></h3>
 <pre class="code"><code>const char *sb_cstr(sb *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L96">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L96">source</a></p>
 <h3 id="sb_join"><a class="self" href="#sb_join">sb_join</a></h3>
 <pre class="code"><code>int sb_join(sb *b, const char *const *s, long n, const char *sep)
 </code></pre>
@@ -140,7 +140,7 @@
 omitted between empty and one element; a null sep appends nothing between).
 0, or -1 (the builder is left with whatever was appended before the failure).
 This is Rust's slice::join and Node's Array.join over z-strings.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L107">source</a></p>
 <h3 id="sb_insert"><a class="self" href="#sb_insert">sb_insert</a></h3>
 <pre class="code"><code>int sb_insert(sb *b, long index, const char *s, long n)
 </code></pre>
@@ -148,96 +148,96 @@ This is Rust's slice::join and Node's Array.join over z-strings.</p>
 String::insert_str; Node has no direct counterpart, this is the buffer
 splice).  INDEX may be 0..=len (inserting at len is an append).  O(len - index)
 for the tail shift.  0, or -1 (bad args, or allocation failure with b unchanged).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/build.cx#L121">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/build.cx#L121">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sb"><td><code>sb</code></td><td>type</td><td><code>typedef struct sb sb</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="textxchunked">textx.chunked</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/chunked.cx"><code>pkgs/textx/chunked.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/chunked.cx"><code>pkgs/textx/chunked.cx</code></a></p>
 <p>Incremental HTTP chunk decoder</p>
 <h3 id="dk_init"><a class="self" href="#dk_init">dk_init</a></h3>
 <pre class="code"><code>int dk_init(dk_state *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/chunked.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/chunked.cx#L39">source</a></p>
 <h3 id="dk_done"><a class="self" href="#dk_done">dk_done</a></h3>
 <pre class="code"><code>int dk_done(const dk_state *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/chunked.cx#L45">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/chunked.cx#L45">source</a></p>
 <h3 id="dk_end"><a class="self" href="#dk_end">dk_end</a></h3>
 <pre class="code"><code>long dk_end(const dk_state *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/chunked.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/chunked.cx#L47">source</a></p>
 <h3 id="dk_feed"><a class="self" href="#dk_feed">dk_feed</a></h3>
 <pre class="code"><code>long dk_feed(dk_state *s, const unsigned char *in, long inlen, long *consumed, unsigned char *out, long cap, long *outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/chunked.cx#L53">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/chunked.cx#L53">source</a></p>
 <h3 id="dk_dechunk"><a class="self" href="#dk_dechunk">dk_dechunk</a></h3>
 <pre class="code"><code>long dk_dechunk(const char *in0, long inlen, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/chunked.cx#L128">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/chunked.cx#L128">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="dkp_tr_start"><td><code>DKP_TR_START</code></td><td>const</td><td><code>DKP_TR_START</code></td><td></td></tr>
 <tr id="dk_state"><td><code>dk_state</code></td><td>type</td><td><code>typedef struct dk_state { long remain; long total; int phase; int nd; int err; int rsv; } dk_state</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="textxdeflate">textx.deflate</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/deflate.cx"><code>pkgs/textx/deflate.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/deflate.cx"><code>pkgs/textx/deflate.cx</code></a></p>
 <p>Deflate encoder</p>
 <h3 id="dz_bound"><a class="self" href="#dz_bound">dz_bound</a></h3>
 <pre class="code"><code>long dz_bound(long n)
 </code></pre>
 <p>The largest raw deflate stream dz_deflate writes for N input bytes.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/deflate.cx#L294">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/deflate.cx#L294">source</a></p>
 <h3 id="dz_gzip_bound"><a class="self" href="#dz_gzip_bound">dz_gzip_bound</a></h3>
 <pre class="code"><code>long dz_gzip_bound(long n)
 </code></pre>
 <p>The largest gzip member dz_gzip writes for N input bytes.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/deflate.cx#L302">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/deflate.cx#L302">source</a></p>
 <h3 id="dz_deflate"><a class="self" href="#dz_deflate">dz_deflate</a></h3>
 <pre class="code"><code>long dz_deflate(const unsigned char *in, long n, unsigned char *out, long cap)
 </code></pre>
 <p>Raw deflate of IN[0..n) into OUT[0..cap): bytes written; -1 when cap &lt; dz_bound(n)
 or an argument is invalid (OUT is then unchanged).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/deflate.cx#L306">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/deflate.cx#L306">source</a></p>
 <h3 id="dz_crc32"><a class="self" href="#dz_crc32">dz_crc32</a></h3>
 <pre class="code"><code>unsigned long dz_crc32(unsigned long crc, const unsigned char *p, long n)
 </code></pre>
 <p>CRC-32 (gzip polynomial) of P[0..n), continuing from CRC (0 to start).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/deflate.cx#L347">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/deflate.cx#L347">source</a></p>
 <h3 id="dz_gzip"><a class="self" href="#dz_gzip">dz_gzip</a></h3>
 <pre class="code"><code>long dz_gzip(const unsigned char *in, long n, unsigned char *out, long cap)
 </code></pre>
 <p>A gzip member (mtime 0, no name, OS 255) of IN[0..n) into OUT[0..cap): bytes
 written, -1 as dz_deflate.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/deflate.cx#L360">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/deflate.cx#L360">source</a></p>
 <h2 id="textxinflate">textx.inflate</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx"><code>pkgs/textx/inflate.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx"><code>pkgs/textx/inflate.cx</code></a></p>
 <p>Deflate and gzip decoder</p>
 <h3 id="zl_inflate"><a class="self" href="#zl_inflate">zl_inflate</a></h3>
 <pre class="code"><code>long zl_inflate(unsigned char *out, long cap, long *outlen, const unsigned char *in, long inlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx#L191">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx#L191">source</a></p>
 <h3 id="zl_gunzip"><a class="self" href="#zl_gunzip">zl_gunzip</a></h3>
 <pre class="code"><code>long zl_gunzip(unsigned char *out, long cap, long *outlen, const unsigned char *in, long inlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx#L225">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx#L225">source</a></p>
 <h3 id="zl_init"><a class="self" href="#zl_init">zl_init</a></h3>
 <pre class="code"><code>int zl_init(zl_state *s, int mode)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx#L447">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx#L447">source</a></p>
 <h3 id="zl_done"><a class="self" href="#zl_done">zl_done</a></h3>
 <pre class="code"><code>int zl_done(const zl_state *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx#L460">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx#L460">source</a></p>
 <h3 id="zl_end"><a class="self" href="#zl_end">zl_end</a></h3>
 <pre class="code"><code>long zl_end(const zl_state *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx#L462">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx#L462">source</a></p>
 <h3 id="zl_feed"><a class="self" href="#zl_feed">zl_feed</a></h3>
 <pre class="code"><code>long zl_feed(zl_state *s, const unsigned char *in, long inlen, long *consumed, unsigned char *out, long cap, long *outlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/inflate.cx#L468">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/inflate.cx#L468">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="zl_need_in"><td><code>ZL_NEED_IN</code></td><td>const</td><td><code>ZL_NEED_IN = 0</code></td><td></td></tr>
@@ -268,54 +268,54 @@ written, -1 as dz_deflate.</p>
 <tr id="zl_src"><td><code>zl_src</code></td><td>type</td><td><code>typedef struct zl_src</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="textxisotime">textx.isotime</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/isotime.cx"><code>pkgs/textx/isotime.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/isotime.cx"><code>pkgs/textx/isotime.cx</code></a></p>
 <p>ISO 8601 timestamp parser and formatter</p>
 <h3 id="tm_iso8601_ms"><a class="self" href="#tm_iso8601_ms">tm_iso8601_ms</a></h3>
 <pre class="code"><code>int tm_iso8601_ms(char *out, int cap, long long epoch_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/isotime.cx#L60">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/isotime.cx#L60">source</a></p>
 <h3 id="tm_parse_iso8601"><a class="self" href="#tm_parse_iso8601">tm_parse_iso8601</a></h3>
 <pre class="code"><code>int tm_parse_iso8601(const char *s, long long *epoch_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/isotime.cx#L106">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/isotime.cx#L106">source</a></p>
 <h2 id="textxnum">textx.num</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/num.cx"><code>pkgs/textx/num.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/num.cx"><code>pkgs/textx/num.cx</code></a></p>
 <p>Compatibility stub for core text.num</p>
 <h2 id="textxregex">textx.regex</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx"><code>pkgs/textx/regex.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx"><code>pkgs/textx/regex.cx</code></a></p>
 <p>Regular expression compiler and matcher</p>
 <h3 id="re_compile"><a class="self" href="#re_compile">re_compile</a></h3>
 <pre class="code"><code>long re_compile(const char *pat, long patlen, int flags, void *prog, long cap, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L380">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L380">source</a></p>
 <h3 id="re_ngroups"><a class="self" href="#re_ngroups">re_ngroups</a></h3>
 <pre class="code"><code>int re_ngroups(const void *prog)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L408">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L408">source</a></p>
 <h3 id="re_exec"><a class="self" href="#re_exec">re_exec</a></h3>
 <pre class="code"><code>int re_exec(const void *prog, const char *subj, long len, long start, long *caps, int ncaps, void *work, long workcap, long steps_limit)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L574">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L574">source</a></p>
 <h3 id="re_next"><a class="self" href="#re_next">re_next</a></h3>
 <pre class="code"><code>int re_next(const void *prog, const char *subj, long len, long *pos, long *caps, int ncaps, void *work, long workcap, long steps_limit)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L581">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L581">source</a></p>
 <h3 id="re_u16_of"><a class="self" href="#re_u16_of">re_u16_of</a></h3>
 <pre class="code"><code>long re_u16_of(const char *s, long n, long byteoff)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L609">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L609">source</a></p>
 <h3 id="re_u16_at"><a class="self" href="#re_u16_at">re_u16_at</a></h3>
 <pre class="code"><code>long re_u16_at(const char *s, long n, long u16idx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L620">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L620">source</a></p>
 <h3 id="re_expand"><a class="self" href="#re_expand">re_expand</a></h3>
 <pre class="code"><code>long re_expand(const char *tpl, long tlen, const char *subj, long len, const long *caps, int ngroups, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L641">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L641">source</a></p>
 <h3 id="re_replace"><a class="self" href="#re_replace">re_replace</a></h3>
 <pre class="code"><code>long re_replace(const void *prog, const char *subj, long len, const char *tpl, long tlen, int all, char *out, long cap, void *work, long workcap, long steps_limit)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/regex.cx#L668">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/regex.cx#L668">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="re_e_utf8"><td><code>RE_E_UTF8</code></td><td>const</td><td><code>RE_E_UTF8 = -EILSEQ</code></td><td></td></tr>
@@ -323,7 +323,7 @@ written, -1 as dz_deflate.</p>
 <tr id="re_cs"><td><code>re_cs</code></td><td>type</td><td><code>typedef struct re_cs</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="textxwidth">textx.width</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/width.cx"><code>pkgs/textx/width.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/width.cx"><code>pkgs/textx/width.cx</code></a></p>
 <p>Terminal cell width of a code point (Unicode 17.0, unicode-width 0.2 rules); generated from facts/textx-width.tsv</p>
 <p>terminal cell width of a Unicode code point (Unicode 17.0.0).
 Generated by tools/gen-textx-width.cx from facts/textx-width.tsv; do not edit by hand.
@@ -334,15 +334,15 @@ VS16 and ZWJ sequences are not handled here (plans/vt.md, M2).</p>
 <pre class="code"><code>const char *tw_unicode(void)
 </code></pre>
 <p>The Unicode version of the table (a function: callers in other modules cannot see TW_UNICODE).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/width.cx#L214">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/width.cx#L214">source</a></p>
 <h3 id="tw_cp_width"><a class="self" href="#tw_cp_width">tw_cp_width</a></h3>
 <pre class="code"><code>int tw_cp_width(long cp)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/textx/width.cx#L218">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/textx/width.cx#L218">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

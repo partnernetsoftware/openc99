@@ -26,12 +26,12 @@
 </ul></nav>
 <article>
 <h1>fsxplus — <code>pkgs/fsxplus</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/README.md"><code>pkgs/fsxplus/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/README.md"><code>pkgs/fsxplus/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#fsxplusfsxplus"><code>fsxplus.fsxplus</code></a></td><td><code>#pragma cx use fsxplus.fsxplus</code></td><td>0.1.0</td><td>sys.fs,sys.posix,mem.heap,mem.bytes,text.text,fsx.fs</td><td><code>pkgs/fsxplus/check-fsxplus.cx</code></td><td>Bounded stat wrapper (size/mtime/mode/kind) and max_depth-pruning directory walker</td></tr>
 </tbody></table></div>
 <h2 id="fsxplusfsxplus">fsxplus.fsxplus</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/fsxplus.cx"><code>pkgs/fsxplus/fsxplus.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/fsxplus.cx"><code>pkgs/fsxplus/fsxplus.cx</code></a></p>
 <p>Bounded stat wrapper (size/mtime/mode/kind) and max_depth-pruning directory walker</p>
 <p>bounded stat wrapper and max_depth-pruning directory walker (prefix fp_).</p>
 <p>A separate package (pkgs/fsxplus): new filesystem capabilities go here, not into pkgs/fsx.
@@ -39,23 +39,23 @@ Only L0 sys.fs / mem.heap / mem.bytes / text.text and fsx.fs are used; no libc, 
 <h3 id="fp_stat"><a class="self" href="#fp_stat">fp_stat</a></h3>
 <pre class="code"><code>int fp_stat(const char *path, FpStat *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/fsxplus.cx#L27">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/fsxplus.cx#L27">source</a></p>
 <h3 id="fp_lstat"><a class="self" href="#fp_lstat">fp_lstat</a></h3>
 <pre class="code"><code>int fp_lstat(const char *path, FpStat *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/fsxplus.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/fsxplus.cx#L39">source</a></p>
 <h3 id="fp_walk_open"><a class="self" href="#fp_walk_open">fp_walk_open</a></h3>
 <pre class="code"><code>int fp_walk_open(int *h, const char *root, int flags, int max_depth)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/fsxplus.cx#L147">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/fsxplus.cx#L147">source</a></p>
 <h3 id="fp_walk_next"><a class="self" href="#fp_walk_next">fp_walk_next</a></h3>
 <pre class="code"><code>int fp_walk_next(int h, const char **rel, int *kind)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/fsxplus.cx#L169">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/fsxplus.cx#L169">source</a></p>
 <h3 id="fp_walk_close"><a class="self" href="#fp_walk_close">fp_walk_close</a></h3>
 <pre class="code"><code>int fp_walk_close(int h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/fsxplus/fsxplus.cx#L180">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/fsxplus/fsxplus.cx#L180">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="fp_walk_skip_git"><td><code>FP_WALK_SKIP_GIT</code></td><td>const</td><td><code>FP_WALK_SKIP_GIT = 1</code></td><td></td></tr>
@@ -68,7 +68,7 @@ Only L0 sys.fs / mem.heap / mem.bytes / text.text and fsx.fs are used; no libc, 
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

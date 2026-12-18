@@ -30,7 +30,7 @@
 <tr><td><a href="#clicli"><code>cli.cli</code></a></td><td><code>#pragma cx use cli.cli</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/cli/check-cli.cx</code></td><td>CLI argument and subcommand helpers</td></tr>
 </tbody></table></div>
 <h2 id="clicli">cli.cli</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/cli/cli.cx"><code>pkgs/cli/cli.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/cli/cli.cx"><code>pkgs/cli/cli.cx</code></a></p>
 <p>CLI argument and subcommand helpers</p>
 <p>CLI terminal rendering package:
 - ANSI color/bold wrapping (cli_style) and stripping (cli_strip_ansi, cli_visible_len)
@@ -42,7 +42,7 @@ Allocation-free over caller-owned buffers.</p>
 </code></pre>
 <p>Wrap text with ANSI SGR color and/or bold escape codes.
 Returns written byte length, or negative errno (-EINVAL, -ENOSPC).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/cli/cli.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/cli/cli.cx#L89">source</a></p>
 <h3 id="cli_strip_ansi"><a class="self" href="#cli_strip_ansi">cli_strip_ansi</a></h3>
 <pre class="code"><code>long cli_strip_ansi(char *out, long cap, const char *s, long slen)
 </code></pre>
@@ -50,11 +50,11 @@ Returns written byte length, or negative errno (-EINVAL, -ENOSPC).</p>
 If slen &lt; 0, length is computed via NUL terminator.
 If out != 0, writes NUL-terminated stripped string into out[0..cap).
 Returns stripped byte length, or negative errno (-EINVAL, -ENOSPC).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/cli/cli.cx#L132">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/cli/cli.cx#L132">source</a></p>
 <h3 id="cli_visible_len"><a class="self" href="#cli_visible_len">cli_visible_len</a></h3>
 <pre class="code"><code>long cli_visible_len(const char *s, long slen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/cli/cli.cx#L163">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/cli/cli.cx#L163">source</a></p>
 <h3 id="cli_table_render"><a class="self" href="#cli_table_render">cli_table_render</a></h3>
 <pre class="code"><code>long cli_table_render(char *out, long cap, const char *const *cells, int rows, int cols, const int *aligns, int has_header)
 </code></pre>
@@ -64,13 +64,13 @@ aligns: optional array of cols alignment modes (CLI_ALIGN_*), NULL means all lef
 has_header: non-zero adds a horizontal divider below row 0.
 Supports ANSI escape codes inside cells by measuring visible width.
 Max columns supported without heap allocation: 64.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/cli/cli.cx#L188">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/cli/cli.cx#L188">source</a></p>
 <h3 id="cli_progress_bar"><a class="self" href="#cli_progress_bar">cli_progress_bar</a></h3>
 <pre class="code"><code>long cli_progress_bar(char *out, long cap, long current, long total, int width, const char *label)
 </code></pre>
 <p>Format an ASCII progress bar: &quot;[####------]  40%&quot; or &quot;&lt;label&gt; [####------]  40%&quot;.
 Returns written byte length, or negative errno (-EINVAL, -ENOSPC).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/cli/cli.cx#L263">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/cli/cli.cx#L263">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cli_fg_default"><td><code>CLI_FG_DEFAULT</code></td><td>const</td><td><code>CLI_FG_DEFAULT = 0</code></td><td></td></tr>
@@ -97,7 +97,7 @@ Returns written byte length, or negative errno (-EINVAL, -ENOSPC).</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

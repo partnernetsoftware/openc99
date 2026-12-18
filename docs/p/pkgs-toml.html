@@ -41,28 +41,28 @@
 <tr><td><a href="#tomltoml"><code>toml.toml</code></a></td><td><code>#pragma cx use toml.toml</code></td><td>0.1.0</td><td>mem.bytes,mem.heap,text.text</td><td><code>pkgs/toml/check-toml.cx</code></td><td>Minimal TOML parser and section/key query library</td></tr>
 </tbody></table></div>
 <h2 id="tomlsemver">toml.semver</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/semver.cx"><code>pkgs/toml/semver.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/semver.cx"><code>pkgs/toml/semver.cx</code></a></p>
 <p>Semantic version parser and comparator</p>
 <p>SemVer 2.0.0 parser, comparator, and version requirement matcher.
 Supports major.minor.patch[-pre][+build], comparison, and ^ / ~ / &gt;= / &lt;= / &gt; / &lt; / = constraints.</p>
 <h3 id="semver_parse"><a class="self" href="#semver_parse">semver_parse</a></h3>
 <pre class="code"><code>int semver_parse(const char *s, long len, semver_t *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/semver.cx#L40">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/semver.cx#L40">source</a></p>
 <h3 id="semver_cmp"><a class="self" href="#semver_cmp">semver_cmp</a></h3>
 <pre class="code"><code>int semver_cmp(const semver_t *a, const semver_t *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/semver.cx#L132">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/semver.cx#L132">source</a></p>
 <h3 id="semver_match"><a class="self" href="#semver_match">semver_match</a></h3>
 <pre class="code"><code>int semver_match(const semver_t *v, const char *req, long req_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/semver.cx#L208">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/semver.cx#L208">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="semver_t"><td><code>semver_t</code></td><td>type</td><td><code>typedef struct semver_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="tomltoml">toml.toml</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx"><code>pkgs/toml/toml.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx"><code>pkgs/toml/toml.cx</code></a></p>
 <p>Minimal TOML parser and section/key query library</p>
 <p>Minimal TOML parser and query module for cx.toml / cx.lock.
 Supports [section] headers, key = &quot;str&quot; / int / bool / [&quot;str&quot;, ...], '#' comments,
@@ -70,43 +70,43 @@ and section + key lookup. Allocation uses mem.heap; caller calls toml_free().</p
 <h3 id="toml_free"><a class="self" href="#toml_free">toml_free</a></h3>
 <pre class="code"><code>void toml_free(toml_doc_t *doc)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L207">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L207">source</a></p>
 <h3 id="toml_parse"><a class="self" href="#toml_parse">toml_parse</a></h3>
 <pre class="code"><code>int toml_parse(toml_doc_t *doc, const char *src, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L223">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L223">source</a></p>
 <h3 id="toml_count"><a class="self" href="#toml_count">toml_count</a></h3>
 <pre class="code"><code>int toml_count(const toml_doc_t *doc)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L341">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L341">source</a></p>
 <h3 id="toml_find"><a class="self" href="#toml_find">toml_find</a></h3>
 <pre class="code"><code>int toml_find(const toml_doc_t *doc, const char *sec, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L346">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L346">source</a></p>
 <h3 id="toml_type"><a class="self" href="#toml_type">toml_type</a></h3>
 <pre class="code"><code>int toml_type(const toml_doc_t *doc, const char *sec, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L363">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L363">source</a></p>
 <h3 id="toml_get_str"><a class="self" href="#toml_get_str">toml_get_str</a></h3>
 <pre class="code"><code>int toml_get_str(const toml_doc_t *doc, const char *sec, const char *key, const char **out, long *out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L369">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L369">source</a></p>
 <h3 id="toml_get_int"><a class="self" href="#toml_get_int">toml_get_int</a></h3>
 <pre class="code"><code>int toml_get_int(const toml_doc_t *doc, const char *sec, const char *key, long *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L382">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L382">source</a></p>
 <h3 id="toml_get_bool"><a class="self" href="#toml_get_bool">toml_get_bool</a></h3>
 <pre class="code"><code>int toml_get_bool(const toml_doc_t *doc, const char *sec, const char *key, int *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L394">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L394">source</a></p>
 <h3 id="toml_get_array_len"><a class="self" href="#toml_get_array_len">toml_get_array_len</a></h3>
 <pre class="code"><code>int toml_get_array_len(const toml_doc_t *doc, const char *sec, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L406">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L406">source</a></p>
 <h3 id="toml_get_array_str"><a class="self" href="#toml_get_array_str">toml_get_array_str</a></h3>
 <pre class="code"><code>int toml_get_array_str(const toml_doc_t *doc, const char *sec, const char *key, int item_idx, const char **out, long *out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/toml/toml.cx#L413">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/toml/toml.cx#L413">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="toml_str"><td><code>TOML_STR</code></td><td>const</td><td><code>TOML_STR = 1</code></td><td></td></tr>
@@ -120,7 +120,7 @@ and section + key lookup. Allocation uses mem.heap; caller calls toml_free().</p
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

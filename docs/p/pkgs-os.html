@@ -16,6 +16,45 @@
 <p class="crumbs"><a href="../">API docs</a> / pkgs/os</p>
 <div class="pkg-grid">
 <nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#osobjc">os.objc</a><ul>
+<li><a href="#oc_load">oc_load</a></li>
+<li><a href="#oc_lib">oc_lib</a></li>
+<li><a href="#oc_framework">oc_framework</a></li>
+<li><a href="#oc_sym">oc_sym</a></li>
+<li><a href="#oc_cls">oc_cls</a></li>
+<li><a href="#oc_sel">oc_sel</a></li>
+<li><a href="#oc_msg">oc_msg</a></li>
+<li><a href="#oc_send">oc_send</a></li>
+<li><a href="#oc_send1">oc_send1</a></li>
+<li><a href="#oc_send2">oc_send2</a></li>
+<li><a href="#oc_send3">oc_send3</a></li>
+<li><a href="#oc_sendl">oc_sendl</a></li>
+<li><a href="#oc_sendll">oc_sendll</a></li>
+<li><a href="#oc_sendlll">oc_sendlll</a></li>
+<li><a href="#oc_sendpl">oc_sendpl</a></li>
+<li><a href="#oc_sendplp">oc_sendplp</a></li>
+<li><a href="#oc_long">oc_long</a></li>
+<li><a href="#oc_double">oc_double</a></li>
+<li><a href="#oc_new">oc_new</a></li>
+<li><a href="#oc_alloc">oc_alloc</a></li>
+<li><a href="#oc_release">oc_release</a></li>
+<li><a href="#oc_retain">oc_retain</a></li>
+<li><a href="#oc_str">oc_str</a></li>
+<li><a href="#oc_utf8">oc_utf8</a></li>
+<li><a href="#oc_url">oc_url</a></li>
+<li><a href="#oc_data">oc_data</a></li>
+<li><a href="#oc_array">oc_array</a></li>
+<li><a href="#oc_at">oc_at</a></li>
+<li><a href="#oc_count">oc_count</a></li>
+<li><a href="#oc_err">oc_err</a></li>
+<li><a href="#oc_class_name">oc_class_name</a></li>
+<li><a href="#oc_pool_push">oc_pool_push</a></li>
+<li><a href="#oc_pool_pop">oc_pool_pop</a></li>
+<li><a href="#oc_block">oc_block</a></li>
+<li><a href="#oc_queue">oc_queue</a></li>
+<li><a href="#oc_sync">oc_sync</a></li>
+<li><a href="#oc_async">oc_async</a></li>
+</ul></li>
 <li><a href="#ososx">os.osx</a><ul>
 <li><a href="#sy_file_size">sy_file_size</a></li>
 <li><a href="#sy_abspath">sy_abspath</a></li>
@@ -33,66 +72,224 @@
 <article>
 <h1>os — <code>pkgs/os</code></h1>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#osobjc"><code>os.objc</code></a></td><td><code>#pragma cx use os.objc</code></td><td>0.1.0</td><td>sys.dl,sys.sysinfo</td><td>-</td><td>Objective-C runtime and libdispatch from .cx on macOS (dyld-cache dlopen, objc_msgSend casts, blocks, queues, NSString/NSURL/NSData/NSArray helpers); -ENOSYS elsewhere</td></tr>
 <tr><td><a href="#ososx"><code>os.osx</code></a></td><td><code>#pragma cx use os.osx</code></td><td>0.1.0</td><td>-</td><td>-</td><td>OS and environment helpers</td></tr>
 <tr><td><a href="#osutc"><code>os.utc</code></a></td><td><code>#pragma cx use os.utc</code></td><td>0.1.0</td><td>-</td><td>-</td><td>UTC timestamp helpers</td></tr>
 </tbody></table></div>
+<h2 id="osobjc">os.objc</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx"><code>pkgs/os/objc.cx</code></a></p>
+<p>Objective-C runtime and libdispatch from .cx on macOS (dyld-cache dlopen, objc_msgSend casts, blocks, queues, NSString/NSURL/NSData/NSArray helpers); -ENOSYS elsewhere</p>
+<h3 id="oc_load"><a class="self" href="#oc_load">oc_load</a></h3>
+<pre class="code"><code>int oc_load(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L139">source</a></p>
+<h3 id="oc_lib"><a class="self" href="#oc_lib">oc_lib</a></h3>
+<pre class="code"><code>void *oc_lib(const char *path)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L147">source</a></p>
+<h3 id="oc_framework"><a class="self" href="#oc_framework">oc_framework</a></h3>
+<pre class="code"><code>void *oc_framework(const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L152">source</a></p>
+<h3 id="oc_sym"><a class="self" href="#oc_sym">oc_sym</a></h3>
+<pre class="code"><code>void *oc_sym(void *h, const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L161">source</a></p>
+<h3 id="oc_cls"><a class="self" href="#oc_cls">oc_cls</a></h3>
+<pre class="code"><code>void *oc_cls(const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L166">source</a></p>
+<h3 id="oc_sel"><a class="self" href="#oc_sel">oc_sel</a></h3>
+<pre class="code"><code>void *oc_sel(const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L167">source</a></p>
+<h3 id="oc_msg"><a class="self" href="#oc_msg">oc_msg</a></h3>
+<pre class="code"><code>void *oc_msg(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L168">source</a></p>
+<h3 id="oc_send"><a class="self" href="#oc_send">oc_send</a></h3>
+<pre class="code"><code>void *oc_send(void *o, const char *sel)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L170">source</a></p>
+<h3 id="oc_send1"><a class="self" href="#oc_send1">oc_send1</a></h3>
+<pre class="code"><code>void *oc_send1(void *o, const char *sel, void *a)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L174">source</a></p>
+<h3 id="oc_send2"><a class="self" href="#oc_send2">oc_send2</a></h3>
+<pre class="code"><code>void *oc_send2(void *o, const char *sel, void *a, void *b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L178">source</a></p>
+<h3 id="oc_send3"><a class="self" href="#oc_send3">oc_send3</a></h3>
+<pre class="code"><code>void *oc_send3(void *o, const char *sel, void *a, void *b, void *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L182">source</a></p>
+<h3 id="oc_sendl"><a class="self" href="#oc_sendl">oc_sendl</a></h3>
+<pre class="code"><code>void *oc_sendl(void *o, const char *sel, long a)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L186">source</a></p>
+<h3 id="oc_sendll"><a class="self" href="#oc_sendll">oc_sendll</a></h3>
+<pre class="code"><code>void *oc_sendll(void *o, const char *sel, long a, long b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L190">source</a></p>
+<h3 id="oc_sendlll"><a class="self" href="#oc_sendlll">oc_sendlll</a></h3>
+<pre class="code"><code>void *oc_sendlll(void *o, const char *sel, long a, long b, long c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L194">source</a></p>
+<h3 id="oc_sendpl"><a class="self" href="#oc_sendpl">oc_sendpl</a></h3>
+<pre class="code"><code>void *oc_sendpl(void *o, const char *sel, void *a, long b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L198">source</a></p>
+<h3 id="oc_sendplp"><a class="self" href="#oc_sendplp">oc_sendplp</a></h3>
+<pre class="code"><code>void *oc_sendplp(void *o, const char *sel, void *a, long b, void *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L202">source</a></p>
+<h3 id="oc_long"><a class="self" href="#oc_long">oc_long</a></h3>
+<pre class="code"><code>long oc_long(void *o, const char *sel)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L206">source</a></p>
+<h3 id="oc_double"><a class="self" href="#oc_double">oc_double</a></h3>
+<pre class="code"><code>double oc_double(void *o, const char *sel)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L210">source</a></p>
+<h3 id="oc_new"><a class="self" href="#oc_new">oc_new</a></h3>
+<pre class="code"><code>void *oc_new(const char *cls)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L215">source</a></p>
+<h3 id="oc_alloc"><a class="self" href="#oc_alloc">oc_alloc</a></h3>
+<pre class="code"><code>void *oc_alloc(const char *cls)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L216">source</a></p>
+<h3 id="oc_release"><a class="self" href="#oc_release">oc_release</a></h3>
+<pre class="code"><code>void oc_release(void *o)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L217">source</a></p>
+<h3 id="oc_retain"><a class="self" href="#oc_retain">oc_retain</a></h3>
+<pre class="code"><code>void *oc_retain(void *o)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L220">source</a></p>
+<h3 id="oc_str"><a class="self" href="#oc_str">oc_str</a></h3>
+<pre class="code"><code>void *oc_str(const char *utf8)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L222">source</a></p>
+<h3 id="oc_utf8"><a class="self" href="#oc_utf8">oc_utf8</a></h3>
+<pre class="code"><code>const char *oc_utf8(void *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L223">source</a></p>
+<h3 id="oc_url"><a class="self" href="#oc_url">oc_url</a></h3>
+<pre class="code"><code>void *oc_url(const char *path)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L227">source</a></p>
+<h3 id="oc_data"><a class="self" href="#oc_data">oc_data</a></h3>
+<pre class="code"><code>void *oc_data(const void *p, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L228">source</a></p>
+<h3 id="oc_array"><a class="self" href="#oc_array">oc_array</a></h3>
+<pre class="code"><code>void *oc_array(void **objs, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L229">source</a></p>
+<h3 id="oc_at"><a class="self" href="#oc_at">oc_at</a></h3>
+<pre class="code"><code>void *oc_at(void *arr, long i)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L230">source</a></p>
+<h3 id="oc_count"><a class="self" href="#oc_count">oc_count</a></h3>
+<pre class="code"><code>long oc_count(void *arr)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L231">source</a></p>
+<h3 id="oc_err"><a class="self" href="#oc_err">oc_err</a></h3>
+<pre class="code"><code>int oc_err(void *err, char *dst, int cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L233">source</a></p>
+<h3 id="oc_class_name"><a class="self" href="#oc_class_name">oc_class_name</a></h3>
+<pre class="code"><code>const char *oc_class_name(void *o)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L242">source</a></p>
+<h3 id="oc_pool_push"><a class="self" href="#oc_pool_push">oc_pool_push</a></h3>
+<pre class="code"><code>void *oc_pool_push(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L244">source</a></p>
+<h3 id="oc_pool_pop"><a class="self" href="#oc_pool_pop">oc_pool_pop</a></h3>
+<pre class="code"><code>void oc_pool_pop(void *p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L245">source</a></p>
+<h3 id="oc_block"><a class="self" href="#oc_block">oc_block</a></h3>
+<pre class="code"><code>void oc_block(oc_blk *b, void *fn, const char *sig)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L249">source</a></p>
+<h3 id="oc_queue"><a class="self" href="#oc_queue">oc_queue</a></h3>
+<pre class="code"><code>void *oc_queue(const char *label)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L262">source</a></p>
+<h3 id="oc_sync"><a class="self" href="#oc_sync">oc_sync</a></h3>
+<pre class="code"><code>void oc_sync(void *q, void (*fn)(void *), void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L263">source</a></p>
+<h3 id="oc_async"><a class="self" href="#oc_async">oc_async</a></h3>
+<pre class="code"><code>void oc_async(void *q, void (*fn)(void *), void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/objc.cx#L266">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="oc_blk_desc"><td><code>oc_blk_desc</code></td><td>type</td><td><code>typedef struct oc_blk_desc</code></td><td>Block literal and descriptor (Block ABI, flags BLOCK_IS_GLOBAL | BLOCK_HAS_SIGNATURE).</td></tr>
+<tr id="oc_blk"><td><code>oc_blk</code></td><td>type</td><td><code>typedef struct oc_blk</code></td><td></td></tr>
+<tr id="oc_api"><td><code>oc_api</code></td><td>type</td><td><code>typedef struct oc_api</code></td><td></td></tr>
+</tbody></table></div>
 <h2 id="ososx">os.osx</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx"><code>pkgs/os/osx.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/osx.cx"><code>pkgs/os/osx.cx</code></a></p>
 <p>OS and environment helpers</p>
 <h3 id="sy_file_size"><a class="self" href="#sy_file_size">sy_file_size</a></h3>
 <pre class="code"><code>int sy_file_size(const char *path, int64_t *out)
 </code></pre>
 <p>64-bit size of the file at PATH. 0, or -errno (-ENOENT absent, -EINVAL null/empty). Directories give -EISDIR.
 Windows: sy_stat_t.size is a 32-bit long there, so this is not 64-bit on win (not run on the target).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L13">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/osx.cx#L13">source</a></p>
 <h3 id="sy_abspath"><a class="self" href="#sy_abspath">sy_abspath</a></h3>
 <pre class="code"><code>int sy_abspath(const char *path, char *dst, int cap)
 </code></pre>
 <p>Absolute, normalised PATH ('.', '..', repeated '/' folded; symlinks not resolved; PATH may be absent) into DST.
 Returns the length, or -errno (-ERANGE when CAP is too small, -EINVAL null/empty). POSIX separators only.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/osx.cx#L26">source</a></p>
 <h3 id="sy_mkstemp"><a class="self" href="#sy_mkstemp">sy_mkstemp</a></h3>
 <pre class="code"><code>int sy_mkstemp(const char *dir, const char *prefix, char *path, int cap)
 </code></pre>
 <p>Create a new file DIR/PREFIXXXXXXXX (O_EXCL, mode 0600) and put its path in PATH. DIR 0 means sy_tmpdir().
 Returns the fd, or -errno (-ERANGE when CAP is too small, -EINVAL null args).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L75">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/osx.cx#L75">source</a></p>
 <h3 id="sy_homedir"><a class="self" href="#sy_homedir">sy_homedir</a></h3>
 <pre class="code"><code>int sy_homedir(char *dst, int cap)
 </code></pre>
 <p>Home directory from HOME (USERPROFILE, then HOMEDRIVE+HOMEPATH on win via the env table; no passwd lookup).
 Returns the length, -ENOENT when unset or empty, -ERANGE when CAP is too small.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L102">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/osx.cx#L102">source</a></p>
 <h3 id="sy_hostname"><a class="self" href="#sy_hostname">sy_hostname</a></h3>
 <pre class="code"><code>int sy_hostname(char *dst, int cap)
 </code></pre>
 <p>Host name: /proc/sys/kernel/hostname, else HOSTNAME / COMPUTERNAME. Length, -ENOENT, or -ERANGE.
 Not uname/gethostname/GetComputerNameA (those are libc; not run on osx/win).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L117">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/osx.cx#L117">source</a></p>
 <h2 id="osutc">os.utc</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx"><code>pkgs/os/utc.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/utc.cx"><code>pkgs/os/utc.cx</code></a></p>
 <p>UTC timestamp helpers</p>
 <h3 id="sy_utc_split"><a class="self" href="#sy_utc_split">sy_utc_split</a></h3>
 <pre class="code"><code>int sy_utc_split(int64_t sec, sy_tm_t *out)
 </code></pre>
 <p>Split SEC (epoch seconds) into UTC fields. 0, -EINVAL on null, -ERANGE outside years 1..9999.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L24">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/utc.cx#L24">source</a></p>
 <h3 id="sy_utc_join"><a class="self" href="#sy_utc_join">sy_utc_join</a></h3>
 <pre class="code"><code>int sy_utc_join(const sy_tm_t *t, int64_t *sec)
 </code></pre>
 <p>Join UTC fields into epoch seconds. 0, -EINVAL on null or any field out of range (leap seconds refused).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/utc.cx#L54">source</a></p>
 <h3 id="sy_utc_fmt"><a class="self" href="#sy_utc_fmt">sy_utc_fmt</a></h3>
 <pre class="code"><code>int sy_utc_fmt(char *out, int cap, int64_t sec)
 </code></pre>
 <p>Write &quot;YYYY-MM-DDTHH:MM:SSZ&quot; for SEC. Returns 20 (length, without the NUL) when it fits in CAP (needs 21),
 else -ERANGE (needlen is 21); -EINVAL on null out, and the split error for an out-of-range SEC.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L70">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/utc.cx#L70">source</a></p>
 <h3 id="sy_utc_parse"><a class="self" href="#sy_utc_parse">sy_utc_parse</a></h3>
 <pre class="code"><code>int sy_utc_parse(const char *s, long n, int64_t *sec)
 </code></pre>
 <p>Parse &quot;YYYY-MM-DDTHH:MM:SSZ&quot; or &quot;YYYY-MM-DD&quot; (N bytes of S) into epoch seconds. 0, or -EINVAL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L98">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/os/utc.cx#L98">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sy_tm_t"><td><code>sy_tm_t</code></td><td>type</td><td><code>typedef struct { int year; int mon; int day; int hour; int min; int sec; int wday; int yday; } sy_tm_t</code></td><td></td></tr>
@@ -100,7 +297,7 @@ else -ERANGE (needlen is 21); -EINVAL on null out, and the split error for an ou
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

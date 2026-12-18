@@ -1279,6 +1279,47 @@ fn	wsf_rx_head	net.wsframe	pkgs	pkgs/net	int wsf_rx_head(wsf_conn_t *c, const ws
 fn	wsf_rx_payload	net.wsframe	pkgs	pkgs/net	int wsf_rx_payload(wsf_conn_t *c, const wsf_head_t *h, const unsigned char *pl, long n, wsf_ev_t *ev, int *code)	One frame whose header passed wsf_rx_head; PL[0..N) its unmasked payload.			pkgs/net/wsframe.cx:479
 fn	wsf_close_reply_code	net.wsframe	pkgs	pkgs/net	int wsf_close_reply_code(const wsf_ev_t *ev)	The code a Close reply echoes: the peer's, or none (0) when its Close had no code.			pkgs/net/wsframe.cx:527
 fn	wsf_encode_close	net.wsframe	pkgs	pkgs/net	long wsf_encode_close(int masked, const unsigned char mask[4], int code, const char *reason, long rlen, unsigned char *out, long cap)	A whole Close frame with CODE (0: no code, no reason) and REASON[0..RLEN) into OUT; its length, -EINVAL for a code that may not be sent or a reason over 123 bytes, -ERANGE when CAP is short.			pkgs/net/wsframe.cx:533
+module	os.objc	os.objc	pkgs	pkgs/os	#pragma cx use os.objc	Objective-C runtime and libdispatch from .cx on macOS (dyld-cache dlopen, objc_msgSend casts, blocks, queues, NSString/NSURL/NSData/NSArray helpers); -ENOSYS elsewhere			pkgs/os/objc.cx
+type	oc_blk_desc	os.objc	pkgs	pkgs/os	typedef struct oc_blk_desc	Block literal and descriptor (Block ABI, flags BLOCK_IS_GLOBAL | BLOCK_HAS_SIGNATURE).			pkgs/os/objc.cx:83
+type	oc_blk	os.objc	pkgs	pkgs/os	typedef struct oc_blk				pkgs/os/objc.cx:90
+type	oc_api	os.objc	pkgs	pkgs/os	typedef struct oc_api				pkgs/os/objc.cx:106
+fn	oc_load	os.objc	pkgs	pkgs/os	int oc_load(void)				pkgs/os/objc.cx:139
+fn	oc_lib	os.objc	pkgs	pkgs/os	void *oc_lib(const char *path)				pkgs/os/objc.cx:147
+fn	oc_framework	os.objc	pkgs	pkgs/os	void *oc_framework(const char *name)				pkgs/os/objc.cx:152
+fn	oc_sym	os.objc	pkgs	pkgs/os	void *oc_sym(void *h, const char *name)				pkgs/os/objc.cx:161
+fn	oc_cls	os.objc	pkgs	pkgs/os	void *oc_cls(const char *name)				pkgs/os/objc.cx:166
+fn	oc_sel	os.objc	pkgs	pkgs/os	void *oc_sel(const char *name)				pkgs/os/objc.cx:167
+fn	oc_msg	os.objc	pkgs	pkgs/os	void *oc_msg(void)				pkgs/os/objc.cx:168
+fn	oc_send	os.objc	pkgs	pkgs/os	void *oc_send(void *o, const char *sel)				pkgs/os/objc.cx:170
+fn	oc_send1	os.objc	pkgs	pkgs/os	void *oc_send1(void *o, const char *sel, void *a)				pkgs/os/objc.cx:174
+fn	oc_send2	os.objc	pkgs	pkgs/os	void *oc_send2(void *o, const char *sel, void *a, void *b)				pkgs/os/objc.cx:178
+fn	oc_send3	os.objc	pkgs	pkgs/os	void *oc_send3(void *o, const char *sel, void *a, void *b, void *c)				pkgs/os/objc.cx:182
+fn	oc_sendl	os.objc	pkgs	pkgs/os	void *oc_sendl(void *o, const char *sel, long a)				pkgs/os/objc.cx:186
+fn	oc_sendll	os.objc	pkgs	pkgs/os	void *oc_sendll(void *o, const char *sel, long a, long b)				pkgs/os/objc.cx:190
+fn	oc_sendlll	os.objc	pkgs	pkgs/os	void *oc_sendlll(void *o, const char *sel, long a, long b, long c)				pkgs/os/objc.cx:194
+fn	oc_sendpl	os.objc	pkgs	pkgs/os	void *oc_sendpl(void *o, const char *sel, void *a, long b)				pkgs/os/objc.cx:198
+fn	oc_sendplp	os.objc	pkgs	pkgs/os	void *oc_sendplp(void *o, const char *sel, void *a, long b, void *c)				pkgs/os/objc.cx:202
+fn	oc_long	os.objc	pkgs	pkgs/os	long oc_long(void *o, const char *sel)				pkgs/os/objc.cx:206
+fn	oc_double	os.objc	pkgs	pkgs/os	double oc_double(void *o, const char *sel)				pkgs/os/objc.cx:210
+fn	oc_new	os.objc	pkgs	pkgs/os	void *oc_new(const char *cls)				pkgs/os/objc.cx:215
+fn	oc_alloc	os.objc	pkgs	pkgs/os	void *oc_alloc(const char *cls)				pkgs/os/objc.cx:216
+fn	oc_release	os.objc	pkgs	pkgs/os	void oc_release(void *o)				pkgs/os/objc.cx:217
+fn	oc_retain	os.objc	pkgs	pkgs/os	void *oc_retain(void *o)				pkgs/os/objc.cx:220
+fn	oc_str	os.objc	pkgs	pkgs/os	void *oc_str(const char *utf8)				pkgs/os/objc.cx:222
+fn	oc_utf8	os.objc	pkgs	pkgs/os	const char *oc_utf8(void *s)				pkgs/os/objc.cx:223
+fn	oc_url	os.objc	pkgs	pkgs/os	void *oc_url(const char *path)				pkgs/os/objc.cx:227
+fn	oc_data	os.objc	pkgs	pkgs/os	void *oc_data(const void *p, long n)				pkgs/os/objc.cx:228
+fn	oc_array	os.objc	pkgs	pkgs/os	void *oc_array(void **objs, long n)				pkgs/os/objc.cx:229
+fn	oc_at	os.objc	pkgs	pkgs/os	void *oc_at(void *arr, long i)				pkgs/os/objc.cx:230
+fn	oc_count	os.objc	pkgs	pkgs/os	long oc_count(void *arr)				pkgs/os/objc.cx:231
+fn	oc_err	os.objc	pkgs	pkgs/os	int oc_err(void *err, char *dst, int cap)				pkgs/os/objc.cx:233
+fn	oc_class_name	os.objc	pkgs	pkgs/os	const char *oc_class_name(void *o)				pkgs/os/objc.cx:242
+fn	oc_pool_push	os.objc	pkgs	pkgs/os	void *oc_pool_push(void)				pkgs/os/objc.cx:244
+fn	oc_pool_pop	os.objc	pkgs	pkgs/os	void oc_pool_pop(void *p)				pkgs/os/objc.cx:245
+fn	oc_block	os.objc	pkgs	pkgs/os	void oc_block(oc_blk *b, void *fn, const char *sig)				pkgs/os/objc.cx:249
+fn	oc_queue	os.objc	pkgs	pkgs/os	void *oc_queue(const char *label)				pkgs/os/objc.cx:262
+fn	oc_sync	os.objc	pkgs	pkgs/os	void oc_sync(void *q, void (*fn)(void *), void *ctx)				pkgs/os/objc.cx:263
+fn	oc_async	os.objc	pkgs	pkgs/os	void oc_async(void *q, void (*fn)(void *), void *ctx)				pkgs/os/objc.cx:266
 module	os.osx	os.osx	pkgs	pkgs/os	#pragma cx use os.osx	OS and environment helpers			pkgs/os/osx.cx
 fn	sy_file_size	os.osx	pkgs	pkgs/os	int sy_file_size(const char *path, int64_t *out)	64-bit size of the file at PATH.			pkgs/os/osx.cx:13
 fn	sy_abspath	os.osx	pkgs	pkgs/os	int sy_abspath(const char *path, char *dst, int cap)	Absolute, normalised PATH ('.', '..', repeated '/' folded; symlinks not resolved; PATH may be absent) into DST.			pkgs/os/osx.cx:26
@@ -2408,6 +2449,15 @@ fn	rx_dfa_init	regex.regex	pkgs	pkgs/regex	int rx_dfa_init(const void *prog, int
 fn	rx_dfa_test	regex.regex	pkgs	pkgs/regex	int rx_dfa_test(void *mem, const char *buf, long len)	BUF[0..len) is one record (not LINES mode): 1 it matches, 0 not, or RX_E_STATES.			pkgs/regex/regex.cx:2777
 fn	rx_dfa_find_line	regex.regex	pkgs	pkgs/regex	long rx_dfa_find_line(void *mem, const char *buf, long len, long start)	LINES mode: BUF[start..len) holds lines that end with '\n' (the last one may end at LEN); START is the start of a line.			pkgs/regex/regex.cx:2813
 fn	rx_prefilter_set	regex.regex	pkgs	pkgs/regex	int rx_prefilter_set(const void *prog, unsigned char *out, int *lens)	The literal set of a compiled Pike program without a literal (such as while|switch): the number of literals (0 for none, or RX_E_BADARG), each written to OUT + k * RX_LITSET_LEN (lowercase under RX_IC...			pkgs/regex/regex.cx:2889
+module	rfb.client	rfb.client	pkgs	pkgs/rfb	#pragma cx use rfb.client	RFB/VNC client: 3.3/3.7/3.8 handshake, None and VNC auth, Raw updates, DesktopSize/ExtendedDesktopSize, keys, pointer, clipboard (cx-qemu macOS screens)			pkgs/rfb/client.cx
+type	rfc_client	rfb.client	pkgs	pkgs/rfb	typedef struct rfc_client				pkgs/rfb/client.cx:50
+fn	rfc_open	rfb.client	pkgs	pkgs/rfb	int rfc_open(rfc_client *c, int port, const char *password, long ms, char *err, int cap)				pkgs/rfb/client.cx:124
+fn	rfc_update	rfb.client	pkgs	pkgs/rfb	int rfc_update(rfc_client *c, int incremental, long ms)				pkgs/rfb/client.cx:333
+fn	rfc_pointer	rfb.client	pkgs	pkgs/rfb	int rfc_pointer(rfc_client *c, int x, int y, int buttons)				pkgs/rfb/client.cx:358
+fn	rfc_key	rfb.client	pkgs	pkgs/rfb	int rfc_key(rfc_client *c, unsigned keysym, int down)				pkgs/rfb/client.cx:372
+fn	rfc_send_cut	rfb.client	pkgs	pkgs/rfb	int rfc_send_cut(rfc_client *c, const char *text, long n)				pkgs/rfb/client.cx:382
+fn	rfc_cut	rfb.client	pkgs	pkgs/rfb	long rfc_cut(rfc_client *c, char *dst, long cap)				pkgs/rfb/client.cx:392
+fn	rfc_close	rfb.client	pkgs	pkgs/rfb	void rfc_close(rfc_client *c)				pkgs/rfb/client.cx:401
 module	rfb.keymap	rfb.keymap	pkgs	pkgs/rfb	#pragma cx use rfb.keymap	X11 keysyms to Linux evdev key codes (US layout) with shift flags, for virtio-input sinks			pkgs/rfb/keymap.cx
 const	RFBK_ESC	rfb.keymap	pkgs	pkgs/rfb	RFBK_ESC = 1				pkgs/rfb/keymap.cx:16
 const	RFBK_LEFTSHIFT	rfb.keymap	pkgs	pkgs/rfb	RFBK_LEFTSHIFT = 42				pkgs/rfb/keymap.cx:17
@@ -3119,6 +3169,35 @@ fn	vnt_poll	vm.vnet	pkgs	pkgs/vm	int vnt_poll(vnt_dev *n)	Move frames from the b
 fn	vnt_init	vm.vnet	pkgs	pkgs/vm	int vnt_init(vnt_dev *n, const unsigned char mac[6], int backend_fd)	Set up N as a virtio-net device with MAC whose frames go to and come from BACKEND_FD (non-blocking, one frame per read/write: a TAP fd), or -1 to install callbacks later.			pkgs/vm/vnet.cx:145
 fn	vnt_backend	vm.vnet	pkgs	pkgs/vm	void vnt_backend(vnt_dev *n, long (*recv)(void *bud, void *buf, long cap), long (*send)(void *bud, const void *buf, long len), void *bud)	Replace the backend with RECV (one frame into BUF: its length, 0 when none, -errno) and SEND (one frame: 0 or -errno), both called with BUD.			pkgs/vm/vnet.cx:168
 fn	vnt_parse_mac	vm.vnet	pkgs	pkgs/vm	int vnt_parse_mac(const char *s, unsigned char mac[6])	Parse "xx:xx:xx:xx:xx:xx" (hex, ':' or '-') into MAC; 0 or -EINVAL (also for a multicast address, whose low bit of the first byte is set).			pkgs/vm/vnet.cx:185
+module	vm.vz	vm.vz	pkgs	pkgs/vm	#pragma cx use vm.vz	macOS guests on Apple Virtualization.framework: UTM or cx-qemu bundles, start/stop/pause/save/restore, NAT, virtio-fs share, vsock, built-in VNC (cx-qemu)			pkgs/vm/vz.cx
+const	VZ_STOPPED	vm.vz	pkgs	pkgs/vm	VZ_STOPPED = 0	VZVirtualMachineState			pkgs/vm/vz.cx:58
+const	VZ_RUNNING	vm.vz	pkgs	pkgs/vm	VZ_RUNNING = 1	VZVirtualMachineState			pkgs/vm/vz.cx:59
+const	VZ_PAUSED	vm.vz	pkgs	pkgs/vm	VZ_PAUSED = 2	VZVirtualMachineState			pkgs/vm/vz.cx:60
+const	VZ_ERROR	vm.vz	pkgs	pkgs/vm	VZ_ERROR = 3	VZVirtualMachineState			pkgs/vm/vz.cx:61
+const	VZ_STARTING	vm.vz	pkgs	pkgs/vm	VZ_STARTING = 4	VZVirtualMachineState			pkgs/vm/vz.cx:62
+const	VZ_PAUSING	vm.vz	pkgs	pkgs/vm	VZ_PAUSING = 5	VZVirtualMachineState			pkgs/vm/vz.cx:63
+const	VZ_RESUMING	vm.vz	pkgs	pkgs/vm	VZ_RESUMING = 6	VZVirtualMachineState			pkgs/vm/vz.cx:64
+const	VZ_STOPPING	vm.vz	pkgs	pkgs/vm	VZ_STOPPING = 7	VZVirtualMachineState			pkgs/vm/vz.cx:65
+const	VZ_SAVING	vm.vz	pkgs	pkgs/vm	VZ_SAVING = 8	VZVirtualMachineState			pkgs/vm/vz.cx:66
+const	VZ_RESTORING	vm.vz	pkgs	pkgs/vm	VZ_RESTORING = 9	VZVirtualMachineState			pkgs/vm/vz.cx:67
+type	vz_opts	vm.vz	pkgs	pkgs/vm	typedef struct vz_opts				pkgs/vm/vz.cx:94
+type	vz_vm	vm.vz	pkgs	pkgs/vm	typedef struct vz_vm				pkgs/vm/vz.cx:99
+fn	vz_supported	vm.vz	pkgs	pkgs/vm	int vz_supported(void)				pkgs/vm/vz.cx:138
+fn	vz_init	vm.vz	pkgs	pkgs/vm	void vz_init(vz_opts *o)				pkgs/vm/vz.cx:223
+fn	vz_bundle	vm.vz	pkgs	pkgs/vm	int vz_bundle(vz_opts *o, const char *dir, char *err, int cap)				pkgs/vm/vz.cx:308
+fn	vz_rosetta	vm.vz	pkgs	pkgs/vm	int vz_rosetta(void)	Rosetta for Linux on this host: 2 installed, 1 not installed (softwareupdate --install-rosetta), 0 not supported (Intel Mac, macOS < 13), -ENOSYS off macOS.			pkgs/vm/vz.cx:327
+fn	vz_open	vm.vz	pkgs	pkgs/vm	int vz_open(vz_vm *v, const vz_opts *o, char *err, int cap)				pkgs/vm/vz.cx:351
+fn	vz_start	vm.vz	pkgs	pkgs/vm	int vz_start(vz_vm *v, long timeout_ms, char *err, int cap)				pkgs/vm/vz.cx:531
+fn	vz_stop	vm.vz	pkgs	pkgs/vm	int vz_stop(vz_vm *v, long ms)				pkgs/vm/vz.cx:534
+fn	vz_pause	vm.vz	pkgs	pkgs/vm	int vz_pause(vz_vm *v, long ms)				pkgs/vm/vz.cx:535
+fn	vz_resume	vm.vz	pkgs	pkgs/vm	int vz_resume(vz_vm *v, long ms)				pkgs/vm/vz.cx:536
+fn	vz_save	vm.vz	pkgs	pkgs/vm	int vz_save(vz_vm *v, const char *path, long ms)				pkgs/vm/vz.cx:537
+fn	vz_restore	vm.vz	pkgs	pkgs/vm	int vz_restore(vz_vm *v, const char *path, long ms)				pkgs/vm/vz.cx:543
+fn	vz_state	vm.vz	pkgs	pkgs/vm	int vz_state(vz_vm *v)				pkgs/vm/vz.cx:552
+fn	vz_request_stop	vm.vz	pkgs	pkgs/vm	int vz_request_stop(vz_vm *v)				pkgs/vm/vz.cx:563
+fn	vz_vnc	vm.vz	pkgs	pkgs/vm	int vz_vnc(vz_vm *v, int port, const char *password)				pkgs/vm/vz.cx:588
+fn	vz_vsock	vm.vz	pkgs	pkgs/vm	int vz_vsock(vz_vm *v, unsigned port, long timeout_ms)	Connect to guest vsock PORT, retrying until TIMEOUT_MS (the guest service may not be up yet).			pkgs/vm/vz.cx:617
+fn	vz_close	vm.vz	pkgs	pkgs/vm	void vz_close(vz_vm *v)				pkgs/vm/vz.cx:646
 module	vm.x86	vm.x86	pkgs	pkgs/vm	#pragma cx use vm.x86	Software x86_64 CPU: interpreter, paging with soft TLB, long mode, IDT/IST, SYSCALL, SSE2 subset, FXSAVE (cx-qemu fallback without KVM/WHP/HVF)			pkgs/vm/x86.cx
 const	XC_RUN_BUDGET	vm.x86	pkgs	pkgs/vm	XC_RUN_BUDGET = 0	the instruction budget ran out			pkgs/vm/x86.cx:31
 const	XC_RUN_HLT	vm.x86	pkgs	pkgs/vm	XC_RUN_HLT = 1	HLT with interrupts enabled: wait for an interrupt			pkgs/vm/x86.cx:32

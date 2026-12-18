@@ -42,85 +42,85 @@
 <tr><td><a href="#dbusdbus"><code>dbus.dbus</code></a></td><td><code>#pragma cx use dbus.dbus</code></td><td>0.1.2</td><td>sys.net,sys.fs,sys.io,sys.time,sys.env</td><td><code>pkgs/dbus/check-dbus.cx</code></td><td>D-Bus client over unix sockets: SASL EXTERNAL, Hello, method calls with basic-type args, marshalled reply reader (cx-qemu AT-SPI)</td></tr>
 </tbody></table></div>
 <h2 id="dbusdbus">dbus.dbus</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx"><code>pkgs/dbus/dbus.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx"><code>pkgs/dbus/dbus.cx</code></a></p>
 <p>D-Bus client over unix sockets: SASL EXTERNAL, Hello, method calls with basic-type args, marshalled reply reader (cx-qemu AT-SPI)</p>
 <h3 id="dbu_msg_free"><a class="self" href="#dbu_msg_free">dbu_msg_free</a></h3>
 <pre class="code"><code>void dbu_msg_free(dbu_msg *m)
 </code></pre>
 <p>Free a received message.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L206">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L206">source</a></p>
 <h3 id="dbu_r_init"><a class="self" href="#dbu_r_init">dbu_r_init</a></h3>
 <pre class="code"><code>void dbu_r_init(const dbu_msg *m, dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L212">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L212">source</a></p>
 <h3 id="dbu_r_ok"><a class="self" href="#dbu_r_ok">dbu_r_ok</a></h3>
 <pre class="code"><code>int dbu_r_ok(const dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L220">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L220">source</a></p>
 <h3 id="dbu_r_u8"><a class="self" href="#dbu_r_u8">dbu_r_u8</a></h3>
 <pre class="code"><code>int dbu_r_u8(dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L243">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L243">source</a></p>
 <h3 id="dbu_r_u32"><a class="self" href="#dbu_r_u32">dbu_r_u32</a></h3>
 <pre class="code"><code>uint32_t dbu_r_u32(dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L248">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L248">source</a></p>
 <h3 id="dbu_r_i32"><a class="self" href="#dbu_r_i32">dbu_r_i32</a></h3>
 <pre class="code"><code>int32_t dbu_r_i32(dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L253">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L253">source</a></p>
 <h3 id="dbu_r_u64"><a class="self" href="#dbu_r_u64">dbu_r_u64</a></h3>
 <pre class="code"><code>uint64_t dbu_r_u64(dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L255">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L255">source</a></p>
 <h3 id="dbu_r_str"><a class="self" href="#dbu_r_str">dbu_r_str</a></h3>
 <pre class="code"><code>const char *dbu_r_str(dbu_rd *r, long *n)
 </code></pre>
 <p>A string (s, o): pointer into the message (NUL-terminated), length in *N; &quot;&quot; when malformed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L261">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L261">source</a></p>
 <h3 id="dbu_r_sig"><a class="self" href="#dbu_r_sig">dbu_r_sig</a></h3>
 <pre class="code"><code>const char *dbu_r_sig(dbu_rd *r)
 </code></pre>
 <p>A signature (g): pointer into the message.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L274">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L274">source</a></p>
 <h3 id="dbu_r_array"><a class="self" href="#dbu_r_array">dbu_r_array</a></h3>
 <pre class="code"><code>void dbu_r_array(dbu_rd *r, int elem, long *end)
 </code></pre>
 <p>Start an array whose elements have signature starting with ELEM: *END gets the end offset.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L295">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L295">source</a></p>
 <h3 id="dbu_r_more"><a class="self" href="#dbu_r_more">dbu_r_more</a></h3>
 <pre class="code"><code>int dbu_r_more(const dbu_rd *r, long end)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L305">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L305">source</a></p>
 <h3 id="dbu_r_struct"><a class="self" href="#dbu_r_struct">dbu_r_struct</a></h3>
 <pre class="code"><code>void dbu_r_struct(dbu_rd *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L307">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L307">source</a></p>
 <h3 id="dbu_r_variant"><a class="self" href="#dbu_r_variant">dbu_r_variant</a></h3>
 <pre class="code"><code>const char *dbu_r_variant(dbu_rd *r)
 </code></pre>
 <p>A variant: its signature (pointer into the message); the value follows.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L310">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L310">source</a></p>
 <h3 id="dbu_r_skip"><a class="self" href="#dbu_r_skip">dbu_r_skip</a></h3>
 <pre class="code"><code>void dbu_r_skip(dbu_rd *r, const char *sig)
 </code></pre>
 <p>Skip one value of each complete type in SIG.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L332">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L332">source</a></p>
 <h3 id="dbu_call"><a class="self" href="#dbu_call">dbu_call</a></h3>
 <pre class="code"><code>int dbu_call(dbu_conn *c, dbu_msg *reply, const char *dest, const char *path, const char *iface, const char *member, const char *sig, ...)
 </code></pre>
 <p>Call METHOD and wait for its reply (see the header).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L541">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L541">source</a></p>
 <h3 id="dbu_connect"><a class="self" href="#dbu_connect">dbu_connect</a></h3>
 <pre class="code"><code>int dbu_connect(dbu_conn *c, const char *address)
 </code></pre>
 <p>Connect to ADDRESS (&quot;unix:path=...&quot;; the first unix:path entry of a ';' list), authenticate
 with EXTERNAL as the caller's uid, and say Hello.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L555">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L555">source</a></p>
 <h3 id="dbu_close"><a class="self" href="#dbu_close">dbu_close</a></h3>
 <pre class="code"><code>void dbu_close(dbu_conn *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/dbus/dbus.cx#L601">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/dbus/dbus.cx#L601">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="dbu_conn"><td><code>dbu_conn</code></td><td>type</td><td><code>typedef struct dbu_conn</code></td><td></td></tr>
@@ -131,7 +131,7 @@ with EXTERNAL as the caller's uid, and say Hello.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
