@@ -1,7 +1,7 @@
 name: Sync API docs from cx-pkgs
 
-# Rebuilds /docs/data and /docs/p from cx-pkgs docs/api (generated there by
-# tools/gen-api-docs.cx) and the base layer from the cx fact tables, with
+# Rebuilds /docs/data and /docs/p from cx-pkgs docs/api (generated here with
+# cx-pkgs tools/gen-api-docs.cx; cx-pkgs does not commit it) and the base layer from the cx fact tables, with
 # tools/build_docs.cx, run by the latest cx release.
 # Commits only when the index or a package page changed.
 on:
@@ -49,6 +49,11 @@ jobs:
         run: |
           set -euo pipefail
           export CX_CACHE_DIR="$RUNNER_TEMP/cx-cache"
+          # cx-pkgs stopped committing docs/api (pull requests conflicted on it): generate it
+          # here from the checked-out sources; a tree that still has it is regenerated in place
+          cd .cx-pkgs
+          timeout 88s sh ../cx.com -run tools/gen-api-docs.cx -- --write
+          cd ..
           timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)" \
             .cx-src "$(git -C .cx-src rev-parse HEAD)"
       - name: Commit when the docs changed
