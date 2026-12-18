@@ -16,6 +16,28 @@
 <p class="crumbs"><a href="../">API docs</a> / pkgs/sqlite</p>
 <div class="pkg-grid">
 <nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#sqliteamalg">sqlite.amalg</a><ul>
+<li><a href="#sq_libversion">sq_libversion</a></li>
+<li><a href="#sq_open">sq_open</a></li>
+<li><a href="#sq_close">sq_close</a></li>
+<li><a href="#sq_errcode">sq_errcode</a></li>
+<li><a href="#sq_errmsg">sq_errmsg</a></li>
+<li><a href="#sq_prepare">sq_prepare</a></li>
+<li><a href="#sq_finalize">sq_finalize</a></li>
+<li><a href="#sq_bind_text">sq_bind_text</a></li>
+<li><a href="#sq_bind_i64">sq_bind_i64</a></li>
+<li><a href="#sq_bind_null">sq_bind_null</a></li>
+<li><a href="#sq_step">sq_step</a></li>
+<li><a href="#sq_reset">sq_reset</a></li>
+<li><a href="#sq_run">sq_run</a></li>
+<li><a href="#sq_last_rowid">sq_last_rowid</a></li>
+<li><a href="#sq_col_count">sq_col_count</a></li>
+<li><a href="#sq_col_type">sq_col_type</a></li>
+<li><a href="#sq_col_i64">sq_col_i64</a></li>
+<li><a href="#sq_col_text">sq_col_text</a></li>
+<li><a href="#sq_col_len">sq_col_len</a></li>
+<li><a href="#sq_col_name">sq_col_name</a></li>
+</ul></li>
 <li><a href="#sqlitedb">sqlite.db</a><ul>
 <li><a href="#sq_libversion">sq_libversion</a></li>
 <li><a href="#sq_open">sq_open</a></li>
@@ -42,95 +64,199 @@
 <article>
 <h1>sqlite — <code>pkgs/sqlite</code></h1>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
-<tr><td><a href="#sqlitedb"><code>sqlite.db</code></a></td><td><code>#pragma cx use sqlite.db</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/sqlite/check-db.cx</code></td><td>SQLite3 wrapper via sys.ffi (libsqlite3 loaded at run time; does not build under cx 0.5.134, whose sys.ffi lacks the uffi_* bridge)</td></tr>
+<tr><td><a href="#sqliteamalg"><code>sqlite.amalg</code></a></td><td><code>#pragma cx use sqlite.amalg</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/sqlite/check-amalg.cx</code></td><td>SQLite statically compiled from the vendored amalgamation (pkgs/sqlite/amalg/sqlite-cx.c, built with the program, --via-tape, cx &gt;= 0.5.137); the sq_* API of sqlite.db</td></tr>
+<tr><td><a href="#sqlitedb"><code>sqlite.db</code></a></td><td><code>#pragma cx use sqlite.db</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/sqlite/check-db.cx</code></td><td>SQLite3 wrapper loading libsqlite3 at run time (sys.ffi); does not build: the uffi_* bridge is gone since cx 0.5.134 and a static cx image cannot dlopen.</td></tr>
 </tbody></table></div>
-<h2 id="sqlitedb">sqlite.db</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx"><code>pkgs/sqlite/db.cx</code></a></p>
-<p>SQLite3 wrapper via sys.ffi (libsqlite3 loaded at run time; does not build under cx 0.5.134, whose sys.ffi lacks the uffi_* bridge)</p>
+<h2 id="sqliteamalg">sqlite.amalg</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx"><code>pkgs/sqlite/amalg.cx</code></a></p>
+<p>SQLite statically compiled from the vendored amalgamation (pkgs/sqlite/amalg/sqlite-cx.c, built with the program, --via-tape, cx &gt;= 0.5.137); the sq_* API of sqlite.db</p>
 <h3 id="sq_libversion"><a class="self" href="#sq_libversion">sq_libversion</a></h3>
 <pre class="code"><code>const char *sq_libversion(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L55">source</a></p>
 <h3 id="sq_open"><a class="self" href="#sq_open">sq_open</a></h3>
 <pre class="code"><code>int sq_open(const char *path, int flags, sq_db **out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L94">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L60">source</a></p>
 <h3 id="sq_close"><a class="self" href="#sq_close">sq_close</a></h3>
 <pre class="code"><code>int sq_close(sq_db *db)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L114">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L81">source</a></p>
 <h3 id="sq_errcode"><a class="self" href="#sq_errcode">sq_errcode</a></h3>
 <pre class="code"><code>int sq_errcode(sq_db *db)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L121">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L89">source</a></p>
 <h3 id="sq_errmsg"><a class="self" href="#sq_errmsg">sq_errmsg</a></h3>
 <pre class="code"><code>const char *sq_errmsg(sq_db *db)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L122">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L90">source</a></p>
 <h3 id="sq_prepare"><a class="self" href="#sq_prepare">sq_prepare</a></h3>
 <pre class="code"><code>int sq_prepare(sq_db *db, const char *sql, sq_stmt **out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L96">source</a></p>
 <h3 id="sq_finalize"><a class="self" href="#sq_finalize">sq_finalize</a></h3>
 <pre class="code"><code>int sq_finalize(sq_stmt *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L142">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L113">source</a></p>
 <h3 id="sq_bind_text"><a class="self" href="#sq_bind_text">sq_bind_text</a></h3>
 <pre class="code"><code>int sq_bind_text(sq_stmt *st, int idx, const char *s, long n)
 </code></pre>
 <p>index is 1-based, as in SQL '?' order</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L150">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L122">source</a></p>
 <h3 id="sq_bind_i64"><a class="self" href="#sq_bind_i64">sq_bind_i64</a></h3>
 <pre class="code"><code>int sq_bind_i64(sq_stmt *st, int idx, long v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L155">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L129">source</a></p>
 <h3 id="sq_bind_null"><a class="self" href="#sq_bind_null">sq_bind_null</a></h3>
 <pre class="code"><code>int sq_bind_null(sq_stmt *st, int idx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L159">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L134">source</a></p>
 <h3 id="sq_step"><a class="self" href="#sq_step">sq_step</a></h3>
 <pre class="code"><code>int sq_step(sq_stmt *st)
 </code></pre>
 <p>1: a row is ready; 0: done; negative: SQ_E_*</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L165">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L141">source</a></p>
 <h3 id="sq_reset"><a class="self" href="#sq_reset">sq_reset</a></h3>
 <pre class="code"><code>int sq_reset(sq_stmt *st)
 </code></pre>
 <p>rewind and drop bindings so the statement can be bound and run again</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L152">source</a></p>
 <h3 id="sq_run"><a class="self" href="#sq_run">sq_run</a></h3>
 <pre class="code"><code>long sq_run(sq_stmt *st)
 </code></pre>
 <p>stmt.run: step to completion, reset; rows changed (&gt;= 0) or SQ_E_*</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L183">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L162">source</a></p>
 <h3 id="sq_last_rowid"><a class="self" href="#sq_last_rowid">sq_last_rowid</a></h3>
 <pre class="code"><code>long sq_last_rowid(sq_db *db)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L193">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L173">source</a></p>
 <h3 id="sq_col_count"><a class="self" href="#sq_col_count">sq_col_count</a></h3>
 <pre class="code"><code>int sq_col_count(sq_stmt *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L194">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L177">source</a></p>
 <h3 id="sq_col_type"><a class="self" href="#sq_col_type">sq_col_type</a></h3>
 <pre class="code"><code>int sq_col_type(sq_stmt *st, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L195">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L181">source</a></p>
 <h3 id="sq_col_i64"><a class="self" href="#sq_col_i64">sq_col_i64</a></h3>
 <pre class="code"><code>long sq_col_i64(sq_stmt *st, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L196">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L185">source</a></p>
 <h3 id="sq_col_text"><a class="self" href="#sq_col_text">sq_col_text</a></h3>
 <pre class="code"><code>const char *sq_col_text(sq_stmt *st, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L197">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L189">source</a></p>
 <h3 id="sq_col_len"><a class="self" href="#sq_col_len">sq_col_len</a></h3>
 <pre class="code"><code>long sq_col_len(sq_stmt *st, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L198">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L193">source</a></p>
 <h3 id="sq_col_name"><a class="self" href="#sq_col_name">sq_col_name</a></h3>
 <pre class="code"><code>const char *sq_col_name(sq_stmt *st, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/sqlite/db.cx#L199">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/amalg.cx#L197">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="sq_readonly"><td><code>SQ_READONLY</code></td><td>const</td><td><code>SQ_READONLY = 1</code></td><td>sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.</td></tr>
+<tr id="sq_int"><td><code>SQ_INT</code></td><td>const</td><td><code>SQ_INT = 1</code></td><td>sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.</td></tr>
+<tr id="sq_e_nolib"><td><code>SQ_E_NOLIB</code></td><td>const</td><td><code>SQ_E_NOLIB = -1</code></td><td>kept for API parity with sqlite.db; never returned here</td></tr>
+<tr id="sq_e_open"><td><code>SQ_E_OPEN</code></td><td>const</td><td><code>SQ_E_OPEN = -2</code></td><td>cannot open (missing file, permission, not a database)</td></tr>
+<tr id="sq_e_sql"><td><code>SQ_E_SQL</code></td><td>const</td><td><code>SQ_E_SQL = -3</code></td><td>SQL text rejected (syntax, unknown table or column)</td></tr>
+<tr id="sq_e_constraint"><td><code>SQ_E_CONSTRAINT</code></td><td>const</td><td><code>SQ_E_CONSTRAINT = -4</code></td><td>UNIQUE / NOT NULL / CHECK / FK violated</td></tr>
+<tr id="sq_e_readonly"><td><code>SQ_E_READONLY</code></td><td>const</td><td><code>SQ_E_READONLY = -5</code></td><td>write on a read-only connection</td></tr>
+<tr id="sq_e_busy"><td><code>SQ_E_BUSY</code></td><td>const</td><td><code>SQ_E_BUSY = -6</code></td><td>locked by another connection</td></tr>
+<tr id="sq_e_arg"><td><code>SQ_E_ARG</code></td><td>const</td><td><code>SQ_E_ARG = -7</code></td><td>bad argument: null handle, bind index out of range, misuse</td></tr>
+<tr id="sq_e_nomem"><td><code>SQ_E_NOMEM</code></td><td>const</td><td><code>SQ_E_NOMEM = -8</code></td><td>sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.</td></tr>
+<tr id="sq_e_other"><td><code>SQ_E_OTHER</code></td><td>const</td><td><code>SQ_E_OTHER = -9</code></td><td>sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.</td></tr>
+<tr id="sq_db"><td><code>sq_db</code></td><td>type</td><td><code>typedef struct sq_db { void *h; int last; } sq_db</code></td><td></td></tr>
+<tr id="sq_stmt"><td><code>sq_stmt</code></td><td>type</td><td><code>typedef struct sq_stmt { sq_db *db; void *h; } sq_stmt</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="sqlitedb">sqlite.db</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx"><code>pkgs/sqlite/db.cx</code></a></p>
+<p>SQLite3 wrapper loading libsqlite3 at run time (sys.ffi); does not build: the uffi_* bridge is gone since cx 0.5.134 and a static cx image cannot dlopen. Use sqlite.amalg until the cx import channel lands</p>
+<h3 id="sq_libversion"><a class="self" href="#sq_libversion">sq_libversion</a></h3>
+<pre class="code"><code>const char *sq_libversion(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L89">source</a></p>
+<h3 id="sq_open"><a class="self" href="#sq_open">sq_open</a></h3>
+<pre class="code"><code>int sq_open(const char *path, int flags, sq_db **out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L94">source</a></p>
+<h3 id="sq_close"><a class="self" href="#sq_close">sq_close</a></h3>
+<pre class="code"><code>int sq_close(sq_db *db)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L114">source</a></p>
+<h3 id="sq_errcode"><a class="self" href="#sq_errcode">sq_errcode</a></h3>
+<pre class="code"><code>int sq_errcode(sq_db *db)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L121">source</a></p>
+<h3 id="sq_errmsg"><a class="self" href="#sq_errmsg">sq_errmsg</a></h3>
+<pre class="code"><code>const char *sq_errmsg(sq_db *db)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L122">source</a></p>
+<h3 id="sq_prepare"><a class="self" href="#sq_prepare">sq_prepare</a></h3>
+<pre class="code"><code>int sq_prepare(sq_db *db, const char *sql, sq_stmt **out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L127">source</a></p>
+<h3 id="sq_finalize"><a class="self" href="#sq_finalize">sq_finalize</a></h3>
+<pre class="code"><code>int sq_finalize(sq_stmt *st)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L142">source</a></p>
+<h3 id="sq_bind_text"><a class="self" href="#sq_bind_text">sq_bind_text</a></h3>
+<pre class="code"><code>int sq_bind_text(sq_stmt *st, int idx, const char *s, long n)
+</code></pre>
+<p>index is 1-based, as in SQL '?' order</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L150">source</a></p>
+<h3 id="sq_bind_i64"><a class="self" href="#sq_bind_i64">sq_bind_i64</a></h3>
+<pre class="code"><code>int sq_bind_i64(sq_stmt *st, int idx, long v)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L155">source</a></p>
+<h3 id="sq_bind_null"><a class="self" href="#sq_bind_null">sq_bind_null</a></h3>
+<pre class="code"><code>int sq_bind_null(sq_stmt *st, int idx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L159">source</a></p>
+<h3 id="sq_step"><a class="self" href="#sq_step">sq_step</a></h3>
+<pre class="code"><code>int sq_step(sq_stmt *st)
+</code></pre>
+<p>1: a row is ready; 0: done; negative: SQ_E_*</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L165">source</a></p>
+<h3 id="sq_reset"><a class="self" href="#sq_reset">sq_reset</a></h3>
+<pre class="code"><code>int sq_reset(sq_stmt *st)
+</code></pre>
+<p>rewind and drop bindings so the statement can be bound and run again</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L175">source</a></p>
+<h3 id="sq_run"><a class="self" href="#sq_run">sq_run</a></h3>
+<pre class="code"><code>long sq_run(sq_stmt *st)
+</code></pre>
+<p>stmt.run: step to completion, reset; rows changed (&gt;= 0) or SQ_E_*</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L183">source</a></p>
+<h3 id="sq_last_rowid"><a class="self" href="#sq_last_rowid">sq_last_rowid</a></h3>
+<pre class="code"><code>long sq_last_rowid(sq_db *db)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L193">source</a></p>
+<h3 id="sq_col_count"><a class="self" href="#sq_col_count">sq_col_count</a></h3>
+<pre class="code"><code>int sq_col_count(sq_stmt *st)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L194">source</a></p>
+<h3 id="sq_col_type"><a class="self" href="#sq_col_type">sq_col_type</a></h3>
+<pre class="code"><code>int sq_col_type(sq_stmt *st, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L195">source</a></p>
+<h3 id="sq_col_i64"><a class="self" href="#sq_col_i64">sq_col_i64</a></h3>
+<pre class="code"><code>long sq_col_i64(sq_stmt *st, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L196">source</a></p>
+<h3 id="sq_col_text"><a class="self" href="#sq_col_text">sq_col_text</a></h3>
+<pre class="code"><code>const char *sq_col_text(sq_stmt *st, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L197">source</a></p>
+<h3 id="sq_col_len"><a class="self" href="#sq_col_len">sq_col_len</a></h3>
+<pre class="code"><code>long sq_col_len(sq_stmt *st, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L198">source</a></p>
+<h3 id="sq_col_name"><a class="self" href="#sq_col_name">sq_col_name</a></h3>
+<pre class="code"><code>const char *sq_col_name(sq_stmt *st, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/sqlite/db.cx#L199">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sq_readonly"><td><code>SQ_READONLY</code></td><td>const</td><td><code>SQ_READONLY = 1</code></td><td>ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).</td></tr>
@@ -151,7 +277,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

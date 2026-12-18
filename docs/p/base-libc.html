@@ -128,218 +128,218 @@ the rest of the libc (memory, string, printf, malloc ...) is generated inside cx
 <tr><td><a href="#libcstrtol"><code>libc.strtol</code></a></td><td>built in</td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="libccx_darwin_dirent">libc.cx_darwin_dirent</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_darwin_dirent.cx"><code>std/libc/cx_darwin_dirent.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_darwin_dirent.cx"><code>std/libc/cx_darwin_dirent.cx</code></a></p>
 <p>Darwin getdirentries64 emits INODE64 records (XNU sys/dirent.h).
 The optional kernel flags word does not count toward the returned length.</p>
 <h3 id="opendir"><a class="self" href="#opendir">opendir</a></h3>
 <pre class="code"><code>void *opendir(const char *path)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_darwin_dirent.cx#L11">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_darwin_dirent.cx#L11">source</a></p>
 <h3 id="readdir"><a class="self" href="#readdir">readdir</a></h3>
 <pre class="code"><code>struct dirent *readdir(void *dp)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_darwin_dirent.cx#L21">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_darwin_dirent.cx#L21">source</a></p>
 <h3 id="closedir"><a class="self" href="#closedir">closedir</a></h3>
 <pre class="code"><code>int closedir(void *dp)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_darwin_dirent.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_darwin_dirent.cx#L47">source</a></p>
 <h2 id="libccx_env_edit">libc.cx_env_edit</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_env_edit.cx"><code>std/libc/cx_env_edit.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_env_edit.cx"><code>std/libc/cx_env_edit.cx</code></a></p>
 <h3 id="setenv"><a class="self" href="#setenv">setenv</a></h3>
 <pre class="code"><code>int setenv(const char *name, const char *val, int overwrite)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_env_edit.cx#L15">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_env_edit.cx#L15">source</a></p>
 <h3 id="unsetenv"><a class="self" href="#unsetenv">unsetenv</a></h3>
 <pre class="code"><code>int unsetenv(const char *name)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_env_edit.cx#L38">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_env_edit.cx#L38">source</a></p>
 <h2 id="libccx_env_lookup">libc.cx_env_lookup</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_env_lookup.cx"><code>std/libc/cx_env_lookup.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_env_lookup.cx"><code>std/libc/cx_env_lookup.cx</code></a></p>
 <h3 id="getenv"><a class="self" href="#getenv">getenv</a></h3>
 <pre class="code"><code>char *getenv(const char *name)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_env_lookup.cx#L1">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_env_lookup.cx#L1">source</a></p>
 <h2 id="libccx_perror_linux">libc.cx_perror_linux</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_perror_linux.cx"><code>std/libc/cx_perror_linux.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_perror_linux.cx"><code>std/libc/cx_perror_linux.cx</code></a></p>
 <p>C-locale messages indexed by the Linux x86_64 errno ABI.</p>
 <h3 id="perror"><a class="self" href="#perror">perror</a></h3>
 <pre class="code"><code>void perror(const char *prefix)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_perror_linux.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_perror_linux.cx#L39">source</a></p>
 <h2 id="libccx_process_strings">libc.cx_process_strings</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_process_strings.cx"><code>std/libc/cx_process_strings.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_process_strings.cx"><code>std/libc/cx_process_strings.cx</code></a></p>
 <h3 id="strcat"><a class="self" href="#strcat">strcat</a></h3>
 <pre class="code"><code>char *strcat(char *dst, const char *src)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_process_strings.cx#L1">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_process_strings.cx#L1">source</a></p>
 <h3 id="strncat"><a class="self" href="#strncat">strncat</a></h3>
 <pre class="code"><code>char *strncat(char *dst, const char *src, size_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_process_strings.cx#L2">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_process_strings.cx#L2">source</a></p>
 <h3 id="execl"><a class="self" href="#execl">execl</a></h3>
 <pre class="code"><code>int execl(const char *path, const char *a0, const char *a1, const char *a2, const char *a3, const char *a4)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_process_strings.cx#L3">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_process_strings.cx#L3">source</a></p>
 <h2 id="libccx_stdout_linux">libc.cx_stdout_linux</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_stdout_linux.cx"><code>std/libc/cx_stdout_linux.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_stdout_linux.cx"><code>std/libc/cx_stdout_linux.cx</code></a></p>
 <p>Linux x86_64 stdio output. Raw write and non-stdout streams are not buffered.</p>
 <h3 id="fflush"><a class="self" href="#fflush">fflush</a></h3>
 <pre class="code"><code>int fflush(FILE *stream)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_stdout_linux.cx#L29">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_stdout_linux.cx#L29">source</a></p>
 <h3 id="puts"><a class="self" href="#puts">puts</a></h3>
 <pre class="code"><code>int puts(const char *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_stdout_linux.cx#L58">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_stdout_linux.cx#L58">source</a></p>
 <h3 id="putchar"><a class="self" href="#putchar">putchar</a></h3>
 <pre class="code"><code>int putchar(int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_stdout_linux.cx#L63">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_stdout_linux.cx#L63">source</a></p>
 <h2 id="libccx_time_fmt">libc.cx_time_fmt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_time_fmt.cx"><code>std/libc/cx_time_fmt.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_time_fmt.cx"><code>std/libc/cx_time_fmt.cx</code></a></p>
 <h3 id="gmtime_r"><a class="self" href="#gmtime_r">gmtime_r</a></h3>
 <pre class="code"><code>struct tm *gmtime_r(const long *timep, struct tm *res)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_time_fmt.cx#L11">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_time_fmt.cx#L11">source</a></p>
 <h3 id="localtime_r"><a class="self" href="#localtime_r">localtime_r</a></h3>
 <pre class="code"><code>struct tm *localtime_r(const long *timep, struct tm *res)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_time_fmt.cx#L353">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_time_fmt.cx#L353">source</a></p>
 <h3 id="timegm"><a class="self" href="#timegm">timegm</a></h3>
 <pre class="code"><code>long timegm(struct tm *tm)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_time_fmt.cx#L365">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_time_fmt.cx#L365">source</a></p>
 <h3 id="mktime"><a class="self" href="#mktime">mktime</a></h3>
 <pre class="code"><code>long mktime(struct tm *tm)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_time_fmt.cx#L375">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_time_fmt.cx#L375">source</a></p>
 <h3 id="strftime"><a class="self" href="#strftime">strftime</a></h3>
 <pre class="code"><code>size_t strftime(char *out, size_t cap, const char *fmt, const struct tm *tm)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/cx_time_fmt.cx#L448">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/cx_time_fmt.cx#L448">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxtzrule"><td><code>CxTzRule</code></td><td>type</td><td><code>struct CxTzRule</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="libcfile_core">libc.file_core</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx"><code>std/libc/file_core.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx"><code>std/libc/file_core.cx</code></a></p>
 <p>Portable L1 FILE* codec and core stdio (shared by x86_64 and arm64).
 Single handle codec: fd &gt;= 0 -&gt; (FILE*)(long)(fd + 100); stdin=100, stdout=101, stderr=102; 0 is NULL.</p>
 <h3 id="fopen"><a class="self" href="#fopen">fopen</a></h3>
 <pre class="code"><code>FILE *fopen(const char *path, const char *mode)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L21">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L21">source</a></p>
 <h3 id="fdopen"><a class="self" href="#fdopen">fdopen</a></h3>
 <pre class="code"><code>FILE *fdopen(int fd, const char *mode)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L31">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L31">source</a></p>
 <h3 id="fclose"><a class="self" href="#fclose">fclose</a></h3>
 <pre class="code"><code>int fclose(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L37">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L37">source</a></p>
 <h3 id="fwrite"><a class="self" href="#fwrite">fwrite</a></h3>
 <pre class="code"><code>size_t fwrite(const void *ptr, size_t sz, size_t nmemb, FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L43">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L43">source</a></p>
 <h3 id="fread"><a class="self" href="#fread">fread</a></h3>
 <pre class="code"><code>size_t fread(void *ptr, size_t sz, size_t nmemb, FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L52">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L52">source</a></p>
 <h3 id="fgetc"><a class="self" href="#fgetc">fgetc</a></h3>
 <pre class="code"><code>int fgetc(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L61">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L61">source</a></p>
 <h3 id="getchar"><a class="self" href="#getchar">getchar</a></h3>
 <pre class="code"><code>int getchar(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L71">source</a></p>
 <h3 id="ungetc"><a class="self" href="#ungetc">ungetc</a></h3>
 <pre class="code"><code>int ungetc(int c, FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L73">source</a></p>
 <h3 id="feof"><a class="self" href="#feof">feof</a></h3>
 <pre class="code"><code>int feof(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L83">source</a></p>
 <h3 id="clearerr"><a class="self" href="#clearerr">clearerr</a></h3>
 <pre class="code"><code>void clearerr(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L89">source</a></p>
 <h3 id="rewind"><a class="self" href="#rewind">rewind</a></h3>
 <pre class="code"><code>void rewind(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L95">source</a></p>
 <h3 id="fseek"><a class="self" href="#fseek">fseek</a></h3>
 <pre class="code"><code>int fseek(FILE *f, long off, int whence)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L103">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L103">source</a></p>
 <h3 id="ftell"><a class="self" href="#ftell">ftell</a></h3>
 <pre class="code"><code>long ftell(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L110">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L110">source</a></p>
 <h3 id="ferror"><a class="self" href="#ferror">ferror</a></h3>
 <pre class="code"><code>int ferror(FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L116">source</a></p>
 <h3 id="fputc"><a class="self" href="#fputc">fputc</a></h3>
 <pre class="code"><code>int fputc(int c, FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L118">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L118">source</a></p>
 <h3 id="fputs"><a class="self" href="#fputs">fputs</a></h3>
 <pre class="code"><code>int fputs(const char *s, FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L127">source</a></p>
 <h3 id="fgets"><a class="self" href="#fgets">fgets</a></h3>
 <pre class="code"><code>char *fgets(char *buf, int n, FILE *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L137">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L137">source</a></p>
 <h3 id="remove"><a class="self" href="#remove">remove</a></h3>
 <pre class="code"><code>int remove(const char *path)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/file_core.cx#L152">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/file_core.cx#L152">source</a></p>
 <h2 id="libcinttypes">libc.inttypes</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx"><code>std/libc/inttypes.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx"><code>std/libc/inttypes.cx</code></a></p>
 <h3 id="imaxabs"><a class="self" href="#imaxabs">imaxabs</a></h3>
 <pre class="code"><code>intmax_t imaxabs(intmax_t j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx#L19">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx#L19">source</a></p>
 <h3 id="imaxdiv"><a class="self" href="#imaxdiv">imaxdiv</a></h3>
 <pre class="code"><code>imaxdiv_t imaxdiv(intmax_t numer, intmax_t denom)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx#L23">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx#L23">source</a></p>
 <h3 id="imax_digit"><a class="self" href="#imax_digit">imax_digit</a></h3>
 <pre class="code"><code>int imax_digit(unsigned char c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx#L30">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx#L30">source</a></p>
 <h3 id="imax_parse"><a class="self" href="#imax_parse">imax_parse</a></h3>
 <pre class="code"><code>uintmax_t imax_parse(const char *s, char **end, int base, int uns, int *negative)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx#L37">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx#L37">source</a></p>
 <h3 id="strtoimax"><a class="self" href="#strtoimax">strtoimax</a></h3>
 <pre class="code"><code>intmax_t strtoimax(const char *nptr, char **endptr, int base)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx#L71">source</a></p>
 <h3 id="strtoumax"><a class="self" href="#strtoumax">strtoumax</a></h3>
 <pre class="code"><code>uintmax_t strtoumax(const char *nptr, char **endptr, int base)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/inttypes.cx#L77">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/inttypes.cx#L77">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="imaxdiv_t"><td><code>imaxdiv_t</code></td><td>type</td><td><code>typedef struct imaxdiv_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="libclocale">libc.locale</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/locale.cx"><code>std/libc/locale.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/locale.cx"><code>std/libc/locale.cx</code></a></p>
 <h3 id="setlocale"><a class="self" href="#setlocale">setlocale</a></h3>
 <pre class="code"><code>char *setlocale(int category, const char *locale)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/locale.cx#L49">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/locale.cx#L49">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="lconv"><td><code>lconv</code></td><td>type</td><td><code>struct lconv</code></td><td></td></tr>
 <tr id="lconv"><td><code>lconv</code></td><td>type</td><td><code>struct lconv</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="libcsnprintf">libc.snprintf</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/snprintf.cx"><code>std/libc/snprintf.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/snprintf.cx"><code>std/libc/snprintf.cx</code></a></p>
 <p>Portable L1 snprintf (shared by x86_64 and arm64 backends).
 A real variadic function: arguments are read with va_arg by the conversion's type, so a
 caller compiled for the platform va_list ABI and this body agree on every target.
@@ -355,13 +355,13 @@ INT_MAX returns -1.</p>
 <pre class="code"><code>int vsnprintf(char *dst, size_t cap, const char *fmt, va_list ap)
 </code></pre>
 <p>vsnprintf -- the formatter over a va_list; snprintf below is its variadic front end.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/snprintf.cx#L14">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/snprintf.cx#L14">source</a></p>
 <h3 id="snprintf"><a class="self" href="#snprintf">snprintf</a></h3>
 <pre class="code"><code>int snprintf(char *dst, size_t cap, const char *fmt, ...)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/snprintf.cx#L134">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/snprintf.cx#L134">source</a></p>
 <h2 id="libcsscanf">libc.sscanf</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/sscanf.cx"><code>std/libc/sscanf.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/sscanf.cx"><code>std/libc/sscanf.cx</code></a></p>
 <p>Portable L1 sscanf (x86_64 and arm64 backends).
 a e f g A E F G read the longest prefix of a strtod subject sequence (decimal, hex,
 inf, infinity, nan, nan(...)) within the width; it must convert whole (C 7.19.6.2p9: &quot;0x&quot;
@@ -371,59 +371,59 @@ characters are a matching failure.</p>
 <h3 id="sscanf"><a class="self" href="#sscanf">sscanf</a></h3>
 <pre class="code"><code>int sscanf(const char *s, const char *fmt, ...)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/sscanf.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/sscanf.cx#L39">source</a></p>
 <h2 id="libcstring_extra">libc.string_extra</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx"><code>std/libc/string_extra.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx"><code>std/libc/string_extra.cx</code></a></p>
 <h3 id="strdup"><a class="self" href="#strdup">strdup</a></h3>
 <pre class="code"><code>char *strdup(const char *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L1">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L1">source</a></p>
 <h3 id="strncpy"><a class="self" href="#strncpy">strncpy</a></h3>
 <pre class="code"><code>char *strncpy(char *dst, const char *src, size_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L11">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L11">source</a></p>
 <h3 id="strcspn"><a class="self" href="#strcspn">strcspn</a></h3>
 <pre class="code"><code>size_t strcspn(const char *s, const char *rej)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L17">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L17">source</a></p>
 <h3 id="strspn"><a class="self" href="#strspn">strspn</a></h3>
 <pre class="code"><code>size_t strspn(const char *s, const char *acc)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L27">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L27">source</a></p>
 <h3 id="strtok"><a class="self" href="#strtok">strtok</a></h3>
 <pre class="code"><code>char *strtok(char *s, const char *delim)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L39">source</a></p>
 <h3 id="bsearch"><a class="self" href="#bsearch">bsearch</a></h3>
 <pre class="code"><code>void *bsearch(const void *key, const void *base, size_t nmemb, size_t size, int (*cmp)(const void *, const void *))
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L52">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L52">source</a></p>
 <h3 id="mkdtemp"><a class="self" href="#mkdtemp">mkdtemp</a></h3>
 <pre class="code"><code>char *mkdtemp(char *tmpl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/string_extra.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/string_extra.cx#L80">source</a></p>
 <h2 id="libcstrpbrk">libc.strpbrk</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/strpbrk.cx"><code>std/libc/strpbrk.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/strpbrk.cx"><code>std/libc/strpbrk.cx</code></a></p>
 <p>Portable L1 strpbrk (shared by x86_64 and arm64 backends).</p>
 <h3 id="strpbrk"><a class="self" href="#strpbrk">strpbrk</a></h3>
 <pre class="code"><code>char *strpbrk(const char *s, const char *acc)
 </code></pre>
 <p>std/libc/strpbrk.cx -- Portable L1 strpbrk (shared by x86_64 and arm64 backends).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/strpbrk.cx#L2">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/strpbrk.cx#L2">source</a></p>
 <h2 id="libcstrtol">libc.strtol</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/strtol.cx"><code>std/libc/strtol.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/strtol.cx"><code>std/libc/strtol.cx</code></a></p>
 <h3 id="strtol"><a class="self" href="#strtol">strtol</a></h3>
 <pre class="code"><code>long strtol(const char *s, void **endp, int base)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/strtol.cx#L1">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/strtol.cx#L1">source</a></p>
 <h3 id="strtoul"><a class="self" href="#strtoul">strtoul</a></h3>
 <pre class="code"><code>unsigned long strtoul(const char *s, void **endp, int base)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/std/libc/strtol.cx#L23">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/std/libc/strtol.cx#L23">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

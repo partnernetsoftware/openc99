@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/win · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package win.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/win</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#winclip">win.clip</a><ul>
+<li><a href="#wc_get_text">wc_get_text</a></li>
+<li><a href="#wc_set_text">wc_set_text</a></li>
+</ul></li>
+<li><a href="#wininput">win.input</a><ul>
+<li><a href="#wi_init">wi_init</a></li>
+<li><a href="#wi_screen">wi_screen</a></li>
+<li><a href="#wi_move">wi_move</a></li>
+<li><a href="#wi_click">wi_click</a></li>
+<li><a href="#wi_scroll">wi_scroll</a></li>
+<li><a href="#wi_type">wi_type</a></li>
+<li><a href="#wi_key">wi_key</a></li>
+<li><a href="#wi_desktop">wi_desktop</a></li>
+</ul></li>
+<li><a href="#winuia">win.uia</a><ul>
+<li><a href="#wu_error">wu_error</a></li>
+<li><a href="#wu_role">wu_role</a></li>
+<li><a href="#wu_init">wu_init</a></li>
+<li><a href="#wu_selfcheck">wu_selfcheck</a></li>
+<li><a href="#wu_release">wu_release</a></li>
+<li><a href="#wu_addref">wu_addref</a></li>
+<li><a href="#wu_root">wu_root</a></li>
+<li><a href="#wu_focused">wu_focused</a></li>
+<li><a href="#wu_from_point">wu_from_point</a></li>
+<li><a href="#wu_from_hwnd">wu_from_hwnd</a></li>
+<li><a href="#wu_child">wu_child</a></li>
+<li><a href="#wu_next">wu_next</a></li>
+<li><a href="#wu_parent">wu_parent</a></li>
+<li><a href="#wu_same">wu_same</a></li>
+<li><a href="#wu_info">wu_info</a></li>
+<li><a href="#wu_act">wu_act</a></li>
+</ul></li>
+<li><a href="#winwstr">win.wstr</a><ul>
+<li><a href="#ws_len">ws_len</a></li>
+<li><a href="#ws_from_utf8">ws_from_utf8</a></li>
+<li><a href="#ws_to_utf8">ws_to_utf8</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>win — <code>pkgs/win</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#winclip"><code>win.clip</code></a></td><td><code>#pragma cx use win.clip</code></td><td>0.1.0</td><td>win.wstr</td><td>-</td><td>Windows clipboard as UTF-8 text (CF_UNICODETEXT through user32/kernel32, owned by a message-only window, busy retry)</td></tr>
+<tr><td><a href="#wininput"><code>win.input</code></a></td><td><code>#pragma cx use win.input</code></td><td>0.1.0</td><td>win.wstr</td><td>-</td><td>Windows desktop input through user32 SendInput: pointer move/click/scroll, Unicode typing, key combos; physical pixels (per-monitor DPI aware)</td></tr>
+<tr><td><a href="#winuia"><code>win.uia</code></a></td><td><code>#pragma cx use win.uia</code></td><td>0.1.0</td><td>win.wstr,win.input</td><td>-</td><td>Windows UI Automation client over raw COM vtables (no SDK): root/focus/point, tree walk, element info (role, name, value, bounds, states, patterns), actions (invoke, set_value, toggle, expand, select,...</td></tr>
+<tr><td><a href="#winwstr"><code>win.wstr</code></a></td><td><code>#pragma cx use win.wstr</code></td><td>0.1.0</td><td>-</td><td>-</td><td>UTF-8 &lt;-&gt; UTF-16 for Win32 wide strings (surrogates, U+FFFD on malformed input, explicit caps); pure, all targets</td></tr>
+</tbody></table></div>
+<h2 id="winclip">win.clip</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/clip.cx"><code>pkgs/win/clip.cx</code></a></p>
+<p>Windows clipboard as UTF-8 text (CF_UNICODETEXT through user32/kernel32, owned by a message-only window, busy retry)</p>
+<p>the Windows clipboard as UTF-8 text (user32 + kernel32, CF_UNICODETEXT).</p>
+<p>  wc_get_text(&amp;text, &amp;n)   the clipboard text as a new NUL-terminated UTF-8 string (free() it);
+                           &quot;&quot; with n 0 when the clipboard has no text
+  wc_set_text(s, n)        replace the clipboard with UTF-8 text S (n bytes, or n &lt; 0: NUL-ended)</p>
+<p>The clipboard is opened with a message-only window as its owner (OpenClipboard(NULL) would leave
+the owner empty, and SetClipboardData may then fail); a busy clipboard (another process has it
+open) is retried for about a second. Returns 0 or -errno: -EBUSY (still busy), -ENOMEM,
+-EIO (Windows refused), -ENOSYS (not Windows).</p>
+<h3 id="wc_get_text"><a class="self" href="#wc_get_text">wc_get_text</a></h3>
+<pre class="code"><code>int wc_get_text(char **out, long *n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/clip.cx#L163">source</a></p>
+<h3 id="wc_set_text"><a class="self" href="#wc_set_text">wc_set_text</a></h3>
+<pre class="code"><code>int wc_set_text(const char *s, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/clip.cx#L164">source</a></p>
+<h2 id="wininput">win.input</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx"><code>pkgs/win/input.cx</code></a></p>
+<p>Windows desktop input through user32 SendInput: pointer move/click/scroll, Unicode typing, key combos; physical pixels (per-monitor DPI aware)</p>
+<p>Windows desktop input through user32 SendInput (pixel fallback for agents).</p>
+<p>Coordinates are physical screen pixels: wi_init() makes the process per-monitor DPI aware, so
+they match a screenshot of the framebuffer and the bounds that win.uia reports.</p>
+<p>  wi_init()                       load user32, DPI awareness; 0 or -ENOSYS (not Windows)
+  wi_screen(&amp;w, &amp;h)               primary screen size in pixels
+  wi_move(x, y)                   move the pointer
+  wi_click(x, y, button, count)   button 0 left, 1 right, 2 middle; count 1..3 (double = 2)
+  wi_scroll(x, y, dy, dx)         wheel notches (dy &gt; 0 up, dx &gt; 0 right)
+  wi_type(utf8)                   type text as Unicode key events (&quot;\n&quot; is Enter, &quot;\t&quot; Tab)
+  wi_key(combo)                   &quot;enter&quot;, &quot;ctrl+s&quot;, &quot;alt+f4&quot;, &quot;shift+tab&quot;, &quot;ctrl+shift+esc&quot;
+  wi_desktop(name, cap, &amp;session) the desktop that receives input (&quot;Default&quot;; &quot;Winlogon&quot; at the
+                                  login or lock screen) and this process's session id; -EACCES
+                                  when there is no input desktop for this session (a service, a
+                                  disconnected session): input then goes nowhere</p>
+<p>Everything returns 0, or -errno: -EPERM when Windows refused the events (no interactive
+desktop, or a higher-integrity window has the focus: UIPI), -EINVAL for a bad key name.</p>
+<h3 id="wi_init"><a class="self" href="#wi_init">wi_init</a></h3>
+<pre class="code"><code>int wi_init(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L282">source</a></p>
+<h3 id="wi_screen"><a class="self" href="#wi_screen">wi_screen</a></h3>
+<pre class="code"><code>int wi_screen(int *w, int *h)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L283">source</a></p>
+<h3 id="wi_move"><a class="self" href="#wi_move">wi_move</a></h3>
+<pre class="code"><code>int wi_move(int x, int y)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L284">source</a></p>
+<h3 id="wi_click"><a class="self" href="#wi_click">wi_click</a></h3>
+<pre class="code"><code>int wi_click(int x, int y, int button, int count)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L285">source</a></p>
+<h3 id="wi_scroll"><a class="self" href="#wi_scroll">wi_scroll</a></h3>
+<pre class="code"><code>int wi_scroll(int x, int y, int dy, int dx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L286">source</a></p>
+<h3 id="wi_type"><a class="self" href="#wi_type">wi_type</a></h3>
+<pre class="code"><code>int wi_type(const char *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L287">source</a></p>
+<h3 id="wi_key"><a class="self" href="#wi_key">wi_key</a></h3>
+<pre class="code"><code>int wi_key(const char *combo)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L288">source</a></p>
+<h3 id="wi_desktop"><a class="self" href="#wi_desktop">wi_desktop</a></h3>
+<pre class="code"><code>int wi_desktop(char *name, long cap, int *session)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/input.cx#L289">source</a></p>
+<h2 id="winuia">win.uia</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx"><code>pkgs/win/uia.cx</code></a></p>
+<p>Windows UI Automation client over raw COM vtables (no SDK): root/focus/point, tree walk, element info (role, name, value, bounds, states, patterns), actions (invoke, set_value, toggle, expand, select, close)</p>
+<p>Windows UI Automation client over raw COM vtables (no headers, no SDK).</p>
+<p>An element is an IUIAutomationElement pointer held as <code>void *</code>: every function that hands one
+out gives the caller a reference to drop with wu_release. Coordinates are physical screen
+pixels once the process is DPI aware (win.input wi_init does that; wu_init calls it too).</p>
+<p>  wu_init()                     CoInitializeEx (MTA) + CoCreateInstance(CUIAutomation)
+  wu_selfcheck(buf, cap)        asks UIA for property/pattern names to prove the vtable slots
+  wu_root/wu_focused(&amp;el)       desktop root, focused element
+  wu_from_point(x, y, &amp;el), wu_from_hwnd(hwnd, &amp;el)
+  wu_child/wu_next/wu_parent(el, &amp;out)   control-view tree walk; *out = 0 at the end
+  wu_info(el, &amp;inf)             name, role, value, ids, bounds, states, patterns (wu_info_t)
+  wu_act(el, action, value)     invoke | focus | set_value | toggle | expand | collapse |
+                                select | scroll_into_view | close | default_action
+  wu_same(a, b)                 1 if the two references are the same element
+  wu_role(ctype)                lower-case role name of a UIA control type id
+  wu_error()                    text of the last failure (call and HRESULT)</p>
+<p>All return 0 or -errno: -ENOSYS off Windows, -EIO for a failed COM call (see wu_error),
+-ENOTSUP when the element lacks the pattern an action needs, -EINVAL for a bad argument.
+Clean-room: written from the documented UIAutomationClient interface order and ids.</p>
+<h3 id="wu_error"><a class="self" href="#wu_error">wu_error</a></h3>
+<pre class="code"><code>const char *wu_error(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L57">source</a></p>
+<h3 id="wu_role"><a class="self" href="#wu_role">wu_role</a></h3>
+<pre class="code"><code>const char *wu_role(int ct)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L59">source</a></p>
+<h3 id="wu_init"><a class="self" href="#wu_init">wu_init</a></h3>
+<pre class="code"><code>int wu_init(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L482">source</a></p>
+<h3 id="wu_selfcheck"><a class="self" href="#wu_selfcheck">wu_selfcheck</a></h3>
+<pre class="code"><code>int wu_selfcheck(char *buf, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L483">source</a></p>
+<h3 id="wu_release"><a class="self" href="#wu_release">wu_release</a></h3>
+<pre class="code"><code>void wu_release(void *el)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L484">source</a></p>
+<h3 id="wu_addref"><a class="self" href="#wu_addref">wu_addref</a></h3>
+<pre class="code"><code>void wu_addref(void *el)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L485">source</a></p>
+<h3 id="wu_root"><a class="self" href="#wu_root">wu_root</a></h3>
+<pre class="code"><code>int wu_root(void **el)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L486">source</a></p>
+<h3 id="wu_focused"><a class="self" href="#wu_focused">wu_focused</a></h3>
+<pre class="code"><code>int wu_focused(void **el)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L494">source</a></p>
+<h3 id="wu_from_point"><a class="self" href="#wu_from_point">wu_from_point</a></h3>
+<pre class="code"><code>int wu_from_point(int x, int y, void **el)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L495">source</a></p>
+<h3 id="wu_from_hwnd"><a class="self" href="#wu_from_hwnd">wu_from_hwnd</a></h3>
+<pre class="code"><code>int wu_from_hwnd(long long hwnd, void **el)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L496">source</a></p>
+<h3 id="wu_child"><a class="self" href="#wu_child">wu_child</a></h3>
+<pre class="code"><code>int wu_child(void *el, void **out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L497">source</a></p>
+<h3 id="wu_next"><a class="self" href="#wu_next">wu_next</a></h3>
+<pre class="code"><code>int wu_next(void *el, void **out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L498">source</a></p>
+<h3 id="wu_parent"><a class="self" href="#wu_parent">wu_parent</a></h3>
+<pre class="code"><code>int wu_parent(void *el, void **out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L499">source</a></p>
+<h3 id="wu_same"><a class="self" href="#wu_same">wu_same</a></h3>
+<pre class="code"><code>int wu_same(void *a, void *b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L500">source</a></p>
+<h3 id="wu_info"><a class="self" href="#wu_info">wu_info</a></h3>
+<pre class="code"><code>int wu_info(void *el, wu_info_t *inf)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L501">source</a></p>
+<h3 id="wu_act"><a class="self" href="#wu_act">wu_act</a></h3>
+<pre class="code"><code>int wu_act(void *el, const char *action, const char *value)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/uia.cx#L502">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="wu_p_invoke"><td><code>WU_P_INVOKE</code></td><td>const</td><td><code>WU_P_INVOKE = 1</code></td><td></td></tr>
+<tr id="wu_p_value"><td><code>WU_P_VALUE</code></td><td>const</td><td><code>WU_P_VALUE = 2</code></td><td></td></tr>
+<tr id="wu_p_toggle"><td><code>WU_P_TOGGLE</code></td><td>const</td><td><code>WU_P_TOGGLE = 4</code></td><td></td></tr>
+<tr id="wu_p_expand"><td><code>WU_P_EXPAND</code></td><td>const</td><td><code>WU_P_EXPAND = 8</code></td><td></td></tr>
+<tr id="wu_p_select"><td><code>WU_P_SELECT</code></td><td>const</td><td><code>WU_P_SELECT = 16</code></td><td></td></tr>
+<tr id="wu_p_scroll"><td><code>WU_P_SCROLL</code></td><td>const</td><td><code>WU_P_SCROLL = 32</code></td><td></td></tr>
+<tr id="wu_p_window"><td><code>WU_P_WINDOW</code></td><td>const</td><td><code>WU_P_WINDOW = 64</code></td><td></td></tr>
+<tr id="wu_p_legacy"><td><code>WU_P_LEGACY</code></td><td>const</td><td><code>WU_P_LEGACY = 128</code></td><td></td></tr>
+<tr id="wu_info_t"><td><code>wu_info_t</code></td><td>type</td><td><code>typedef struct wu_info_t</code></td><td></td></tr>
+<tr id="wu_var"><td><code>wu_var</code></td><td>type</td><td><code>typedef struct wu_var</code></td><td>VARIANT: vt u16 @0, value @8, 24 bytes (internal)</td></tr>
+</tbody></table></div>
+<h2 id="winwstr">win.wstr</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/wstr.cx"><code>pkgs/win/wstr.cx</code></a></p>
+<p>UTF-8 &lt;-&gt; UTF-16 for Win32 wide strings (surrogates, U+FFFD on malformed input, explicit caps); pure, all targets</p>
+<p>UTF-8 &lt;-&gt; UTF-16 for Win32 wide strings (all targets; pure, no OS calls).</p>
+<p>  ws_from_utf8(s, n, out, cap)  UTF-8 (n bytes, or n &lt; 0: NUL-terminated) -&gt; UTF-16 units in
+                                OUT, NUL-terminated; returns units written (no NUL) or -E2BIG.
+                                Malformed bytes become U+FFFD.
+  ws_to_utf8(w, n, out, cap)    UTF-16 (n units, or n &lt; 0: NUL-terminated) -&gt; UTF-8 in OUT,
+                                NUL-terminated; returns bytes (no NUL) or -E2BIG. A lone
+                                surrogate becomes U+FFFD.
+  ws_len(w, cap)                units before the NUL, at most CAP.</p>
+<h3 id="ws_len"><a class="self" href="#ws_len">ws_len</a></h3>
+<pre class="code"><code>long ws_len(const unsigned short *w, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/wstr.cx#L12">source</a></p>
+<h3 id="ws_from_utf8"><a class="self" href="#ws_from_utf8">ws_from_utf8</a></h3>
+<pre class="code"><code>long ws_from_utf8(const char *s, long n, unsigned short *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/wstr.cx#L50">source</a></p>
+<h3 id="ws_to_utf8"><a class="self" href="#ws_to_utf8">ws_to_utf8</a></h3>
+<pre class="code"><code>long ws_to_utf8(const unsigned short *w, long n, char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/win/wstr.cx#L74">source</a></p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

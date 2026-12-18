@@ -56,12 +56,12 @@
 </ul></nav>
 <article>
 <h1>regex — <code>pkgs/regex</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/README.md"><code>pkgs/regex/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/README.md"><code>pkgs/regex/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#regexregex"><code>regex.regex</code></a></td><td><code>#pragma cx use regex.regex</code></td><td>0.19.0</td><td>mem.bytes</td><td><code>pkgs/regex/check-regex.cx</code></td><td>Pike VM, POSIX ERE with leftmost-longest spans, BRE spans and groups for sed, bounded C-locale GNU BRE with diff-style joining and selectable work charging, linear-time compilation of alternation, sea...</td></tr>
 </tbody></table></div>
 <h2 id="regexregex">regex.regex</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx"><code>pkgs/regex/regex.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx"><code>pkgs/regex/regex.cx</code></a></p>
 <p>Pike VM, POSIX ERE with leftmost-longest spans, BRE spans and groups for sed, bounded C-locale GNU BRE with diff-style joining and selectable work charging, linear-time compilation of alternation, search prefilters (a required literal and a first-byte set), literal sets of alternations, and a lazy DFA that tells whether a record or which line matches</p>
 <p>linear-time Pike VM regular expression engine (prefix rx_).</p>
 <p>No unbounded recursion, no libc, no global mutable state, explicit caller-owned buffers.
@@ -86,129 +86,129 @@ prefilter).</p>
 </code></pre>
 <p>The prefilter literal of a compiled Pike program (length, 0 for none) and, with LIT, its
 bytes (lowercase under RX_ICASE).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1266">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1266">source</a></p>
 <h3 id="rx_prefilter_kind"><a class="self" href="#rx_prefilter_kind">rx_prefilter_kind</a></h3>
 <pre class="code"><code>int rx_prefilter_kind(const void *prog)
 </code></pre>
 <p>RX_LIT_INNER (0), RX_LIT_PREFIX (1) or RX_LIT_EXACT (2) for a program with a literal.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1274">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1274">source</a></p>
 <h3 id="rx_prefilter_disable"><a class="self" href="#rx_prefilter_disable">rx_prefilter_disable</a></h3>
 <pre class="code"><code>void rx_prefilter_disable(void *prog)
 </code></pre>
 <p>Turn the prefilter of compiled program PROG off (searches then always run the engine; for
 differential tests).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1282">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1282">source</a></p>
 <h3 id="rx_prefilter_first"><a class="self" href="#rx_prefilter_first">rx_prefilter_first</a></h3>
 <pre class="code"><code>int rx_prefilter_first(const void *prog, unsigned char *set)
 </code></pre>
 <p>RX_FIRST_NONE (0), RX_FIRST_SET (1) or RX_FIRST_EXACT1 (2); with SET, the 256-bit set of
 bytes a match can start with (bit B &amp; 7 of byte B &gt;&gt; 3).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1292">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1292">source</a></p>
 <h3 id="rx_compile"><a class="self" href="#rx_compile">rx_compile</a></h3>
 <pre class="code"><code>long rx_compile(const char *pat, long patlen, int flags, void *prog, long progcap, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1403">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1403">source</a></p>
 <h3 id="rx_compile_bre_flags"><a class="self" href="#rx_compile_bre_flags">rx_compile_bre_flags</a></h3>
 <pre class="code"><code>long rx_compile_bre_flags(const char *pat, long patlen, int flags, void *prog, long progcap, char *err, long errcap)
 </code></pre>
 <p>RX_ICASE uses the C/POSIX byte contract; other flags are not supported in BRE.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1408">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1408">source</a></p>
 <h3 id="rx_compile_bre"><a class="self" href="#rx_compile_bre">rx_compile_bre</a></h3>
 <pre class="code"><code>long rx_compile_bre(const char *pat, long patlen, void *prog, long progcap, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1416">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1416">source</a></p>
 <h3 id="rx_compile_bre_backref"><a class="self" href="#rx_compile_bre_backref">rx_compile_bre_backref</a></h3>
 <pre class="code"><code>long rx_compile_bre_backref(const char *pat, long patlen, void *prog, long progcap, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1420">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1420">source</a></p>
 <h3 id="rx_compile_bre_backref_spans"><a class="self" href="#rx_compile_bre_backref_spans">rx_compile_bre_backref_spans</a></h3>
 <pre class="code"><code>long rx_compile_bre_backref_spans(const char *pat, long patlen, int flags, void *prog, long progcap, char *err, long errcap)
 </code></pre>
 <p>As rx_compile_bre_backref, keeping the registers of every group 1..9 so that
 rx_bre_backref_find_longest can report them. FLAGS is 0 or RX_DOTALL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1427">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1427">source</a></p>
 <h3 id="rx_bre_backref_work_size"><a class="self" href="#rx_bre_backref_work_size">rx_bre_backref_work_size</a></h3>
 <pre class="code"><code>long rx_bre_backref_work_size(int state_cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1455">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1455">source</a></p>
 <h3 id="rx_bre_backref_test"><a class="self" href="#rx_bre_backref_test">rx_bre_backref_test</a></h3>
 <pre class="code"><code>int rx_bre_backref_test(const void *prog, const char *buf, long len, long start, void *work, long workcap, int state_cap, long work_limit)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1688">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1688">source</a></p>
 <h3 id="rx_bre_backref_find_longest"><a class="self" href="#rx_bre_backref_find_longest">rx_bre_backref_find_longest</a></h3>
 <pre class="code"><code>int rx_bre_backref_find_longest(const void *prog, const char *buf, long len, long start, long *caps, int ncaps, void *work, long workcap, int state_cap, long work_limit)
 </code></pre>
 <p>Leftmost-longest span of a rx_compile_bre_backref_spans program at or after START, with
 group spans: caps[2g], caps[2g+1] for g &lt; NCAPS (group 0 is the whole match; -1 when a
 group took no part). 1 match, 0 none, or a negative code (as rx_bre_backref_test).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1696">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1696">source</a></p>
 <h3 id="rx_validate_bre_flags"><a class="self" href="#rx_validate_bre_flags">rx_validate_bre_flags</a></h3>
 <pre class="code"><code>int rx_validate_bre_flags(RxBreSpan span, int flags, RxBreDiag *diag)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1726">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1726">source</a></p>
 <h3 id="rx_validate_bre"><a class="self" href="#rx_validate_bre">rx_validate_bre</a></h3>
 <pre class="code"><code>int rx_validate_bre(RxBreSpan span, RxBreDiag *diag)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1736">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1736">source</a></p>
 <h3 id="rx_validate_bre_diff_join"><a class="self" href="#rx_validate_bre_diff_join">rx_validate_bre_diff_join</a></h3>
 <pre class="code"><code>int rx_validate_bre_diff_join(const RxBreSpan *spans, int count, char *scratch, long cap, RxBreDiag *diag)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1814">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1814">source</a></p>
 <h3 id="rx_compile_bre_diff_join"><a class="self" href="#rx_compile_bre_diff_join">rx_compile_bre_diff_join</a></h3>
 <pre class="code"><code>long rx_compile_bre_diff_join(const RxBreSpan *spans, int count, char *scratch, long scratchcap, void *prog, long progcap, int *kind, RxBreJoinDiag *diag)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1826">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1826">source</a></p>
 <h3 id="rx_ngroups"><a class="self" href="#rx_ngroups">rx_ngroups</a></h3>
 <pre class="code"><code>int rx_ngroups(const void *prog)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1859">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1859">source</a></p>
 <h3 id="rx_work_size"><a class="self" href="#rx_work_size">rx_work_size</a></h3>
 <pre class="code"><code>long rx_work_size(const void *prog)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L1996">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L1996">source</a></p>
 <h3 id="rx_match"><a class="self" href="#rx_match">rx_match</a></h3>
 <pre class="code"><code>int rx_match(const void *prog, const char *buf, long len, long *caps, int ncaps, void *work, long workcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2209">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2209">source</a></p>
 <h3 id="rx_search"><a class="self" href="#rx_search">rx_search</a></h3>
 <pre class="code"><code>int rx_search(const void *prog, const char *buf, long len, long start, long *caps, int ncaps, void *work, long workcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2220">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2220">source</a></p>
 <h3 id="rx_match_span"><a class="self" href="#rx_match_span">rx_match_span</a></h3>
 <pre class="code"><code>int rx_match_span(const void *prog, const char *buf, long len, long start, long end, long *caps, int ncaps, void *work, long workcap)
 </code></pre>
 <p>Group spans of a match known to cover [START, END) (from rx_ere_find_longest): 1 with
 CAPS filled as rx_search does, 0 when no path covers exactly that span.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2240">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2240">source</a></p>
 <h3 id="rx_bre_test_budgeted"><a class="self" href="#rx_bre_test_budgeted">rx_bre_test_budgeted</a></h3>
 <pre class="code"><code>int rx_bre_test_budgeted(const void *prog, const char *buf, long len, long start, void *work, long workcap, int state_cap, RxWorkBudget *budget)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2246">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2246">source</a></p>
 <h3 id="rx_bre_test_metered"><a class="self" href="#rx_bre_test_metered">rx_bre_test_metered</a></h3>
 <pre class="code"><code>int rx_bre_test_metered(const void *prog, const char *buf, long len, long start, void *work, long workcap, int state_cap, unsigned long long record_work, RxWorkBudget *budget)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2296">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2296">source</a></p>
 <h3 id="rx_bre_test_word_metered"><a class="self" href="#rx_bre_test_word_metered">rx_bre_test_word_metered</a></h3>
 <pre class="code"><code>int rx_bre_test_word_metered(const void *prog, const char *buf, long len, long start, void *work, long workcap, int state_cap, unsigned long long record_work, RxWorkBudget *budget)
 </code></pre>
 <p>Return on the first fully qualified match, without collecting a span.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2303">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2303">source</a></p>
 <h3 id="rx_bre_test_full_metered"><a class="self" href="#rx_bre_test_full_metered">rx_bre_test_full_metered</a></h3>
 <pre class="code"><code>int rx_bre_test_full_metered(const void *prog, const char *buf, long len, void *work, long workcap, int state_cap, unsigned long long record_work, RxWorkBudget *budget)
 </code></pre>
 <p>Test the entire original record without changing the program or its captures.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2315">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2315">source</a></p>
 <h3 id="rx_bre_find_longest_metered"><a class="self" href="#rx_bre_find_longest_metered">rx_bre_find_longest_metered</a></h3>
 <pre class="code"><code>int rx_bre_find_longest_metered(const void *prog, const char *bytes, long len, long start, void *work, long workcap, unsigned long long record_work, RxWorkBudget *budget, RxSpan *out)
 </code></pre>
 <p>Find the leftmost longest whole span in an ordinary BRE program. The result is
 invalidated on entry and only published after the earliest origin is settled.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2362">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2362">source</a></p>
 <h3 id="rx_bre_find_word_longest_metered"><a class="self" href="#rx_bre_find_word_longest_metered">rx_bre_find_word_longest_metered</a></h3>
 <pre class="code"><code>int rx_bre_find_word_longest_metered(const void *prog, const char *bytes, long len, long start, void *work, long workcap, unsigned long long record_work, RxWorkBudget *budget, RxSpan *out)
 </code></pre>
 <p>As above, but accept only spans with nonword bytes or record edges outside them.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2369">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2369">source</a></p>
 <h3 id="rx_compile_ere"><a class="self" href="#rx_compile_ere">rx_compile_ere</a></h3>
 <pre class="code"><code>long rx_compile_ere(const char *pat, long patlen, int flags, void *prog, long progcap, char *err, long errcap)
 </code></pre>
@@ -216,38 +216,38 @@ invalidated on entry and only published after the earliest origin is settled.</p
 collating [.c.] and equivalence [=c=] entries, and '.' matching every byte including LF.
 FLAGS is 0 or RX_ICASE. Use rx_search/rx_match for first-match tests and
 rx_ere_find_longest for POSIX leftmost-longest spans.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2381">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2381">source</a></p>
 <h3 id="rx_ere_find_longest"><a class="self" href="#rx_ere_find_longest">rx_ere_find_longest</a></h3>
 <pre class="code"><code>int rx_ere_find_longest(const void *prog, const char *bytes, long len, long start, void *work, long workcap, RxSpan *out)
 </code></pre>
 <p>Leftmost-longest whole span of a rx_compile_ere or rx_compile_bre program at or after
 START (the record edges stay at 0 and LEN). 1 with OUT set, 0 no match, or a negative code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2388">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2388">source</a></p>
 <h3 id="rx_find_all"><a class="self" href="#rx_find_all">rx_find_all</a></h3>
 <pre class="code"><code>int rx_find_all(const void *prog, const char *buf, long len, RxSpan *out, int max_out, void *work, long workcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2417">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2417">source</a></p>
 <h3 id="rx_dfa_size"><a class="self" href="#rx_dfa_size">rx_dfa_size</a></h3>
 <pre class="code"><code>long rx_dfa_size(const void *prog, int max_states)
 </code></pre>
 <p>Bytes for a DFA of PROG with MAX_STATES states, or a negative code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2535">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2535">source</a></p>
 <h3 id="rx_dfa_init"><a class="self" href="#rx_dfa_init">rx_dfa_init</a></h3>
 <pre class="code"><code>int rx_dfa_init(const void *prog, int mode, int max_states, void *mem, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2565">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2565">source</a></p>
 <h3 id="rx_dfa_test"><a class="self" href="#rx_dfa_test">rx_dfa_test</a></h3>
 <pre class="code"><code>int rx_dfa_test(void *mem, const char *buf, long len)
 </code></pre>
 <p>BUF[0..len) is one record (not LINES mode): 1 it matches, 0 not, or RX_E_STATES.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2777">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2777">source</a></p>
 <h3 id="rx_dfa_find_line"><a class="self" href="#rx_dfa_find_line">rx_dfa_find_line</a></h3>
 <pre class="code"><code>long rx_dfa_find_line(void *mem, const char *buf, long len, long start)
 </code></pre>
 <p>LINES mode: BUF[start..len) holds lines that end with '\n' (the last one may end at LEN);
 START is the start of a line. A position inside the first line that matches (its '\n', or
 LEN for a last line without one, may be that position), -1 when none does, or RX_E_STATES.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2813">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2813">source</a></p>
 <h3 id="rx_prefilter_set"><a class="self" href="#rx_prefilter_set">rx_prefilter_set</a></h3>
 <pre class="code"><code>int rx_prefilter_set(const void *prog, unsigned char *out, int *lens)
 </code></pre>
@@ -261,7 +261,7 @@ read whole by any path through their first instruction. When blocking every run'
 instruction leaves MATCH unreachable, every match reads one whole run. Runs are then
 dropped, shortest first (ties: the later one), while the rest still cut every path; at most
 RX_LITSET_MAX may stay, and a run gives its first RX_LITSET_LEN bytes.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/regex/regex.cx#L2889">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/regex/regex.cx#L2889">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="rx_icase"><td><code>RX_ICASE</code></td><td>const</td><td><code>RX_ICASE = 1</code></td><td></td></tr>
@@ -327,7 +327,7 @@ RX_LITSET_MAX may stay, and a run gives its first RX_LITSET_LEN bytes.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

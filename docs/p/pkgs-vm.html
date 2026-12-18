@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/vm · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package vm.">
+<link rel="stylesheet" href="../docs.css">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">openc99 <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/vm</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#vmcpio">vm.cpio</a><ul>
+<li><a href="#vmc_init">vmc_init</a></li>
+<li><a href="#vmc_dir">vmc_dir</a></li>
+<li><a href="#vmc_file">vmc_file</a></li>
+<li><a href="#vmc_node">vmc_node</a></li>
+<li><a href="#vmc_finish">vmc_finish</a></li>
+</ul></li>
+<li><a href="#vmfdt">vm.fdt</a><ul>
+<li><a href="#vfd_be32">vfd_be32</a></li>
+<li><a href="#vfd_be64">vfd_be64</a></li>
+<li><a href="#vfd_put32">vfd_put32</a></li>
+<li><a href="#vfd_init">vfd_init</a></li>
+<li><a href="#vfd_begin">vfd_begin</a></li>
+<li><a href="#vfd_end">vfd_end</a></li>
+<li><a href="#vfd_prop">vfd_prop</a></li>
+<li><a href="#vfd_prop_empty">vfd_prop_empty</a></li>
+<li><a href="#vfd_prop_u32">vfd_prop_u32</a></li>
+<li><a href="#vfd_prop_u64">vfd_prop_u64</a></li>
+<li><a href="#vfd_prop_str">vfd_prop_str</a></li>
+<li><a href="#vfd_prop_strs">vfd_prop_strs</a></li>
+<li><a href="#vfd_prop_cells">vfd_prop_cells</a></li>
+<li><a href="#vfd_finish">vfd_finish</a></li>
+<li><a href="#vfd_get">vfd_get</a></li>
+</ul></li>
+<li><a href="#vmkvm">vm.kvm</a><ul>
+<li><a href="#vmk_unmap">vmk_unmap</a></li>
+<li><a href="#vmk_supported">vmk_supported</a></li>
+<li><a href="#vmk_host_arch">vmk_host_arch</a></li>
+<li><a href="#vmk_fd_ioctl">vmk_fd_ioctl</a></li>
+<li><a href="#vmk_open">vmk_open</a></li>
+<li><a href="#vmk_check_ext">vmk_check_ext</a></li>
+<li><a href="#vmk_close">vmk_close</a></li>
+<li><a href="#vmk_vm_create">vmk_vm_create</a></li>
+<li><a href="#vmk_vm_close">vmk_vm_close</a></li>
+<li><a href="#vmk_mem_alloc">vmk_mem_alloc</a></li>
+<li><a href="#vmk_mem_slot">vmk_mem_slot</a></li>
+<li><a href="#vmk_dirty_log">vmk_dirty_log</a></li>
+<li><a href="#vmk_irq_line">vmk_irq_line</a></li>
+<li><a href="#vmk_vm_create_bare">vmk_vm_create_bare</a></li>
+<li><a href="#vmk_vcpu_open">vmk_vcpu_open</a></li>
+<li><a href="#vmk_vcpu_create">vmk_vcpu_create</a></li>
+<li><a href="#vmk_vcpu_close">vmk_vcpu_close</a></li>
+<li><a href="#vmk_run">vmk_run</a></li>
+<li><a href="#vmk_get_regs">vmk_get_regs</a></li>
+<li><a href="#vmk_set_regs">vmk_set_regs</a></li>
+<li><a href="#vmk_get_sregs">vmk_get_sregs</a></li>
+<li><a href="#vmk_set_sregs">vmk_set_sregs</a></li>
+<li><a href="#vmk_vcpu_ioctl">vmk_vcpu_ioctl</a></li>
+<li><a href="#vmk_vm_ioctl">vmk_vm_ioctl</a></li>
+<li><a href="#vmk_exit_reason">vmk_exit_reason</a></li>
+<li><a href="#vmk_io_dir">vmk_io_dir</a></li>
+<li><a href="#vmk_io_size">vmk_io_size</a></li>
+<li><a href="#vmk_io_port">vmk_io_port</a></li>
+<li><a href="#vmk_io_count">vmk_io_count</a></li>
+<li><a href="#vmk_io_data">vmk_io_data</a></li>
+<li><a href="#vmk_mmio_addr">vmk_mmio_addr</a></li>
+<li><a href="#vmk_mmio_len">vmk_mmio_len</a></li>
+<li><a href="#vmk_mmio_is_write">vmk_mmio_is_write</a></li>
+<li><a href="#vmk_mmio_data">vmk_mmio_data</a></li>
+<li><a href="#vmk_exit_detail">vmk_exit_detail</a></li>
+<li><a href="#vmk_ready_for_irq">vmk_ready_for_irq</a></li>
+<li><a href="#vmk_request_irq_window">vmk_request_irq_window</a></li>
+<li><a href="#vmk_immediate_exit">vmk_immediate_exit</a></li>
+<li><a href="#vmk_buf_free">vmk_buf_free</a></li>
+<li><a href="#vmk_rec_put">vmk_rec_put</a></li>
+<li><a href="#vmk_rec_get">vmk_rec_get</a></li>
+<li><a href="#vmk_rec_copy">vmk_rec_copy</a></li>
+<li><a href="#vmk_cpu_save">vmk_cpu_save</a></li>
+<li><a href="#vmk_cpu_load">vmk_cpu_load</a></li>
+<li><a href="#vmk_vm_save">vmk_vm_save</a></li>
+<li><a href="#vmk_vm_load">vmk_vm_load</a></li>
+<li><a href="#vmk_mem_map_file">vmk_mem_map_file</a></li>
+</ul></li>
+<li><a href="#vmpc">vm.pc</a><ul>
+<li><a href="#vmp_create_accel">vmp_create_accel</a></li>
+<li><a href="#vmp_create">vmp_create</a></li>
+<li><a href="#vmp_accel_name">vmp_accel_name</a></li>
+<li><a href="#vmp_destroy">vmp_destroy</a></li>
+<li><a href="#vmp_fb_enable">vmp_fb_enable</a></li>
+<li><a href="#vmp_fb_rgba">vmp_fb_rgba</a></li>
+<li><a href="#vmp_fb_dirty">vmp_fb_dirty</a></li>
+<li><a href="#vmp_add_virtio">vmp_add_virtio</a></li>
+<li><a href="#vmp_get_regs">vmp_get_regs</a></li>
+<li><a href="#vmp_set_regs">vmp_set_regs</a></li>
+<li><a href="#vmp_get_sregs">vmp_get_sregs</a></li>
+<li><a href="#vmp_set_sregs">vmp_set_sregs</a></li>
+<li><a href="#vmp_boot_linux">vmp_boot_linux</a></li>
+<li><a href="#vmp_boot_real">vmp_boot_real</a></li>
+<li><a href="#vmp_com2_send">vmp_com2_send</a></li>
+<li><a href="#vmp_soft_note">vmp_soft_note</a></li>
+<li><a href="#vmp_run">vmp_run</a></li>
+<li><a href="#vmp_snapshot">vmp_snapshot</a></li>
+<li><a href="#vmp_snap_config">vmp_snap_config</a></li>
+<li><a href="#vmp_snap_app">vmp_snap_app</a></li>
+<li><a href="#vmp_restore">vmp_restore</a></li>
+</ul></li>
+<li><a href="#vmpcboot">vm.pcboot</a><ul>
+<li><a href="#vmb_check_bzimage">vmb_check_bzimage</a></li>
+<li><a href="#vmb_load_linux">vmb_load_linux</a></li>
+</ul></li>
+<li><a href="#vmpcdev">vm.pcdev</a><ul>
+<li><a href="#pd_set_irq">pd_set_irq</a></li>
+<li><a href="#pd_pending">pd_pending</a></li>
+<li><a href="#pd_ack">pd_ack</a></li>
+<li><a href="#pd_apic_base">pd_apic_base</a></li>
+<li><a href="#pd_apic_mmio">pd_apic_mmio</a></li>
+<li><a href="#pd_io">pd_io</a></li>
+<li><a href="#pd_tick">pd_tick</a></li>
+<li><a href="#pd_next_event">pd_next_event</a></li>
+<li><a href="#pd_init">pd_init</a></li>
+</ul></li>
+<li><a href="#vmpl011">vm.pl011</a><ul>
+<li><a href="#vpl_init">vpl_init</a></li>
+<li><a href="#vpl_irq">vpl_irq</a></li>
+<li><a href="#vpl_rx_push">vpl_rx_push</a></li>
+<li><a href="#vpl_tx_take">vpl_tx_take</a></li>
+<li><a href="#vpl_read">vpl_read</a></li>
+<li><a href="#vpl_write">vpl_write</a></li>
+</ul></li>
+<li><a href="#vmtap">vm.tap</a><ul>
+<li><a href="#vtp_open">vtp_open</a></li>
+</ul></li>
+<li><a href="#vmuart">vm.uart</a><ul>
+<li><a href="#vmu_init">vmu_init</a></li>
+<li><a href="#vmu_rx_push">vmu_rx_push</a></li>
+<li><a href="#vmu_tx_take">vmu_tx_take</a></li>
+<li><a href="#vmu_irq">vmu_irq</a></li>
+<li><a href="#vmu_read">vmu_read</a></li>
+<li><a href="#vmu_write">vmu_write</a></li>
+</ul></li>
+<li><a href="#vmunet">vm.unet</a><ul>
+<li><a href="#unt_send">unt_send</a></li>
+<li><a href="#unt_poll">unt_poll</a></li>
+<li><a href="#unt_recv">unt_recv</a></li>
+<li><a href="#unt_tcp_active">unt_tcp_active</a></li>
+<li><a href="#unt_close">unt_close</a></li>
+<li><a href="#unt_host_dns">unt_host_dns</a></li>
+<li><a href="#unt_defaults">unt_defaults</a></li>
+<li><a href="#unt_parse_net">unt_parse_net</a></li>
+<li><a href="#unt_init">unt_init</a></li>
+</ul></li>
+<li><a href="#vmvblk">vm.vblk</a><ul>
+<li><a href="#vbk_open">vbk_open</a></li>
+<li><a href="#vbk_close">vbk_close</a></li>
+<li><a href="#vbk_save">vbk_save</a></li>
+</ul></li>
+<li><a href="#vmvinput">vm.vinput</a><ul>
+<li><a href="#vin_flush">vin_flush</a></li>
+<li><a href="#vin_init">vin_init</a></li>
+<li><a href="#vin_event">vin_event</a></li>
+<li><a href="#vin_key">vin_key</a></li>
+<li><a href="#vin_move">vin_move</a></li>
+<li><a href="#vin_button">vin_button</a></li>
+<li><a href="#vin_wheel">vin_wheel</a></li>
+<li><a href="#vin_hwheel">vin_hwheel</a></li>
+<li><a href="#vin_ascii_code">vin_ascii_code</a></li>
+<li><a href="#vin_type_char">vin_type_char</a></li>
+<li><a href="#vin_key_code">vin_key_code</a></li>
+<li><a href="#vin_combo">vin_combo</a></li>
+<li><a href="#vin_flush_some">vin_flush_some</a></li>
+</ul></li>
+<li><a href="#vmvirt">vm.virt</a><ul>
+<li><a href="#vma_create">vma_create</a></li>
+<li><a href="#vma_destroy">vma_destroy</a></li>
+<li><a href="#vma_add_virtio">vma_add_virtio</a></li>
+<li><a href="#vma_fb_enable">vma_fb_enable</a></li>
+<li><a href="#vma_fb_rgba">vma_fb_rgba</a></li>
+<li><a href="#vma_fb_dirty">vma_fb_dirty</a></li>
+<li><a href="#vma_image_info">vma_image_info</a></li>
+<li><a href="#vma_dtb">vma_dtb</a></li>
+<li><a href="#vma_boot_linux">vma_boot_linux</a></li>
+<li><a href="#vma_agent_send">vma_agent_send</a></li>
+<li><a href="#vma_mmio">vma_mmio</a></li>
+<li><a href="#vma_run">vma_run</a></li>
+<li><a href="#vma_snapshot">vma_snapshot</a></li>
+<li><a href="#vma_snap_config">vma_snap_config</a></li>
+<li><a href="#vma_snap_app">vma_snap_app</a></li>
+<li><a href="#vma_restore">vma_restore</a></li>
+</ul></li>
+<li><a href="#vmvirtio">vm.virtio</a><ul>
+<li><a href="#vio_init">vio_init</a></li>
+<li><a href="#vio_config_changed">vio_config_changed</a></li>
+<li><a href="#vio_mmio_read">vio_mmio_read</a></li>
+<li><a href="#vio_mmio_write">vio_mmio_write</a></li>
+<li><a href="#vio_pop">vio_pop</a></li>
+<li><a href="#vio_push">vio_push</a></li>
+<li><a href="#vio_chain_read">vio_chain_read</a></li>
+<li><a href="#vio_chain_write">vio_chain_write</a></li>
+<li><a href="#vio_snap">vio_snap</a></li>
+<li><a href="#vio_unsnap">vio_unsnap</a></li>
+</ul></li>
+<li><a href="#vmvirtkvm">vm.virtkvm</a><ul>
+<li><a href="#vmak_open">vmak_open</a></li>
+</ul></li>
+<li><a href="#vmvnet">vm.vnet</a><ul>
+<li><a href="#vnt_poll">vnt_poll</a></li>
+<li><a href="#vnt_init">vnt_init</a></li>
+<li><a href="#vnt_backend">vnt_backend</a></li>
+<li><a href="#vnt_parse_mac">vnt_parse_mac</a></li>
+</ul></li>
+<li><a href="#vmx86">vm.x86</a><ul>
+<li><a href="#xc_ram_add">xc_ram_add</a></li>
+<li><a href="#xc_phys_ptr">xc_phys_ptr</a></li>
+<li><a href="#xc_phys_read64">xc_phys_read64</a></li>
+<li><a href="#xc_tlb_flush">xc_tlb_flush</a></li>
+<li><a href="#xc_init">xc_init</a></li>
+<li><a href="#xc_run">xc_run</a></li>
+<li><a href="#xc_get_regs">xc_get_regs</a></li>
+<li><a href="#xc_set_regs">xc_set_regs</a></li>
+<li><a href="#xc_get_sregs">xc_get_sregs</a></li>
+<li><a href="#xc_set_sregs">xc_set_sregs</a></li>
+<li><a href="#xc_translate">xc_translate</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>vm — <code>pkgs/vm</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#vmcpio"><code>vm.cpio</code></a></td><td><code>#pragma cx use vm.cpio</code></td><td>0.1.0</td><td>-</td><td>-</td><td>newc cpio writer for Linux initramfs images (cx-qemu)</td></tr>
+<tr><td><a href="#vmfdt"><code>vm.fdt</code></a></td><td><code>#pragma cx use vm.fdt</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Flattened device tree (DTB v17) writer and lookup reader (cx-qemu)</td></tr>
+<tr><td><a href="#vmkvm"><code>vm.kvm</code></a></td><td><code>#pragma cx use vm.kvm</code></td><td>0.2.1</td><td>sys.syscall,sys.sysinfo,sys.fs</td><td>-</td><td>Linux KVM accelerator: /dev/kvm system, VM and vCPU ioctls, kvm_run exits, memory slots, irqchip, PIT, CPUID, dirty log (cx-qemu); arm64 host helpers (vmk_host_arch, vmk_fd_ioctl, bare VM/vCPU)</td></tr>
+<tr><td><a href="#vmpc"><code>vm.pc</code></a></td><td><code>#pragma cx use vm.pc</code></td><td>0.2.1</td><td>vm.kvm,mem.heap,vm.pcdev,vm.x86,vm.uart,vm.pcboot,vm.virtio,sys.syscall,sys.sig,sys.fs,sys.time</td><td>-</td><td>Minimal x86_64 PC on KVM or the software CPU (auto fallback): RAM, COM1/COM2, CMOS RTC, reset paths, framebuffer, single-vCPU run loop (cx-qemu)</td></tr>
+<tr><td><a href="#vmpcboot"><code>vm.pcboot</code></a></td><td><code>#pragma cx use vm.pcboot</code></td><td>0.1.0</td><td>vm.kvm</td><td>-</td><td>x86_64 Linux direct boot: bzImage 64-bit entry, zero page, E820, initrd, LFB screen_info, identity paging (cx-qemu)</td></tr>
+<tr><td><a href="#vmpcdev"><code>vm.pcdev</code></a></td><td><code>#pragma cx use vm.pcdev</code></td><td>0.1.0</td><td>-</td><td>-</td><td>PC interrupt and timer chips in user space: 8259A pair, 8254 PIT with port 0x61, xAPIC with timer (cx-qemu software CPU)</td></tr>
+<tr><td><a href="#vmpl011"><code>vm.pl011</code></a></td><td><code>#pragma cx use vm.pl011</code></td><td>0.1.0</td><td>-</td><td>-</td><td>ARM PrimeCell PL011 UART model: registers, ids, TX/RX interrupts (cx-qemu)</td></tr>
+<tr><td><a href="#vmtap"><code>vm.tap</code></a></td><td><code>#pragma cx use vm.tap</code></td><td>0.1.0</td><td>sys.syscall,sys.sysinfo,sys.fs</td><td>-</td><td>Linux TAP device open (TUNSETIFF IFF_TAP|IFF_NO_PI, non-blocking) (cx-qemu)</td></tr>
+<tr><td><a href="#vmuart"><code>vm.uart</code></a></td><td><code>#pragma cx use vm.uart</code></td><td>0.1.0</td><td>-</td><td>-</td><td>16550A UART device model: loopback probe, FIFO id, THR-empty and RX interrupts (cx-qemu)</td></tr>
+<tr><td><a href="#vmunet"><code>vm.unet</code></a></td><td><code>#pragma cx use vm.unet</code></td><td>0.1.0</td><td>sys.net,sys.poll,sys.fs,sys.time,sys.io,mem.heap</td><td><code>pkgs/vm/check-unet.cx</code></td><td>User-mode NAT backend for virtio-net: ARP, DHCP server, ICMP echo, UDP/DNS NAT, TCP terminated and bridged to host sockets; no TAP or root (cx-qemu)</td></tr>
+<tr><td><a href="#vmvblk"><code>vm.vblk</code></a></td><td><code>#pragma cx use vm.vblk</code></td><td>0.1.0</td><td>vm.virtio,sys.fs</td><td>-</td><td>virtio-blk on a raw image: IN/OUT/FLUSH/GET_ID, read-only option (cx-qemu)</td></tr>
+<tr><td><a href="#vmvinput"><code>vm.vinput</code></a></td><td><code>#pragma cx use vm.vinput</code></td><td>0.1.0</td><td>vm.virtio</td><td>-</td><td>virtio-input keyboard and absolute tablet, US-layout typing and key combos (cx-qemu)</td></tr>
+<tr><td><a href="#vmvirt"><code>vm.virt</code></a></td><td><code>#pragma cx use vm.virt</code></td><td>0.2.0</td><td>vm.fdt,vm.pl011,vm.virtio,textx.inflate,sys.mem,sys.fs,sys.time,sys.io</td><td><code>pkgs/vm/check-virt.cx</code></td><td>arm64 virt machine, accelerator-neutral: GICv3 layout, PL011 x2, PL031, virtio-mmio, framebuffer, DTB, Image boot (cx-qemu)</td></tr>
+<tr><td><a href="#vmvirtio"><code>vm.virtio</code></a></td><td><code>#pragma cx use vm.virtio</code></td><td>0.1.1</td><td>-</td><td>-</td><td>virtio 1.2 over MMIO: transport registers v2, split virtqueues, chain read/write helpers (cx-qemu)</td></tr>
+<tr><td><a href="#vmvirtkvm"><code>vm.virtkvm</code></a></td><td><code>#pragma cx use vm.virtkvm</code></td><td>0.2.0</td><td>vm.kvm,vm.virt,sys.syscall,sys.sig,sys.fs</td><td>-</td><td>KVM/arm64 accelerator for vm.virt: vCPU with PSCI, in-kernel vGICv3, ONE_REG, SPI lines (cx-qemu)</td></tr>
+<tr><td><a href="#vmvnet"><code>vm.vnet</code></a></td><td><code>#pragma cx use vm.vnet</code></td><td>0.1.0</td><td>vm.virtio,sys.fs</td><td>-</td><td>virtio-net 1.2 device over MMIO with fd or callback backend (cx-qemu)</td></tr>
+<tr><td><a href="#vmx86"><code>vm.x86</code></a></td><td><code>#pragma cx use vm.x86</code></td><td>0.1.0</td><td>vm.kvm</td><td><code>pkgs/vm/check-x86.cx</code></td><td>Software x86_64 CPU: interpreter, paging with soft TLB, long mode, IDT/IST, SYSCALL, SSE2 subset, FXSAVE (cx-qemu fallback without KVM/WHP/HVF)</td></tr>
+</tbody></table></div>
+<h2 id="vmcpio">vm.cpio</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/cpio.cx"><code>pkgs/vm/cpio.cx</code></a></p>
+<p>newc cpio writer for Linux initramfs images (cx-qemu)</p>
+<h3 id="vmc_init"><a class="self" href="#vmc_init">vmc_init</a></h3>
+<pre class="code"><code>void vmc_init(vmc_buf *b, unsigned char *mem, long cap)
+</code></pre>
+<p>Start an archive in MEM[0..CAP).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/cpio.cx#L24">source</a></p>
+<h3 id="vmc_dir"><a class="self" href="#vmc_dir">vmc_dir</a></h3>
+<pre class="code"><code>int vmc_dir(vmc_buf *b, const char *name, int mode)
+</code></pre>
+<p>A directory NAME (no leading slash, e.g. &quot;dev&quot;) with permission bits MODE.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/cpio.cx#L79">source</a></p>
+<h3 id="vmc_file"><a class="self" href="#vmc_file">vmc_file</a></h3>
+<pre class="code"><code>int vmc_file(vmc_buf *b, const char *name, int mode, const void *data, long n)
+</code></pre>
+<p>A regular file NAME with permission bits MODE and contents DATA[0..N).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/cpio.cx#L84">source</a></p>
+<h3 id="vmc_node"><a class="self" href="#vmc_node">vmc_node</a></h3>
+<pre class="code"><code>int vmc_node(vmc_buf *b, const char *name, int mode, int major, int minor)
+</code></pre>
+<p>A character device node NAME (MODE permission bits) for MAJOR:MINOR, e.g. dev/console 5:1.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/cpio.cx#L89">source</a></p>
+<h3 id="vmc_finish"><a class="self" href="#vmc_finish">vmc_finish</a></h3>
+<pre class="code"><code>int vmc_finish(vmc_buf *b)
+</code></pre>
+<p>Append the trailer; the archive is b-&gt;p[0..b-&gt;n).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/cpio.cx#L94">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vmc_buf"><td><code>vmc_buf</code></td><td>type</td><td><code>typedef struct vmc_buf</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmfdt">vm.fdt</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx"><code>pkgs/vm/fdt.cx</code></a></p>
+<p>Flattened device tree (DTB v17) writer and lookup reader (cx-qemu)</p>
+<h3 id="vfd_be32"><a class="self" href="#vfd_be32">vfd_be32</a></h3>
+<pre class="code"><code>uint32_t vfd_be32(const unsigned char *p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L33">source</a></p>
+<h3 id="vfd_be64"><a class="self" href="#vfd_be64">vfd_be64</a></h3>
+<pre class="code"><code>uint64_t vfd_be64(const unsigned char *p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L37">source</a></p>
+<h3 id="vfd_put32"><a class="self" href="#vfd_put32">vfd_put32</a></h3>
+<pre class="code"><code>void vfd_put32(unsigned char *p, uint32_t v)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L39">source</a></p>
+<h3 id="vfd_init"><a class="self" href="#vfd_init">vfd_init</a></h3>
+<pre class="code"><code>void vfd_init(vfd_tree *t)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L46">source</a></p>
+<h3 id="vfd_begin"><a class="self" href="#vfd_begin">vfd_begin</a></h3>
+<pre class="code"><code>void vfd_begin(vfd_tree *t, const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L91">source</a></p>
+<h3 id="vfd_end"><a class="self" href="#vfd_end">vfd_end</a></h3>
+<pre class="code"><code>void vfd_end(vfd_tree *t)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L97">source</a></p>
+<h3 id="vfd_prop"><a class="self" href="#vfd_prop">vfd_prop</a></h3>
+<pre class="code"><code>void vfd_prop(vfd_tree *t, const char *name, const void *data, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L106">source</a></p>
+<h3 id="vfd_prop_empty"><a class="self" href="#vfd_prop_empty">vfd_prop_empty</a></h3>
+<pre class="code"><code>void vfd_prop_empty(vfd_tree *t, const char *name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L115">source</a></p>
+<h3 id="vfd_prop_u32"><a class="self" href="#vfd_prop_u32">vfd_prop_u32</a></h3>
+<pre class="code"><code>void vfd_prop_u32(vfd_tree *t, const char *name, uint32_t v)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L117">source</a></p>
+<h3 id="vfd_prop_u64"><a class="self" href="#vfd_prop_u64">vfd_prop_u64</a></h3>
+<pre class="code"><code>void vfd_prop_u64(vfd_tree *t, const char *name, uint64_t v)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L123">source</a></p>
+<h3 id="vfd_prop_str"><a class="self" href="#vfd_prop_str">vfd_prop_str</a></h3>
+<pre class="code"><code>void vfd_prop_str(vfd_tree *t, const char *name, const char *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L130">source</a></p>
+<h3 id="vfd_prop_strs"><a class="self" href="#vfd_prop_strs">vfd_prop_strs</a></h3>
+<pre class="code"><code>void vfd_prop_strs(vfd_tree *t, const char *name, const char *s, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L132">source</a></p>
+<h3 id="vfd_prop_cells"><a class="self" href="#vfd_prop_cells">vfd_prop_cells</a></h3>
+<pre class="code"><code>void vfd_prop_cells(vfd_tree *t, const char *name, const uint32_t *v, int n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L140">source</a></p>
+<h3 id="vfd_finish"><a class="self" href="#vfd_finish">vfd_finish</a></h3>
+<pre class="code"><code>long vfd_finish(vfd_tree *t, unsigned char *out, long cap)
+</code></pre>
+<p>Close the tree and copy the DTB into OUT (CAP bytes): its size, or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L152">source</a></p>
+<h3 id="vfd_get"><a class="self" href="#vfd_get">vfd_get</a></h3>
+<pre class="code"><code>const unsigned char *vfd_get(const unsigned char *b, long n, const char *path, const char *prop, long *len)
+</code></pre>
+<p>Property PROP of the node at PATH (&quot;/&quot; root, &quot;/chosen&quot;, &quot;/cpus/cpu@0&quot;); LEN gets its size.
+0 when the blob is malformed or the property is absent.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/fdt.cx#L185">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vfd_tree"><td><code>vfd_tree</code></td><td>type</td><td><code>typedef struct vfd_tree</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmkvm">vm.kvm</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx"><code>pkgs/vm/kvm.cx</code></a></p>
+<p>Linux KVM accelerator: /dev/kvm system, VM and vCPU ioctls, kvm_run exits, memory slots, irqchip, PIT, CPUID, dirty log (cx-qemu); arm64 host helpers (vmk_host_arch, vmk_fd_ioctl, bare VM/vCPU)</p>
+<h3 id="vmk_unmap"><a class="self" href="#vmk_unmap">vmk_unmap</a></h3>
+<pre class="code"><code>int vmk_unmap(void *p, long n)
+</code></pre>
+<p>Unmap N bytes at P that a vmk_* call mapped.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L216">source</a></p>
+<h3 id="vmk_supported"><a class="self" href="#vmk_supported">vmk_supported</a></h3>
+<pre class="code"><code>int vmk_supported(void)
+</code></pre>
+<p>1 when this host can attempt the x86 PC machine (Linux x86_64), else 0.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L224">source</a></p>
+<h3 id="vmk_host_arch"><a class="self" href="#vmk_host_arch">vmk_host_arch</a></h3>
+<pre class="code"><code>const char *vmk_host_arch(void)
+</code></pre>
+<p>The KVM host architecture (&quot;x86_64&quot; or &quot;arm64&quot;) when this is Linux on one of them, else 0.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L230">source</a></p>
+<h3 id="vmk_fd_ioctl"><a class="self" href="#vmk_fd_ioctl">vmk_fd_ioctl</a></h3>
+<pre class="code"><code>long vmk_fd_ioctl(int fd, long req, void *arg)
+</code></pre>
+<p>ioctl(2) on any KVM fd (system, VM, vCPU or device): the result or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L236">source</a></p>
+<h3 id="vmk_open"><a class="self" href="#vmk_open">vmk_open</a></h3>
+<pre class="code"><code>int vmk_open(vmk_sys *k)
+</code></pre>
+<p>Open /dev/kvm into K and check the stable API version (12) and the vCPU mmap size.
+0, -ENODEV (no /dev/kvm), -EACCES, -EPROTO (other API version) or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L243">source</a></p>
+<h3 id="vmk_check_ext"><a class="self" href="#vmk_check_ext">vmk_check_ext</a></h3>
+<pre class="code"><code>long vmk_check_ext(vmk_sys *k, long cap)
+</code></pre>
+<p>KVM_CHECK_EXTENSION on the system fd: the capability value (0 = absent) or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L269">source</a></p>
+<h3 id="vmk_close"><a class="self" href="#vmk_close">vmk_close</a></h3>
+<pre class="code"><code>void vmk_close(vmk_sys *k)
+</code></pre>
+<p>Close the system fd.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L275">source</a></p>
+<h3 id="vmk_vm_create"><a class="self" href="#vmk_vm_create">vmk_vm_create</a></h3>
+<pre class="code"><code>int vmk_vm_create(vmk_sys *k, vmk_vm *vm)
+</code></pre>
+<p>Create a VM with the x86 PC set-up every guest here needs: TSS and identity-map pages just below
+4 GiB (Intel VMX needs them for real mode), in-kernel PIC + IOAPIC + LAPIC, and an in-kernel
+PIT (8254) whose speaker port is left to userspace.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L283">source</a></p>
+<h3 id="vmk_vm_close"><a class="self" href="#vmk_vm_close">vmk_vm_close</a></h3>
+<pre class="code"><code>void vmk_vm_close(vmk_vm *vm)
+</code></pre>
+<p>Close the VM fd (its slots and vCPUs go with it once their fds are closed).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L310">source</a></p>
+<h3 id="vmk_mem_alloc"><a class="self" href="#vmk_mem_alloc">vmk_mem_alloc</a></h3>
+<pre class="code"><code>int vmk_mem_alloc(long n, unsigned char **p)
+</code></pre>
+<p>Map N bytes (a multiple of 4096) of zeroed anonymous memory for guest RAM into *P.
+MAP_NORESERVE: untouched guest pages cost nothing.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L317">source</a></p>
+<h3 id="vmk_mem_slot"><a class="self" href="#vmk_mem_slot">vmk_mem_slot</a></h3>
+<pre class="code"><code>int vmk_mem_slot(vmk_vm *vm, int slot, uint64_t gpa, void *host, uint64_t n, int flags)
+</code></pre>
+<p>Back guest-physical [GPA, GPA+N) with host memory HOST in slot SLOT (FLAGS: VMK_MEM_*).
+N 0 deletes the slot.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L329">source</a></p>
+<h3 id="vmk_dirty_log"><a class="self" href="#vmk_dirty_log">vmk_dirty_log</a></h3>
+<pre class="code"><code>int vmk_dirty_log(vmk_vm *vm, int slot, void *bitmap)
+</code></pre>
+<p>KVM_GET_DIRTY_LOG for SLOT into BITMAP (one bit per 4 KiB page, 64-bit aligned, cleared by the
+kernel after the read). Needs the slot created with VMK_MEM_LOG_DIRTY_PAGES.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L346">source</a></p>
+<h3 id="vmk_irq_line"><a class="self" href="#vmk_irq_line">vmk_irq_line</a></h3>
+<pre class="code"><code>int vmk_irq_line(vmk_vm *vm, int irq, int level)
+</code></pre>
+<p>Raise (LEVEL 1) or lower (0) interrupt line IRQ of the in-kernel PIC/IOAPIC.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L359">source</a></p>
+<h3 id="vmk_vm_create_bare"><a class="self" href="#vmk_vm_create_bare">vmk_vm_create_bare</a></h3>
+<pre class="code"><code>int vmk_vm_create_bare(vmk_sys *k, vmk_vm *vm, long type)
+</code></pre>
+<p>Create a VM of machine TYPE (KVM_CREATE_VM argument; arm64: IPA bits, 0 = 40) with no
+architecture set-up: the arm64 machine (vm.virt) adds its own interrupt controller.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L391">source</a></p>
+<h3 id="vmk_vcpu_open"><a class="self" href="#vmk_vcpu_open">vmk_vcpu_open</a></h3>
+<pre class="code"><code>int vmk_vcpu_open(vmk_vm *vm, int id, vmk_vcpu *c)
+</code></pre>
+<p>Create vCPU ID of VM into C: its fd and the mmapped kvm_run block, no per-architecture state.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L403">source</a></p>
+<h3 id="vmk_vcpu_create"><a class="self" href="#vmk_vcpu_create">vmk_vcpu_create</a></h3>
+<pre class="code"><code>int vmk_vcpu_create(vmk_vm *vm, int id, vmk_vcpu *c)
+</code></pre>
+<p>Create vCPU ID of VM into C: its fd, the mmapped kvm_run block and the host-supported CPUID.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L424">source</a></p>
+<h3 id="vmk_vcpu_close"><a class="self" href="#vmk_vcpu_close">vmk_vcpu_close</a></h3>
+<pre class="code"><code>void vmk_vcpu_close(vmk_vcpu *c)
+</code></pre>
+<p>Unmap kvm_run and close the vCPU fd.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L455">source</a></p>
+<h3 id="vmk_run"><a class="self" href="#vmk_run">vmk_run</a></h3>
+<pre class="code"><code>int vmk_run(vmk_vcpu *c)
+</code></pre>
+<p>KVM_RUN once: 0 with c-&gt;run describing the exit, -EINTR when a signal stopped it, or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L464">source</a></p>
+<h3 id="vmk_get_regs"><a class="self" href="#vmk_get_regs">vmk_get_regs</a></h3>
+<pre class="code"><code>int vmk_get_regs(vmk_vcpu *c, vmk_regs *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L469">source</a></p>
+<h3 id="vmk_set_regs"><a class="self" href="#vmk_set_regs">vmk_set_regs</a></h3>
+<pre class="code"><code>int vmk_set_regs(vmk_vcpu *c, const vmk_regs *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L474">source</a></p>
+<h3 id="vmk_get_sregs"><a class="self" href="#vmk_get_sregs">vmk_get_sregs</a></h3>
+<pre class="code"><code>int vmk_get_sregs(vmk_vcpu *c, vmk_sregs *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L479">source</a></p>
+<h3 id="vmk_set_sregs"><a class="self" href="#vmk_set_sregs">vmk_set_sregs</a></h3>
+<pre class="code"><code>int vmk_set_sregs(vmk_vcpu *c, const vmk_sregs *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L484">source</a></p>
+<h3 id="vmk_vcpu_ioctl"><a class="self" href="#vmk_vcpu_ioctl">vmk_vcpu_ioctl</a></h3>
+<pre class="code"><code>long vmk_vcpu_ioctl(vmk_vcpu *c, long req, void *arg)
+</code></pre>
+<p>Generic vCPU / VM ioctl for state calls this module does not wrap yet (snapshots).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L490">source</a></p>
+<h3 id="vmk_vm_ioctl"><a class="self" href="#vmk_vm_ioctl">vmk_vm_ioctl</a></h3>
+<pre class="code"><code>long vmk_vm_ioctl(vmk_vm *vm, long req, void *arg)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L495">source</a></p>
+<h3 id="vmk_exit_reason"><a class="self" href="#vmk_exit_reason">vmk_exit_reason</a></h3>
+<pre class="code"><code>int vmk_exit_reason(const vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L509">source</a></p>
+<h3 id="vmk_io_dir"><a class="self" href="#vmk_io_dir">vmk_io_dir</a></h3>
+<pre class="code"><code>int vmk_io_dir(const vmk_vcpu *c)
+</code></pre>
+<p>IO exit: direction (0 in, 1 out), access size, port, repeat count, and the data pointer inside
+kvm_run (count * size bytes: read them for out, fill them for in).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L513">source</a></p>
+<h3 id="vmk_io_size"><a class="self" href="#vmk_io_size">vmk_io_size</a></h3>
+<pre class="code"><code>int vmk_io_size(const vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L514">source</a></p>
+<h3 id="vmk_io_port"><a class="self" href="#vmk_io_port">vmk_io_port</a></h3>
+<pre class="code"><code>int vmk_io_port(const vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L515">source</a></p>
+<h3 id="vmk_io_count"><a class="self" href="#vmk_io_count">vmk_io_count</a></h3>
+<pre class="code"><code>int vmk_io_count(const vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L516">source</a></p>
+<h3 id="vmk_io_data"><a class="self" href="#vmk_io_data">vmk_io_data</a></h3>
+<pre class="code"><code>unsigned char *vmk_io_data(vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L518">source</a></p>
+<h3 id="vmk_mmio_addr"><a class="self" href="#vmk_mmio_addr">vmk_mmio_addr</a></h3>
+<pre class="code"><code>uint64_t vmk_mmio_addr(const vmk_vcpu *c)
+</code></pre>
+<p>MMIO exit: guest-physical address, length (1..8), 1 for a write; the data bytes at run+40.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L525">source</a></p>
+<h3 id="vmk_mmio_len"><a class="self" href="#vmk_mmio_len">vmk_mmio_len</a></h3>
+<pre class="code"><code>int vmk_mmio_len(const vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L526">source</a></p>
+<h3 id="vmk_mmio_is_write"><a class="self" href="#vmk_mmio_is_write">vmk_mmio_is_write</a></h3>
+<pre class="code"><code>int vmk_mmio_is_write(const vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L527">source</a></p>
+<h3 id="vmk_mmio_data"><a class="self" href="#vmk_mmio_data">vmk_mmio_data</a></h3>
+<pre class="code"><code>unsigned char *vmk_mmio_data(vmk_vcpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L528">source</a></p>
+<h3 id="vmk_exit_detail"><a class="self" href="#vmk_exit_detail">vmk_exit_detail</a></h3>
+<pre class="code"><code>uint64_t vmk_exit_detail(const vmk_vcpu *c)
+</code></pre>
+<p>Entry failure reason / internal error sub-code / system event type, by exit kind.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L531">source</a></p>
+<h3 id="vmk_ready_for_irq"><a class="self" href="#vmk_ready_for_irq">vmk_ready_for_irq</a></h3>
+<pre class="code"><code>int vmk_ready_for_irq(const vmk_vcpu *c)
+</code></pre>
+<p>1 when the guest has interrupts enabled and an interrupt can be injected now.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L534">source</a></p>
+<h3 id="vmk_request_irq_window"><a class="self" href="#vmk_request_irq_window">vmk_request_irq_window</a></h3>
+<pre class="code"><code>void vmk_request_irq_window(vmk_vcpu *c, int on)
+</code></pre>
+<p>Ask KVM_RUN to return as soon as the guest can take an interrupt (1) or not (0).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L537">source</a></p>
+<h3 id="vmk_immediate_exit"><a class="self" href="#vmk_immediate_exit">vmk_immediate_exit</a></h3>
+<pre class="code"><code>void vmk_immediate_exit(vmk_vcpu *c, int on)
+</code></pre>
+<p>Make the next KVM_RUN return at once with -EINTR (used to stop a vCPU from a signal handler).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L540">source</a></p>
+<h3 id="vmk_buf_free"><a class="self" href="#vmk_buf_free">vmk_buf_free</a></h3>
+<pre class="code"><code>void vmk_buf_free(vmk_buf *b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L549">source</a></p>
+<h3 id="vmk_rec_put"><a class="self" href="#vmk_rec_put">vmk_rec_put</a></h3>
+<pre class="code"><code>void vmk_rec_put(vmk_buf *b, uint32_t tag, const void *data, long n)
+</code></pre>
+<p>Append record TAG with N bytes of DATA.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L558">source</a></p>
+<h3 id="vmk_rec_get"><a class="self" href="#vmk_rec_get">vmk_rec_get</a></h3>
+<pre class="code"><code>int vmk_rec_get(const unsigned char *p, long n, uint32_t tag, const unsigned char **data, long *dn)
+</code></pre>
+<p>The bytes of the first record TAG in P[0..N) into *DATA / *DN; 0, or -ENOENT.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L585">source</a></p>
+<h3 id="vmk_rec_copy"><a class="self" href="#vmk_rec_copy">vmk_rec_copy</a></h3>
+<pre class="code"><code>int vmk_rec_copy(const unsigned char *p, long n, uint32_t tag, void *dst, long want)
+</code></pre>
+<p>Like vmk_rec_get, but the record must be exactly WANT bytes; copied into DST.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L603">source</a></p>
+<h3 id="vmk_cpu_save"><a class="self" href="#vmk_cpu_save">vmk_cpu_save</a></h3>
+<pre class="code"><code>int vmk_cpu_save(vmk_vcpu *c, vmk_buf *b)
+</code></pre>
+<p>Save vCPU C's architectural state (registers, XSAVE, XCRs, MSRs, events, debug registers, LAPIC,
+MP state) as records in B. The vCPU must be stopped (between vmk_run calls).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L675">source</a></p>
+<h3 id="vmk_cpu_load"><a class="self" href="#vmk_cpu_load">vmk_cpu_load</a></h3>
+<pre class="code"><code>int vmk_cpu_load(vmk_vcpu *c, const unsigned char *p, long n)
+</code></pre>
+<p>Load the state vmk_cpu_save wrote (records in P[0..N)) into vCPU C, in the order KVM needs:
+special registers (APIC base) before the LAPIC, MSRs before events.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L718">source</a></p>
+<h3 id="vmk_vm_save"><a class="self" href="#vmk_vm_save">vmk_vm_save</a></h3>
+<pre class="code"><code>int vmk_vm_save(vmk_vm *vm, vmk_buf *b)
+</code></pre>
+<p>Save the in-kernel interrupt controllers (PIC master, PIC slave, IOAPIC), the PIT and the
+kvmclock of VM as records in B.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L766">source</a></p>
+<h3 id="vmk_vm_load"><a class="self" href="#vmk_vm_load">vmk_vm_load</a></h3>
+<pre class="code"><code>int vmk_vm_load(vmk_vm *vm, const unsigned char *p, long n)
+</code></pre>
+<p>Load what vmk_vm_save wrote into VM (created by vmk_vm_create, same irqchip and PIT).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L786">source</a></p>
+<h3 id="vmk_mem_map_file"><a class="self" href="#vmk_mem_map_file">vmk_mem_map_file</a></h3>
+<pre class="code"><code>int vmk_mem_map_file(void *host, long n, int fd)
+</code></pre>
+<p>Replace N bytes of guest RAM at HOST (an earlier vmk_mem_alloc mapping) with a private
+copy-on-write mapping of file FD from offset 0: many VMs restored from one RAM file share its
+pages until they write them (fork). Before the first vmk_run only.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/kvm.cx#L810">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vmk_exit_unknown"><td><code>VMK_EXIT_UNKNOWN</code></td><td>const</td><td><code>VMK_EXIT_UNKNOWN = 0</code></td><td></td></tr>
+<tr id="vmk_exit_exception"><td><code>VMK_EXIT_EXCEPTION</code></td><td>const</td><td><code>VMK_EXIT_EXCEPTION = 1</code></td><td></td></tr>
+<tr id="vmk_exit_io"><td><code>VMK_EXIT_IO</code></td><td>const</td><td><code>VMK_EXIT_IO = 2</code></td><td></td></tr>
+<tr id="vmk_exit_hypercall"><td><code>VMK_EXIT_HYPERCALL</code></td><td>const</td><td><code>VMK_EXIT_HYPERCALL = 3</code></td><td></td></tr>
+<tr id="vmk_exit_debug"><td><code>VMK_EXIT_DEBUG</code></td><td>const</td><td><code>VMK_EXIT_DEBUG = 4</code></td><td></td></tr>
+<tr id="vmk_exit_hlt"><td><code>VMK_EXIT_HLT</code></td><td>const</td><td><code>VMK_EXIT_HLT = 5</code></td><td></td></tr>
+<tr id="vmk_exit_mmio"><td><code>VMK_EXIT_MMIO</code></td><td>const</td><td><code>VMK_EXIT_MMIO = 6</code></td><td></td></tr>
+<tr id="vmk_exit_irq_window_open"><td><code>VMK_EXIT_IRQ_WINDOW_OPEN</code></td><td>const</td><td><code>VMK_EXIT_IRQ_WINDOW_OPEN = 7</code></td><td></td></tr>
+<tr id="vmk_exit_shutdown"><td><code>VMK_EXIT_SHUTDOWN</code></td><td>const</td><td><code>VMK_EXIT_SHUTDOWN = 8</code></td><td></td></tr>
+<tr id="vmk_exit_fail_entry"><td><code>VMK_EXIT_FAIL_ENTRY</code></td><td>const</td><td><code>VMK_EXIT_FAIL_ENTRY = 9</code></td><td></td></tr>
+<tr id="vmk_exit_intr"><td><code>VMK_EXIT_INTR</code></td><td>const</td><td><code>VMK_EXIT_INTR = 10</code></td><td></td></tr>
+<tr id="vmk_exit_internal_error"><td><code>VMK_EXIT_INTERNAL_ERROR</code></td><td>const</td><td><code>VMK_EXIT_INTERNAL_ERROR = 17</code></td><td></td></tr>
+<tr id="vmk_exit_system_event"><td><code>VMK_EXIT_SYSTEM_EVENT</code></td><td>const</td><td><code>VMK_EXIT_SYSTEM_EVENT = 24</code></td><td></td></tr>
+<tr id="vmk_regs"><td><code>vmk_regs</code></td><td>type</td><td><code>typedef struct vmk_regs</code></td><td>struct kvm_regs</td></tr>
+<tr id="vmk_seg"><td><code>vmk_seg</code></td><td>type</td><td><code>typedef struct vmk_seg</code></td><td>struct kvm_segment (24 bytes)</td></tr>
+<tr id="vmk_dtable"><td><code>vmk_dtable</code></td><td>type</td><td><code>typedef struct vmk_dtable</code></td><td>struct kvm_dtable (16 bytes)</td></tr>
+<tr id="vmk_sregs"><td><code>vmk_sregs</code></td><td>type</td><td><code>typedef struct vmk_sregs</code></td><td>struct kvm_sregs (312 bytes)</td></tr>
+<tr id="vmk_cpuid_entry"><td><code>vmk_cpuid_entry</code></td><td>type</td><td><code>typedef struct vmk_cpuid_entry</code></td><td>struct kvm_cpuid_entry2 (40 bytes)</td></tr>
+<tr id="vmk_cpuid"><td><code>vmk_cpuid</code></td><td>type</td><td><code>typedef struct vmk_cpuid</code></td><td></td></tr>
+<tr id="vmk_sys"><td><code>vmk_sys</code></td><td>type</td><td><code>typedef struct vmk_sys</code></td><td></td></tr>
+<tr id="vmk_vm"><td><code>vmk_vm</code></td><td>type</td><td><code>typedef struct vmk_vm</code></td><td></td></tr>
+<tr id="vmk_vcpu"><td><code>vmk_vcpu</code></td><td>type</td><td><code>typedef struct vmk_vcpu</code></td><td>The kvm_run block is read through byte offsets (uapi layout, x86_64):   0 request_interrupt_window u8, 1 immediate_exit u8, 8 exit_reason u32,   12 ready_for_interrupt_injection u8, 13 if_flag u8, 32....</td></tr>
+<tr id="vmk_nr"><td><code>vmk_nr</code></td><td>type</td><td><code>typedef struct vmk_nr</code></td><td></td></tr>
+<tr id="vmk_buf"><td><code>vmk_buf</code></td><td>type</td><td><code>typedef struct vmk_buf</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmpc">vm.pc</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx"><code>pkgs/vm/pc.cx</code></a></p>
+<p>Minimal x86_64 PC on KVM or the software CPU (auto fallback): RAM, COM1/COM2, CMOS RTC, reset paths, framebuffer, single-vCPU run loop (cx-qemu)</p>
+<h3 id="vmp_create_accel"><a class="self" href="#vmp_create_accel">vmp_create_accel</a></h3>
+<pre class="code"><code>int vmp_create_accel(vmp_pc *pc, long mem_mb, int accel)
+</code></pre>
+<p>Create the machine with MEM_MB MiB of RAM (64 .. 1048576) and one vCPU, on ACCEL:
+VMP_ACCEL_KVM (fail without /dev/kvm), VMP_ACCEL_SOFT (the software CPU), or VMP_ACCEL_AUTO
+(KVM when /dev/kvm opens, the software CPU when it is missing, not accessible or not
+supported on this host).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L138">source</a></p>
+<h3 id="vmp_create"><a class="self" href="#vmp_create">vmp_create</a></h3>
+<pre class="code"><code>int vmp_create(vmp_pc *pc, long mem_mb)
+</code></pre>
+<p>vmp_create_accel with VMP_ACCEL_AUTO</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L177">source</a></p>
+<h3 id="vmp_accel_name"><a class="self" href="#vmp_accel_name">vmp_accel_name</a></h3>
+<pre class="code"><code>const char *vmp_accel_name(const vmp_pc *pc)
+</code></pre>
+<p>&quot;kvm&quot; or &quot;soft&quot;</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L180">source</a></p>
+<h3 id="vmp_destroy"><a class="self" href="#vmp_destroy">vmp_destroy</a></h3>
+<pre class="code"><code>void vmp_destroy(vmp_pc *pc)
+</code></pre>
+<p>Release the vCPU, VM, RAM and /dev/kvm.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L183">source</a></p>
+<h3 id="vmp_fb_enable"><a class="self" href="#vmp_fb_enable">vmp_fb_enable</a></h3>
+<pre class="code"><code>int vmp_fb_enable(vmp_pc *pc, uint32_t w, uint32_t h)
+</code></pre>
+<p>Add a W x H 32-bit linear framebuffer at VMP_FB_GPA (its own memory slot, dirty-page logging
+on, so a change can be detected without comparing pixels). Call before vmp_boot_linux, which
+describes it to the kernel as a VESA LFB (simplefb / simpledrm / vesafb take it over).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L216">source</a></p>
+<h3 id="vmp_fb_rgba"><a class="self" href="#vmp_fb_rgba">vmp_fb_rgba</a></h3>
+<pre class="code"><code>int vmp_fb_rgba(const vmp_pc *pc, unsigned char *dst)
+</code></pre>
+<p>Copy the framebuffer as 8-bit RGBA (alpha 255) into DST (fb_w * fb_h * 4 bytes).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L249">source</a></p>
+<h3 id="vmp_fb_dirty"><a class="self" href="#vmp_fb_dirty">vmp_fb_dirty</a></h3>
+<pre class="code"><code>long vmp_fb_dirty(vmp_pc *pc)
+</code></pre>
+<p>Number of framebuffer pages written since the last call (KVM dirty log; clears it), or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L268">source</a></p>
+<h3 id="vmp_add_virtio"><a class="self" href="#vmp_add_virtio">vmp_add_virtio</a></h3>
+<pre class="code"><code>int vmp_add_virtio(vmp_pc *pc, vio_dev *d)
+</code></pre>
+<p>Attach virtio device D (vm.virtio) as the next virtio-mmio slot; before vmp_boot_linux, which
+lists the slots on the kernel command line (virtio_mmio.device=4K@ADDR:IRQ). Slot index or -E2BIG.
+vmp_run calls D-&gt;poll (when set) on every tick.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L326">source</a></p>
+<h3 id="vmp_get_regs"><a class="self" href="#vmp_get_regs">vmp_get_regs</a></h3>
+<pre class="code"><code>int vmp_get_regs(vmp_pc *pc, vmk_regs *r)
+</code></pre>
+<p>vCPU register state through either backend</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L337">source</a></p>
+<h3 id="vmp_set_regs"><a class="self" href="#vmp_set_regs">vmp_set_regs</a></h3>
+<pre class="code"><code>int vmp_set_regs(vmp_pc *pc, const vmk_regs *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L345">source</a></p>
+<h3 id="vmp_get_sregs"><a class="self" href="#vmp_get_sregs">vmp_get_sregs</a></h3>
+<pre class="code"><code>int vmp_get_sregs(vmp_pc *pc, vmk_sregs *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L353">source</a></p>
+<h3 id="vmp_set_sregs"><a class="self" href="#vmp_set_sregs">vmp_set_sregs</a></h3>
+<pre class="code"><code>int vmp_set_sregs(vmp_pc *pc, const vmk_sregs *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L361">source</a></p>
+<h3 id="vmp_boot_linux"><a class="self" href="#vmp_boot_linux">vmp_boot_linux</a></h3>
+<pre class="code"><code>int vmp_boot_linux(vmp_pc *pc, const unsigned char *kernel, long kn, const unsigned char *initrd, long in, const char *cmdline)
+</code></pre>
+<p>Put a Linux bzImage (and initrd, command line) in RAM and point the vCPU at its 64-bit entry.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L370">source</a></p>
+<h3 id="vmp_boot_real"><a class="self" href="#vmp_boot_real">vmp_boot_real</a></h3>
+<pre class="code"><code>int vmp_boot_real(vmp_pc *pc, const unsigned char *code, long n)
+</code></pre>
+<p>Copy real-mode CODE to 0x1000 and start the vCPU there (CS=0, IP=0x1000, interrupts off).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L410">source</a></p>
+<h3 id="vmp_com2_send"><a class="self" href="#vmp_com2_send">vmp_com2_send</a></h3>
+<pre class="code"><code>int vmp_com2_send(vmp_pc *pc, const void *p, long n)
+</code></pre>
+<p>Queue N bytes for the guest on COM2; they enter the receiver as the guest drains it.
+0, -ENOMEM, or -E2BIG past 64 MiB queued.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L465">source</a></p>
+<h3 id="vmp_soft_note"><a class="self" href="#vmp_soft_note">vmp_soft_note</a></h3>
+<pre class="code"><code>const char *vmp_soft_note(const vmp_pc *pc)
+</code></pre>
+<p>Why the software CPU stopped or the first instruction it could not run (&quot;&quot; when none).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L742">source</a></p>
+<h3 id="vmp_run"><a class="self" href="#vmp_run">vmp_run</a></h3>
+<pre class="code"><code>int vmp_run(vmp_pc *pc, long ms)
+</code></pre>
+<p>Run the vCPU until the guest resets, powers off or fails, or MS milliseconds pass (0: no limit).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L748">source</a></p>
+<h3 id="vmp_snapshot"><a class="self" href="#vmp_snapshot">vmp_snapshot</a></h3>
+<pre class="code"><code>int vmp_snapshot(vmp_pc *pc, const char *dir, const void *app, long an)
+</code></pre>
+<p>Save PC (stopped between vmp_run calls) into directory DIR (created), with the caller's APP
+bytes (its own set-up: disk path, options) stored alongside.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L872">source</a></p>
+<h3 id="vmp_snap_config"><a class="self" href="#vmp_snap_config">vmp_snap_config</a></h3>
+<pre class="code"><code>int vmp_snap_config(const char *dir, vmp_snapcfg *cfg)
+</code></pre>
+<p>The CONF record of snapshot DIR: what the caller must set up before vmp_restore (vmp_create
+with mem_mb, vmp_fb_enable with fb_w x fb_h when fb_w, the same virtio devices in order).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L947">source</a></p>
+<h3 id="vmp_snap_app"><a class="self" href="#vmp_snap_app">vmp_snap_app</a></h3>
+<pre class="code"><code>long vmp_snap_app(const char *dir, void *dst, long cap)
+</code></pre>
+<p>The caller's APP bytes of snapshot DIR into DST (at most CAP): the byte count, or -ENOENT.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L959">source</a></p>
+<h3 id="vmp_restore"><a class="self" href="#vmp_restore">vmp_restore</a></h3>
+<pre class="code"><code>int vmp_restore(vmp_pc *pc, const char *dir)
+</code></pre>
+<p>Restore snapshot DIR into PC, which the caller set up as vmp_snap_config describes and has not
+run yet. Guest RAM becomes a copy-on-write mapping of DIR/ram.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pc.cx#L977">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vmp_stop_timeout"><td><code>VMP_STOP_TIMEOUT</code></td><td>const</td><td><code>VMP_STOP_TIMEOUT = 0</code></td><td>the time limit passed, the guest is still runnable</td></tr>
+<tr id="vmp_stop_reset"><td><code>VMP_STOP_RESET</code></td><td>const</td><td><code>VMP_STOP_RESET = 1</code></td><td>the guest asked for a reset (8042, 0xcf9, triple fault)</td></tr>
+<tr id="vmp_stop_poweroff"><td><code>VMP_STOP_POWEROFF</code></td><td>const</td><td><code>VMP_STOP_POWEROFF = 2</code></td><td>the guest powered off (KVM system event)</td></tr>
+<tr id="vmp_stop_halt"><td><code>VMP_STOP_HALT</code></td><td>const</td><td><code>VMP_STOP_HALT = 3</code></td><td>HLT exit with interrupts off (real-mode tests)</td></tr>
+<tr id="vmp_stop_error"><td><code>VMP_STOP_ERROR</code></td><td>const</td><td><code>VMP_STOP_ERROR = 4</code></td><td>entry failure, internal error or unhandled exit: see pc-&gt;why</td></tr>
+<tr id="vmp_pc"><td><code>vmp_pc</code></td><td>type</td><td><code>typedef struct vmp_pc</code></td><td></td></tr>
+<tr id="vmp_snapcfg"><td><code>vmp_snapcfg</code></td><td>type</td><td><code>typedef struct vmp_snapcfg</code></td><td>The machine set-up a snapshot needs on restore (record CONF).</td></tr>
+</tbody></table></div>
+<h2 id="vmpcboot">vm.pcboot</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcboot.cx"><code>pkgs/vm/pcboot.cx</code></a></p>
+<p>x86_64 Linux direct boot: bzImage 64-bit entry, zero page, E820, initrd, LFB screen_info, identity paging (cx-qemu)</p>
+<h3 id="vmb_check_bzimage"><a class="self" href="#vmb_check_bzimage">vmb_check_bzimage</a></h3>
+<pre class="code"><code>int vmb_check_bzimage(const unsigned char *k, long n, long *setup_n)
+</code></pre>
+<p>Check a bzImage header: 0 and the setup size in bytes in *SETUP_N, or -EINVAL.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcboot.cx#L70">source</a></p>
+<h3 id="vmb_load_linux"><a class="self" href="#vmb_load_linux">vmb_load_linux</a></h3>
+<pre class="code"><code>int vmb_load_linux(const vmb_setup *s, vmk_regs *regs, vmk_sregs *sregs)
+</code></pre>
+<p>Lay a Linux bzImage, initrd, command line and boot tables into guest RAM and fill the initial
+long-mode register state. SREGS must hold the vCPU's current special registers (KVM_GET_SREGS)
+so fields this function does not own (apic_base, interrupt bitmap) are kept.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcboot.cx#L109">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vmb_gdt"><td><code>VMB_GDT</code></td><td>const</td><td><code>VMB_GDT = 0x500</code></td><td></td></tr>
+<tr id="vmb_zero_page"><td><code>VMB_ZERO_PAGE</code></td><td>const</td><td><code>VMB_ZERO_PAGE = 0x7000</code></td><td></td></tr>
+<tr id="vmb_pml4"><td><code>VMB_PML4</code></td><td>const</td><td><code>VMB_PML4 = 0x9000</code></td><td></td></tr>
+<tr id="vmb_pdpt"><td><code>VMB_PDPT</code></td><td>const</td><td><code>VMB_PDPT = 0xa000</code></td><td></td></tr>
+<tr id="vmb_pd"><td><code>VMB_PD</code></td><td>const</td><td><code>VMB_PD = 0xb000</code></td><td></td></tr>
+<tr id="vmb_cmdline"><td><code>VMB_CMDLINE</code></td><td>const</td><td><code>VMB_CMDLINE = 0x20000</code></td><td></td></tr>
+<tr id="vmb_cmdline_cap"><td><code>VMB_CMDLINE_CAP</code></td><td>const</td><td><code>VMB_CMDLINE_CAP = 2048</code></td><td></td></tr>
+<tr id="vmb_kernel"><td><code>VMB_KERNEL</code></td><td>const</td><td><code>VMB_KERNEL = 0x100000</code></td><td></td></tr>
+<tr id="vmb_fb"><td><code>vmb_fb</code></td><td>type</td><td><code>typedef struct vmb_fb</code></td><td></td></tr>
+<tr id="vmb_setup"><td><code>vmb_setup</code></td><td>type</td><td><code>typedef struct vmb_setup</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmpcdev">vm.pcdev</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx"><code>pkgs/vm/pcdev.cx</code></a></p>
+<p>PC interrupt and timer chips in user space: 8259A pair, 8254 PIT with port 0x61, xAPIC with timer (cx-qemu software CPU)</p>
+<h3 id="pd_set_irq"><a class="self" href="#pd_set_irq">pd_set_irq</a></h3>
+<pre class="code"><code>void pd_set_irq(pd_chips *p, int irq, int level)
+</code></pre>
+<p>Drive legacy IRQ line IRQ (0..15) to LEVEL.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L103">source</a></p>
+<h3 id="pd_pending"><a class="self" href="#pd_pending">pd_pending</a></h3>
+<pre class="code"><code>int pd_pending(pd_chips *p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L377">source</a></p>
+<h3 id="pd_ack"><a class="self" href="#pd_ack">pd_ack</a></h3>
+<pre class="code"><code>int pd_ack(pd_chips *p)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L379">source</a></p>
+<h3 id="pd_apic_base"><a class="self" href="#pd_apic_base">pd_apic_base</a></h3>
+<pre class="code"><code>void pd_apic_base(pd_chips *p, uint64_t v)
+</code></pre>
+<p>IA32_APIC_BASE written: bit 11 enables the APIC (disabling resets it to power-on state)</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L401">source</a></p>
+<h3 id="pd_apic_mmio"><a class="self" href="#pd_apic_mmio">pd_apic_mmio</a></h3>
+<pre class="code"><code>int pd_apic_mmio(pd_chips *p, uint64_t off, int len, int wr, uint64_t *val, int64_t now)
+</code></pre>
+<p>APIC register access at byte offset OFF of the APIC page (32-bit registers on 16-byte slots).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L415">source</a></p>
+<h3 id="pd_io"><a class="self" href="#pd_io">pd_io</a></h3>
+<pre class="code"><code>int pd_io(pd_chips *p, int port, int size, int out, uint32_t *val, int64_t now)
+</code></pre>
+<p>Port access for the chips here: 1 when PORT belongs to them (VAL read or written), else 0.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L503">source</a></p>
+<h3 id="pd_tick"><a class="self" href="#pd_tick">pd_tick</a></h3>
+<pre class="code"><code>void pd_tick(pd_chips *p, int64_t now)
+</code></pre>
+<p>Fire timers due at NOW: PIT channel 0 edges on IRQ 0, the APIC timer into the IRR.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L537">source</a></p>
+<h3 id="pd_next_event"><a class="self" href="#pd_next_event">pd_next_event</a></h3>
+<pre class="code"><code>int64_t pd_next_event(pd_chips *p, int64_t now)
+</code></pre>
+<p>Nanoseconds from NOW to the next timer event (0 = due now), or -1 when none is armed.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L572">source</a></p>
+<h3 id="pd_init"><a class="self" href="#pd_init">pd_init</a></h3>
+<pre class="code"><code>void pd_init(pd_chips *p, int64_t now)
+</code></pre>
+<p>Power-on state: PICs uninitialized (all masked), PIT idle, APIC enabled with LVTs masked.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pcdev.cx#L581">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="pd_pic"><td><code>pd_pic</code></td><td>type</td><td><code>typedef struct pd_pic</code></td><td></td></tr>
+<tr id="pd_pitch"><td><code>pd_pitch</code></td><td>type</td><td><code>typedef struct pd_pitch</code></td><td></td></tr>
+<tr id="pd_apic"><td><code>pd_apic</code></td><td>type</td><td><code>typedef struct pd_apic</code></td><td></td></tr>
+<tr id="pd_chips"><td><code>pd_chips</code></td><td>type</td><td><code>typedef struct pd_chips</code></td><td></td></tr>
+<tr id="pd_lvt_lint1"><td><code>PD_LVT_LINT1</code></td><td>const</td><td><code>PD_LVT_LINT1 = 5</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmpl011">vm.pl011</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx"><code>pkgs/vm/pl011.cx</code></a></p>
+<p>ARM PrimeCell PL011 UART model: registers, ids, TX/RX interrupts (cx-qemu)</p>
+<h3 id="vpl_init"><a class="self" href="#vpl_init">vpl_init</a></h3>
+<pre class="code"><code>void vpl_init(vpl_uart *u)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx#L41">source</a></p>
+<h3 id="vpl_irq"><a class="self" href="#vpl_irq">vpl_irq</a></h3>
+<pre class="code"><code>int vpl_irq(const vpl_uart *u)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx#L52">source</a></p>
+<h3 id="vpl_rx_push"><a class="self" href="#vpl_rx_push">vpl_rx_push</a></h3>
+<pre class="code"><code>int vpl_rx_push(vpl_uart *u, const unsigned char *p, int n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx#L54">source</a></p>
+<h3 id="vpl_tx_take"><a class="self" href="#vpl_tx_take">vpl_tx_take</a></h3>
+<pre class="code"><code>long vpl_tx_take(vpl_uart *u, unsigned char *dst, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx#L64">source</a></p>
+<h3 id="vpl_read"><a class="self" href="#vpl_read">vpl_read</a></h3>
+<pre class="code"><code>uint32_t vpl_read(vpl_uart *u, uint32_t off)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx#L88">source</a></p>
+<h3 id="vpl_write"><a class="self" href="#vpl_write">vpl_write</a></h3>
+<pre class="code"><code>void vpl_write(vpl_uart *u, uint32_t off, uint32_t v)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/pl011.cx#L121">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vpl_rx_cap"><td><code>VPL_RX_CAP</code></td><td>const</td><td><code>VPL_RX_CAP = 4096</code></td><td></td></tr>
+<tr id="vpl_tx_cap"><td><code>VPL_TX_CAP</code></td><td>const</td><td><code>VPL_TX_CAP = 65536</code></td><td></td></tr>
+<tr id="vpl_int_rx"><td><code>VPL_INT_RX</code></td><td>const</td><td><code>VPL_INT_RX = 0x10</code></td><td></td></tr>
+<tr id="vpl_int_tx"><td><code>VPL_INT_TX</code></td><td>const</td><td><code>VPL_INT_TX = 0x20</code></td><td></td></tr>
+<tr id="vpl_int_rt"><td><code>VPL_INT_RT</code></td><td>const</td><td><code>VPL_INT_RT = 0x40</code></td><td></td></tr>
+<tr id="vpl_fr_rxfe"><td><code>VPL_FR_RXFE</code></td><td>const</td><td><code>VPL_FR_RXFE = 0x10</code></td><td></td></tr>
+<tr id="vpl_fr_txff"><td><code>VPL_FR_TXFF</code></td><td>const</td><td><code>VPL_FR_TXFF = 0x20</code></td><td></td></tr>
+<tr id="vpl_fr_rxff"><td><code>VPL_FR_RXFF</code></td><td>const</td><td><code>VPL_FR_RXFF = 0x40</code></td><td></td></tr>
+<tr id="vpl_fr_txfe"><td><code>VPL_FR_TXFE</code></td><td>const</td><td><code>VPL_FR_TXFE = 0x80</code></td><td></td></tr>
+<tr id="vpl_cr_lbe"><td><code>VPL_CR_LBE</code></td><td>const</td><td><code>VPL_CR_LBE = 0x80</code></td><td></td></tr>
+<tr id="vpl_uart"><td><code>vpl_uart</code></td><td>type</td><td><code>typedef struct vpl_uart</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmtap">vm.tap</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/tap.cx"><code>pkgs/vm/tap.cx</code></a></p>
+<p>Linux TAP device open (TUNSETIFF IFF_TAP|IFF_NO_PI, non-blocking) (cx-qemu)</p>
+<h3 id="vtp_open"><a class="self" href="#vtp_open">vtp_open</a></h3>
+<pre class="code"><code>int vtp_open(const char *name)
+</code></pre>
+<p>Attach to the TAP interface NAME (created when the caller may, else it must exist and be
+owned by this user). The non-blocking fd, or -errno.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/tap.cx#L37">source</a></p>
+<h2 id="vmuart">vm.uart</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx"><code>pkgs/vm/uart.cx</code></a></p>
+<p>16550A UART device model: loopback probe, FIFO id, THR-empty and RX interrupts (cx-qemu)</p>
+<h3 id="vmu_init"><a class="self" href="#vmu_init">vmu_init</a></h3>
+<pre class="code"><code>void vmu_init(vmu_uart *u)
+</code></pre>
+<p>Power-on state.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx#L35">source</a></p>
+<h3 id="vmu_rx_push"><a class="self" href="#vmu_rx_push">vmu_rx_push</a></h3>
+<pre class="code"><code>int vmu_rx_push(vmu_uart *u, const unsigned char *p, int n)
+</code></pre>
+<p>Host side: queue up to N bytes for the guest to read; returns how many fit.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx#L55">source</a></p>
+<h3 id="vmu_tx_take"><a class="self" href="#vmu_tx_take">vmu_tx_take</a></h3>
+<pre class="code"><code>long vmu_tx_take(vmu_uart *u, unsigned char *dst, long cap)
+</code></pre>
+<p>Host side: move up to CAP transmitted bytes into DST; returns the count.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx#L62">source</a></p>
+<h3 id="vmu_irq"><a class="self" href="#vmu_irq">vmu_irq</a></h3>
+<pre class="code"><code>int vmu_irq(const vmu_uart *u)
+</code></pre>
+<p>1 while an enabled interrupt is pending. The PC wires OUT2 (MCR bit 3) as the IRQ gate, but
+Linux and firmware both set it, so the gate is not modelled.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx#L80">source</a></p>
+<h3 id="vmu_read"><a class="self" href="#vmu_read">vmu_read</a></h3>
+<pre class="code"><code>int vmu_read(vmu_uart *u, int reg)
+</code></pre>
+<p>Guest IN from register REG (0..7).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx#L93">source</a></p>
+<h3 id="vmu_write"><a class="self" href="#vmu_write">vmu_write</a></h3>
+<pre class="code"><code>void vmu_write(vmu_uart *u, int reg, int v)
+</code></pre>
+<p>Guest OUT of V to register REG (0..7).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/uart.cx#L125">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vmu_uart"><td><code>vmu_uart</code></td><td>type</td><td><code>typedef struct vmu_uart</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmunet">vm.unet</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx"><code>pkgs/vm/unet.cx</code></a></p>
+<p>User-mode NAT backend for virtio-net: ARP, DHCP server, ICMP echo, UDP/DNS NAT, TCP terminated and bridged to host sockets; no TAP or root (cx-qemu)</p>
+<h3 id="unt_send"><a class="self" href="#unt_send">unt_send</a></h3>
+<pre class="code"><code>long unt_send(void *bud, const void *buf, long n)
+</code></pre>
+<p>One frame from the guest (vnt be_send). Always 0: what is not for us is dropped.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L902">source</a></p>
+<h3 id="unt_poll"><a class="self" href="#unt_poll">unt_poll</a></h3>
+<pre class="code"><code>int unt_poll(unt_nat *u)
+</code></pre>
+<p>Service host sockets and timers; frames queued for the guest by this call.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L948">source</a></p>
+<h3 id="unt_recv"><a class="self" href="#unt_recv">unt_recv</a></h3>
+<pre class="code"><code>long unt_recv(void *bud, void *buf, long cap)
+</code></pre>
+<p>One frame for the guest (vnt be_recv): its length, 0 when none is waiting.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1021">source</a></p>
+<h3 id="unt_tcp_active"><a class="self" href="#unt_tcp_active">unt_tcp_active</a></h3>
+<pre class="code"><code>int unt_tcp_active(const unt_nat *u)
+</code></pre>
+<p>TCP connections of U not yet closed (lingering ones not counted).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1035">source</a></p>
+<h3 id="unt_close"><a class="self" href="#unt_close">unt_close</a></h3>
+<pre class="code"><code>void unt_close(unt_nat *u)
+</code></pre>
+<p>Close every host socket of U and drop its connections and queued frames.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1043">source</a></p>
+<h3 id="unt_host_dns"><a class="self" href="#unt_host_dns">unt_host_dns</a></h3>
+<pre class="code"><code>uint32_t unt_host_dns(void)
+</code></pre>
+<p>The host's upstream resolver: /etc/resolv.conf, then systemd-resolved's own list, then 1.1.1.1.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1111">source</a></p>
+<h3 id="unt_defaults"><a class="self" href="#unt_defaults">unt_defaults</a></h3>
+<pre class="code"><code>void unt_defaults(unt_cfg *c)
+</code></pre>
+<p>C = 10.0.2.0/24 (gateway .2, DNS .3, guest .15), resolver from the host, port 53, no flags.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1126">source</a></p>
+<h3 id="unt_parse_net"><a class="self" href="#unt_parse_net">unt_parse_net</a></h3>
+<pre class="code"><code>int unt_parse_net(const char *s, unt_cfg *c)
+</code></pre>
+<p>&quot;A.B.C.D/P&quot; with P 8..24: network, gateway .2, DNS .3, guest .15. 0 or -EINVAL.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1136">source</a></p>
+<h3 id="unt_init"><a class="self" href="#unt_init">unt_init</a></h3>
+<pre class="code"><code>int unt_init(unt_nat *u, const unt_cfg *c)
+</code></pre>
+<p>Set up U from C (a copy is kept). The upstream resolver is looked up when C leaves it 0.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/unet.cx#L1153">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="unt_ring"><td><code>UNT_RING</code></td><td>const</td><td><code>UNT_RING = 512</code></td><td>frames queued for the guest</td></tr>
+<tr id="unt_frame"><td><code>UNT_FRAME</code></td><td>const</td><td><code>UNT_FRAME = 1536</code></td><td>one Ethernet frame, no FCS</td></tr>
+<tr id="unt_tcp_max"><td><code>UNT_TCP_MAX</code></td><td>const</td><td><code>UNT_TCP_MAX = 160</code></td><td>concurrent guest TCP connections</td></tr>
+<tr id="unt_udp_max"><td><code>UNT_UDP_MAX</code></td><td>const</td><td><code>UNT_UDP_MAX = 96</code></td><td>concurrent UDP bindings (guest source ports)</td></tr>
+<tr id="unt_buf"><td><code>UNT_BUF</code></td><td>const</td><td><code>UNT_BUF = 65536</code></td><td>per-connection buffer each way</td></tr>
+<tr id="unt_mss"><td><code>UNT_MSS</code></td><td>const</td><td><code>UNT_MSS = 1460</code></td><td></td></tr>
+<tr id="unt_rto_ms"><td><code>UNT_RTO_MS</code></td><td>const</td><td><code>UNT_RTO_MS = 400</code></td><td>first retransmission timeout</td></tr>
+<tr id="unt_rto_max"><td><code>UNT_RTO_MAX</code></td><td>const</td><td><code>UNT_RTO_MAX = 8000</code></td><td></td></tr>
+<tr id="unt_retries"><td><code>UNT_RETRIES</code></td><td>const</td><td><code>UNT_RETRIES = 12</code></td><td>retransmissions without progress before giving up</td></tr>
+<tr id="unt_linger_ms"><td><code>UNT_LINGER_MS</code></td><td>const</td><td><code>UNT_LINGER_MS = 2000</code></td><td>closed connection kept to re-ACK a retransmitted FIN</td></tr>
+<tr id="unt_connect_ms"><td><code>UNT_CONNECT_MS</code></td><td>const</td><td><code>UNT_CONNECT_MS = 75000</code></td><td>host connect limit</td></tr>
+<tr id="unt_udp_idle_ms"><td><code>UNT_UDP_IDLE_MS</code></td><td>const</td><td><code>UNT_UDP_IDLE_MS = 60000</code></td><td></td></tr>
+<tr id="unt_dns_idle_ms"><td><code>UNT_DNS_IDLE_MS</code></td><td>const</td><td><code>UNT_DNS_IDLE_MS = 15000</code></td><td></td></tr>
+<tr id="unt_udp_batch"><td><code>UNT_UDP_BATCH</code></td><td>const</td><td><code>UNT_UDP_BATCH = 32</code></td><td>datagrams taken from one socket per poll</td></tr>
+<tr id="unt_cfg"><td><code>unt_cfg</code></td><td>type</td><td><code>typedef struct unt_cfg</code></td><td></td></tr>
+<tr id="unt_tcp"><td><code>unt_tcp</code></td><td>type</td><td><code>typedef struct unt_tcp</code></td><td></td></tr>
+<tr id="unt_udp"><td><code>unt_udp</code></td><td>type</td><td><code>typedef struct unt_udp</code></td><td></td></tr>
+<tr id="unt_nat"><td><code>unt_nat</code></td><td>type</td><td><code>typedef struct unt_nat</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmvblk">vm.vblk</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vblk.cx"><code>pkgs/vm/vblk.cx</code></a></p>
+<p>virtio-blk on a raw image: IN/OUT/FLUSH/GET_ID, read-only option (cx-qemu)</p>
+<h3 id="vbk_open"><a class="self" href="#vbk_open">vbk_open</a></h3>
+<pre class="code"><code>int vbk_open(vbk_dev *b, const char *path, int readonly)
+</code></pre>
+<p>Open the raw image PATH (size a multiple of 512) as a virtio-blk device.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vblk.cx#L113">source</a></p>
+<h3 id="vbk_close"><a class="self" href="#vbk_close">vbk_close</a></h3>
+<pre class="code"><code>void vbk_close(vbk_dev *b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vblk.cx#L136">source</a></p>
+<h3 id="vbk_save"><a class="self" href="#vbk_save">vbk_save</a></h3>
+<pre class="code"><code>int vbk_save(vbk_dev *b, const char *path)
+</code></pre>
+<p>Copy the image of B to PATH (created or truncated) for a snapshot: all-zero 64 KiB blocks
+become holes, so a mostly empty image costs little. The guest must be stopped (between
+vmp_run calls); requests are synchronous, so nothing is in flight.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vblk.cx#L144">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vbk_dev"><td><code>vbk_dev</code></td><td>type</td><td><code>typedef struct vbk_dev</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmvinput">vm.vinput</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx"><code>pkgs/vm/vinput.cx</code></a></p>
+<p>virtio-input keyboard and absolute tablet, US-layout typing and key combos (cx-qemu)</p>
+<h3 id="vin_flush"><a class="self" href="#vin_flush">vin_flush</a></h3>
+<pre class="code"><code>void vin_flush(vin_dev *k)
+</code></pre>
+<p>Deliver queued events into the eventq buffers the driver posted: a new turn of at most
+VIN_TURN events. The host calls it once per run slice; buffers the driver posts in between
+(vin_notify) take what is left of the turn, so a burst (a long typed text) reaches the guest
+at most VIN_TURN events per slice and the guest's evdev readers (64-event buffers in Linux;
+an overflow drops everything queued, SYN_DROPPED) keep up.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L116">source</a></p>
+<h3 id="vin_init"><a class="self" href="#vin_init">vin_init</a></h3>
+<pre class="code"><code>void vin_init(vin_dev *k, int tablet)
+</code></pre>
+<p>Set up K as a keyboard (TABLET 0) or an absolute tablet (1).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L157">source</a></p>
+<h3 id="vin_event"><a class="self" href="#vin_event">vin_event</a></h3>
+<pre class="code"><code>int vin_event(vin_dev *k, int type, int code, int value)
+</code></pre>
+<p>Queue one input event; -ENOSPC when the queue is full (the event is dropped and counted).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L172">source</a></p>
+<h3 id="vin_key"><a class="self" href="#vin_key">vin_key</a></h3>
+<pre class="code"><code>int vin_key(vin_dev *k, int code, int down)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L188">source</a></p>
+<h3 id="vin_move"><a class="self" href="#vin_move">vin_move</a></h3>
+<pre class="code"><code>int vin_move(vin_dev *k, long x, long y, long w, long h)
+</code></pre>
+<p>Pointer to pixel (X, Y) of a W x H screen (tablet).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L195">source</a></p>
+<h3 id="vin_button"><a class="self" href="#vin_button">vin_button</a></h3>
+<pre class="code"><code>int vin_button(vin_dev *k, int btn, int down)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L207">source</a></p>
+<h3 id="vin_wheel"><a class="self" href="#vin_wheel">vin_wheel</a></h3>
+<pre class="code"><code>int vin_wheel(vin_dev *k, int clicks)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L209">source</a></p>
+<h3 id="vin_hwheel"><a class="self" href="#vin_hwheel">vin_hwheel</a></h3>
+<pre class="code"><code>int vin_hwheel(vin_dev *k, int clicks)
+</code></pre>
+<p>Horizontal wheel: CLICKS &gt; 0 scrolls right.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L216">source</a></p>
+<h3 id="vin_ascii_code"><a class="self" href="#vin_ascii_code">vin_ascii_code</a></h3>
+<pre class="code"><code>int vin_ascii_code(int ch)
+</code></pre>
+<p>Key code for ASCII CH (US layout) with 0x100 set when shift is held; 0 when there is none.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L233">source</a></p>
+<h3 id="vin_type_char"><a class="self" href="#vin_type_char">vin_type_char</a></h3>
+<pre class="code"><code>int vin_type_char(vin_dev *k, int ch)
+</code></pre>
+<p>Press and release the key(s) for one ASCII character; -EINVAL when it has no key.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L255">source</a></p>
+<h3 id="vin_key_code"><a class="self" href="#vin_key_code">vin_key_code</a></h3>
+<pre class="code"><code>int vin_key_code(const char *name, long n)
+</code></pre>
+<p>Key code for a key name (case-insensitive: &quot;ctrl&quot;, &quot;Return&quot;, &quot;F4&quot;, &quot;Page_Down&quot;, or one
+unshifted US-layout character such as &quot;s&quot; or &quot;/&quot;), or 0.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L281">source</a></p>
+<h3 id="vin_combo"><a class="self" href="#vin_combo">vin_combo</a></h3>
+<pre class="code"><code>int vin_combo(vin_dev *k, const char *combo)
+</code></pre>
+<p>Press a combination such as &quot;ctrl+shift+t&quot; or &quot;alt+F4&quot;: every key down in order, then up in
+reverse. -EINVAL when a part is not a key name (nothing is queued then).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L298">source</a></p>
+<h3 id="vin_flush_some"><a class="self" href="#vin_flush_some">vin_flush_some</a></h3>
+<pre class="code"><code>void vin_flush_some(vin_dev *k, int max)
+</code></pre>
+<p>Deliver at most MAX queued events (pacing for the guest's input readers).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vinput.cx#L319">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vin_ev_syn"><td><code>VIN_EV_SYN</code></td><td>const</td><td><code>VIN_EV_SYN = 0</code></td><td></td></tr>
+<tr id="vin_btn_left"><td><code>VIN_BTN_LEFT</code></td><td>const</td><td><code>VIN_BTN_LEFT = 0x110</code></td><td></td></tr>
+<tr id="vin_rel_hwheel"><td><code>VIN_REL_HWHEEL</code></td><td>const</td><td><code>VIN_REL_HWHEEL = 6</code></td><td></td></tr>
+<tr id="vin_key_leftshift"><td><code>VIN_KEY_LEFTSHIFT</code></td><td>const</td><td><code>VIN_KEY_LEFTSHIFT = 42</code></td><td></td></tr>
+<tr id="vin_qcap"><td><code>VIN_QCAP</code></td><td>const</td><td><code>VIN_QCAP = 4096</code></td><td></td></tr>
+<tr id="vin_turn"><td><code>VIN_TURN</code></td><td>const</td><td><code>VIN_TURN = 32</code></td><td></td></tr>
+<tr id="vin_dev"><td><code>vin_dev</code></td><td>type</td><td><code>typedef struct vin_dev</code></td><td></td></tr>
+<tr id="vin_name"><td><code>vin_name</code></td><td>type</td><td><code>typedef struct vin_name</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmvirt">vm.virt</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx"><code>pkgs/vm/virt.cx</code></a></p>
+<p>arm64 virt machine, accelerator-neutral: GICv3 layout, PL011 x2, PL031, virtio-mmio, framebuffer, DTB, Image boot (cx-qemu)</p>
+<h3 id="vma_create"><a class="self" href="#vma_create">vma_create</a></h3>
+<pre class="code"><code>int vma_create(vma_vm *m, long mem_mb, vma_accel *ax)
+</code></pre>
+<p>Build the machine on accelerator AX (opened, with its GIC) with MEM_MB MiB of RAM at 0x4000_0000
+(64 .. 65536). On failure m-&gt;why says what failed.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L136">source</a></p>
+<h3 id="vma_destroy"><a class="self" href="#vma_destroy">vma_destroy</a></h3>
+<pre class="code"><code>void vma_destroy(vma_vm *m)
+</code></pre>
+<p>Release RAM, framebuffer and buffers, then the accelerator (its close()).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L165">source</a></p>
+<h3 id="vma_add_virtio"><a class="self" href="#vma_add_virtio">vma_add_virtio</a></h3>
+<pre class="code"><code>int vma_add_virtio(vma_vm *m, vio_dev *d)
+</code></pre>
+<p>Attach virtio device D as the next virtio-mmio slot (listed in the device tree). Slot or -E2BIG.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L194">source</a></p>
+<h3 id="vma_fb_enable"><a class="self" href="#vma_fb_enable">vma_fb_enable</a></h3>
+<pre class="code"><code>int vma_fb_enable(vma_vm *m, uint32_t w, uint32_t h)
+</code></pre>
+<p>A W x H XRGB8888 framebuffer at 0x1000_0000 (own slot, dirty logging), described to the guest
+as a simple-framebuffer node (simpledrm / simplefb). Before vma_boot_linux.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L206">source</a></p>
+<h3 id="vma_fb_rgba"><a class="self" href="#vma_fb_rgba">vma_fb_rgba</a></h3>
+<pre class="code"><code>int vma_fb_rgba(const vma_vm *m, unsigned char *dst)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L235">source</a></p>
+<h3 id="vma_fb_dirty"><a class="self" href="#vma_fb_dirty">vma_fb_dirty</a></h3>
+<pre class="code"><code>long vma_fb_dirty(vma_vm *m)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L253">source</a></p>
+<h3 id="vma_image_info"><a class="self" href="#vma_image_info">vma_image_info</a></h3>
+<pre class="code"><code>int vma_image_info(const unsigned char *k, long kn, uint64_t *text_offset, uint64_t *image_size)
+</code></pre>
+<p>arm64 Image header (booting.rst): 0 for a raw Image, with its text_offset and image_size
+(image_size 0 = a pre-3.17 kernel: text_offset 0x80000 assumed by the protocol).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L287">source</a></p>
+<h3 id="vma_dtb"><a class="self" href="#vma_dtb">vma_dtb</a></h3>
+<pre class="code"><code>long vma_dtb(vma_vm *m, unsigned char *out, long cap)
+</code></pre>
+<p>The device tree for this machine (kernel command line and initrd from the last boot call).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L303">source</a></p>
+<h3 id="vma_boot_linux"><a class="self" href="#vma_boot_linux">vma_boot_linux</a></h3>
+<pre class="code"><code>int vma_boot_linux(vma_vm *m, const unsigned char *kernel, long kn, const unsigned char *initrd, long in, const char *cmdline)
+</code></pre>
+<p>Load a Linux arm64 Image (raw, gzip or EFI zboot+gzip), INITRD and CMDLINE, build the device tree
+and point the vCPU at the kernel entry. 0 or -errno (-ENOEXEC: not an arm64 Image).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L463">source</a></p>
+<h3 id="vma_agent_send"><a class="self" href="#vma_agent_send">vma_agent_send</a></h3>
+<pre class="code"><code>int vma_agent_send(vma_vm *m, const void *p, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L532">source</a></p>
+<h3 id="vma_mmio"><a class="self" href="#vma_mmio">vma_mmio</a></h3>
+<pre class="code"><code>void vma_mmio(vma_vm *m, uint64_t a, unsigned char *d, int len, int wr)
+</code></pre>
+<p>One MMIO access of LEN bytes at A; D holds the data (write) or receives it (read).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L580">source</a></p>
+<h3 id="vma_run"><a class="self" href="#vma_run">vma_run</a></h3>
+<pre class="code"><code>int vma_run(vma_vm *m, long ms)
+</code></pre>
+<p>Run until the guest powers off, resets or fails, or MS milliseconds pass (0: no limit).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L616">source</a></p>
+<h3 id="vma_snapshot"><a class="self" href="#vma_snapshot">vma_snapshot</a></h3>
+<pre class="code"><code>int vma_snapshot(vma_vm *m, const char *dir, const void *app, long an)
+</code></pre>
+<p>Save M (stopped between vma_run calls) into directory DIR (created): &quot;state&quot; (tagged records:
+set-up, accelerator vCPU + GIC state, UARTs, RTC, virtio devices, framebuffer, the caller's APP
+bytes) and &quot;ram&quot; (sparse). -ENOTSUP when the accelerator has no save.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L716">source</a></p>
+<h3 id="vma_snap_config"><a class="self" href="#vma_snap_config">vma_snap_config</a></h3>
+<pre class="code"><code>int vma_snap_config(const char *dir, vma_snapcfg *cfg)
+</code></pre>
+<p>The CONF record of snapshot DIR: what the caller sets up before vma_restore (vma_create with
+mem_mb, vma_fb_enable with fb_w x fb_h when fb_w, the same virtio devices in order).
+-EBADMSG when DIR is no arm64 machine snapshot.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L799">source</a></p>
+<h3 id="vma_snap_app"><a class="self" href="#vma_snap_app">vma_snap_app</a></h3>
+<pre class="code"><code>long vma_snap_app(const char *dir, void *dst, long cap)
+</code></pre>
+<p>The caller's APP bytes of snapshot DIR into DST (at most CAP): the byte count, or -ENOENT.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L811">source</a></p>
+<h3 id="vma_restore"><a class="self" href="#vma_restore">vma_restore</a></h3>
+<pre class="code"><code>int vma_restore(vma_vm *m, const char *dir)
+</code></pre>
+<p>Restore snapshot DIR into M, set up as vma_snap_config describes and not run or booted yet
+(no vma_boot_linux). Guest RAM becomes a copy-on-write mapping of DIR/ram, so forks restored
+from one snapshot share its pages until they write them.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virt.cx#L830">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vma_stop_timeout"><td><code>VMA_STOP_TIMEOUT</code></td><td>const</td><td><code>VMA_STOP_TIMEOUT = 0</code></td><td></td></tr>
+<tr id="vma_stop_reset"><td><code>VMA_STOP_RESET</code></td><td>const</td><td><code>VMA_STOP_RESET = 1</code></td><td></td></tr>
+<tr id="vma_stop_poweroff"><td><code>VMA_STOP_POWEROFF</code></td><td>const</td><td><code>VMA_STOP_POWEROFF = 2</code></td><td></td></tr>
+<tr id="vma_stop_error"><td><code>VMA_STOP_ERROR</code></td><td>const</td><td><code>VMA_STOP_ERROR = 4</code></td><td></td></tr>
+<tr id="vma_x_mmio"><td><code>VMA_X_MMIO</code></td><td>const</td><td><code>VMA_X_MMIO = 1</code></td><td>addr, len (1..8), wr, data (8 bytes)</td></tr>
+<tr id="vma_x_tick"><td><code>VMA_X_TICK</code></td><td>const</td><td><code>VMA_X_TICK = 2</code></td><td>came back without a guest event (signal, timer, host kick)</td></tr>
+<tr id="vma_x_poweroff"><td><code>VMA_X_POWEROFF</code></td><td>const</td><td><code>VMA_X_POWEROFF = 3</code></td><td>PSCI SYSTEM_OFF</td></tr>
+<tr id="vma_x_reset"><td><code>VMA_X_RESET</code></td><td>const</td><td><code>VMA_X_RESET = 4</code></td><td>PSCI SYSTEM_RESET</td></tr>
+<tr id="vma_x_error"><td><code>VMA_X_ERROR</code></td><td>const</td><td><code>VMA_X_ERROR = 5</code></td><td>anything else: detail + the accelerator's why</td></tr>
+<tr id="vma_exit"><td><code>vma_exit</code></td><td>type</td><td><code>typedef struct vma_exit</code></td><td></td></tr>
+<tr id="vma_accel"><td><code>vma_accel</code></td><td>type</td><td><code>typedef struct vma_accel</code></td><td></td></tr>
+<tr id="vma_vm"><td><code>vma_vm</code></td><td>type</td><td><code>typedef struct vma_vm</code></td><td></td></tr>
+<tr id="vma_snapcfg"><td><code>vma_snapcfg</code></td><td>type</td><td><code>typedef struct vma_snapcfg</code></td><td>The machine set-up a snapshot needs on restore (record CONF).</td></tr>
+</tbody></table></div>
+<h2 id="vmvirtio">vm.virtio</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx"><code>pkgs/vm/virtio.cx</code></a></p>
+<p>virtio 1.2 over MMIO: transport registers v2, split virtqueues, chain read/write helpers (cx-qemu)</p>
+<h3 id="vio_init"><a class="self" href="#vio_init">vio_init</a></h3>
+<pre class="code"><code>void vio_init(vio_dev *d, uint32_t id, int nq, uint64_t features)
+</code></pre>
+<p>Prepare D as device ID with NQ queues and FEATURES; config bytes go in d-&gt;cfg[0..cfg_n).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L79">source</a></p>
+<h3 id="vio_config_changed"><a class="self" href="#vio_config_changed">vio_config_changed</a></h3>
+<pre class="code"><code>void vio_config_changed(vio_dev *d)
+</code></pre>
+<p>Set the config-change interrupt (after the model changed d-&gt;cfg).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L102">source</a></p>
+<h3 id="vio_mmio_read"><a class="self" href="#vio_mmio_read">vio_mmio_read</a></h3>
+<pre class="code"><code>uint32_t vio_mmio_read(vio_dev *d, uint32_t off, int size)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L108">source</a></p>
+<h3 id="vio_mmio_write"><a class="self" href="#vio_mmio_write">vio_mmio_write</a></h3>
+<pre class="code"><code>void vio_mmio_write(vio_dev *d, uint32_t off, uint32_t v, int size)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L133">source</a></p>
+<h3 id="vio_pop"><a class="self" href="#vio_pop">vio_pop</a></h3>
+<pre class="code"><code>int vio_pop(vio_dev *d, int qi, vio_chain *c)
+</code></pre>
+<p>Take the next available descriptor chain of queue QI into C.
+1 when there was one, 0 when the ring is empty, -EINVAL on a malformed chain (the device is
+then flagged NEEDS_RESET as the spec asks).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L200">source</a></p>
+<h3 id="vio_push"><a class="self" href="#vio_push">vio_push</a></h3>
+<pre class="code"><code>void vio_push(vio_dev *d, int qi, const vio_chain *c, uint32_t written)
+</code></pre>
+<p>Return chain C to the driver with WRITTEN bytes written, and raise the used-buffer interrupt.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L254">source</a></p>
+<h3 id="vio_chain_read"><a class="self" href="#vio_chain_read">vio_chain_read</a></h3>
+<pre class="code"><code>long vio_chain_read(const vio_chain *c, long off, void *dst, long n)
+</code></pre>
+<p>Copy N bytes at byte offset OFF of the driver-readable segments of C into DST; bytes copied.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L273">source</a></p>
+<h3 id="vio_chain_write"><a class="self" href="#vio_chain_write">vio_chain_write</a></h3>
+<pre class="code"><code>long vio_chain_write(const vio_chain *c, long off, const void *src, long n)
+</code></pre>
+<p>Copy N bytes from SRC to byte offset OFF of the device-writable segments of C; bytes copied.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L292">source</a></p>
+<h3 id="vio_snap"><a class="self" href="#vio_snap">vio_snap</a></h3>
+<pre class="code"><code>long vio_snap(vio_dev *d, unsigned char *dst, long cap)
+</code></pre>
+<p>Write D's state (transport registers, queues, config, then the device model's) into DST:
+the byte count, or the size needed when CAP is too small.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L315">source</a></p>
+<h3 id="vio_unsnap"><a class="self" href="#vio_unsnap">vio_unsnap</a></h3>
+<pre class="code"><code>int vio_unsnap(vio_dev *d, const unsigned char *p, long n)
+</code></pre>
+<p>Load what vio_snap wrote into D (set up the same way: same device, same callbacks).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtio.cx#L326">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vio_maxq"><td><code>VIO_MAXQ</code></td><td>const</td><td><code>VIO_MAXQ = 4</code></td><td></td></tr>
+<tr id="vio_qmax"><td><code>VIO_QMAX</code></td><td>const</td><td><code>VIO_QMAX = 256</code></td><td></td></tr>
+<tr id="vio_maxseg"><td><code>VIO_MAXSEG</code></td><td>const</td><td><code>VIO_MAXSEG = 64</code></td><td></td></tr>
+<tr id="vio_cfg_max"><td><code>VIO_CFG_MAX</code></td><td>const</td><td><code>VIO_CFG_MAX = 256</code></td><td></td></tr>
+<tr id="vio_desc_next"><td><code>VIO_DESC_NEXT</code></td><td>const</td><td><code>VIO_DESC_NEXT = 1</code></td><td></td></tr>
+<tr id="vio_desc_write"><td><code>VIO_DESC_WRITE</code></td><td>const</td><td><code>VIO_DESC_WRITE = 2</code></td><td></td></tr>
+<tr id="vio_status_failed"><td><code>VIO_STATUS_FAILED</code></td><td>const</td><td><code>VIO_STATUS_FAILED = 128</code></td><td></td></tr>
+<tr id="vio_status_needs_reset"><td><code>VIO_STATUS_NEEDS_RESET</code></td><td>const</td><td><code>VIO_STATUS_NEEDS_RESET = 64</code></td><td></td></tr>
+<tr id="vio_queue"><td><code>vio_queue</code></td><td>type</td><td><code>typedef struct vio_queue</code></td><td></td></tr>
+<tr id="vio_seg"><td><code>vio_seg</code></td><td>type</td><td><code>typedef struct vio_seg</code></td><td></td></tr>
+<tr id="vio_chain"><td><code>vio_chain</code></td><td>type</td><td><code>typedef struct vio_chain</code></td><td></td></tr>
+<tr id="vio_dev"><td><code>vio_dev</code></td><td>type</td><td><code>typedef struct vio_dev</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmvirtkvm">vm.virtkvm</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtkvm.cx"><code>pkgs/vm/virtkvm.cx</code></a></p>
+<p>KVM/arm64 accelerator for vm.virt: vCPU with PSCI, in-kernel vGICv3, ONE_REG, SPI lines (cx-qemu)</p>
+<h3 id="vmak_open"><a class="self" href="#vmak_open">vmak_open</a></h3>
+<pre class="code"><code>int vmak_open(vmak_kvm *k, vma_accel *a)
+</code></pre>
+<p>Open KVM with one vCPU (PSCI 0.2) and an in-kernel GICv3 at the machine's addresses; point A at
+it. 0, or -errno with the failing step in a-&gt;why (-ENOSYS off Linux arm64, -ENODEV no /dev/kvm).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/virtkvm.cx#L373">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vmak_kvm"><td><code>vmak_kvm</code></td><td>type</td><td><code>typedef struct vmak_kvm</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmvnet">vm.vnet</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vnet.cx"><code>pkgs/vm/vnet.cx</code></a></p>
+<p>virtio-net 1.2 device over MMIO with fd or callback backend (cx-qemu)</p>
+<h3 id="vnt_poll"><a class="self" href="#vnt_poll">vnt_poll</a></h3>
+<pre class="code"><code>int vnt_poll(vnt_dev *n)
+</code></pre>
+<p>Move frames from the backend into the driver's receive buffers; frames delivered.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vnet.cx#L92">source</a></p>
+<h3 id="vnt_init"><a class="self" href="#vnt_init">vnt_init</a></h3>
+<pre class="code"><code>int vnt_init(vnt_dev *n, const unsigned char mac[6], int backend_fd)
+</code></pre>
+<p>Set up N as a virtio-net device with MAC whose frames go to and come from BACKEND_FD
+(non-blocking, one frame per read/write: a TAP fd), or -1 to install callbacks later.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vnet.cx#L145">source</a></p>
+<h3 id="vnt_backend"><a class="self" href="#vnt_backend">vnt_backend</a></h3>
+<pre class="code"><code>void vnt_backend(vnt_dev *n, long (*recv)(void *bud, void *buf, long cap), long (*send)(void *bud, const void *buf, long len), void *bud)
+</code></pre>
+<p>Replace the backend with RECV (one frame into BUF: its length, 0 when none, -errno) and
+SEND (one frame: 0 or -errno), both called with BUD.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vnet.cx#L168">source</a></p>
+<h3 id="vnt_parse_mac"><a class="self" href="#vnt_parse_mac">vnt_parse_mac</a></h3>
+<pre class="code"><code>int vnt_parse_mac(const char *s, unsigned char mac[6])
+</code></pre>
+<p>Parse &quot;xx:xx:xx:xx:xx:xx&quot; (hex, ':' or '-') into MAC; 0 or -EINVAL (also for a multicast
+address, whose low bit of the first byte is set).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/vnet.cx#L185">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="vnt_hdr"><td><code>VNT_HDR</code></td><td>const</td><td><code>VNT_HDR = 12</code></td><td>virtio_net_hdr with num_buffers (VERSION_1)</td></tr>
+<tr id="vnt_fmax"><td><code>VNT_FMAX</code></td><td>const</td><td><code>VNT_FMAX = 65550</code></td><td>largest frame accepted from either side</td></tr>
+<tr id="vnt_poll_max"><td><code>VNT_POLL_MAX</code></td><td>const</td><td><code>VNT_POLL_MAX = 256</code></td><td>frames moved per vnt_poll call at most</td></tr>
+<tr id="vnt_q_rx"><td><code>VNT_Q_RX</code></td><td>const</td><td><code>VNT_Q_RX = 0</code></td><td></td></tr>
+<tr id="vnt_q_tx"><td><code>VNT_Q_TX</code></td><td>const</td><td><code>VNT_Q_TX = 1</code></td><td></td></tr>
+<tr id="vnt_dev"><td><code>vnt_dev</code></td><td>type</td><td><code>typedef struct vnt_dev</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="vmx86">vm.x86</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx"><code>pkgs/vm/x86.cx</code></a></p>
+<p>Software x86_64 CPU: interpreter, paging with soft TLB, long mode, IDT/IST, SYSCALL, SSE2 subset, FXSAVE (cx-qemu fallback without KVM/WHP/HVF)</p>
+<h3 id="xc_ram_add"><a class="self" href="#xc_ram_add">xc_ram_add</a></h3>
+<pre class="code"><code>int xc_ram_add(xc_cpu *c, uint64_t gpa, unsigned char *host, uint64_t n, uint64_t *dirty)
+</code></pre>
+<p>Add guest RAM: guest-physical [GPA, GPA+N) is host memory HOST (page aligned sizes). DIRTY, when
+not 0, gets bit (page index) set on every write to the region. 0, -EINVAL or -E2BIG.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L311">source</a></p>
+<h3 id="xc_phys_ptr"><a class="self" href="#xc_phys_ptr">xc_phys_ptr</a></h3>
+<pre class="code"><code>unsigned char *xc_phys_ptr(xc_cpu *c, uint64_t pa, uint64_t n)
+</code></pre>
+<p>host address of guest-physical [PA, PA+N) when it is all RAM, else 0 (for the host side)</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L337">source</a></p>
+<h3 id="xc_phys_read64"><a class="self" href="#xc_phys_read64">xc_phys_read64</a></h3>
+<pre class="code"><code>uint64_t xc_phys_read64(xc_cpu *c, uint64_t pa)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L388">source</a></p>
+<h3 id="xc_tlb_flush"><a class="self" href="#xc_tlb_flush">xc_tlb_flush</a></h3>
+<pre class="code"><code>void xc_tlb_flush(xc_cpu *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L396">source</a></p>
+<h3 id="xc_init"><a class="self" href="#xc_init">xc_init</a></h3>
+<pre class="code"><code>void xc_init(xc_cpu *c)
+</code></pre>
+<p>Power-on reset state (SDM vol. 3 table 9-1): real mode, CS:IP = F000:FFF0 (base FFFF0000).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4356">source</a></p>
+<h3 id="xc_run"><a class="self" href="#xc_run">xc_run</a></h3>
+<pre class="code"><code>int xc_run(xc_cpu *c, long budget)
+</code></pre>
+<p>Run up to BUDGET instructions. Returns XC_RUN_*. External interrupts are taken between
+instructions when c-&gt;irq_pending is set and the guest has interrupts enabled.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4434">source</a></p>
+<h3 id="xc_get_regs"><a class="self" href="#xc_get_regs">xc_get_regs</a></h3>
+<pre class="code"><code>void xc_get_regs(xc_cpu *c, vmk_regs *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4457">source</a></p>
+<h3 id="xc_set_regs"><a class="self" href="#xc_set_regs">xc_set_regs</a></h3>
+<pre class="code"><code>void xc_set_regs(xc_cpu *c, const vmk_regs *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4466">source</a></p>
+<h3 id="xc_get_sregs"><a class="self" href="#xc_get_sregs">xc_get_sregs</a></h3>
+<pre class="code"><code>void xc_get_sregs(xc_cpu *c, vmk_sregs *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4502">source</a></p>
+<h3 id="xc_set_sregs"><a class="self" href="#xc_set_sregs">xc_set_sregs</a></h3>
+<pre class="code"><code>void xc_set_sregs(xc_cpu *c, const vmk_sregs *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4525">source</a></p>
+<h3 id="xc_translate"><a class="self" href="#xc_translate">xc_translate</a></h3>
+<pre class="code"><code>int xc_translate(xc_cpu *c, uint64_t la, uint64_t *pa)
+</code></pre>
+<p>Translate guest-linear LA with the current paging mode (for debuggers): 0 and *PA, or -EFAULT.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/vm/x86.cx#L4552">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="xc_run_budget"><td><code>XC_RUN_BUDGET</code></td><td>const</td><td><code>XC_RUN_BUDGET = 0</code></td><td>the instruction budget ran out</td></tr>
+<tr id="xc_run_hlt"><td><code>XC_RUN_HLT</code></td><td>const</td><td><code>XC_RUN_HLT = 1</code></td><td>HLT with interrupts enabled: wait for an interrupt</td></tr>
+<tr id="xc_run_hlt_off"><td><code>XC_RUN_HLT_OFF</code></td><td>const</td><td><code>XC_RUN_HLT_OFF = 2</code></td><td>HLT with interrupts disabled: the CPU is stopped</td></tr>
+<tr id="xc_run_shutdown"><td><code>XC_RUN_SHUTDOWN</code></td><td>const</td><td><code>XC_RUN_SHUTDOWN = 3</code></td><td>triple fault</td></tr>
+<tr id="xc_run_stop"><td><code>XC_RUN_STOP</code></td><td>const</td><td><code>XC_RUN_STOP = 4</code></td><td>a device callback asked to stop (reset, power off)</td></tr>
+<tr id="xc_cf"><td><code>XC_CF</code></td><td>const</td><td><code>XC_CF = 0x1</code></td><td></td></tr>
+<tr id="xc_if"><td><code>XC_IF</code></td><td>const</td><td><code>XC_IF = 0x200</code></td><td></td></tr>
+<tr id="xc_rf"><td><code>XC_RF</code></td><td>const</td><td><code>XC_RF = 0x10000</code></td><td></td></tr>
+<tr id="xc_v_de"><td><code>XC_V_DE</code></td><td>const</td><td><code>XC_V_DE = 0</code></td><td>exception vectors</td></tr>
+<tr id="xc_v_ts"><td><code>XC_V_TS</code></td><td>const</td><td><code>XC_V_TS = 10</code></td><td>exception vectors</td></tr>
+<tr id="xc_v_xm"><td><code>XC_V_XM</code></td><td>const</td><td><code>XC_V_XM = 19</code></td><td>exception vectors</td></tr>
+<tr id="xc_cc_inc"><td><code>XC_CC_INC</code></td><td>const</td><td><code>XC_CC_INC = 6</code></td><td>lazy flag kinds</td></tr>
+<tr id="xc_seg"><td><code>xc_seg</code></td><td>type</td><td><code>typedef struct xc_seg</code></td><td>segment register cache: attr uses the KVM/VMX layout bits: type 0-3, s 4, dpl 5-6, p 7, avl 12, l 13, db 14, g 15, unusable 16</td></tr>
+<tr id="xc_ram"><td><code>xc_ram</code></td><td>type</td><td><code>typedef struct xc_ram</code></td><td></td></tr>
+<tr id="xc_tlbe"><td><code>xc_tlbe</code></td><td>type</td><td><code>typedef struct xc_tlbe</code></td><td>one soft TLB entry: TAG is the virtual page number &lt;&lt; 2 | user &lt;&lt; 1 | 1, HOST the host address of the page (0: not RAM, go the slow way)</td></tr>
+<tr id="xc_dec"><td><code>xc_dec</code></td><td>type</td><td><code>typedef struct xc_dec</code></td><td>the instruction being decoded</td></tr>
+<tr id="xc_fpu"><td><code>xc_fpu</code></td><td>type</td><td><code>typedef struct xc_fpu</code></td><td>SSE and x87 state</td></tr>
+<tr id="xc_msr_se_esp"><td><code>XC_MSR_SE_ESP</code></td><td>const</td><td><code>XC_MSR_SE_ESP = 5</code></td><td></td></tr>
+<tr id="xc_cpu"><td><code>xc_cpu</code></td><td>type</td><td><code>typedef struct xc_cpu</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

@@ -37,62 +37,62 @@
 <tr><td><a href="#osutc"><code>os.utc</code></a></td><td><code>#pragma cx use os.utc</code></td><td>0.1.0</td><td>-</td><td>-</td><td>UTC timestamp helpers</td></tr>
 </tbody></table></div>
 <h2 id="ososx">os.osx</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/osx.cx"><code>pkgs/os/osx.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx"><code>pkgs/os/osx.cx</code></a></p>
 <p>OS and environment helpers</p>
 <h3 id="sy_file_size"><a class="self" href="#sy_file_size">sy_file_size</a></h3>
 <pre class="code"><code>int sy_file_size(const char *path, int64_t *out)
 </code></pre>
 <p>64-bit size of the file at PATH. 0, or -errno (-ENOENT absent, -EINVAL null/empty). Directories give -EISDIR.
 Windows: sy_stat_t.size is a 32-bit long there, so this is not 64-bit on win (not run on the target).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/osx.cx#L13">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L13">source</a></p>
 <h3 id="sy_abspath"><a class="self" href="#sy_abspath">sy_abspath</a></h3>
 <pre class="code"><code>int sy_abspath(const char *path, char *dst, int cap)
 </code></pre>
 <p>Absolute, normalised PATH ('.', '..', repeated '/' folded; symlinks not resolved; PATH may be absent) into DST.
 Returns the length, or -errno (-ERANGE when CAP is too small, -EINVAL null/empty). POSIX separators only.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/osx.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L26">source</a></p>
 <h3 id="sy_mkstemp"><a class="self" href="#sy_mkstemp">sy_mkstemp</a></h3>
 <pre class="code"><code>int sy_mkstemp(const char *dir, const char *prefix, char *path, int cap)
 </code></pre>
 <p>Create a new file DIR/PREFIXXXXXXXX (O_EXCL, mode 0600) and put its path in PATH. DIR 0 means sy_tmpdir().
 Returns the fd, or -errno (-ERANGE when CAP is too small, -EINVAL null args).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/osx.cx#L75">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L75">source</a></p>
 <h3 id="sy_homedir"><a class="self" href="#sy_homedir">sy_homedir</a></h3>
 <pre class="code"><code>int sy_homedir(char *dst, int cap)
 </code></pre>
 <p>Home directory from HOME (USERPROFILE, then HOMEDRIVE+HOMEPATH on win via the env table; no passwd lookup).
 Returns the length, -ENOENT when unset or empty, -ERANGE when CAP is too small.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/osx.cx#L102">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L102">source</a></p>
 <h3 id="sy_hostname"><a class="self" href="#sy_hostname">sy_hostname</a></h3>
 <pre class="code"><code>int sy_hostname(char *dst, int cap)
 </code></pre>
 <p>Host name: /proc/sys/kernel/hostname, else HOSTNAME / COMPUTERNAME. Length, -ENOENT, or -ERANGE.
 Not uname/gethostname/GetComputerNameA (those are libc; not run on osx/win).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/osx.cx#L117">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/osx.cx#L117">source</a></p>
 <h2 id="osutc">os.utc</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/utc.cx"><code>pkgs/os/utc.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx"><code>pkgs/os/utc.cx</code></a></p>
 <p>UTC timestamp helpers</p>
 <h3 id="sy_utc_split"><a class="self" href="#sy_utc_split">sy_utc_split</a></h3>
 <pre class="code"><code>int sy_utc_split(int64_t sec, sy_tm_t *out)
 </code></pre>
 <p>Split SEC (epoch seconds) into UTC fields. 0, -EINVAL on null, -ERANGE outside years 1..9999.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/utc.cx#L24">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L24">source</a></p>
 <h3 id="sy_utc_join"><a class="self" href="#sy_utc_join">sy_utc_join</a></h3>
 <pre class="code"><code>int sy_utc_join(const sy_tm_t *t, int64_t *sec)
 </code></pre>
 <p>Join UTC fields into epoch seconds. 0, -EINVAL on null or any field out of range (leap seconds refused).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/utc.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L54">source</a></p>
 <h3 id="sy_utc_fmt"><a class="self" href="#sy_utc_fmt">sy_utc_fmt</a></h3>
 <pre class="code"><code>int sy_utc_fmt(char *out, int cap, int64_t sec)
 </code></pre>
 <p>Write &quot;YYYY-MM-DDTHH:MM:SSZ&quot; for SEC. Returns 20 (length, without the NUL) when it fits in CAP (needs 21),
 else -ERANGE (needlen is 21); -EINVAL on null out, and the split error for an out-of-range SEC.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/utc.cx#L70">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L70">source</a></p>
 <h3 id="sy_utc_parse"><a class="self" href="#sy_utc_parse">sy_utc_parse</a></h3>
 <pre class="code"><code>int sy_utc_parse(const char *s, long n, int64_t *sec)
 </code></pre>
 <p>Parse &quot;YYYY-MM-DDTHH:MM:SSZ&quot; or &quot;YYYY-MM-DD&quot; (N bytes of S) into epoch seconds. 0, or -EINVAL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a3adeab7bccd32be3063df87b229744309cbb89c/pkgs/os/utc.cx#L98">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/93880da3312823ce3e48622d82ffeb2d3ad28d6c/pkgs/os/utc.cx#L98">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sy_tm_t"><td><code>sy_tm_t</code></td><td>type</td><td><code>typedef struct { int year; int mon; int day; int hour; int min; int sec; int wday; int yday; } sy_tm_t</code></td><td></td></tr>
@@ -100,7 +100,7 @@ else -ERANGE (needlen is 21); -EINVAL on null out, and the split error for an ou
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a3adeab7bccd32be3063df87b229744309cbb89c/docs/api">cx-pkgs docs/api</a> at <code>a3adeab7bccd</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/93880da3312823ce3e48622d82ffeb2d3ad28d6c/docs/api">cx-pkgs docs/api</a> at <code>93880da33128</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
