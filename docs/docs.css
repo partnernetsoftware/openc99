@@ -15,7 +15,9 @@ code{font-family:var(--display);font-size:.9em}
 
 header.top{border-bottom:1px solid var(--line);background:var(--bg)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{font:600 18px var(--display);display:flex;align-items:baseline;gap:8px;color:var(--ink);text-decoration:none}
+.brand{font:700 18px var(--display);display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.brand .mark{width:26px;height:26px;flex:none}
+.brand sup{font-size:9px;font-weight:400;margin-left:1px;vertical-align:top;position:relative;top:-2px}
 .brand small{font:400 12px var(--display);color:var(--muted)}
 nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
 nav a{color:var(--muted);text-decoration:none}
