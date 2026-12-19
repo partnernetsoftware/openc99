@@ -109,29 +109,29 @@
 <tr><td><a href="#coretransition"><code>core.transition</code></a></td><td><code>#pragma cx use core.transition</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="corealu">core.alu</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/alu.cx"><code>std/core/alu.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/alu.cx"><code>std/core/alu.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="core_alu32"><a class="self" href="#core_alu32">core_alu32</a></h3>
 <pre class="code"><code>int64_t core_alu32(int op,int64_t a64,int64_t b64)
 </code></pre>
-<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/alu.cx#L9">source</a></p>
+<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/alu.cx#L9">source</a></p>
 <h3 id="core_alu64"><a class="self" href="#core_alu64">core_alu64</a></h3>
 <pre class="code"><code>int64_t core_alu64(int op,int64_t a,int64_t b,int *z)
 </code></pre>
-<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/alu.cx#L22">source</a></p>
+<p>Errors: <code>pure-no-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/alu.cx#L22">source</a></p>
 <h2 id="corebytes">core.bytes</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/bytes.cx"><code>std/core/bytes.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/bytes.cx"><code>std/core/bytes.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="core_blob_add"><a class="self" href="#core_blob_add">core_blob_add</a></h3>
 <pre class="code"><code>int core_blob_add(CxBlobs *t,const unsigned char *b,int n)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/bytes.cx#L21">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/bytes.cx#L21">source</a></p>
 <h3 id="core_string_intern"><a class="self" href="#core_string_intern">core_string_intern</a></h3>
 <pre class="code"><code>int64_t core_string_intern(CxIntern *t,const unsigned char *b,int n)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/bytes.cx#L26">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/bytes.cx#L26">source</a></p>
 <h3 id="core_resource_find"><a class="self" href="#core_resource_find">core_resource_find</a></h3>
 <pre class="code"><code>int core_resource_find(CxResources *t,CxBlobs *bs,const unsigned char *p,int n)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/bytes.cx#L35">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/bytes.cx#L35">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxblob"><td><code>CxBlob</code></td><td>type</td><td><code>typedef struct {unsigned char *b;int n;} CxBlob</code></td><td>Caller owns the tables and their copies.</td></tr>
@@ -142,77 +142,77 @@
 <tr id="cxresources"><td><code>CxResources</code></td><td>type</td><td><code>typedef struct {CxResourceEntry *entries;int n;} CxResources</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="corecoregate">core.coregate</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx"><code>std/core/coregate.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx"><code>std/core/coregate.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="cr_cmp"><a class="self" href="#cr_cmp">cr_cmp</a></h3>
 <pre class="code"><code>int cr_cmp(long long u, long long v)
 </code></pre>
 <p>action_run：CMP、CMPI、C64。0 小于，1 相等，2 大于。1 是旧的相等类，不是装不下。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L43">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L43">source</a></p>
 <h3 id="cr_cmpu"><a class="self" href="#cr_cmpu">cr_cmpu</a></h3>
 <pre class="code"><code>int cr_cmpu(unsigned long long u, unsigned long long v)
 </code></pre>
 <p>action_run：C64U。0 小于，1 相等，2 大于。比较的是无符号值。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L49">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L49">source</a></p>
 <h3 id="cr_rld"><a class="self" href="#cr_rld">cr_rld</a></h3>
 <pre class="code"><code>int cr_rld(long long v)
 </code></pre>
 <p>action_run：RLD。0..256 原样返回。范围外是旧哨兵 256，不是装不下。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L55">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L55">source</a></p>
 <h3 id="cr_span"><a class="self" href="#cr_span">cr_span</a></h3>
 <pre class="code"><code>int cr_span(int op, long long s0, long long s1, long long cursor, long long end, long long *lo, long long *hi)
 </code></pre>
 <p>action_run：SPAN、SPANT、SPAN2。16 和 17 的终点是 cursor，18 的终点是 s1。
 未知种类返回 -1，不是旧返回。起点越过终点时返回 1。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L61">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L61">source</a></p>
 <h3 id="cr_olast"><a class="self" href="#cr_olast">cr_olast</a></h3>
 <pre class="code"><code>int cr_olast(const unsigned char *b, int n, int *out)
 </code></pre>
 <p>action_run：OLAST。空输出写入 256。长度为负返回 1。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L68">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L68">source</a></p>
 <h3 id="cr_ocut"><a class="self" href="#cr_ocut">cr_ocut</a></h3>
 <pre class="code"><code>int cr_ocut(long long s0, long long n, long long *cut)
 </code></pre>
 <p>action_run：OCUT。负起点夹到 0。起点超过长度返回 1，不写切点。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L80">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L80">source</a></p>
 <h3 id="cr_xattr"><a class="self" href="#cr_xattr">cr_xattr</a></h3>
 <pre class="code"><code>int cr_xattr(const long long *at, long long i, long long end, long long *v)
 </code></pre>
 <p>action_run：XATTR。属性道为空或下标到头时值为 0。负下标或负长度返回 1。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L89">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L89">source</a></p>
 <h3 id="cr_slice"><a class="self" href="#cr_slice">cr_slice</a></h3>
 <pre class="code"><code>int cr_slice(long long s0, long long s1, long long end, long long *lo, long long *hi)
 </code></pre>
 <p>action_run：INTERN、BLOBSAVE、SBSPAN 共用这个夹紧。空区间可以，起点越过终点返回 1。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L100">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L100">source</a></p>
 <h3 id="cr_inpush"><a class="self" href="#cr_inpush">cr_inpush</a></h3>
 <pre class="code"><code>int cr_inpush(int op, long long blob_n, long long i, long long lim, long long xn, long long *out_i, long long *out_end)
 </code></pre>
 <p>action_run：INPUSH、INPUSHX、INPUSHXE。33 用 blob 长度，34 用 xn，35 可缩短终点。
 未知种类返回 -1，不是旧返回。终点早于起点返回 1。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L105">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L105">source</a></p>
 <h3 id="cr_byte"><a class="self" href="#cr_byte">cr_byte</a></h3>
 <pre class="code"><code>int cr_byte(const unsigned char *b, long long i, long long end, int *out)
 </code></pre>
 <p>action_run：CORE_BYTE。下标到头时值为 0。负下标或负长度返回 1。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L124">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L124">source</a></p>
 <h3 id="cr_halt"><a class="self" href="#cr_halt">cr_halt</a></h3>
 <pre class="code"><code>int cr_halt(int op)
 </code></pre>
 <p>action_run：ACCEPT、REJECT。49 接受，返回旧 status 0；50 拒绝，返回旧 status 1。
 其它种类返回 -1，不是旧返回。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L137">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L137">source</a></p>
 <h3 id="cr_arity"><a class="self" href="#cr_arity">cr_arity</a></h3>
 <pre class="code"><code>int cr_arity(int op)
 </code></pre>
 <p>core_run：动作字步长是 1 加这个元数。未知种类返回 -1，不是旧返回。
 返回值是元数，0 和 1 都是合法元数，不是装不下。</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/coregate.cx#L144">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/coregate.cx#L144">source</a></p>
 <h2 id="coreexecute">core.execute</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/execute.cx"><code>std/core/execute.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/execute.cx"><code>std/core/execute.cx</code></a></p>
 <h3 id="core_run"><a class="self" href="#core_run">core_run</a></h3>
 <pre class="code"><code>int core_run(const CoreModel *m,unsigned char *input, int inputn,const char *src,I maxsteps,CoreResult *result)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/execute.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/execute.cx#L189">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="i"><td><code>I</code></td><td>type</td><td><code>typedef int64_t I</code></td><td></td></tr>
@@ -236,77 +236,77 @@
 <tr id="coremachine"><td><code>CoreMachine</code></td><td>type</td><td><code>typedef struct CoreMachine</code></td><td>Mutable state shared with the action engine.</td></tr>
 </tbody></table></div>
 <h2 id="corememory">core.memory</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx"><code>std/core/memory.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx"><code>std/core/memory.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="cm_create"><a class="self" href="#cm_create">cm_create</a></h3>
 <pre class="code"><code>cm_result cm_create(size_t byte_limit,int buffer_limit,int lease_limit)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L65">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L65">source</a></p>
 <h3 id="cm_destroy"><a class="self" href="#cm_destroy">cm_destroy</a></h3>
 <pre class="code"><code>cm_result cm_destroy(cm_instance instance)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L72">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L72">source</a></p>
 <h3 id="cm_new"><a class="self" href="#cm_new">cm_new</a></h3>
 <pre class="code"><code>cm_result cm_new(cm_instance instance,size_t length)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L73">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L73">source</a></p>
 <h3 id="cm_length"><a class="self" href="#cm_length">cm_length</a></h3>
 <pre class="code"><code>cm_result cm_length(cm_instance instance,cm_owner owner)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L81">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L81">source</a></p>
 <h3 id="cm_read_byte"><a class="self" href="#cm_read_byte">cm_read_byte</a></h3>
 <pre class="code"><code>cm_result cm_read_byte(cm_instance instance,cm_owner owner,size_t offset)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L82">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L82">source</a></p>
 <h3 id="cm_write_byte"><a class="self" href="#cm_write_byte">cm_write_byte</a></h3>
 <pre class="code"><code>cm_result cm_write_byte(cm_instance instance,cm_owner owner,size_t offset,unsigned byte)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L83">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L83">source</a></p>
 <h3 id="cm_copy_range"><a class="self" href="#cm_copy_range">cm_copy_range</a></h3>
 <pre class="code"><code>cm_result cm_copy_range(cm_instance instance,cm_owner destination,size_t to,cm_owner source,size_t from,size_t count)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L84">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L84">source</a></p>
 <h3 id="cm_unsafe_import"><a class="self" href="#cm_unsafe_import">cm_unsafe_import</a></h3>
 <pre class="code"><code>cm_result cm_unsafe_import(cm_instance instance,cm_owner destination,size_t to,const void *data,size_t count)
 </code></pre>
 <p>Unsafe boundary: DATA must designate COUNT readable bytes for this call.
 The module checks its destination but cannot validate an arbitrary C pointer.</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L91">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L91">source</a></p>
 <h3 id="cm_move"><a class="self" href="#cm_move">cm_move</a></h3>
 <pre class="code"><code>cm_result cm_move(cm_instance instance,cm_owner owner)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L92">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L92">source</a></p>
 <h3 id="cm_drop"><a class="self" href="#cm_drop">cm_drop</a></h3>
 <pre class="code"><code>cm_result cm_drop(cm_instance instance,cm_owner owner)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L93">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L93">source</a></p>
 <h3 id="cm_borrow_read"><a class="self" href="#cm_borrow_read">cm_borrow_read</a></h3>
 <pre class="code"><code>cm_result cm_borrow_read(cm_instance instance,cm_owner owner,size_t offset,size_t length)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L100">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L100">source</a></p>
 <h3 id="cm_borrow_write"><a class="self" href="#cm_borrow_write">cm_borrow_write</a></h3>
 <pre class="code"><code>cm_result cm_borrow_write(cm_instance instance,cm_owner owner,size_t offset,size_t length)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L101">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L101">source</a></p>
 <h3 id="cm_lease_length"><a class="self" href="#cm_lease_length">cm_lease_length</a></h3>
 <pre class="code"><code>cm_result cm_lease_length(cm_instance instance,cm_lease lease)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L102">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L102">source</a></p>
 <h3 id="cm_lease_read_byte"><a class="self" href="#cm_lease_read_byte">cm_lease_read_byte</a></h3>
 <pre class="code"><code>cm_result cm_lease_read_byte(cm_instance instance,cm_lease lease,size_t offset)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L103">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L103">source</a></p>
 <h3 id="cm_lease_write_byte"><a class="self" href="#cm_lease_write_byte">cm_lease_write_byte</a></h3>
 <pre class="code"><code>cm_result cm_lease_write_byte(cm_instance instance,cm_lease lease,size_t offset,unsigned byte)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L104">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L104">source</a></p>
 <h3 id="cm_lease_copy_range"><a class="self" href="#cm_lease_copy_range">cm_lease_copy_range</a></h3>
 <pre class="code"><code>cm_result cm_lease_copy_range(cm_instance instance,cm_lease destination,size_t to,cm_lease source,size_t from,size_t count)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L105">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L105">source</a></p>
 <h3 id="cm_release"><a class="self" href="#cm_release">cm_release</a></h3>
 <pre class="code"><code>cm_result cm_release(cm_instance instance,cm_lease lease)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/memory.cx#L109">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/memory.cx#L109">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cm_instance"><td><code>cm_instance</code></td><td>type</td><td><code>typedef struct {unsigned long long id;} cm_instance</code></td><td>Single-threaded runtime ownership and borrow checks, not a C memory sandbox or compile-time borrow checker.</td></tr>
@@ -315,86 +315,86 @@ The module checks its destination but cannot validate an arbitrary C pointer.</p
 <tr id="cm_result"><td><code>cm_result</code></td><td>type</td><td><code>typedef struct {int status;cm_instance instance;cm_owner owner;cm_lease lease;size_t length;unsigned byte;} cm_result</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="coreoutput">core.output</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/output.cx"><code>std/core/output.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/output.cx"><code>std/core/output.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="core_buffer_put"><a class="self" href="#core_buffer_put">core_buffer_put</a></h3>
 <pre class="code"><code>void core_buffer_put(CxCoreBuffer *o,int c,int64_t at)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/output.cx#L14">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/output.cx#L14">source</a></p>
 <h3 id="core_decimal"><a class="self" href="#core_decimal">core_decimal</a></h3>
 <pre class="code"><code>int core_decimal(char *s,int64_t v)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/output.cx#L18">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/output.cx#L18">source</a></p>
 <h3 id="core_field_fill"><a class="self" href="#core_field_fill">core_field_fill</a></h3>
 <pre class="code"><code>int core_field_fill(CxCoreBuffer *o,int64_t at,int64_t width,int64_t value)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/output.cx#L22">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/output.cx#L22">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxcorebuffer"><td><code>CxCoreBuffer</code></td><td>type</td><td><code>typedef struct { unsigned char *b; int64_t *at; int n,cap; } CxCoreBuffer</code></td><td>Buffer storage belongs to the caller; the host supplies panic behavior.</td></tr>
 </tbody></table></div>
 <h2 id="coreowned">core.owned</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx"><code>std/core/owned.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx"><code>std/core/owned.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <p>Runtime checked, single-threaded bounded prototype. No raw storage escapes.</p>
 <h3 id="owned_new"><a class="self" href="#owned_new">owned_new</a></h3>
 <pre class="code"><code>owned_result owned_new(long long n)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx#L28">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx#L28">source</a></p>
 <h3 id="owned_length"><a class="self" href="#owned_length">owned_length</a></h3>
 <pre class="code"><code>owned_result owned_length(long long h)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx#L42">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx#L42">source</a></p>
 <h3 id="owned_get"><a class="self" href="#owned_get">owned_get</a></h3>
 <pre class="code"><code>owned_result owned_get(long long h,long long index)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx#L43">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx#L43">source</a></p>
 <h3 id="owned_set"><a class="self" href="#owned_set">owned_set</a></h3>
 <pre class="code"><code>owned_result owned_set(long long h,long long index,long long value)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx#L48">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx#L48">source</a></p>
 <h3 id="owned_move"><a class="self" href="#owned_move">owned_move</a></h3>
 <pre class="code"><code>owned_result owned_move(long long h)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx#L53">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx#L53">source</a></p>
 <h3 id="owned_drop"><a class="self" href="#owned_drop">owned_drop</a></h3>
 <pre class="code"><code>owned_result owned_drop(long long h)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/owned.cx#L58">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/owned.cx#L58">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="owned_result"><td><code>owned_result</code></td><td>type</td><td><code>typedef struct { int status; long long value; } owned_result</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="coresparse">core.sparse</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/sparse.cx"><code>std/core/sparse.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/sparse.cx"><code>std/core/sparse.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="core_memory_get"><a class="self" href="#core_memory_get">core_memory_get</a></h3>
 <pre class="code"><code>int64_t core_memory_get(const CxSparse *m,int64_t k)
 </code></pre>
-<p>Errors: <code>pure-bounds-safe</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/sparse.cx#L14">source</a></p>
+<p>Errors: <code>pure-bounds-safe</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/sparse.cx#L14">source</a></p>
 <h3 id="core_memory_set"><a class="self" href="#core_memory_set">core_memory_set</a></h3>
 <pre class="code"><code>void core_memory_set(CxSparse *m,int64_t k,int64_t v)
 </code></pre>
-<p>Errors: <code>pure-bounds-safe</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/sparse.cx#L17">source</a></p>
+<p>Errors: <code>pure-bounds-safe</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/sparse.cx#L17">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxsparse"><td><code>CxSparse</code></td><td>type</td><td><code>typedef struct {int64_t *keys,*values;unsigned char *used;size_t cap,n;} CxSparse</code></td><td>Caller owns all three arrays; an occupied slot remains occupied when its value is zero, and capacity is checked before even an overwrite.</td></tr>
 </tbody></table></div>
 <h2 id="corestack">core.stack</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/stack.cx"><code>std/core/stack.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/stack.cx"><code>std/core/stack.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="core_stack_push"><a class="self" href="#core_stack_push">core_stack_push</a></h3>
 <pre class="code"><code>void core_stack_push(CxCoreStack *s,int value)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/stack.cx#L18">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/stack.cx#L18">source</a></p>
 <h3 id="core_stack_pop"><a class="self" href="#core_stack_pop">core_stack_pop</a></h3>
 <pre class="code"><code>void core_stack_pop(CxCoreStack *s)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/stack.cx#L22">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/stack.cx#L22">source</a></p>
 <h3 id="core_frame_push"><a class="self" href="#core_frame_push">core_frame_push</a></h3>
 <pre class="code"><code>void core_frame_push(CxCoreFrames *s,const CxCoreFrame *value)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/stack.cx#L23">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/stack.cx#L23">source</a></p>
 <h3 id="core_frame_pop"><a class="self" href="#core_frame_pop">core_frame_pop</a></h3>
 <pre class="code"><code>void core_frame_pop(CxCoreFrames *s)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/stack.cx#L27">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/stack.cx#L27">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxcoreframe"><td><code>CxCoreFrame</code></td><td>type</td><td><code>typedef struct { const unsigned char *b; const int64_t *at; int64_t i,end; } CxCoreFrame</code></td><td>Storage belongs to the caller; frames borrow input and attribute spans.</td></tr>
@@ -402,34 +402,34 @@ The module checks its destination but cannot validate an arbitrary C pointer.</p
 <tr id="cxcorestack"><td><code>CxCoreStack</code></td><td>type</td><td><code>typedef struct { int *entries; int n,cap; } CxCoreStack</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="coretransition">core.transition</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx"><code>std/core/transition.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx"><code>std/core/transition.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="core_transition"><a class="self" href="#core_transition">core_transition</a></h3>
 <pre class="code"><code>const char *core_transition(const CxTransitionModel *m,int q,int key,int *nx,int *sq)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx#L24">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx#L24">source</a></p>
 <h3 id="cxtn_transition"><a class="self" href="#cxtn_transition">cxtn_transition</a></h3>
 <pre class="code"><code>const char *cxtn_transition(const CxTransitionModel *m,int q,int key,int *nx,int *sq)
 </code></pre>
 <p>Standalone consumers use the same execution-core implementation.</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx#L43">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx#L43">source</a></p>
 <h3 id="core_run_budget"><a class="self" href="#core_run_budget">core_run_budget</a></h3>
 <pre class="code"><code>int core_run_budget(long long steps, long long maxsteps, long long *next, const char **why)
 </code></pre>
 <p>core_run step decisions. The caller still allocates, calls the transition
 and runs actions. A null pointer returns 4 and writes nothing.</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx#L49">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx#L49">source</a></p>
 <h3 id="core_run_key"><a class="self" href="#core_run_key">core_run_key</a></h3>
 <pre class="code"><code>int core_run_key(int mode, int stack_n, int stack_top, long long i, long long end, int byte, long long r)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx#L55">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx#L55">source</a></p>
 <h3 id="core_run_stop"><a class="self" href="#core_run_stop">core_run_stop</a></h3>
 <pre class="code"><code>int core_run_stop(const char *reason, int nx, const char **out)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx#L60">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx#L60">source</a></p>
 <h3 id="core_run_take"><a class="self" href="#core_run_take">core_run_take</a></h3>
 <pre class="code"><code>int core_run_take(int status)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/std/core/transition.cx#L66">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/std/core/transition.cx#L66">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cxtransitionmodel"><td><code>CxTransitionModel</code></td><td>type</td><td><code>typedef struct CxTransitionModel</code></td><td>Immutable decoded-model view.</td></tr>
@@ -437,7 +437,7 @@ and runs actions. A null pointer returns 4 and writes nothing.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/docs/api">cx-pkgs docs/api</a> at <code>17054a0e2403</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

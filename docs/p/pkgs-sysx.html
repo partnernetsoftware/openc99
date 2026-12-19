@@ -82,7 +82,7 @@
 </ul></nav>
 <article>
 <h1>sysx — <code>pkgs/sysx</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/README.md"><code>pkgs/sysx/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/README.md"><code>pkgs/sysx/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#sysxchilddepth"><code>sysx.childdepth</code></a></td><td><code>#pragma cx use sysx.childdepth</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Child process depth guard</td></tr>
 <tr><td><a href="#sysxexec"><code>sysx.exec</code></a></td><td><code>#pragma cx use sysx.exec</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Process exec helpers</td></tr>
@@ -96,22 +96,22 @@
 <tr><td><a href="#sysxtrace"><code>sysx.trace</code></a></td><td><code>#pragma cx use sysx.trace</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Process trace helpers</td></tr>
 </tbody></table></div>
 <h2 id="sysxchilddepth">sysx.childdepth</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/childdepth.cx"><code>pkgs/sysx/childdepth.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/childdepth.cx"><code>pkgs/sysx/childdepth.cx</code></a></p>
 <p>Child process depth guard</p>
 <h3 id="sy_child_depth"><a class="self" href="#sy_child_depth">sy_child_depth</a></h3>
 <pre class="code"><code>int sy_child_depth(void)
 </code></pre>
 <p>This process's depth, from CX_CHILD_DEPTH.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/childdepth.cx#L75">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/childdepth.cx#L75">source</a></p>
 <h3 id="sy_child_guard"><a class="self" href="#sy_child_guard">sy_child_guard</a></h3>
 <pre class="code"><code>void sy_child_guard(int argc, char **argv)
 </code></pre>
 <p>Refuse a runaway self-restart; sets CX_CHILD_DEPTH for the children of a
 process that is allowed to continue. Call it first in main, before any
 work: a refused child must not have touched anything yet.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/childdepth.cx#L82">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/childdepth.cx#L82">source</a></p>
 <h2 id="sysxexec">sysx.exec</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/exec.cx"><code>pkgs/sysx/exec.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/exec.cx"><code>pkgs/sysx/exec.cx</code></a></p>
 <p>Process exec helpers</p>
 <p>exec.cx -- np_exec: run a child and capture stdout/stderr with a byte bound (build/std-surface.tsv ext.procx).</p>
 <p>Contract (prd_cx.md 10.8):
@@ -126,9 +126,9 @@ work: a refused child must not have touched anything yet.</p>
 <h3 id="np_exec"><a class="self" href="#np_exec">np_exec</a></h3>
 <pre class="code"><code>int np_exec(const sy_spawn_t *o, mg_buf *out, mg_buf *err, int64_t cap, sy_exit_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/exec.cx#L41">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/exec.cx#L41">source</a></p>
 <h2 id="sysxlinuxns">sysx.linuxns</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx"><code>pkgs/sysx/linuxns.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx"><code>pkgs/sysx/linuxns.cx</code></a></p>
 <p>Linux namespace helpers</p>
 <p>ext/sysx/linuxns.cx -- Linux namespaces, mount/pivot/net_lo_up/seccomp, and prctl/caps primitives.
 Zero #include, zero #define: all OS/arch syscall numbers and AUDIT_ARCH live in lns_targets[]
@@ -139,69 +139,69 @@ refuse at runtime with -ENOSYS.</p>
 </code></pre>
 <p>unshare(2): disassociate parts of process execution context indicated by FLAGS.
 0, or -errno (-ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L154">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L154">source</a></p>
 <h3 id="sy_setns"><a class="self" href="#sy_setns">sy_setns</a></h3>
 <pre class="code"><code>int sy_setns(int fd, int nstype)
 </code></pre>
 <p>setns(2): reassociate calling thread with namespace referred to by FD.
 0, or -errno (-EBADF on negative FD, -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L162">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L162">source</a></p>
 <h3 id="sy_mount"><a class="self" href="#sy_mount">sy_mount</a></h3>
 <pre class="code"><code>int sy_mount(const char *src, const char *tgt, const char *fstype, unsigned long flags, const void *data)
 </code></pre>
 <p>mount(2): attach/remount/propagate filesystem on TGT.
 0, or -errno (-EINVAL on empty TGT, -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L171">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L171">source</a></p>
 <h3 id="sy_umount2"><a class="self" href="#sy_umount2">sy_umount2</a></h3>
 <pre class="code"><code>int sy_umount2(const char *tgt, int flags)
 </code></pre>
 <p>umount2(2): unmount TGT with FLAGS (e.g., SY_MNT_DETACH).
 0, or -errno (-EINVAL on empty TGT, -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L180">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L180">source</a></p>
 <h3 id="sy_pivot_root"><a class="self" href="#sy_pivot_root">sy_pivot_root</a></h3>
 <pre class="code"><code>int sy_pivot_root(const char *new_root, const char *put_old)
 </code></pre>
 <p>pivot_root(2): raw syscall moving root mount of calling mount namespace to NEW_ROOT and old root to PUT_OLD.
 Does NOT prepare propagation (e.g. MS_PRIVATE) or bind-mount NEW_ROOT onto itself beforehand; caller must set up
 mount propagation and make NEW_ROOT a mount point before calling.  0, or -errno (-EINVAL/-ENOSYS).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L190">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L190">source</a></p>
 <h3 id="sy_sethostname"><a class="self" href="#sy_sethostname">sy_sethostname</a></h3>
 <pre class="code"><code>int sy_sethostname(const char *name, long len)
 </code></pre>
 <p>sethostname(2): set hostname in calling UTS namespace to NUL-terminated NAME whose exact byte length equals LEN (1..64).
 Checks actual NUL-terminated string length against LEN to prevent out-of-bounds kernel reads.
 0, or -errno (-EINVAL on NULL, bad LEN, or LEN != strlen(NAME); -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L200">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L200">source</a></p>
 <h3 id="sy_mnt_flags"><a class="self" href="#sy_mnt_flags">sy_mnt_flags</a></h3>
 <pre class="code"><code>int sy_mnt_flags(const char *path, unsigned long *flags_out)
 </code></pre>
 <p>Read statfs.f_flags of PATH into *FLAGS_OUT.
 0, or -errno (-EINVAL on bad args, -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L212">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L212">source</a></p>
 <h3 id="sy_net_lo_up"><a class="self" href="#sy_net_lo_up">sy_net_lo_up</a></h3>
 <pre class="code"><code>int sy_net_lo_up(void)
 </code></pre>
 <p>Bring the &quot;lo&quot; loopback interface up via SIOCGIFFLAGS/SIOCSIFFLAGS.
 0, or -errno (-ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L227">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L227">source</a></p>
 <h3 id="sy_pdeathsig"><a class="self" href="#sy_pdeathsig">sy_pdeathsig</a></h3>
 <pre class="code"><code>int sy_pdeathsig(int sig)
 </code></pre>
 <p>prctl(PR_SET_PDEATHSIG, SIG): set parent-death signal (0 clears, 1..64 sets).
 0, or -errno (-EINVAL out of range, -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L248">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L248">source</a></p>
 <h3 id="sy_set_dumpable"><a class="self" href="#sy_set_dumpable">sy_set_dumpable</a></h3>
 <pre class="code"><code>int sy_set_dumpable(int dumpable)
 </code></pre>
 <p>prctl(PR_SET_DUMPABLE, DUMPABLE): 0 disables ptrace/core dump, 1 enables.
 0, or -errno (-EINVAL if not 0 or 1, -ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L257">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L257">source</a></p>
 <h3 id="sy_no_new_privs"><a class="self" href="#sy_no_new_privs">sy_no_new_privs</a></h3>
 <pre class="code"><code>int sy_no_new_privs(void)
 </code></pre>
 <p>prctl(PR_SET_NO_NEW_PRIVS, 1): irreversibly disallow gaining new privileges across execve.
 0, or -errno (-ENOSYS on non-Linux targets).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L266">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L266">source</a></p>
 <h3 id="sy_drop_all_caps"><a class="self" href="#sy_drop_all_caps">sy_drop_all_caps</a></h3>
 <pre class="code"><code>int sy_drop_all_caps(void)
 </code></pre>
@@ -209,7 +209,7 @@ Checks actual NUL-terminated string length against LEN to prevent out-of-bounds 
 Caller MUST inspect the return value: PR_CAPBSET_DROP requires CAP_SETPCAP in the current user namespace;
 an unprivileged caller fails immediately at cap 0 with -EPERM (without reaching capset), and ignoring the
 return code would falsely suggest capabilities were cleared.  0, or -errno (-EPERM/-ENOSYS).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L276">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L276">source</a></p>
 <h3 id="sy_seccomp_filter"><a class="self" href="#sy_seccomp_filter">sy_seccomp_filter</a></h3>
 <pre class="code"><code>int sy_seccomp_filter(void)
 </code></pre>
@@ -218,14 +218,14 @@ mount/pivot_root/open_tree/fsmount, ptrace/bpf/io_uring/pidfd_getfd/kexec/module
 No TSYNC flag is passed, so the filter applies ONLY to the calling thread (and future descendants).
 Uses denylist semantics: unlisted syscalls are allowed by default.
 Requires CAP_SYS_ADMIN or prior sy_no_new_privs().  0, or -errno (-ENOSPC/-EACCES/-ENOSYS).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L319">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L319">source</a></p>
 <h3 id="sy_seccomp_kret"><a class="self" href="#sy_seccomp_kret">sy_seccomp_kret</a></h3>
 <pre class="code"><code>int sy_seccomp_kret(long kret)
 </code></pre>
 <p>Map a raw seccomp(SECCOMP_SET_MODE_FILTER) kernel return to the &quot;0 or -errno&quot; contract:
 0 -&gt; 0; -errno (-4095..-1) -&gt; unchanged; positive (TSYNC: TID of the thread that failed to
 synchronize) -&gt; -ESRCH; anything below -4095 -&gt; -EINVAL.  Pure function, all targets.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L409">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L409">source</a></p>
 <h3 id="sy_seccomp_allowlist"><a class="self" href="#sy_seccomp_allowlist">sy_seccomp_allowlist</a></h3>
 <pre class="code"><code>int sy_seccomp_allowlist(const int *allow_nrs, int allow_cnt, int flags)
 </code></pre>
@@ -255,7 +255,7 @@ x32-tagged nr can never match the allow scan and would reach the final EPERM any
 bpf, perf_event_open, keyctl, memfd_create, execveat, personality, kcmp, pidfd_getfd,
 open_by_handle_at, the new mount API, other tty ioctls) are NOT guarded here: excluding them
 is the caller's generation-side responsibility; this entry point does not backstop them.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/linuxns.cx#L441">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/linuxns.cx#L441">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sy_clone_newtime"><td><code>SY_CLONE_NEWTIME</code></td><td>const</td><td><code>SY_CLONE_NEWTIME = 0x00000080</code></td><td></td></tr>
@@ -297,7 +297,7 @@ is the caller's generation-side responsibility; this entry point does not backst
 <tr id="lnsbpfinsn"><td><code>LnsBpfInsn</code></td><td>type</td><td><code>typedef struct LnsBpfInsn</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="sysxprocess">sysx.process</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process.cx"><code>pkgs/sysx/process.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process.cx"><code>pkgs/sysx/process.cx</code></a></p>
 <p>Process spawn and control</p>
 <p>Compatibility facade. Capture logic and types live only in processcore.
 Do not import this facade together with cxlib.netpack: module re-export
@@ -305,43 +305,43 @@ and merging identical public facade symbols are not implemented.</p>
 <h3 id="np_free"><a class="self" href="#np_free">np_free</a></h3>
 <pre class="code"><code>void np_free(np_result *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process.cx#L8">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process.cx#L8">source</a></p>
 <h3 id="np_run"><a class="self" href="#np_run">np_run</a></h3>
 <pre class="code"><code>int np_run(char *const argv[], const char *cwd, char *const envadd[], int secs, np_result *res, char *why, size_t wl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process.cx#L9">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process.cx#L9">source</a></p>
 <h3 id="np_run_capped"><a class="self" href="#np_run_capped">np_run_capped</a></h3>
 <pre class="code"><code>int np_run_capped(char *const argv[], const char *cwd, char *const envadd[], int secs, int max_procs, np_result *res, char *why, size_t wl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process.cx#L10">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process.cx#L10">source</a></p>
 <h3 id="sy_kill_tree"><a class="self" href="#sy_kill_tree">sy_kill_tree</a></h3>
 <pre class="code"><code>int sy_kill_tree(int root, int deadline_ms, const int *keep, int nkeep, char *rep, int cap)
 </code></pre>
 <p>Process capture and buffers have one identity; netpack imports this module.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process.cx#L13">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process.cx#L13">source</a></p>
 <h3 id="sy_ncpu"><a class="self" href="#sy_ncpu">sy_ncpu</a></h3>
 <pre class="code"><code>int sy_ncpu(void)
 </code></pre>
 <p>Online CPU count for a caller choosing a default parallelism (0 cores make every default job count wrong).
 /sys is the portable-of-Linux source here; -1 elsewhere (the directory is absent, or sy_dir_open is -ENOSYS),
 so the caller can pick its own fallback. No platform #if: absence of the path is the platform answer.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process.cx#L20">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process.cx#L20">source</a></p>
 <h2 id="sysxprocess_group">sysx.process_group</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process_group.cx"><code>pkgs/sysx/process_group.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process_group.cx"><code>pkgs/sysx/process_group.cx</code></a></p>
 <p>Process group helpers</p>
 <h3 id="setpgid"><a class="self" href="#setpgid">setpgid</a></h3>
 <pre class="code"><code>int setpgid(int pid,int pgid)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process_group.cx#L8">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process_group.cx#L8">source</a></p>
 <h2 id="sysxprocess_group_osx">sysx.process_group_osx</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process_group_osx.cx"><code>pkgs/sysx/process_group_osx.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process_group_osx.cx"><code>pkgs/sysx/process_group_osx.cx</code></a></p>
 <p>macOS process group helpers</p>
 <h3 id="setpgid"><a class="self" href="#setpgid">setpgid</a></h3>
 <pre class="code"><code>int setpgid(int pid,int pgid)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/process_group_osx.cx#L8">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/process_group_osx.cx#L8">source</a></p>
 <h2 id="sysxprocesscore">sysx.processcore</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/processcore.cx"><code>pkgs/sysx/processcore.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/processcore.cx"><code>pkgs/sysx/processcore.cx</code></a></p>
 <p>Process core helpers</p>
 <p>Native process capture module. Extracted from netpack's existing process
 contract: np_run/np_free are the public capture operations; sy_kill_tree and
@@ -351,22 +351,22 @@ the caller.</p>
 <h3 id="pc_free"><a class="self" href="#pc_free">pc_free</a></h3>
 <pre class="code"><code>void pc_free(np_result *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/processcore.cx#L51">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/processcore.cx#L51">source</a></p>
 <h3 id="pc_run_capped"><a class="self" href="#pc_run_capped">pc_run_capped</a></h3>
 <pre class="code"><code>int pc_run_capped(char *const argv[], const char *cwd, char *const envadd[], int secs, int max_procs, np_result *res, char *why, size_t wl, int tool_fault)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/processcore.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/processcore.cx#L175">source</a></p>
 <h3 id="pc_run"><a class="self" href="#pc_run">pc_run</a></h3>
 <pre class="code"><code>int pc_run(char *const argv[], const char *cwd, char *const envadd[], int secs, np_result *res, char *why, size_t wl, int tool_fault)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/processcore.cx#L519">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/processcore.cx#L519">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="np_buf"><td><code>np_buf</code></td><td>type</td><td><code>typedef struct np_buf { char *p; size_t n, cap; } np_buf</code></td><td></td></tr>
 <tr id="np_result"><td><code>np_result</code></td><td>type</td><td><code>typedef struct np_result { int rc; char *out; size_t outn; char *err; size_t errn; int residue; int timed_out; } np_result</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="sysxreaper">sysx.reaper</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/reaper.cx"><code>pkgs/sysx/reaper.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/reaper.cx"><code>pkgs/sysx/reaper.cx</code></a></p>
 <p>Child process reaper</p>
 <p>reaper.cx -- freeze a tree, kill it, report what survived (rp_kill_tree / rp_subreaper).</p>
 <p>sysx.process and cxlib.netpack both timeout-kill a child tree; they cannot import each other's module
@@ -379,23 +379,23 @@ residue it may claim clean&quot;).</p>
 <h3 id="rp_kill_tree"><a class="self" href="#rp_kill_tree">rp_kill_tree</a></h3>
 <pre class="code"><code>int rp_kill_tree(int root, int deadline_ms, const int *keep, int nkeep, char *rep, int cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/reaper.cx#L191">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/reaper.cx#L191">source</a></p>
 <h3 id="rp_subreaper"><a class="self" href="#rp_subreaper">rp_subreaper</a></h3>
 <pre class="code"><code>int rp_subreaper(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/reaper.cx#L247">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/reaper.cx#L247">source</a></p>
 <h3 id="rp_count_tree"><a class="self" href="#rp_count_tree">rp_count_tree</a></h3>
 <pre class="code"><code>int rp_count_tree(int root)
 </code></pre>
 <p>Count live (non-Z/X) processes in root's process group or descendant tree via /proc.
 Returns &gt;=0 count, or -ENOSYS when /proc is absent.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/reaper.cx#L253">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/reaper.cx#L253">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sy_kt_ent"><td><code>sy_kt_ent</code></td><td>type</td><td><code>typedef struct { int pid; long long start; } sy_kt_ent</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="sysxrun">sysx.run</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/run.cx"><code>pkgs/sysx/run.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/run.cx"><code>pkgs/sysx/run.cx</code></a></p>
 <p>sysx.run: the one bounded child-process entry for tools (prefix px_).</p>
 <p>px_run runs ARGV (no shell) with an optional cwd, environment additions, stdin file,
 separate stdout/stderr caps and a total deadline in milliseconds.  The child gets its own
@@ -412,18 +412,18 @@ mm_ interfaces are used here: no libc, no platform #if.  Not yet: stdin from mem
 <h3 id="px_opts_init"><a class="self" href="#px_opts_init">px_opts_init</a></h3>
 <pre class="code"><code>void px_opts_init(px_opts *o)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/run.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/run.cx#L54">source</a></p>
 <h3 id="px_result_free"><a class="self" href="#px_result_free">px_result_free</a></h3>
 <pre class="code"><code>void px_result_free(px_result *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/run.cx#L61">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/run.cx#L61">source</a></p>
 <h3 id="px_run"><a class="self" href="#px_run">px_run</a></h3>
 <pre class="code"><code>int px_run(const px_opts *o, px_result *r)
 </code></pre>
 <p>0 when the child ran and was reaped (*R filled, code 124 on timeout), or -errno with nothing
 left running or open: -EINVAL bad options, -ENOENT no such program / cwd / stdin file,
 -ENOSYS a memory limit this system cannot enforce.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/run.cx#L178">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/run.cx#L178">source</a></p>
 <h3 id="px_spawn_spool"><a class="self" href="#px_spawn_spool">px_spawn_spool</a></h3>
 <pre class="code"><code>int px_spawn_spool(char **argv, const char *cwd, int flags, int *ofd, int *efd)
 </code></pre>
@@ -431,55 +431,55 @@ left running or open: -EINVAL bad options, -ENOENT no such program / cwd / stdin
 sy_poll into spool files; past the deadline its process group is killed.  OFD/EFD come back as the spool
 files, rewound, and the child is NOT reaped: the caller's sy_wait_status(pid) still reports its real status
 (128+9 when killed).  The pid, or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/run.cx#L285">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/run.cx#L285">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="px_opts"><td><code>px_opts</code></td><td>type</td><td><code>typedef struct px_opts</code></td><td></td></tr>
 <tr id="px_result"><td><code>px_result</code></td><td>type</td><td><code>typedef struct px_result</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="sysxtrace">sysx.trace</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx"><code>pkgs/sysx/trace.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx"><code>pkgs/sysx/trace.cx</code></a></p>
 <p>Process trace helpers</p>
 <h3 id="sy_trace_available"><a class="self" href="#sy_trace_available">sy_trace_available</a></h3>
 <pre class="code"><code>int sy_trace_available(void)
 </code></pre>
 <p>1 when sy_trace_* can observe anything on this target.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L70">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L70">source</a></p>
 <h3 id="sy_trace_me"><a class="self" href="#sy_trace_me">sy_trace_me</a></h3>
 <pre class="code"><code>int sy_trace_me(void)
 </code></pre>
 <p>In the child, after fork and before exec: ask the parent to trace it.
 0, or -errno; a child that gets an error MUST _exit, never exec untraced.
 ENOSYS: refusal contract documented in this comment</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L88">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L88">source</a></p>
 <h3 id="sy_trace_follow"><a class="self" href="#sy_trace_follow">sy_trace_follow</a></h3>
 <pre class="code"><code>int sy_trace_follow(int pid)
 </code></pre>
 <p>At the child's first stop: follow syscalls and descendants. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L91">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L91">source</a></p>
 <h3 id="sy_trace_poll_status"><a class="self" href="#sy_trace_poll_status">sy_trace_poll_status</a></h3>
 <pre class="code"><code>int sy_trace_poll_status(int *status_out,int *pid_out)
 </code></pre>
 <p>Reap one event. 1 handled, 0 nothing pending, -ECHILD when every traced
 process is gone, other negative = -errno. STATUS_OUT receives the exit code
 (or -signal) when the event is a final exit stop; PID_OUT that process.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L223">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L223">source</a></p>
 <h3 id="sy_trace_poll"><a class="self" href="#sy_trace_poll">sy_trace_poll</a></h3>
 <pre class="code"><code>int sy_trace_poll(void)
 </code></pre>
 <p>Same as sy_trace_poll, also reporting the wait status of the stop it
 handled, so a caller can tell the traced process's real exit code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L255">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L255">source</a></p>
 <h3 id="sy_trace_count"><a class="self" href="#sy_trace_count">sy_trace_count</a></h3>
 <pre class="code"><code>int sy_trace_count(void)
 </code></pre>
 <p>Distinct paths observed since the last sy_trace_follow.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L258">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L258">source</a></p>
 <h3 id="sy_trace_path"><a class="self" href="#sy_trace_path">sy_trace_path</a></h3>
 <pre class="code"><code>const char *sy_trace_path(int i)
 </code></pre>
 <p>The I-th observed absolute path (0 out of range); lives until the next follow.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ac5f6d44b81cafbe8f8c09a024588695c896a15e/pkgs/sysx/trace.cx#L261">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/sysx/trace.cx#L261">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sy_trace_traceme"><td><code>SY_TRACE_TRACEME</code></td><td>const</td><td><code>SY_TRACE_TRACEME = 0</code></td><td>ptrace requests are the same on every Linux architecture.</td></tr>
@@ -491,7 +491,7 @@ handled, so a caller can tell the traced process's real exit code.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ac5f6d44b81cafbe8f8c09a024588695c896a15e/docs/api">cx-pkgs docs/api</a> at <code>ac5f6d44b81c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/docs/api">cx-pkgs docs/api</a> at <code>17054a0e2403</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
