@@ -47,6 +47,12 @@
 <li><a href="#ct_run">ct_run</a></li>
 <li><a href="#ct_run_cgroup">ct_run_cgroup</a></li>
 </ul></li>
+<li><a href="#ctrctsec">ctr.ctsec</a><ul>
+<li><a href="#ct_sec_build">ct_sec_build</a></li>
+<li><a href="#ct_sec_caps_drop">ct_sec_caps_drop</a></li>
+<li><a href="#ct_sec_filter_load">ct_sec_filter_load</a></li>
+<li><a href="#ct_sec_apply">ct_sec_apply</a></li>
+</ul></li>
 <li><a href="#ctrctstore">ctr.ctstore</a><ul>
 <li><a href="#ct_store_default_root">ct_store_default_root</a></li>
 <li><a href="#ct_store_open">ct_store_open</a></li>
@@ -72,22 +78,23 @@
 <tr><td><a href="#ctrctoci"><code>ctr.ctoci</code></a></td><td><code>#pragma cx use ctr.ctoci</code></td><td>0.1.0</td><td>json.json,ctr.ctref,sys.sysinfo</td><td>-</td><td>OCI and Docker v2 image documents: index/manifest list platform pick, manifest layers (tar, gzip; zstd refused by name), config Env/Entrypoint/Cmd/WorkingDir/diff_ids (cx-ctr)</td></tr>
 <tr><td><a href="#ctrctref"><code>ctr.ctref</code></a></td><td><code>#pragma cx use ctr.ctref</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Container image references (OCI distribution naming): domain, repository, tag, digest; Docker Hub defaults; loopback registries over HTTP (cx-ctr)</td></tr>
 <tr><td><a href="#ctrctreg"><code>ctr.ctreg</code></a></td><td><code>#pragma cx use ctr.ctreg</code></td><td>0.1.0</td><td>http.httpc,crypto.sha256,crypto.b64,json.json,ctr.ctoci,ctr.ctstore</td><td>-</td><td>OCI distribution (registry v2) pull: Bearer token challenge, index to platform manifest, cross-origin blob redirects without the token, streamed digest-checked layers (cx-ctr)</td></tr>
-<tr><td><a href="#ctrctrun"><code>ctr.ctrun</code></a></td><td><code>#pragma cx use ctr.ctrun</code></td><td>0.1.0</td><td>sysx.linuxns,ctr.ctlayer,sys.proc,sys.fs,sys.posix,sys.syscall</td><td>-</td><td>Linux container runtime: user/mount/pid/uts/ipc/cgroup/net namespaces (rootless by default), overlay root, /proc /dev /sys, pivot_root, cgroup v2 memory/pids/cpu limits (cx-ctr)</td></tr>
+<tr><td><a href="#ctrctrun"><code>ctr.ctrun</code></a></td><td><code>#pragma cx use ctr.ctrun</code></td><td>0.1.0</td><td>sysx.linuxns,ctr.ctlayer,sys.proc,sys.fs,sys.posix,sys.syscall,ctr.ctsec</td><td>-</td><td>Linux container runtime: user/mount/pid/uts/ipc/cgroup/net namespaces (rootless by default), overlay root, /proc /dev /sys, pivot_root, cgroup v2 memory/pids/cpu limits (cx-ctr)</td></tr>
+<tr><td><a href="#ctrctsec"><code>ctr.ctsec</code></a></td><td><code>#pragma cx use ctr.ctsec</code></td><td>0.1.0</td><td>sys.syscall,sys.sysinfo</td><td>-</td><td>Container process hardening: capability bounding set to the container default, no_new_privs, seccomp denylist (x86_64, arm64); filter builder for tests (cx-ctr)</td></tr>
 <tr><td><a href="#ctrctstore"><code>ctr.ctstore</code></a></td><td><code>#pragma cx use ctr.ctstore</code></td><td>0.1.0</td><td>crypto.sha256,ctr.ctref,sys.fs,sys.posix,sys.env,mem.heap</td><td>-</td><td>Content-addressed image store: digest-checked blobs, reference records, per-image root trees, container directories (cx-ctr)</td></tr>
 </tbody></table></div>
 <h2 id="ctrctimage">ctr.ctimage</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctimage.cx"><code>pkgs/ctr/ctimage.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctimage.cx"><code>pkgs/ctr/ctimage.cx</code></a></p>
 <p>Pulled image to a ready root tree: config load, layers applied in order once and reused (cx-ctr)</p>
 <h3 id="ct_image_load"><a class="self" href="#ct_image_load">ct_image_load</a></h3>
 <pre class="code"><code>int ct_image_load(const ct_store_t *st, const char *name, char *manifest, ct_config_t *cfg, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctimage.cx#L38">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctimage.cx#L38">source</a></p>
 <h3 id="ct_image_rootfs"><a class="self" href="#ct_image_rootfs">ct_image_rootfs</a></h3>
 <pre class="code"><code>int ct_image_rootfs(const ct_store_t *st, const char *manifest, char *out, long cap, int verbose, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctimage.cx#L59">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctimage.cx#L59">source</a></p>
 <h2 id="ctrctlayer">ctr.ctlayer</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctlayer.cx"><code>pkgs/ctr/ctlayer.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctlayer.cx"><code>pkgs/ctr/ctlayer.cx</code></a></p>
 <p>Apply OCI layers to a tree: ustar/pax/GNU long names, whiteouts and opaque dirs, links, devices as root, diff_id check; every path resolved inside the root (cx-ctr)</p>
 <h3 id="ct_resolve_in_root"><a class="self" href="#ct_resolve_in_root">ct_resolve_in_root</a></h3>
 <pre class="code"><code>int ct_resolve_in_root(const char *root, const char *rel, int follow_last, char *out, long cap)
@@ -95,17 +102,17 @@
 <p>Resolve REL (relative or absolute, as an archive or a symlink names it) under ROOT into OUT
 (&quot;ROOT/a/b&quot;). Intermediate symlinks are followed within ROOT; the last component is followed
 only when FOLLOW_LAST.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctlayer.cx#L69">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctlayer.cx#L69">source</a></p>
 <h3 id="ct_layer_apply_tar"><a class="self" href="#ct_layer_apply_tar">ct_layer_apply_tar</a></h3>
 <pre class="code"><code>int ct_layer_apply_tar(const char *root, const unsigned char *tar, long n, ct_apply_stats_t *s, char *err, long errcap)
 </code></pre>
 <p>Apply the tar bytes TAR[0..N) to ROOT.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctlayer.cx#L454">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctlayer.cx#L454">source</a></p>
 <h3 id="ct_layer_apply"><a class="self" href="#ct_layer_apply">ct_layer_apply</a></h3>
 <pre class="code"><code>int ct_layer_apply(const char *root, const char *path, int comp, const char *diff_id, ct_apply_stats_t *s, char *err, long errcap)
 </code></pre>
 <p>Decompress (when COMP is CT_LAYER_GZIP, 2) the blob at PATH and apply it to ROOT.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctlayer.cx#L486">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctlayer.cx#L486">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_apply_stats_t"><td><code>ct_apply_stats_t</code></td><td>type</td><td><code>typedef struct ct_apply_stats_t</code></td><td></td></tr>
@@ -118,32 +125,32 @@ only when FOLLOW_LAST.</p>
 <tr id="ctl_tar_t"><td><code>ctl_tar_t</code></td><td>type</td><td><code>typedef struct ctl_tar_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="ctrctoci">ctr.ctoci</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx"><code>pkgs/ctr/ctoci.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx"><code>pkgs/ctr/ctoci.cx</code></a></p>
 <p>OCI and Docker v2 image documents: index/manifest list platform pick, manifest layers (tar, gzip; zstd refused by name), config Env/Entrypoint/Cmd/WorkingDir/diff_ids (cx-ctr)</p>
 <h3 id="ct_oci_arch"><a class="self" href="#ct_oci_arch">ct_oci_arch</a></h3>
 <pre class="code"><code>const char *ct_oci_arch(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx#L86">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx#L86">source</a></p>
 <h3 id="ct_oci_kind"><a class="self" href="#ct_oci_kind">ct_oci_kind</a></h3>
 <pre class="code"><code>int ct_oci_kind(const char *text, long n, const char *ctype)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx#L93">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx#L93">source</a></p>
 <h3 id="ct_oci_pick"><a class="self" href="#ct_oci_pick">ct_oci_pick</a></h3>
 <pre class="code"><code>int ct_oci_pick(const char *text, long n, const char *os, const char *arch, const char *variant, char *digest, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx#L116">source</a></p>
 <h3 id="ct_oci_manifest"><a class="self" href="#ct_oci_manifest">ct_oci_manifest</a></h3>
 <pre class="code"><code>int ct_oci_manifest(const char *text, long n, ct_manifest_t *m, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx#L155">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx#L155">source</a></p>
 <h3 id="ct_config_free"><a class="self" href="#ct_config_free">ct_config_free</a></h3>
 <pre class="code"><code>void ct_config_free(ct_config_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx#L214">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx#L214">source</a></p>
 <h3 id="ct_oci_config"><a class="self" href="#ct_oci_config">ct_oci_config</a></h3>
 <pre class="code"><code>int ct_oci_config(const char *text, long n, ct_config_t *c, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctoci.cx#L240">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctoci.cx#L240">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_doc_index"><td><code>CT_DOC_INDEX</code></td><td>const</td><td><code>CT_DOC_INDEX = 1</code></td><td></td></tr>
@@ -158,25 +165,25 @@ only when FOLLOW_LAST.</p>
 <tr id="ct_config_t"><td><code>ct_config_t</code></td><td>type</td><td><code>typedef struct ct_config_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="ctrctref">ctr.ctref</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctref.cx"><code>pkgs/ctr/ctref.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctref.cx"><code>pkgs/ctr/ctref.cx</code></a></p>
 <p>Container image references (OCI distribution naming): domain, repository, tag, digest; Docker Hub defaults; loopback registries over HTTP (cx-ctr)</p>
 <h3 id="ct_digest_ok"><a class="self" href="#ct_digest_ok">ct_digest_ok</a></h3>
 <pre class="code"><code>int ct_digest_ok(const char *d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctref.cx#L79">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctref.cx#L79">source</a></p>
 <h3 id="ct_ref_parse"><a class="self" href="#ct_ref_parse">ct_ref_parse</a></h3>
 <pre class="code"><code>int ct_ref_parse(const char *s, ct_ref_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctref.cx#L85">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctref.cx#L85">source</a></p>
 <h3 id="ct_ref_api_host"><a class="self" href="#ct_ref_api_host">ct_ref_api_host</a></h3>
 <pre class="code"><code>const char *ct_ref_api_host(const ct_ref_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctref.cx#L151">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctref.cx#L151">source</a></p>
 <h3 id="ct_ref_target"><a class="self" href="#ct_ref_target">ct_ref_target</a></h3>
 <pre class="code"><code>const char *ct_ref_target(const ct_ref_t *r)
 </code></pre>
 <p>The manifest reference to ask for: the digest when pinned, else the tag.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctref.cx#L157">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctref.cx#L157">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_ref_host_cap"><td><code>CT_REF_HOST_CAP</code></td><td>const</td><td><code>CT_REF_HOST_CAP = 256</code></td><td></td></tr>
@@ -187,12 +194,12 @@ only when FOLLOW_LAST.</p>
 <tr id="ct_ref_t"><td><code>ct_ref_t</code></td><td>type</td><td><code>typedef struct ct_ref_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="ctrctreg">ctr.ctreg</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctreg.cx"><code>pkgs/ctr/ctreg.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctreg.cx"><code>pkgs/ctr/ctreg.cx</code></a></p>
 <p>OCI distribution (registry v2) pull: Bearer token challenge, index to platform manifest, cross-origin blob redirects without the token, streamed digest-checked layers (cx-ctr)</p>
 <h3 id="ct_pull"><a class="self" href="#ct_pull">ct_pull</a></h3>
 <pre class="code"><code>int ct_pull(const ct_store_t *st, const ct_ref_t *ref, const ct_pull_opts_t *o, ct_pull_out_t *out, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctreg.cx#L409">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctreg.cx#L409">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_pull_opts_t"><td><code>ct_pull_opts_t</code></td><td>type</td><td><code>typedef struct ct_pull_opts_t</code></td><td></td></tr>
@@ -205,90 +212,132 @@ only when FOLLOW_LAST.</p>
 <tr id="ctrg_dl"><td><code>ctrg_dl</code></td><td>type</td><td><code>typedef struct ctrg_dl</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="ctrctrun">ctr.ctrun</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctrun.cx"><code>pkgs/ctr/ctrun.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctrun.cx"><code>pkgs/ctr/ctrun.cx</code></a></p>
 <p>Linux container runtime: user/mount/pid/uts/ipc/cgroup/net namespaces (rootless by default), overlay root, /proc /dev /sys, pivot_root, cgroup v2 memory/pids/cpu limits (cx-ctr)</p>
 <h3 id="ct_run"><a class="self" href="#ct_run">ct_run</a></h3>
 <pre class="code"><code>int ct_run(const ct_run_opts_t *o, int *status, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctrun.cx#L390">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctrun.cx#L394">source</a></p>
 <h3 id="ct_run_cgroup"><a class="self" href="#ct_run_cgroup">ct_run_cgroup</a></h3>
 <pre class="code"><code>const char *ct_run_cgroup(void)
 </code></pre>
 <p>The cgroup directory of the last ct_run while it runs (&quot;&quot; without limits); for tests.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctrun.cx#L424">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctrun.cx#L428">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_net_host"><td><code>CT_NET_HOST</code></td><td>const</td><td><code>CT_NET_HOST = 0</code></td><td></td></tr>
 <tr id="ct_net_none"><td><code>CT_NET_NONE</code></td><td>const</td><td><code>CT_NET_NONE = 1</code></td><td></td></tr>
 <tr id="ct_run_opts_t"><td><code>ct_run_opts_t</code></td><td>type</td><td><code>typedef struct ct_run_opts_t</code></td><td></td></tr>
 </tbody></table></div>
+<h2 id="ctrctsec">ctr.ctsec</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctsec.cx"><code>pkgs/ctr/ctsec.cx</code></a></p>
+<p>Container process hardening: capability bounding set to the container default, no_new_privs, seccomp denylist (x86_64, arm64); filter builder for tests (cx-ctr)</p>
+<h3 id="ct_sec_build"><a class="self" href="#ct_sec_build">ct_sec_build</a></h3>
+<pre class="code"><code>long ct_sec_build(const char *arch, ct_sec_insn_t *out, long cap)
+</code></pre>
+<p>Build the program for ARCH (&quot;x86_64&quot; or &quot;arm64&quot;) into OUT (CAP instructions). The number of
+instructions, or -EINVAL for an unknown architecture / -ENOSPC.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctsec.cx#L115">source</a></p>
+<h3 id="ct_sec_caps_drop"><a class="self" href="#ct_sec_caps_drop">ct_sec_caps_drop</a></h3>
+<pre class="code"><code>int ct_sec_caps_drop(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctsec.cx#L152">source</a></p>
+<h3 id="ct_sec_filter_load"><a class="self" href="#ct_sec_filter_load">ct_sec_filter_load</a></h3>
+<pre class="code"><code>int ct_sec_filter_load(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctsec.cx#L170">source</a></p>
+<h3 id="ct_sec_apply"><a class="self" href="#ct_sec_apply">ct_sec_apply</a></h3>
+<pre class="code"><code>int ct_sec_apply(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctsec.cx#L187">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="ct_sec_prctl_x86_64"><td><code>CT_SEC_PRCTL_X86_64</code></td><td>const</td><td><code>CT_SEC_PRCTL_X86_64 = 157</code></td><td></td></tr>
+<tr id="ct_sec_prctl_arm64"><td><code>CT_SEC_PRCTL_ARM64</code></td><td>const</td><td><code>CT_SEC_PRCTL_ARM64 = 167</code></td><td></td></tr>
+<tr id="ct_sec_pr_capbset_read"><td><code>CT_SEC_PR_CAPBSET_READ</code></td><td>const</td><td><code>CT_SEC_PR_CAPBSET_READ = 23</code></td><td></td></tr>
+<tr id="ct_sec_pr_capbset_drop"><td><code>CT_SEC_PR_CAPBSET_DROP</code></td><td>const</td><td><code>CT_SEC_PR_CAPBSET_DROP = 24</code></td><td></td></tr>
+<tr id="ct_sec_pr_set_no_new_privs"><td><code>CT_SEC_PR_SET_NO_NEW_PRIVS</code></td><td>const</td><td><code>CT_SEC_PR_SET_NO_NEW_PRIVS = 38</code></td><td></td></tr>
+<tr id="ct_sec_pr_set_seccomp"><td><code>CT_SEC_PR_SET_SECCOMP</code></td><td>const</td><td><code>CT_SEC_PR_SET_SECCOMP = 22</code></td><td></td></tr>
+<tr id="ct_sec_mode_filter"><td><code>CT_SEC_MODE_FILTER</code></td><td>const</td><td><code>CT_SEC_MODE_FILTER = 2</code></td><td></td></tr>
+<tr id="ct_sec_max_insns"><td><code>CT_SEC_MAX_INSNS</code></td><td>const</td><td><code>CT_SEC_MAX_INSNS = 256</code></td><td></td></tr>
+<tr id="ct_sec_audit_x86_64"><td><code>CT_SEC_AUDIT_X86_64</code></td><td>const</td><td><code>CT_SEC_AUDIT_X86_64 = 0xC000003E</code></td><td></td></tr>
+<tr id="ct_sec_audit_arm64"><td><code>CT_SEC_AUDIT_ARM64</code></td><td>const</td><td><code>CT_SEC_AUDIT_ARM64 = 0xC00000B7</code></td><td></td></tr>
+<tr id="ct_sec_ret_allow"><td><code>CT_SEC_RET_ALLOW</code></td><td>const</td><td><code>CT_SEC_RET_ALLOW = 0x7fff0000</code></td><td></td></tr>
+<tr id="ct_sec_ret_kill"><td><code>CT_SEC_RET_KILL</code></td><td>const</td><td><code>CT_SEC_RET_KILL = 0x80000000</code></td><td></td></tr>
+<tr id="ct_sec_ret_eperm"><td><code>CT_SEC_RET_EPERM</code></td><td>const</td><td><code>CT_SEC_RET_EPERM = 0x00050001</code></td><td></td></tr>
+<tr id="ct_sec_ret_enosys"><td><code>CT_SEC_RET_ENOSYS</code></td><td>const</td><td><code>CT_SEC_RET_ENOSYS = 0x00050026</code></td><td></td></tr>
+<tr id="ct_sec_clone_ns"><td><code>CT_SEC_CLONE_NS</code></td><td>const</td><td><code>CT_SEC_CLONE_NS = 0x7E020000</code></td><td></td></tr>
+<tr id="ct_sec_insn_t"><td><code>ct_sec_insn_t</code></td><td>type</td><td><code>typedef struct ct_sec_insn_t</code></td><td></td></tr>
+<tr id="ct_sec_prog_t"><td><code>ct_sec_prog_t</code></td><td>type</td><td><code>typedef struct ct_sec_prog_t</code></td><td></td></tr>
+<tr id="ct_sec_call_t"><td><code>ct_sec_call_t</code></td><td>type</td><td><code>typedef struct ct_sec_call_t</code></td><td>Calls answered EPERM, per architecture; -1 = the architecture has no such call.</td></tr>
+</tbody></table></div>
 <h2 id="ctrctstore">ctr.ctstore</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx"><code>pkgs/ctr/ctstore.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx"><code>pkgs/ctr/ctstore.cx</code></a></p>
 <p>Content-addressed image store: digest-checked blobs, reference records, per-image root trees, container directories (cx-ctr)</p>
 <h3 id="ct_store_default_root"><a class="self" href="#ct_store_default_root">ct_store_default_root</a></h3>
 <pre class="code"><code>const char *ct_store_default_root(char *buf, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L30">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L30">source</a></p>
 <h3 id="ct_store_open"><a class="self" href="#ct_store_open">ct_store_open</a></h3>
 <pre class="code"><code>int ct_store_open(ct_store_t *st, const char *root)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L47">source</a></p>
 <h3 id="ct_store_blob_path"><a class="self" href="#ct_store_blob_path">ct_store_blob_path</a></h3>
 <pre class="code"><code>int ct_store_blob_path(const ct_store_t *st, const char *digest, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L59">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L59">source</a></p>
 <h3 id="ct_store_has_blob"><a class="self" href="#ct_store_has_blob">ct_store_has_blob</a></h3>
 <pre class="code"><code>int ct_store_has_blob(const ct_store_t *st, const char *digest)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L64">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L64">source</a></p>
 <h3 id="ct_hex32"><a class="self" href="#ct_hex32">ct_hex32</a></h3>
 <pre class="code"><code>void ct_hex32(const unsigned char d[32], char hex[65])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L71">source</a></p>
 <h3 id="ct_digest_of"><a class="self" href="#ct_digest_of">ct_digest_of</a></h3>
 <pre class="code"><code>void ct_digest_of(const void *data, long n, char out[CT_REF_DIGEST_CAP])
 </code></pre>
 <p>&quot;sha256:&lt;hex&gt;&quot; of N bytes.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L82">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L82">source</a></p>
 <h3 id="ct_file_digest"><a class="self" href="#ct_file_digest">ct_file_digest</a></h3>
 <pre class="code"><code>int ct_file_digest(const char *path, char out[CT_REF_DIGEST_CAP], long *size)
 </code></pre>
 <p>sha256 of a whole file, streamed. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L91">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L91">source</a></p>
 <h3 id="ct_store_put_blob"><a class="self" href="#ct_store_put_blob">ct_store_put_blob</a></h3>
 <pre class="code"><code>int ct_store_put_blob(const ct_store_t *st, const char *digest, const void *data, long n)
 </code></pre>
 <p>Store N bytes as blob DIGEST after checking that they hash to it. 0, -EBADMSG on a mismatch.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L116">source</a></p>
 <h3 id="ct_store_read_blob"><a class="self" href="#ct_store_read_blob">ct_store_read_blob</a></h3>
 <pre class="code"><code>int ct_store_read_blob(const ct_store_t *st, const char *digest, char **out, long *n, long max)
 </code></pre>
 <p>Read blob DIGEST (at most MAX bytes) into a malloc'd buffer the caller frees with free().</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L126">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L126">source</a></p>
 <h3 id="ct_store_ref_set"><a class="self" href="#ct_store_ref_set">ct_store_ref_set</a></h3>
 <pre class="code"><code>int ct_store_ref_set(const ct_store_t *st, const char *name, const char *manifest, const char *config)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L152">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L152">source</a></p>
 <h3 id="ct_store_ref_get"><a class="self" href="#ct_store_ref_get">ct_store_ref_get</a></h3>
 <pre class="code"><code>int ct_store_ref_get(const ct_store_t *st, const char *name, char *manifest, char *config)
 </code></pre>
 <p>The manifest and config digests recorded for NAME; -ENOENT when it was never pulled.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L175">source</a></p>
 <h3 id="ct_store_ref_each"><a class="self" href="#ct_store_ref_each">ct_store_ref_each</a></h3>
 <pre class="code"><code>int ct_store_ref_each(const ct_store_t *st, int (*fn)(const char *, const char *, const char *, void *), void *ud)
 </code></pre>
 <p>Call FN(name, manifest, config, ud) for each recorded reference.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L189">source</a></p>
 <h3 id="ct_store_rootfs_path"><a class="self" href="#ct_store_rootfs_path">ct_store_rootfs_path</a></h3>
 <pre class="code"><code>int ct_store_rootfs_path(const ct_store_t *st, const char *config_digest, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L211">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L211">source</a></p>
 <h3 id="ct_remove_tree"><a class="self" href="#ct_remove_tree">ct_remove_tree</a></h3>
 <pre class="code"><code>int ct_remove_tree(const char *path)
 </code></pre>
 <p>rm -r that also enters directories without permissions for their owner (overlayfs leaves
 &quot;work/work&quot; at mode 0 in a container directory). Never follows symlinks. 0 or the first -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/ctr/ctstore.cx#L218">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/ctr/ctstore.cx#L218">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_store_t"><td><code>ct_store_t</code></td><td>type</td><td><code>typedef struct ct_store_t</code></td><td></td></tr>
@@ -296,7 +345,7 @@ only when FOLLOW_LAST.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/docs/api">cx-pkgs docs/api</a> at <code>17054a0e2403</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/docs/api">cx-pkgs docs/api</a> at <code>4d4ba9a9e8f0</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

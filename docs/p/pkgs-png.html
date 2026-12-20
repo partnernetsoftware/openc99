@@ -27,44 +27,44 @@
 </ul></nav>
 <article>
 <h1>png — <code>pkgs/png</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/README.md"><code>pkgs/png/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/README.md"><code>pkgs/png/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#pngpng"><code>png.png</code></a></td><td><code>#pragma cx use png.png</code></td><td>0.1.0</td><td>textx.inflate,textx.deflate,mem.heap</td><td><code>pkgs/png/check-png.cx</code></td><td>PNG decoder and encoder: every color type and bit depth, Adam7, tRNS, RGBA8/RGBA16 output, adaptive filters; no third-party code</td></tr>
 </tbody></table></div>
 <h2 id="pngpng">png.png</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/png.cx"><code>pkgs/png/png.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/png.cx"><code>pkgs/png/png.cx</code></a></p>
 <p>PNG decoder and encoder: every color type and bit depth, Adam7, tRNS, RGBA8/RGBA16 output, adaptive filters; no third-party code</p>
 <h3 id="png_info"><a class="self" href="#png_info">png_info</a></h3>
 <pre class="code"><code>long png_info(const unsigned char *in, long n, png_image *img)
 </code></pre>
 <p>Read the header of the PNG in IN[0..n) into IMG (w, h, depth, ctype, interlace) without decoding
 pixels: checks the signature and IHDR only. 0 or -errno; IMG-&gt;px stays 0.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/png.cx#L432">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/png.cx#L432">source</a></p>
 <h3 id="png_decode"><a class="self" href="#png_decode">png_decode</a></h3>
 <pre class="code"><code>long png_decode(const unsigned char *in, long n, int fmt, png_image *img)
 </code></pre>
 <p>Decode the PNG in IN[0..n) to RGBA in FMT (PNG_RGBA8 or PNG_RGBA16) into IMG, which owns the new
 IMG-&gt;px (release with png_free). 0 or -errno (-EINVAL bad data, -EIO truncated, -E2BIG over
 PNG_MAX_PIXELS, -ENOMEM); on failure IMG is cleared and nothing stays allocated.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/png.cx#L462">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/png.cx#L462">source</a></p>
 <h3 id="png_free"><a class="self" href="#png_free">png_free</a></h3>
 <pre class="code"><code>void png_free(png_image *img)
 </code></pre>
 <p>Release IMG-&gt;px and clear IMG; safe on a cleared image.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/png.cx#L528">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/png.cx#L528">source</a></p>
 <h3 id="png_encode"><a class="self" href="#png_encode">png_encode</a></h3>
 <pre class="code"><code>long png_encode(const unsigned char *rows, long w, long h, long stride, const png_opts *o, unsigned char **out, long *outlen)
 </code></pre>
 <p>Encode H rows of W pixels, STRIDE bytes apart, in PNG sample layout for O-&gt;ctype and O-&gt;depth
 (sub-byte samples packed MSB first, 16-bit samples big-endian) into a new PNG at *OUT (*OUTLEN
 bytes; release with mm_free). 0 or -errno; *OUT is 0 on failure.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/png.cx#L592">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/png.cx#L592">source</a></p>
 <h3 id="png_encode_rgba8"><a class="self" href="#png_encode_rgba8">png_encode_rgba8</a></h3>
 <pre class="code"><code>long png_encode_rgba8(const unsigned char *px, long w, long h, long stride, unsigned char **out, long *outlen)
 </code></pre>
 <p>Encode 8-bit RGBA pixels (H rows, STRIDE bytes apart) as a color type 6 PNG at *OUT
 (release with mm_free), adaptive filters. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/pkgs/png/png.cx#L718">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/png/png.cx#L718">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="png_image"><td><code>png_image</code></td><td>type</td><td><code>typedef struct png_image</code></td><td></td></tr>
@@ -74,7 +74,7 @@ bytes; release with mm_free). 0 or -errno; *OUT is 0 on failure.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/17054a0e24033ccbeb3f3823ff1da69c2690eeaf/docs/api">cx-pkgs docs/api</a> at <code>17054a0e2403</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/docs/api">cx-pkgs docs/api</a> at <code>4d4ba9a9e8f0</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

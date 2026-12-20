@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/lang · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package lang.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/lang</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#langwasmtocx">lang.wasm.tocx</a><ul>
+<li><a href="#wx_translate">wx_translate</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>lang — <code>pkgs/lang</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#langwasmtocx"><code>lang.wasm.tocx</code></a></td><td><code>#pragma cx use lang.wasm.tocx</code></td><td>0.1.0</td><td>-</td><td>-</td><td>WebAssembly 1.0 binary to .cx source translator (prototype): MVP instructions, sign extension, saturating conversions, bulk memory copy/fill; bounds-checked memory, switch-dispatched indirect calls, C...</td></tr>
+</tbody></table></div>
+<h2 id="langwasmtocx">lang.wasm.tocx</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/lang/wasm/tocx.cx"><code>pkgs/lang/wasm/tocx.cx</code></a></p>
+<p>WebAssembly 1.0 binary to .cx source translator (prototype): MVP instructions, sign extension, saturating conversions, bulk memory copy/fill; bounds-checked memory, switch-dispatched indirect calls, CXL-wasm refusal codes</p>
+<h3 id="wx_translate"><a class="self" href="#wx_translate">wx_translate</a></h3>
+<pre class="code"><code>long wx_translate(const unsigned char *in, long n, const wx_opts *o, char **out, long *outlen, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/lang/wasm/tocx.cx#L1970">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="wx_maxp"><td><code>WX_MAXP</code></td><td>const</td><td><code>WX_MAXP = 23</code></td><td></td></tr>
+<tr id="wx_maxvars"><td><code>WX_MAXVARS</code></td><td>const</td><td><code>WX_MAXVARS = 400</code></td><td></td></tr>
+<tr id="wx_scalars"><td><code>WX_SCALARS</code></td><td>const</td><td><code>WX_SCALARS = 300</code></td><td></td></tr>
+<tr id="wx_maxlocals"><td><code>WX_MAXLOCALS</code></td><td>const</td><td><code>WX_MAXLOCALS = 50000</code></td><td></td></tr>
+<tr id="wx_maxstack"><td><code>WX_MAXSTACK</code></td><td>const</td><td><code>WX_MAXSTACK = 256</code></td><td></td></tr>
+<tr id="wx_maxctl"><td><code>WX_MAXCTL</code></td><td>const</td><td><code>WX_MAXCTL = 256</code></td><td></td></tr>
+<tr id="wx_maxname"><td><code>WX_MAXNAME</code></td><td>const</td><td><code>WX_MAXNAME = 80</code></td><td></td></tr>
+<tr id="wx_maxtable"><td><code>WX_MAXTABLE</code></td><td>const</td><td><code>WX_MAXTABLE = 65536</code></td><td></td></tr>
+<tr id="wx_depth_default"><td><code>WX_DEPTH_DEFAULT</code></td><td>const</td><td><code>WX_DEPTH_DEFAULT = 4096</code></td><td></td></tr>
+<tr id="wx_opts"><td><code>wx_opts</code></td><td>type</td><td><code>typedef struct wx_opts</code></td><td></td></tr>
+<tr id="wx_type_t"><td><code>wx_type_t</code></td><td>type</td><td><code>typedef struct wx_type_t</code></td><td></td></tr>
+<tr id="wx_func_t"><td><code>wx_func_t</code></td><td>type</td><td><code>typedef struct wx_func_t</code></td><td></td></tr>
+<tr id="wx_glob_t"><td><code>wx_glob_t</code></td><td>type</td><td><code>typedef struct wx_glob_t</code></td><td></td></tr>
+<tr id="wx_exp_t"><td><code>wx_exp_t</code></td><td>type</td><td><code>typedef struct wx_exp_t</code></td><td></td></tr>
+<tr id="wx_data_t"><td><code>wx_data_t</code></td><td>type</td><td><code>typedef struct wx_data_t</code></td><td></td></tr>
+<tr id="wx_ctl_t"><td><code>wx_ctl_t</code></td><td>type</td><td><code>typedef struct wx_ctl_t</code></td><td></td></tr>
+<tr id="wx_op_t"><td><code>wx_op_t</code></td><td>type</td><td><code>typedef struct wx_op_t</code></td><td></td></tr>
+<tr id="wx_mop_t"><td><code>wx_mop_t</code></td><td>type</td><td><code>typedef struct wx_mop_t</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/docs/api">cx-pkgs docs/api</a> at <code>4d4ba9a9e8f0</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>
