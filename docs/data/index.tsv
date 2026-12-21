@@ -33,24 +33,24 @@ fn	timegm	libc.cx_time_fmt	base	base/libc	long timegm(struct tm *tm)				std/libc
 fn	mktime	libc.cx_time_fmt	base	base/libc	long mktime(struct tm *tm)				std/libc/cx_time_fmt.cx:375
 fn	strftime	libc.cx_time_fmt	base	base/libc	size_t strftime(char *out, size_t cap, const char *fmt, const struct tm *tm)				std/libc/cx_time_fmt.cx:448
 module	libc.file_core	libc.file_core	base	base/libc	built in, no #pragma cx use	Portable L1 FILE* codec and core stdio (shared by x86_64 and arm64).			std/libc/file_core.cx
-fn	fopen	libc.file_core	base	base/libc	FILE *fopen(const char *path, const char *mode)				std/libc/file_core.cx:21
-fn	fdopen	libc.file_core	base	base/libc	FILE *fdopen(int fd, const char *mode)				std/libc/file_core.cx:39
-fn	fclose	libc.file_core	base	base/libc	int fclose(FILE *f)				std/libc/file_core.cx:45
-fn	fwrite	libc.file_core	base	base/libc	size_t fwrite(const void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:51
-fn	fread	libc.file_core	base	base/libc	size_t fread(void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:60
-fn	fgetc	libc.file_core	base	base/libc	int fgetc(FILE *f)				std/libc/file_core.cx:69
-fn	getchar	libc.file_core	base	base/libc	int getchar(void)				std/libc/file_core.cx:79
-fn	ungetc	libc.file_core	base	base/libc	int ungetc(int c, FILE *f)				std/libc/file_core.cx:81
-fn	feof	libc.file_core	base	base/libc	int feof(FILE *f)				std/libc/file_core.cx:91
-fn	clearerr	libc.file_core	base	base/libc	void clearerr(FILE *f)				std/libc/file_core.cx:97
-fn	rewind	libc.file_core	base	base/libc	void rewind(FILE *f)				std/libc/file_core.cx:103
-fn	fseek	libc.file_core	base	base/libc	int fseek(FILE *f, long off, int whence)				std/libc/file_core.cx:111
-fn	ftell	libc.file_core	base	base/libc	long ftell(FILE *f)				std/libc/file_core.cx:118
-fn	ferror	libc.file_core	base	base/libc	int ferror(FILE *f)				std/libc/file_core.cx:124
-fn	fputc	libc.file_core	base	base/libc	int fputc(int c, FILE *f)				std/libc/file_core.cx:126
-fn	fputs	libc.file_core	base	base/libc	int fputs(const char *s, FILE *f)				std/libc/file_core.cx:135
-fn	fgets	libc.file_core	base	base/libc	char *fgets(char *buf, int n, FILE *f)				std/libc/file_core.cx:145
-fn	remove	libc.file_core	base	base/libc	int remove(const char *path)				std/libc/file_core.cx:160
+fn	fopen	libc.file_core	base	base/libc	FILE *fopen(const char *path, const char *mode)				std/libc/file_core.cx:46
+fn	fdopen	libc.file_core	base	base/libc	FILE *fdopen(int fd, const char *mode)				std/libc/file_core.cx:64
+fn	fclose	libc.file_core	base	base/libc	int fclose(FILE *f)				std/libc/file_core.cx:70
+fn	fwrite	libc.file_core	base	base/libc	size_t fwrite(const void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:78
+fn	fread	libc.file_core	base	base/libc	size_t fread(void *ptr, size_t sz, size_t nmemb, FILE *f)				std/libc/file_core.cx:88
+fn	fgetc	libc.file_core	base	base/libc	int fgetc(FILE *f)				std/libc/file_core.cx:128
+fn	getchar	libc.file_core	base	base/libc	int getchar(void)				std/libc/file_core.cx:150
+fn	ungetc	libc.file_core	base	base/libc	int ungetc(int c, FILE *f)				std/libc/file_core.cx:152
+fn	feof	libc.file_core	base	base/libc	int feof(FILE *f)				std/libc/file_core.cx:162
+fn	clearerr	libc.file_core	base	base/libc	void clearerr(FILE *f)				std/libc/file_core.cx:168
+fn	rewind	libc.file_core	base	base/libc	void rewind(FILE *f)				std/libc/file_core.cx:174
+fn	fseek	libc.file_core	base	base/libc	int fseek(FILE *f, long off, int whence)				std/libc/file_core.cx:185
+fn	ftell	libc.file_core	base	base/libc	long ftell(FILE *f)				std/libc/file_core.cx:202
+fn	ferror	libc.file_core	base	base/libc	int ferror(FILE *f)				std/libc/file_core.cx:210
+fn	fputc	libc.file_core	base	base/libc	int fputc(int c, FILE *f)				std/libc/file_core.cx:212
+fn	fputs	libc.file_core	base	base/libc	int fputs(const char *s, FILE *f)				std/libc/file_core.cx:222
+fn	fgets	libc.file_core	base	base/libc	char *fgets(char *buf, int n, FILE *f)				std/libc/file_core.cx:233
+fn	remove	libc.file_core	base	base/libc	int remove(const char *path)				std/libc/file_core.cx:248
 module	libc.inttypes	libc.inttypes	base	base/libc	built in, no #pragma cx use				std/libc/inttypes.cx
 type	imaxdiv_t	libc.inttypes	base	base/libc	typedef struct imaxdiv_t				std/libc/inttypes.cx:17
 fn	imaxabs	libc.inttypes	base	base/libc	intmax_t imaxabs(intmax_t j)				std/libc/inttypes.cx:19
@@ -873,7 +873,8 @@ fn	x11_keycode_of	gui.x11	pkgs	pkgs/gui	int x11_keycode_of(const x11_conn *c, un
 fn	x11_set_keysym	gui.x11	pkgs	pkgs/gui	int x11_set_keysym(x11_conn *c, int kc, unsigned keysym)	Bind keycode KC to KEYSYM, unshifted and shifted (ChangeKeyboardMapping, two keysyms per keycode), on the server and in this connection's copy.			pkgs/gui/x11.cx:1398
 fn	x11_free_keycodes	gui.x11	pkgs	pkgs/gui	int x11_free_keycodes(const x11_conn *c, int *out, int max)	Keycodes that have no keysym at all (free for x11_set_keysym), highest first, into OUT; count.			pkgs/gui/x11.cx:1411
 fn	x11_keycode_shifted	gui.x11	pkgs	pkgs/gui	int x11_keycode_shifted(const x11_conn *c, unsigned keysym)	A keycode whose shifted column (1) is KEYSYM, 0 if none.			pkgs/gui/x11.cx:1425
-fn	x11_screen_info	gui.x11	pkgs	pkgs/gui	int x11_screen_info(const x11_conn *c, int *w, int *h, int *depth, const char **vendor)	Server facts for diagnostics: screen size, depth and vendor.			pkgs/gui/x11.cx:1434
+fn	x11_root	gui.x11	pkgs	pkgs/gui	unsigned x11_root(const x11_conn *c)	The root window of the connection's screen (capture source, XTEST target).			pkgs/gui/x11.cx:1434
+fn	x11_screen_info	gui.x11	pkgs	pkgs/gui	int x11_screen_info(const x11_conn *c, int *w, int *h, int *depth, const char **vendor)	Server facts for diagnostics: screen size, depth and vendor.			pkgs/gui/x11.cx:1437
 module	http.h2client	http.h2client	pkgs	pkgs/http	#pragma cx use http.h2client	RFC 9113 HTTP/2 client connection: streams, flow control, GOAWAY, DoS caps (no I/O)			pkgs/http/h2client.cx
 const	H2C_SLOTS	http.h2client	pkgs	pkgs/http	H2C_SLOTS = 16				pkgs/http/h2client.cx:38
 const	H2C_STREAM_WIN	http.h2client	pkgs	pkgs/http	H2C_STREAM_WIN = 1048576				pkgs/http/h2client.cx:39
@@ -1093,41 +1094,44 @@ module	json.json	json.json	pkgs	pkgs/json	#pragma cx use json.json	The JSON pack
 type	js_val	json.json	pkgs	pkgs/json	typedef struct js_val				pkgs/json/json.cx:50
 type	js_ps	json.json	pkgs	pkgs/json	typedef struct js_ps				pkgs/json/json.cx:54
 fn	js_free	json.json	pkgs	pkgs/json	void js_free(js_val *v)				pkgs/json/json.cx:97
-fn	js_parse_ex	json.json	pkgs	pkgs/json	js_val *js_parse_ex(const char *text, long len, int flags, int max_depth, long max_nodes, char *err, long errcap)				pkgs/json/json.cx:305
-fn	js_parse	json.json	pkgs	pkgs/json	js_val *js_parse(const char *text, long len, char *err, long errcap)				pkgs/json/json.cx:319
-fn	js_parse_keepdup	json.json	pkgs	pkgs/json	js_val *js_parse_keepdup(const char *text, long len, char *err, long errcap)				pkgs/json/json.cx:320
-fn	js_num_text	json.json	pkgs	pkgs/json	const char *js_num_text(const js_val *v, long *len)	Source text of a number parsed with JS_NUMTEXT (NUL-terminated; LEN may be 0), else 0.			pkgs/json/json.cx:322
-fn	js_kind	json.json	pkgs	pkgs/json	int js_kind(const js_val *v)				pkgs/json/json.cx:327
-fn	js_len	json.json	pkgs	pkgs/json	long js_len(const js_val *v)				pkgs/json/json.cx:328
-fn	js_at	json.json	pkgs	pkgs/json	js_val *js_at(const js_val *v, long i)				pkgs/json/json.cx:334
-fn	js_key	json.json	pkgs	pkgs/json	const char *js_key(const js_val *v, long i)	Key of member I of an object, or 0.			pkgs/json/json.cx:339
-fn	js_getn	json.json	pkgs	pkgs/json	js_val *js_getn(const js_val *v, const char *key, long kn)	Member KEY (first KN bytes) of object V; the last duplicate wins.			pkgs/json/json.cx:344
-fn	js_get	json.json	pkgs	pkgs/json	js_val *js_get(const js_val *v, const char *key)				pkgs/json/json.cx:351
-fn	js_str	json.json	pkgs	pkgs/json	const char *js_str(const js_val *v)				pkgs/json/json.cx:357
-fn	js_str_len	json.json	pkgs	pkgs/json	long js_str_len(const js_val *v)				pkgs/json/json.cx:358
-fn	js_num	json.json	pkgs	pkgs/json	double js_num(const js_val *v)				pkgs/json/json.cx:359
-fn	js_bool	json.json	pkgs	pkgs/json	int js_bool(const js_val *v)				pkgs/json/json.cx:360
-fn	js_path	json.json	pkgs	pkgs/json	js_val *js_path(const js_val *v, const char *path)	Dotted path: "a.b.0.c".			pkgs/json/json.cx:362
-fn	js_esc	json.json	pkgs	pkgs/json	int js_esc(char *dst, long cap, const char *s, long n, long *outlen)	Writes S (N bytes) as a JSON string body (no surrounding quotes) to DST, NUL-terminated.			pkgs/json/json.cx:383
-type	js_wr	json.json	pkgs	pkgs/json	typedef struct { unsigned char *o; long cap; long w; int over; int bad; } js_wr				pkgs/json/json.cx:427
-fn	js_emit	json.json	pkgs	pkgs/json	long js_emit(const js_val *v, unsigned char *out, long cap)				pkgs/json/json.cx:520
-fn	js_emit_pretty	json.json	pkgs	pkgs/json	long js_emit_pretty(const js_val *v, unsigned char *out, long cap)				pkgs/json/json.cx:521
-fn	js_mk_obj	json.json	pkgs	pkgs/json	js_val *js_mk_obj(void)				pkgs/json/json.cx:542
-fn	js_mk_arr	json.json	pkgs	pkgs/json	js_val *js_mk_arr(void)				pkgs/json/json.cx:543
-fn	js_mk_num	json.json	pkgs	pkgs/json	js_val *js_mk_num(double d)				pkgs/json/json.cx:544
-fn	js_mk_bool	json.json	pkgs	pkgs/json	js_val *js_mk_bool(int b)				pkgs/json/json.cx:545
-fn	js_mk_null	json.json	pkgs	pkgs/json	js_val *js_mk_null(void)				pkgs/json/json.cx:546
-fn	js_mk_str	json.json	pkgs	pkgs/json	js_val *js_mk_str(const char *s, long n)				pkgs/json/json.cx:547
-fn	js_obj_setn	json.json	pkgs	pkgs/json	int js_obj_setn(js_val *o, const char *key, long kn, js_val *child)				pkgs/json/json.cx:578
-fn	js_obj_set	json.json	pkgs	pkgs/json	int js_obj_set(js_val *o, const char *key, js_val *child)				pkgs/json/json.cx:591
-fn	js_arr_push	json.json	pkgs	pkgs/json	int js_arr_push(js_val *a, js_val *child)				pkgs/json/json.cx:597
-fn	js_clone	json.json	pkgs	pkgs/json	js_val *js_clone(const js_val *v)	js_clone(v): deep copy of the whole tree V, or 0 (V is 0, or out of memory: everything allocated so far is freed, nothing leaks).			pkgs/json/json.cx:609
-fn	js_obj_putn	json.json	pkgs	pkgs/json	int js_obj_putn(js_val *o, const char *key, long kn, js_val *child)				pkgs/json/json.cx:644
-fn	js_obj_put	json.json	pkgs	pkgs/json	int js_obj_put(js_val *o, const char *key, js_val *child)				pkgs/json/json.cx:654
-fn	js_obj_deln	json.json	pkgs	pkgs/json	int js_obj_deln(js_val *o, const char *key, long kn)				pkgs/json/json.cx:660
-fn	js_obj_del	json.json	pkgs	pkgs/json	int js_obj_del(js_val *o, const char *key)				pkgs/json/json.cx:671
-type	js_atree	json.json	pkgs	pkgs/json	typedef struct { const js_val **a; long n, cap; const js_val *path[JS_MAXDEPTH + 3]; } js_atree	js_assert_tree(v): debug check of the tree-ownership contract (no allocation inside the tree is touched).			pkgs/json/json.cx:682
-fn	js_assert_tree	json.json	pkgs	pkgs/json	int js_assert_tree(const js_val *v)				pkgs/json/json.cx:724
+fn	js_parse_ex	json.json	pkgs	pkgs/json	js_val *js_parse_ex(const char *text, long len, int flags, int max_depth, long max_nodes, char *err, long errcap)				pkgs/json/json.cx:310
+fn	js_parse	json.json	pkgs	pkgs/json	js_val *js_parse(const char *text, long len, char *err, long errcap)				pkgs/json/json.cx:324
+fn	js_parse_keepdup	json.json	pkgs	pkgs/json	js_val *js_parse_keepdup(const char *text, long len, char *err, long errcap)				pkgs/json/json.cx:325
+fn	js_num_text	json.json	pkgs	pkgs/json	const char *js_num_text(const js_val *v, long *len)	Exact text of a number from JS_NUMTEXT or js_mk_numtext (NUL-terminated; LEN optional).			pkgs/json/json.cx:327
+fn	js_kind	json.json	pkgs	pkgs/json	int js_kind(const js_val *v)				pkgs/json/json.cx:332
+fn	js_len	json.json	pkgs	pkgs/json	long js_len(const js_val *v)				pkgs/json/json.cx:333
+fn	js_at	json.json	pkgs	pkgs/json	js_val *js_at(const js_val *v, long i)				pkgs/json/json.cx:339
+fn	js_obj_key_at	json.json	pkgs	pkgs/json	const char *js_obj_key_at(const js_val *v, long i, long *len)	Borrow the key of object member I; LEN receives its byte length on success.			pkgs/json/json.cx:344
+fn	js_key	json.json	pkgs	pkgs/json	const char *js_key(const js_val *v, long i)				pkgs/json/json.cx:349
+fn	js_obj_item_at	json.json	pkgs	pkgs/json	js_val *js_obj_item_at(const js_val *v, long i)	Borrow the value of object member I; unlike js_at, do not index arrays.			pkgs/json/json.cx:352
+fn	js_getn	json.json	pkgs	pkgs/json	js_val *js_getn(const js_val *v, const char *key, long kn)	Member KEY (first KN bytes) of object V; the last duplicate wins.			pkgs/json/json.cx:356
+fn	js_get	json.json	pkgs	pkgs/json	js_val *js_get(const js_val *v, const char *key)				pkgs/json/json.cx:363
+fn	js_str	json.json	pkgs	pkgs/json	const char *js_str(const js_val *v)				pkgs/json/json.cx:369
+fn	js_str_len	json.json	pkgs	pkgs/json	long js_str_len(const js_val *v)				pkgs/json/json.cx:370
+fn	js_num	json.json	pkgs	pkgs/json	double js_num(const js_val *v)				pkgs/json/json.cx:371
+fn	js_bool	json.json	pkgs	pkgs/json	int js_bool(const js_val *v)				pkgs/json/json.cx:372
+fn	js_path	json.json	pkgs	pkgs/json	js_val *js_path(const js_val *v, const char *path)	Dotted path: "a.b.0.c".			pkgs/json/json.cx:374
+fn	js_esc	json.json	pkgs	pkgs/json	int js_esc(char *dst, long cap, const char *s, long n, long *outlen)	Writes S (N bytes) as a JSON string body (no surrounding quotes) to DST, NUL-terminated.			pkgs/json/json.cx:395
+type	js_wr	json.json	pkgs	pkgs/json	typedef struct { unsigned char *o; long cap; long w; int over; int bad; } js_wr				pkgs/json/json.cx:439
+fn	js_emit	json.json	pkgs	pkgs/json	long js_emit(const js_val *v, unsigned char *out, long cap)				pkgs/json/json.cx:536
+fn	js_emit_pretty	json.json	pkgs	pkgs/json	long js_emit_pretty(const js_val *v, unsigned char *out, long cap)				pkgs/json/json.cx:537
+fn	js_mk_obj	json.json	pkgs	pkgs/json	js_val *js_mk_obj(void)				pkgs/json/json.cx:558
+fn	js_mk_arr	json.json	pkgs	pkgs/json	js_val *js_mk_arr(void)				pkgs/json/json.cx:559
+fn	js_mk_num	json.json	pkgs	pkgs/json	js_val *js_mk_num(double d)				pkgs/json/json.cx:560
+fn	js_mk_numtext	json.json	pkgs	pkgs/json	js_val *js_mk_numtext(const char *text, long len)	Copy exactly one JSON number token; len < 0 means NUL-terminated input.			pkgs/json/json.cx:562
+fn	js_mk_bool	json.json	pkgs	pkgs/json	js_val *js_mk_bool(int b)				pkgs/json/json.cx:569
+fn	js_mk_null	json.json	pkgs	pkgs/json	js_val *js_mk_null(void)				pkgs/json/json.cx:570
+fn	js_mk_str	json.json	pkgs	pkgs/json	js_val *js_mk_str(const char *s, long n)				pkgs/json/json.cx:571
+fn	js_obj_setn	json.json	pkgs	pkgs/json	int js_obj_setn(js_val *o, const char *key, long kn, js_val *child)				pkgs/json/json.cx:602
+fn	js_obj_set	json.json	pkgs	pkgs/json	int js_obj_set(js_val *o, const char *key, js_val *child)				pkgs/json/json.cx:615
+fn	js_arr_push	json.json	pkgs	pkgs/json	int js_arr_push(js_val *a, js_val *child)				pkgs/json/json.cx:621
+fn	js_clone	json.json	pkgs	pkgs/json	js_val *js_clone(const js_val *v)	js_clone(v): deep copy of the whole tree V, or 0 (V is 0, or out of memory: everything allocated so far is freed, nothing leaks).			pkgs/json/json.cx:633
+fn	js_obj_putn	json.json	pkgs	pkgs/json	int js_obj_putn(js_val *o, const char *key, long kn, js_val *child)				pkgs/json/json.cx:668
+fn	js_obj_put	json.json	pkgs	pkgs/json	int js_obj_put(js_val *o, const char *key, js_val *child)				pkgs/json/json.cx:678
+fn	js_obj_deln	json.json	pkgs	pkgs/json	int js_obj_deln(js_val *o, const char *key, long kn)				pkgs/json/json.cx:684
+fn	js_obj_del	json.json	pkgs	pkgs/json	int js_obj_del(js_val *o, const char *key)				pkgs/json/json.cx:695
+type	js_atree	json.json	pkgs	pkgs/json	typedef struct { const js_val **a; long n, cap; const js_val *path[JS_MAXDEPTH + 3]; } js_atree	js_assert_tree(v): debug check of the tree-ownership contract (no allocation inside the tree is touched).			pkgs/json/json.cx:706
+fn	js_assert_tree	json.json	pkgs	pkgs/json	int js_assert_tree(const js_val *v)				pkgs/json/json.cx:748
 module	kv.kv	kv.kv	pkgs	pkgs/kv	#pragma cx use kv.kv	Single-file copy-on-write B+ tree key-value store: snapshots, cursors, overflow values, freelist reuse, crash-consistent commits			pkgs/kv/kv.cx
 const	KV_PAGE	kv.kv	pkgs	pkgs/kv	KV_PAGE = 4096				pkgs/kv/kv.cx:33
 const	KV_HDR	kv.kv	pkgs	pkgs/kv	KV_HDR = 24	page header: type, n, crc, txid, next			pkgs/kv/kv.cx:34
@@ -2606,35 +2610,36 @@ const	RFBK_INSERT	rfb.keymap	pkgs	pkgs/rfb	RFBK_INSERT = 110				pkgs/rfb/keymap.
 const	RFBK_RIGHTMETA	rfb.keymap	pkgs	pkgs/rfb	RFBK_RIGHTMETA = 126				pkgs/rfb/keymap.cx:23
 fn	rfbk_evdev	rfb.keymap	pkgs	pkgs/rfb	int rfbk_evdev(unsigned keysym, int *shift)				pkgs/rfb/keymap.cx:51
 module	rfb.rfb	rfb.rfb	pkgs	pkgs/rfb	#pragma cx use rfb.rfb	RFB/VNC server for a live screen: frame-source + input-sink interface, dirty tiles, Raw/RRE/Hextile, DesktopSize, VNC auth, browser viewer over WebSocket; no third-party code			pkgs/rfb/rfb.cx
-const	RFB_TILE	rfb.rfb	pkgs	pkgs/rfb	RFB_TILE = 16				pkgs/rfb/rfb.cx:64
-const	RFB_MAXCL	rfb.rfb	pkgs	pkgs/rfb	RFB_MAXCL = 32				pkgs/rfb/rfb.cx:65
-const	RFB_ENC_RAW	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_RAW = 0				pkgs/rfb/rfb.cx:66
-const	RFB_ENC_DESKTOPSIZE	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_DESKTOPSIZE = -223				pkgs/rfb/rfb.cx:67
-const	RFB_IN_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_IN_CAP = 1 << 20	one client message (ClientCutText) at most			pkgs/rfb/rfb.cx:68
-const	RFB_HTTP_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_HTTP_CAP = 8192				pkgs/rfb/rfb.cx:69
-const	RFB_SEND_CHUNK	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK = 256 * 1024				pkgs/rfb/rfb.cx:70
-const	RFB_SEND_CHUNK_BLOCKING	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK_BLOCKING = 8192	a blocking socket takes this much once poll says writable			pkgs/rfb/rfb.cx:71
-const	RFB_MAX_DIM	rfb.rfb	pkgs	pkgs/rfb	RFB_MAX_DIM = 16384				pkgs/rfb/rfb.cx:72
-const	RFB_ST_HTTP	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_HTTP = 1				pkgs/rfb/rfb.cx:74
-const	RFB_ST_DRAIN	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DRAIN	send what is queued, then close			pkgs/rfb/rfb.cx:75
-const	RFB_ST_DEAD	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DEAD				pkgs/rfb/rfb.cx:76
-type	rfb_frame	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_frame				pkgs/rfb/rfb.cx:84
-type	rfb_ops	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_ops				pkgs/rfb/rfb.cx:92
-type	rfb_opts	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_opts				pkgs/rfb/rfb.cx:103
-type	rfb_stat	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_stat				pkgs/rfb/rfb.cx:107
-type	rfb_cl	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_cl				pkgs/rfb/rfb.cx:124
-type	rfb_server	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_server				pkgs/rfb/rfb.cx:142
-fn	rfb_damage	rfb.rfb	pkgs	pkgs/rfb	void rfb_damage(rfb_server *s, int x, int y, int w, int h)				pkgs/rfb/rfb.cx:358
-type	rfb_sub	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_sub { unsigned short x, y, w, h; unsigned v; } rfb_sub				pkgs/rfb/rfb.cx:416
-type	rfb_rect	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_rect { int x, y, w, h; } rfb_rect				pkgs/rfb/rfb.cx:553
-fn	rfb_open	rfb.rfb	pkgs	pkgs/rfb	int rfb_open(rfb_server **out, const rfb_opts *o, const rfb_ops *ops)				pkgs/rfb/rfb.cx:1081
-fn	rfb_port	rfb.rfb	pkgs	pkgs/rfb	int rfb_port(const rfb_server *s, int web)				pkgs/rfb/rfb.cx:1110
-fn	rfb_clients	rfb.rfb	pkgs	pkgs/rfb	int rfb_clients(const rfb_server *s)				pkgs/rfb/rfb.cx:1116
-fn	rfb_stats	rfb.rfb	pkgs	pkgs/rfb	void rfb_stats(const rfb_server *s, rfb_stat *st)				pkgs/rfb/rfb.cx:1123
-fn	rfb_bell	rfb.rfb	pkgs	pkgs/rfb	int rfb_bell(rfb_server *s)				pkgs/rfb/rfb.cx:1127
-fn	rfb_cut_text	rfb.rfb	pkgs	pkgs/rfb	int rfb_cut_text(rfb_server *s, const char *text, long n)				pkgs/rfb/rfb.cx:1138
-fn	rfb_step	rfb.rfb	pkgs	pkgs/rfb	int rfb_step(rfb_server *s, long timeout_ms)				pkgs/rfb/rfb.cx:1154
-fn	rfb_close	rfb.rfb	pkgs	pkgs/rfb	void rfb_close(rfb_server *s)				pkgs/rfb/rfb.cx:1220
+const	RFB_TILE	rfb.rfb	pkgs	pkgs/rfb	RFB_TILE = 16				pkgs/rfb/rfb.cx:65
+const	RFB_MAXCL	rfb.rfb	pkgs	pkgs/rfb	RFB_MAXCL = 32				pkgs/rfb/rfb.cx:66
+const	RFB_ENC_RAW	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_RAW = 0				pkgs/rfb/rfb.cx:67
+const	RFB_ENC_DESKTOPSIZE	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_DESKTOPSIZE = -223				pkgs/rfb/rfb.cx:68
+const	RFB_IN_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_IN_CAP = 1 << 20	one client message (ClientCutText) at most			pkgs/rfb/rfb.cx:69
+const	RFB_HTTP_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_HTTP_CAP = 8192				pkgs/rfb/rfb.cx:70
+const	RFB_SEND_CHUNK	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK = 256 * 1024				pkgs/rfb/rfb.cx:71
+const	RFB_SEND_CHUNK_BLOCKING	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK_BLOCKING = 8192	a blocking socket takes this much once poll says writable			pkgs/rfb/rfb.cx:72
+const	RFB_MAX_DIM	rfb.rfb	pkgs	pkgs/rfb	RFB_MAX_DIM = 16384				pkgs/rfb/rfb.cx:73
+const	RFB_ST_HTTP	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_HTTP = 1				pkgs/rfb/rfb.cx:75
+const	RFB_ST_DRAIN	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DRAIN	send what is queued, then close			pkgs/rfb/rfb.cx:76
+const	RFB_ST_DEAD	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DEAD				pkgs/rfb/rfb.cx:77
+type	rfb_frame	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_frame				pkgs/rfb/rfb.cx:85
+type	rfb_ops	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_ops				pkgs/rfb/rfb.cx:93
+type	rfb_opts	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_opts				pkgs/rfb/rfb.cx:104
+type	rfb_stat	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_stat				pkgs/rfb/rfb.cx:108
+type	rfb_cl	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_cl				pkgs/rfb/rfb.cx:125
+type	rfb_server	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_server				pkgs/rfb/rfb.cx:143
+fn	rfb_damage	rfb.rfb	pkgs	pkgs/rfb	void rfb_damage(rfb_server *s, int x, int y, int w, int h)				pkgs/rfb/rfb.cx:359
+type	rfb_sub	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_sub { unsigned short x, y, w, h; unsigned v; } rfb_sub				pkgs/rfb/rfb.cx:417
+type	rfb_rect	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_rect { int x, y, w, h; } rfb_rect				pkgs/rfb/rfb.cx:554
+fn	rfb_open	rfb.rfb	pkgs	pkgs/rfb	int rfb_open(rfb_server **out, const rfb_opts *o, const rfb_ops *ops)				pkgs/rfb/rfb.cx:1082
+fn	rfb_port	rfb.rfb	pkgs	pkgs/rfb	int rfb_port(const rfb_server *s, int web)				pkgs/rfb/rfb.cx:1111
+fn	rfb_set_view_only	rfb.rfb	pkgs	pkgs/rfb	void rfb_set_view_only(rfb_server *s, int on)				pkgs/rfb/rfb.cx:1117
+fn	rfb_clients	rfb.rfb	pkgs	pkgs/rfb	int rfb_clients(const rfb_server *s)				pkgs/rfb/rfb.cx:1119
+fn	rfb_stats	rfb.rfb	pkgs	pkgs/rfb	void rfb_stats(const rfb_server *s, rfb_stat *st)				pkgs/rfb/rfb.cx:1126
+fn	rfb_bell	rfb.rfb	pkgs	pkgs/rfb	int rfb_bell(rfb_server *s)				pkgs/rfb/rfb.cx:1130
+fn	rfb_cut_text	rfb.rfb	pkgs	pkgs/rfb	int rfb_cut_text(rfb_server *s, const char *text, long n)				pkgs/rfb/rfb.cx:1141
+fn	rfb_step	rfb.rfb	pkgs	pkgs/rfb	int rfb_step(rfb_server *s, long timeout_ms)				pkgs/rfb/rfb.cx:1157
+fn	rfb_close	rfb.rfb	pkgs	pkgs/rfb	void rfb_close(rfb_server *s)				pkgs/rfb/rfb.cx:1223
 module	rfb.vncauth	rfb.vncauth	pkgs	pkgs/rfb	#pragma cx use rfb.vncauth	DES (FIPS 46-3) and RFB VNC Authentication challenge/response; loopback or LAN only; no third-party code			pkgs/rfb/vncauth.cx
 type	rfbva_ks	rfb.vncauth	pkgs	pkgs/rfb	typedef struct rfbva_ks				pkgs/rfb/vncauth.cx:32
 fn	rfbva_des_key	rfb.vncauth	pkgs	pkgs/rfb	void rfbva_des_key(rfbva_ks *ks, const unsigned char key[8])				pkgs/rfb/vncauth.cx:140
@@ -2648,39 +2653,39 @@ module	sec.redact	sec.redact	pkgs	pkgs/sec	#pragma cx use sec.redact	Log and cre
 type	RdRule	sec.redact	pkgs	pkgs/sec	typedef struct RdRule	Replacement rule, in application order.			pkgs/sec/redact.cx:43
 fn	rd_apply	sec.redact	pkgs	pkgs/sec	long rd_apply(const char *in, char *out, long cap, int *which_failed)	Apply every rule to IN, writing into OUT.			pkgs/sec/redact.cx:60
 module	sqlite.amalg	sqlite.amalg	pkgs	pkgs/sqlite	#pragma cx use sqlite.amalg	SQLite statically compiled from the vendored amalgamation (pkgs/sqlite/amalg/sqlite-cx.c, built with the program, --via-tape, cx >= 0.5.137); the sq_* API of sqlite.db			pkgs/sqlite/amalg.cx
-const	SQ_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_READONLY = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:17
-const	SQ_INT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_INT = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:18
-const	SQ_E_NOLIB	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOLIB = -1	kept for API parity with sqlite.db; never returned here			pkgs/sqlite/amalg.cx:19
-const	SQ_E_OPEN	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OPEN = -2	cannot open (missing file, permission, not a database)			pkgs/sqlite/amalg.cx:20
-const	SQ_E_SQL	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_SQL = -3	SQL text rejected (syntax, unknown table or column)			pkgs/sqlite/amalg.cx:21
-const	SQ_E_CONSTRAINT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_CONSTRAINT = -4	UNIQUE / NOT NULL / CHECK / FK violated			pkgs/sqlite/amalg.cx:22
-const	SQ_E_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_READONLY = -5	write on a read-only connection			pkgs/sqlite/amalg.cx:23
-const	SQ_E_BUSY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_BUSY = -6	locked by another connection			pkgs/sqlite/amalg.cx:24
-const	SQ_E_ARG	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_ARG = -7	bad argument: null handle, bind index out of range, misuse			pkgs/sqlite/amalg.cx:25
-const	SQ_E_NOMEM	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOMEM = -8	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:26
-const	SQ_E_OTHER	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OTHER = -9	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:27
-type	sq_db	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_db { void *h; int last; } sq_db				pkgs/sqlite/amalg.cx:30
-type	sq_stmt	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_stmt { sq_db *db; void *h; } sq_stmt				pkgs/sqlite/amalg.cx:31
-fn	sq_libversion	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_libversion(void)				pkgs/sqlite/amalg.cx:55
-fn	sq_open	sqlite.amalg	pkgs	pkgs/sqlite	int sq_open(const char *path, int flags, sq_db **out)				pkgs/sqlite/amalg.cx:60
-fn	sq_close	sqlite.amalg	pkgs	pkgs/sqlite	int sq_close(sq_db *db)				pkgs/sqlite/amalg.cx:81
-fn	sq_errcode	sqlite.amalg	pkgs	pkgs/sqlite	int sq_errcode(sq_db *db)				pkgs/sqlite/amalg.cx:89
-fn	sq_errmsg	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_errmsg(sq_db *db)				pkgs/sqlite/amalg.cx:90
-fn	sq_prepare	sqlite.amalg	pkgs	pkgs/sqlite	int sq_prepare(sq_db *db, const char *sql, sq_stmt **out)				pkgs/sqlite/amalg.cx:96
-fn	sq_finalize	sqlite.amalg	pkgs	pkgs/sqlite	int sq_finalize(sq_stmt *st)				pkgs/sqlite/amalg.cx:113
-fn	sq_bind_text	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_text(sq_stmt *st, int idx, const char *s, long n)	index is 1-based, as in SQL '?' order			pkgs/sqlite/amalg.cx:122
-fn	sq_bind_i64	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_i64(sq_stmt *st, int idx, long v)				pkgs/sqlite/amalg.cx:129
-fn	sq_bind_null	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_null(sq_stmt *st, int idx)				pkgs/sqlite/amalg.cx:134
-fn	sq_step	sqlite.amalg	pkgs	pkgs/sqlite	int sq_step(sq_stmt *st)	1: a row is ready; 0: done; negative: SQ_E_*			pkgs/sqlite/amalg.cx:141
-fn	sq_reset	sqlite.amalg	pkgs	pkgs/sqlite	int sq_reset(sq_stmt *st)	rewind and drop bindings so the statement can be bound and run again			pkgs/sqlite/amalg.cx:152
-fn	sq_run	sqlite.amalg	pkgs	pkgs/sqlite	long sq_run(sq_stmt *st)	stmt.run: step to completion, reset; rows changed (>= 0) or SQ_E_*			pkgs/sqlite/amalg.cx:162
-fn	sq_last_rowid	sqlite.amalg	pkgs	pkgs/sqlite	long sq_last_rowid(sq_db *db)				pkgs/sqlite/amalg.cx:173
-fn	sq_col_count	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_count(sq_stmt *st)				pkgs/sqlite/amalg.cx:177
-fn	sq_col_type	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_type(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:181
-fn	sq_col_i64	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_i64(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:185
-fn	sq_col_text	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_text(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:189
-fn	sq_col_len	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_len(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:193
-fn	sq_col_name	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_name(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:197
+const	SQ_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_READONLY = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:18
+const	SQ_INT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_INT = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:19
+const	SQ_E_NOLIB	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOLIB = -1	kept for API parity with sqlite.db; never returned here			pkgs/sqlite/amalg.cx:20
+const	SQ_E_OPEN	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OPEN = -2	cannot open (missing file, permission, not a database)			pkgs/sqlite/amalg.cx:21
+const	SQ_E_SQL	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_SQL = -3	SQL text rejected (syntax, unknown table or column)			pkgs/sqlite/amalg.cx:22
+const	SQ_E_CONSTRAINT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_CONSTRAINT = -4	UNIQUE / NOT NULL / CHECK / FK violated			pkgs/sqlite/amalg.cx:23
+const	SQ_E_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_READONLY = -5	write on a read-only connection			pkgs/sqlite/amalg.cx:24
+const	SQ_E_BUSY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_BUSY = -6	locked by another connection			pkgs/sqlite/amalg.cx:25
+const	SQ_E_ARG	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_ARG = -7	bad argument: null handle, bind index out of range, misuse			pkgs/sqlite/amalg.cx:26
+const	SQ_E_NOMEM	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOMEM = -8	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:27
+const	SQ_E_OTHER	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OTHER = -9	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:28
+type	sq_db	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_db { void *h; int last; } sq_db				pkgs/sqlite/amalg.cx:31
+type	sq_stmt	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_stmt { sq_db *db; void *h; } sq_stmt				pkgs/sqlite/amalg.cx:32
+fn	sq_libversion	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_libversion(void)				pkgs/sqlite/amalg.cx:56
+fn	sq_open	sqlite.amalg	pkgs	pkgs/sqlite	int sq_open(const char *path, int flags, sq_db **out)				pkgs/sqlite/amalg.cx:61
+fn	sq_close	sqlite.amalg	pkgs	pkgs/sqlite	int sq_close(sq_db *db)				pkgs/sqlite/amalg.cx:82
+fn	sq_errcode	sqlite.amalg	pkgs	pkgs/sqlite	int sq_errcode(sq_db *db)				pkgs/sqlite/amalg.cx:90
+fn	sq_errmsg	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_errmsg(sq_db *db)				pkgs/sqlite/amalg.cx:91
+fn	sq_prepare	sqlite.amalg	pkgs	pkgs/sqlite	int sq_prepare(sq_db *db, const char *sql, sq_stmt **out)				pkgs/sqlite/amalg.cx:97
+fn	sq_finalize	sqlite.amalg	pkgs	pkgs/sqlite	int sq_finalize(sq_stmt *st)				pkgs/sqlite/amalg.cx:114
+fn	sq_bind_text	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_text(sq_stmt *st, int idx, const char *s, long n)	index is 1-based, as in SQL '?' order			pkgs/sqlite/amalg.cx:123
+fn	sq_bind_i64	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_i64(sq_stmt *st, int idx, long v)				pkgs/sqlite/amalg.cx:130
+fn	sq_bind_null	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_null(sq_stmt *st, int idx)				pkgs/sqlite/amalg.cx:135
+fn	sq_step	sqlite.amalg	pkgs	pkgs/sqlite	int sq_step(sq_stmt *st)	1: a row is ready; 0: done; negative: SQ_E_*			pkgs/sqlite/amalg.cx:142
+fn	sq_reset	sqlite.amalg	pkgs	pkgs/sqlite	int sq_reset(sq_stmt *st)	rewind and drop bindings so the statement can be bound and run again			pkgs/sqlite/amalg.cx:153
+fn	sq_run	sqlite.amalg	pkgs	pkgs/sqlite	long sq_run(sq_stmt *st)	stmt.run: step to completion, reset; rows changed (>= 0) or SQ_E_*			pkgs/sqlite/amalg.cx:163
+fn	sq_last_rowid	sqlite.amalg	pkgs	pkgs/sqlite	long sq_last_rowid(sq_db *db)				pkgs/sqlite/amalg.cx:174
+fn	sq_col_count	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_count(sq_stmt *st)				pkgs/sqlite/amalg.cx:178
+fn	sq_col_type	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_type(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:182
+fn	sq_col_i64	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_i64(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:186
+fn	sq_col_text	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_text(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:190
+fn	sq_col_len	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_len(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:194
+fn	sq_col_name	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_name(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:198
 module	sqlite.db	sqlite.db	pkgs	pkgs/sqlite	#pragma cx use sqlite.db	SQLite3 wrapper loading libsqlite3 at run time (sys.ffi); does not build: the uffi_* bridge is gone since cx 0.5.134 and a static cx image cannot dlopen.			pkgs/sqlite/db.cx
 const	SQ_READONLY	sqlite.db	pkgs	pkgs/sqlite	SQ_READONLY = 1	ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).			pkgs/sqlite/db.cx:11
 const	SQ_INT	sqlite.db	pkgs	pkgs/sqlite	SQ_INT = 1	ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).			pkgs/sqlite/db.cx:12
@@ -2797,40 +2802,38 @@ fn	np_run_capped	sysx.process	pkgs	pkgs/sysx	int np_run_capped(char *const argv[
 fn	sy_kill_tree	sysx.process	pkgs	pkgs/sysx	int sy_kill_tree(int root, int deadline_ms, const int *keep, int nkeep, char *rep, int cap)	Process capture and buffers have one identity; netpack imports this module.			pkgs/sysx/process.cx:13
 fn	sy_ncpu	sysx.process	pkgs	pkgs/sysx	int sy_ncpu(void)	Online CPU count for a caller choosing a default parallelism (0 cores make every default job count wrong).			pkgs/sysx/process.cx:20
 module	sysx.process_group	sysx.process_group	pkgs	pkgs/sysx	#pragma cx use sysx.process_group	Process group helpers			pkgs/sysx/process_group.cx
-fn	setpgid	sysx.process_group	pkgs	pkgs/sysx	int setpgid(int pid,int pgid)				pkgs/sysx/process_group.cx:8
-module	sysx.process_group_osx	sysx.process_group_osx	pkgs	pkgs/sysx	#pragma cx use sysx.process_group_osx	macOS process group helpers			pkgs/sysx/process_group_osx.cx
-fn	setpgid	sysx.process_group_osx	pkgs	pkgs/sysx	int setpgid(int pid,int pgid)				pkgs/sysx/process_group_osx.cx:8
+fn	setpgid	sysx.process_group	pkgs	pkgs/sysx	int setpgid(int pid, int pgid)	sysx.process_group: setpgid as the C library spells it (0, or -1 with errno), over std's sy_setpgid.			pkgs/sysx/process_group.cx:6
 module	sysx.processcore	sysx.processcore	pkgs	pkgs/sysx	#pragma cx use sysx.processcore	Process core helpers			pkgs/sysx/processcore.cx
 type	np_buf	sysx.processcore	pkgs	pkgs/sysx	typedef struct np_buf { char *p; size_t n, cap; } np_buf				pkgs/sysx/processcore.cx:14
 type	np_result	sysx.processcore	pkgs	pkgs/sysx	typedef struct np_result { int rc; char *out; size_t outn; char *err; size_t errn; int residue; int timed_out; } np_result				pkgs/sysx/processcore.cx:15
 fn	pc_free	sysx.processcore	pkgs	pkgs/sysx	void pc_free(np_result *r)				pkgs/sysx/processcore.cx:51
-fn	pc_run_capped	sysx.processcore	pkgs	pkgs/sysx	int pc_run_capped(char *const argv[], const char *cwd, char *const envadd[], int secs, int max_procs, np_result *res, char *why, size_t wl, int tool_fault)				pkgs/sysx/processcore.cx:175
-fn	pc_run	sysx.processcore	pkgs	pkgs/sysx	int pc_run(char *const argv[], const char *cwd, char *const envadd[], int secs, np_result *res, char *why, size_t wl, int tool_fault)				pkgs/sysx/processcore.cx:519
+fn	pc_run_capped	sysx.processcore	pkgs	pkgs/sysx	int pc_run_capped(char *const argv[], const char *cwd, char *const envadd[], int secs, int max_procs, np_result *res, char *why, size_t wl, int tool_fault)				pkgs/sysx/processcore.cx:534
+fn	pc_run	sysx.processcore	pkgs	pkgs/sysx	int pc_run(char *const argv[], const char *cwd, char *const envadd[], int secs, np_result *res, char *why, size_t wl, int tool_fault)				pkgs/sysx/processcore.cx:537
 module	sysx.reaper	sysx.reaper	pkgs	pkgs/sysx	#pragma cx use sysx.reaper	Child process reaper			pkgs/sysx/reaper.cx
 type	sy_kt_ent	sysx.reaper	pkgs	pkgs/sysx	typedef struct { int pid; long long start; } sy_kt_ent				pkgs/sysx/reaper.cx:51
 fn	rp_kill_tree	sysx.reaper	pkgs	pkgs/sysx	int rp_kill_tree(int root, int deadline_ms, const int *keep, int nkeep, char *rep, int cap)				pkgs/sysx/reaper.cx:191
 fn	rp_subreaper	sysx.reaper	pkgs	pkgs/sysx	int rp_subreaper(void)				pkgs/sysx/reaper.cx:247
 fn	rp_count_tree	sysx.reaper	pkgs	pkgs/sysx	int rp_count_tree(int root)	Count live (non-Z/X) processes in root's process group or descendant tree via /proc.			pkgs/sysx/reaper.cx:253
 module	sysx.run	sysx.run	pkgs	pkgs/sysx	#pragma cx use sysx.run	sysx.run: the one bounded child-process entry for tools (prefix px_).			pkgs/sysx/run.cx
-type	px_opts	sysx.run	pkgs	pkgs/sysx	typedef struct px_opts				pkgs/sysx/run.cx:39
-type	px_result	sysx.run	pkgs	pkgs/sysx	typedef struct px_result				pkgs/sysx/run.cx:52
-fn	px_opts_init	sysx.run	pkgs	pkgs/sysx	void px_opts_init(px_opts *o)				pkgs/sysx/run.cx:54
-fn	px_result_free	sysx.run	pkgs	pkgs/sysx	void px_result_free(px_result *r)				pkgs/sysx/run.cx:61
-fn	px_run	sysx.run	pkgs	pkgs/sysx	int px_run(const px_opts *o, px_result *r)	0 when the child ran and was reaped (*R filled, code 124 on timeout), or -errno with nothing left running or open: -EINVAL bad options, -ENOENT no such program / cwd / stdin file, -ENOSYS a memory lim...			pkgs/sysx/run.cx:178
-fn	px_spawn_spool	sysx.run	pkgs	pkgs/sysx	int px_spawn_spool(char **argv, const char *cwd, int flags, int *ofd, int *efd)	sy_spawn_pipe with a 50 s deadline: the child's stdout (and stderr when EFD is given) is drained here with sy_poll into spool files; past the deadline its process group is killed.			pkgs/sysx/run.cx:285
+type	px_opts	sysx.run	pkgs	pkgs/sysx	typedef struct px_opts				pkgs/sysx/run.cx:40
+type	px_result	sysx.run	pkgs	pkgs/sysx	typedef struct px_result				pkgs/sysx/run.cx:53
+fn	px_opts_init	sysx.run	pkgs	pkgs/sysx	void px_opts_init(px_opts *o)				pkgs/sysx/run.cx:55
+fn	px_result_free	sysx.run	pkgs	pkgs/sysx	void px_result_free(px_result *r)				pkgs/sysx/run.cx:62
+fn	px_run	sysx.run	pkgs	pkgs/sysx	int px_run(const px_opts *o, px_result *r)	0 when the child ran and was reaped (*R filled, code 124 on timeout), or -errno with nothing left running or open: -EINVAL bad options, -ENOENT no such program / cwd / stdin file, -ENOSYS a memory lim...			pkgs/sysx/run.cx:179
+fn	px_spawn_spool	sysx.run	pkgs	pkgs/sysx	int px_spawn_spool(char **argv, const char *cwd, int flags, int *ofd, int *efd)	sy_spawn_pipe with a 50 s deadline: the child's stdout (and stderr when EFD is given) is drained here with sy_poll into spool files; past the deadline its process group is killed.			pkgs/sysx/run.cx:288
 module	sysx.trace	sysx.trace	pkgs	pkgs/sysx	#pragma cx use sysx.trace	Process trace helpers			pkgs/sysx/trace.cx
-const	SY_TRACE_TRACEME	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_TRACEME = 0	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:45
-const	SY_TRACE_GETREGS	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_GETREGS = 12	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:46
-const	SY_TRACE_O_TRACEFORK	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_O_TRACEFORK = 2	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:47
-const	SY_TRACE_O_TRACECLONE	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_O_TRACECLONE = 8	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:48
-const	SY_TRACE_EVENT_FORK	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_EVENT_FORK = 1	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:49
-fn	sy_trace_available	sysx.trace	pkgs	pkgs/sysx	int sy_trace_available(void)	1 when sy_trace_* can observe anything on this target.			pkgs/sysx/trace.cx:70
-fn	sy_trace_me	sysx.trace	pkgs	pkgs/sysx	int sy_trace_me(void)	In the child, after fork and before exec: ask the parent to trace it.			pkgs/sysx/trace.cx:88
-fn	sy_trace_follow	sysx.trace	pkgs	pkgs/sysx	int sy_trace_follow(int pid)	At the child's first stop: follow syscalls and descendants.			pkgs/sysx/trace.cx:91
-fn	sy_trace_poll_status	sysx.trace	pkgs	pkgs/sysx	int sy_trace_poll_status(int *status_out,int *pid_out)	Reap one event.			pkgs/sysx/trace.cx:223
-fn	sy_trace_poll	sysx.trace	pkgs	pkgs/sysx	int sy_trace_poll(void)	Same as sy_trace_poll, also reporting the wait status of the stop it handled, so a caller can tell the traced process's real exit code.			pkgs/sysx/trace.cx:255
-fn	sy_trace_count	sysx.trace	pkgs	pkgs/sysx	int sy_trace_count(void)	Distinct paths observed since the last sy_trace_follow.			pkgs/sysx/trace.cx:258
-fn	sy_trace_path	sysx.trace	pkgs	pkgs/sysx	const char *sy_trace_path(int i)	The I-th observed absolute path (0 out of range); lives until the next follow.			pkgs/sysx/trace.cx:261
+const	SY_TRACE_TRACEME	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_TRACEME = 0	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:49
+const	SY_TRACE_GETREGS	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_GETREGS = 12	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:50
+const	SY_TRACE_O_TRACEFORK	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_O_TRACEFORK = 2	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:51
+const	SY_TRACE_O_TRACECLONE	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_O_TRACECLONE = 8	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:52
+const	SY_TRACE_EVENT_FORK	sysx.trace	pkgs	pkgs/sysx	SY_TRACE_EVENT_FORK = 1	ptrace requests are the same on every Linux architecture.			pkgs/sysx/trace.cx:53
+fn	sy_trace_available	sysx.trace	pkgs	pkgs/sysx	int sy_trace_available(void)	1 when sy_trace_* can observe anything on this target.			pkgs/sysx/trace.cx:74
+fn	sy_trace_me	sysx.trace	pkgs	pkgs/sysx	int sy_trace_me(void)	In the child, after fork and before exec: ask the parent to trace it.			pkgs/sysx/trace.cx:108
+fn	sy_trace_follow	sysx.trace	pkgs	pkgs/sysx	int sy_trace_follow(int pid)	At the child's first stop: follow syscalls and descendants.			pkgs/sysx/trace.cx:111
+fn	sy_trace_poll_status	sysx.trace	pkgs	pkgs/sysx	int sy_trace_poll_status(int *status_out,int *pid_out)	Reap one event.			pkgs/sysx/trace.cx:251
+fn	sy_trace_poll	sysx.trace	pkgs	pkgs/sysx	int sy_trace_poll(void)	Same as sy_trace_poll, also reporting the wait status of the stop it handled, so a caller can tell the traced process's real exit code.			pkgs/sysx/trace.cx:285
+fn	sy_trace_count	sysx.trace	pkgs	pkgs/sysx	int sy_trace_count(void)	Distinct paths observed since the last sy_trace_follow.			pkgs/sysx/trace.cx:288
+fn	sy_trace_path	sysx.trace	pkgs	pkgs/sysx	const char *sy_trace_path(int i)	The I-th observed absolute path (0 out of range); lives until the next follow.			pkgs/sysx/trace.cx:291
 module	testx.check	testx.check	pkgs	pkgs/testx	#pragma cx use testx.check	Minimal assertion and test check helper			pkgs/testx/check.cx
 fn	tk_begin	testx.check	pkgs	pkgs/testx	void tk_begin(const char *prefix)				pkgs/testx/check.cx:51
 fn	tk_ok	testx.check	pkgs	pkgs/testx	int tk_ok(int cond, const char *name)	A failed case also prints the last command run (tk_run / tk_exec): its status and the start of its output, so a failure on a remote runner can be read from the log.			pkgs/testx/check.cx:79
@@ -3066,13 +3069,13 @@ type	ab_blk	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_blk				pkgs/vm/a64bt.cx:90
 type	ab_page	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_page				pkgs/vm/a64bt.cx:99
 type	ab_stub	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_stub				pkgs/vm/a64bt.cx:106
 type	ab	vm.a64bt	pkgs	pkgs/vm	typedef struct ab				pkgs/vm/a64bt.cx:161
-fn	a6b_detach	vm.a64bt	pkgs	pkgs/vm	void a6b_detach(ab *b)				pkgs/vm/a64bt.cx:1571
-fn	a6b_attach	vm.a64bt	pkgs	pkgs/vm	ab *a6b_attach(a6_cpu *c)	Attach a block translator to C.			pkgs/vm/a64bt.cx:1593
-fn	a6b_run	vm.a64bt	pkgs	pkgs/vm	int a6b_run(ab *b, long budget)	Run about BUDGET instructions; the same contract as a6_run.			pkgs/vm/a64bt.cx:1647
-fn	a6b_set_max_ins	vm.a64bt	pkgs	pkgs/vm	void a6b_set_max_ins(ab *b, int n)	Make blocks of at most N guest instructions (tests: 1 gives instruction-exact runs).			pkgs/vm/a64bt.cx:1723
-fn	a6b_stat	vm.a64bt	pkgs	pkgs/vm	uint64_t a6b_stat(ab *b, int which)	Counter WHICH (AB_ST_*), 0 when out of range.			pkgs/vm/a64bt.cx:1728
-fn	a6b_note	vm.a64bt	pkgs	pkgs/vm	int a6b_note(ab *b, char *out, int cap)	Counters as one line of text into OUT; returns its length.			pkgs/vm/a64bt.cx:1731
-fn	a6b_note_ops	vm.a64bt	pkgs	pkgs/vm	int a6b_note_ops(ab *b, char *out, int cap, int top)	The in-block interpreted instruction classes (bits 31..21, hex) with the highest counts, for picking the next templates; returns the length.			pkgs/vm/a64bt.cx:1746
+fn	a6b_detach	vm.a64bt	pkgs	pkgs/vm	void a6b_detach(ab *b)				pkgs/vm/a64bt.cx:1575
+fn	a6b_attach	vm.a64bt	pkgs	pkgs/vm	ab *a6b_attach(a6_cpu *c)	Attach a block translator to C.			pkgs/vm/a64bt.cx:1597
+fn	a6b_run	vm.a64bt	pkgs	pkgs/vm	int a6b_run(ab *b, long budget)	Run about BUDGET instructions; the same contract as a6_run.			pkgs/vm/a64bt.cx:1651
+fn	a6b_set_max_ins	vm.a64bt	pkgs	pkgs/vm	void a6b_set_max_ins(ab *b, int n)	Make blocks of at most N guest instructions (tests: 1 gives instruction-exact runs).			pkgs/vm/a64bt.cx:1727
+fn	a6b_stat	vm.a64bt	pkgs	pkgs/vm	uint64_t a6b_stat(ab *b, int which)	Counter WHICH (AB_ST_*), 0 when out of range.			pkgs/vm/a64bt.cx:1732
+fn	a6b_note	vm.a64bt	pkgs	pkgs/vm	int a6b_note(ab *b, char *out, int cap)	Counters as one line of text into OUT; returns its length.			pkgs/vm/a64bt.cx:1735
+fn	a6b_note_ops	vm.a64bt	pkgs	pkgs/vm	int a6b_note_ops(ab *b, char *out, int cap, int top)	The in-block interpreted instruction classes (bits 31..21, hex) with the highest counts, for picking the next templates; returns the length.			pkgs/vm/a64bt.cx:1750
 module	vm.acpi	vm.acpi	pkgs	pkgs/vm	#pragma cx use vm.acpi	ACPI tables for the firmware-booted PC: AML encoder, DSDT, FADT, MADT, WAET, RSDT/XSDT/RSDP and the firmware table-loader script (cxemu)			pkgs/vm/acpi.cx
 type	ac_cfg	vm.acpi	pkgs	pkgs/vm	typedef struct ac_cfg				pkgs/vm/acpi.cx:38
 type	ac_out	vm.acpi	pkgs	pkgs/vm	typedef struct ac_out				pkgs/vm/acpi.cx:47
@@ -3099,6 +3102,18 @@ fn	vmc_dir	vm.cpio	pkgs	pkgs/vm	int vmc_dir(vmc_buf *b, const char *name, int mo
 fn	vmc_file	vm.cpio	pkgs	pkgs/vm	int vmc_file(vmc_buf *b, const char *name, int mode, const void *data, long n)	A regular file NAME with permission bits MODE and contents DATA[0..N).			pkgs/vm/cpio.cx:84
 fn	vmc_node	vm.cpio	pkgs	pkgs/vm	int vmc_node(vmc_buf *b, const char *name, int mode, int major, int minor)	A character device node NAME (MODE permission bits) for MAJOR:MINOR, e.g.			pkgs/vm/cpio.cx:89
 fn	vmc_finish	vm.cpio	pkgs	pkgs/vm	int vmc_finish(vmc_buf *b)	Append the trailer; the archive is b->p[0..b->n).			pkgs/vm/cpio.cx:94
+module	vm.fatimg	vm.fatimg	pkgs	pkgs/vm	#pragma cx use vm.fatimg	FAT16 job-disk image writer with long names (CXQJOB disk of Windows runner VMs)			pkgs/vm/fatimg.cx
+type	vmf_file	vm.fatimg	pkgs	pkgs/vm	typedef struct vmf_file				pkgs/vm/fatimg.cx:22
+const	VMF_SECTORS	vm.fatimg	pkgs	pkgs/vm	VMF_SECTORS = 32768				pkgs/vm/fatimg.cx:25
+const	VMF_FATSZ	vm.fatimg	pkgs	pkgs/vm	VMF_FATSZ = 32				pkgs/vm/fatimg.cx:26
+const	VMF_SPC	vm.fatimg	pkgs	pkgs/vm	VMF_SPC = 4				pkgs/vm/fatimg.cx:27
+const	VMF_ROOT_SECT	vm.fatimg	pkgs	pkgs/vm	VMF_ROOT_SECT = 1 + 2 * VMF_FATSZ				pkgs/vm/fatimg.cx:28
+const	VMF_ROOT_ENTS	vm.fatimg	pkgs	pkgs/vm	VMF_ROOT_ENTS = 512				pkgs/vm/fatimg.cx:29
+const	VMF_DATA_SECT	vm.fatimg	pkgs	pkgs/vm	VMF_DATA_SECT = VMF_ROOT_SECT + VMF_ROOT_ENTS * 32				pkgs/vm/fatimg.cx:30
+const	VMF_MAX_FILES	vm.fatimg	pkgs	pkgs/vm	VMF_MAX_FILES = 100				pkgs/vm/fatimg.cx:31
+fn	vmf_size	vm.fatimg	pkgs	pkgs/vm	long vmf_size(void)				pkgs/vm/fatimg.cx:34
+fn	vmf_make	vm.fatimg	pkgs	pkgs/vm	long vmf_make(unsigned char *img, long cap, const char *label, const vmf_file *f, int nf)	Build the volume in IMG[0..CAP).			pkgs/vm/fatimg.cx:101
+fn	vmf_find	vm.fatimg	pkgs	pkgs/vm	int vmf_find(const unsigned char *img, long n, const char *name, long *size)	the start offset of file NAME in the volume IMG[0..N), its size in *SIZE; -ENOENT			pkgs/vm/fatimg.cx:200
 module	vm.fdt	vm.fdt	pkgs	pkgs/vm	#pragma cx use vm.fdt	Flattened device tree (DTB v17) writer and lookup reader (cxemu)			pkgs/vm/fdt.cx
 type	vfd_tree	vm.fdt	pkgs	pkgs/vm	typedef struct vfd_tree				pkgs/vm/fdt.cx:31
 fn	vfd_be32	vm.fdt	pkgs	pkgs/vm	uint32_t vfd_be32(const unsigned char *p)				pkgs/vm/fdt.cx:33
@@ -3201,79 +3216,79 @@ fn	i8_pio	vm.i8042	pkgs	pkgs/vm	int i8_pio(i8_dev *c, int port, int out, unsigne
 fn	i8_kbd_sink	vm.i8042	pkgs	pkgs/vm	int i8_kbd_sink(void *ud, int type, int code, int value)				pkgs/vm/i8042.cx:543
 fn	i8_mouse_sink	vm.i8042	pkgs	pkgs/vm	int i8_mouse_sink(void *ud, int type, int code, int value)				pkgs/vm/i8042.cx:587
 module	vm.kvm	vm.kvm	pkgs	pkgs/vm	#pragma cx use vm.kvm	Linux KVM accelerator: /dev/kvm system, VM and vCPU ioctls, kvm_run exits, memory slots, irqchip, PIT, CPUID, dirty log (cxemu); arm64 host helpers (vmk_host_arch, vmk_fd_ioctl, bare VM/vCPU)			pkgs/vm/kvm.cx
-const	VMK_EXIT_UNKNOWN	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_UNKNOWN = 0				pkgs/vm/kvm.cx:88
-const	VMK_EXIT_EXCEPTION	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_EXCEPTION = 1				pkgs/vm/kvm.cx:89
-const	VMK_EXIT_IO	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_IO = 2				pkgs/vm/kvm.cx:90
-const	VMK_EXIT_HYPERCALL	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_HYPERCALL = 3				pkgs/vm/kvm.cx:91
-const	VMK_EXIT_DEBUG	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_DEBUG = 4				pkgs/vm/kvm.cx:92
-const	VMK_EXIT_HLT	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_HLT = 5				pkgs/vm/kvm.cx:93
-const	VMK_EXIT_MMIO	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_MMIO = 6				pkgs/vm/kvm.cx:94
-const	VMK_EXIT_IRQ_WINDOW_OPEN	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_IRQ_WINDOW_OPEN = 7				pkgs/vm/kvm.cx:95
-const	VMK_EXIT_SHUTDOWN	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_SHUTDOWN = 8				pkgs/vm/kvm.cx:96
-const	VMK_EXIT_FAIL_ENTRY	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_FAIL_ENTRY = 9				pkgs/vm/kvm.cx:97
-const	VMK_EXIT_INTR	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_INTR = 10				pkgs/vm/kvm.cx:98
-const	VMK_EXIT_INTERNAL_ERROR	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_INTERNAL_ERROR = 17				pkgs/vm/kvm.cx:99
-const	VMK_EXIT_SYSTEM_EVENT	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_SYSTEM_EVENT = 24				pkgs/vm/kvm.cx:100
-type	vmk_regs	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_regs	struct kvm_regs			pkgs/vm/kvm.cx:114
-type	vmk_seg	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_seg	struct kvm_segment (24 bytes)			pkgs/vm/kvm.cx:122
-type	vmk_dtable	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_dtable	struct kvm_dtable (16 bytes)			pkgs/vm/kvm.cx:129
-type	vmk_sregs	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_sregs	struct kvm_sregs (312 bytes)			pkgs/vm/kvm.cx:137
-type	vmk_cpuid_entry	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_cpuid_entry	struct kvm_cpuid_entry2 (40 bytes)			pkgs/vm/kvm.cx:143
-type	vmk_cpuid	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_cpuid				pkgs/vm/kvm.cx:148
-type	vmk_sys	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_sys				pkgs/vm/kvm.cx:153
-type	vmk_vm	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_vm				pkgs/vm/kvm.cx:158
-type	vmk_vcpu	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_vcpu	The kvm_run block is read through byte offsets (uapi layout, x86_64):   0 request_interrupt_window u8, 1 immediate_exit u8, 8 exit_reason u32,   12 ready_for_interrupt_injection u8, 13 if_flag u8, 32....			pkgs/vm/kvm.cx:173
-type	vmk_nr	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_nr				pkgs/vm/kvm.cx:179
-fn	vmk_unmap	vm.kvm	pkgs	pkgs/vm	int vmk_unmap(void *p, long n)	Unmap N bytes at P that a vmk_* call mapped.			pkgs/vm/kvm.cx:221
-fn	vmk_supported	vm.kvm	pkgs	pkgs/vm	int vmk_supported(void)	1 when this host can attempt the x86 PC machine (Linux x86_64), else 0.			pkgs/vm/kvm.cx:229
-fn	vmk_host_arch	vm.kvm	pkgs	pkgs/vm	const char *vmk_host_arch(void)	The KVM host architecture ("x86_64" or "arm64") when this is Linux on one of them, else 0.			pkgs/vm/kvm.cx:235
-fn	vmk_fd_ioctl	vm.kvm	pkgs	pkgs/vm	long vmk_fd_ioctl(int fd, long req, void *arg)	ioctl(2) on any KVM fd (system, VM, vCPU or device): the result or -errno.			pkgs/vm/kvm.cx:241
-fn	vmk_open	vm.kvm	pkgs	pkgs/vm	int vmk_open(vmk_sys *k)	Open /dev/kvm into K and check the stable API version (12) and the vCPU mmap size.			pkgs/vm/kvm.cx:248
-fn	vmk_check_ext	vm.kvm	pkgs	pkgs/vm	long vmk_check_ext(vmk_sys *k, long cap)	KVM_CHECK_EXTENSION on the system fd: the capability value (0 = absent) or -errno.			pkgs/vm/kvm.cx:274
-fn	vmk_close	vm.kvm	pkgs	pkgs/vm	void vmk_close(vmk_sys *k)	Close the system fd.			pkgs/vm/kvm.cx:280
-fn	vmk_vm_create	vm.kvm	pkgs	pkgs/vm	int vmk_vm_create(vmk_sys *k, vmk_vm *vm)	Create a VM with the x86 PC set-up every guest here needs: TSS and identity-map pages at 0xfeffc000..0xfeffffff (Intel VMX needs them for real mode; VMK_IDMAP_GPA / VMK_IDMAP_SIZE), in-kernel PIC + IO...			pkgs/vm/kvm.cx:288
-fn	vmk_vm_close	vm.kvm	pkgs	pkgs/vm	void vmk_vm_close(vmk_vm *vm)	Close the VM fd (its slots and vCPUs go with it once their fds are closed).			pkgs/vm/kvm.cx:315
-fn	vmk_mem_alloc	vm.kvm	pkgs	pkgs/vm	int vmk_mem_alloc(long n, unsigned char **p)	Map N bytes (a multiple of 4096) of zeroed anonymous memory for guest RAM into *P.			pkgs/vm/kvm.cx:322
-fn	vmk_mem_slot	vm.kvm	pkgs	pkgs/vm	int vmk_mem_slot(vmk_vm *vm, int slot, uint64_t gpa, void *host, uint64_t n, int flags)	Back guest-physical [GPA, GPA+N) with host memory HOST in slot SLOT (FLAGS: VMK_MEM_*).			pkgs/vm/kvm.cx:334
-fn	vmk_dirty_log	vm.kvm	pkgs	pkgs/vm	int vmk_dirty_log(vmk_vm *vm, int slot, void *bitmap)	KVM_GET_DIRTY_LOG for SLOT into BITMAP (one bit per 4 KiB page, 64-bit aligned, cleared by the kernel after the read).			pkgs/vm/kvm.cx:351
-fn	vmk_irq_line	vm.kvm	pkgs	pkgs/vm	int vmk_irq_line(vmk_vm *vm, int irq, int level)	Raise (LEVEL 1) or lower (0) interrupt line IRQ of the in-kernel PIC/IOAPIC.			pkgs/vm/kvm.cx:364
-fn	vmk_gsi_routing_pc	vm.kvm	pkgs	pkgs/vm	int vmk_gsi_routing_pc(vmk_vm *vm)	Route the 24 interrupt lines the way a PC wires them: line N to 8259 input N (N < 16, not 2) and to I/O APIC input N, except line 0 (the 8254), which reaches I/O APIC input 2.			pkgs/vm/kvm.cx:376
-fn	vmk_msi	vm.kvm	pkgs	pkgs/vm	int vmk_msi(vmk_vm *vm, uint64_t addr, uint32_t data)	Deliver the message-signalled interrupt a device would write: ADDR is the 64-bit message address (0xfeeXXXXX), DATA the message data (vector, delivery mode, trigger).			pkgs/vm/kvm.cx:404
-fn	vmk_vm_create_bare	vm.kvm	pkgs	pkgs/vm	int vmk_vm_create_bare(vmk_sys *k, vmk_vm *vm, long type)	Create a VM of machine TYPE (KVM_CREATE_VM argument; arm64: IPA bits, 0 = 40) with no architecture set-up: the arm64 machine (vm.virt) adds its own interrupt controller.			pkgs/vm/kvm.cx:438
-fn	vmk_vcpu_open	vm.kvm	pkgs	pkgs/vm	int vmk_vcpu_open(vmk_vm *vm, int id, vmk_vcpu *c)	Create vCPU ID of VM into C: its fd and the mmapped kvm_run block, no per-architecture state.			pkgs/vm/kvm.cx:450
-fn	vmk_vcpu_create	vm.kvm	pkgs	pkgs/vm	int vmk_vcpu_create(vmk_vm *vm, int id, vmk_vcpu *c)	Create vCPU ID of VM into C: its fd, the mmapped kvm_run block and the host-supported CPUID.			pkgs/vm/kvm.cx:471
-fn	vmk_vcpu_close	vm.kvm	pkgs	pkgs/vm	void vmk_vcpu_close(vmk_vcpu *c)	Unmap kvm_run and close the vCPU fd.			pkgs/vm/kvm.cx:502
-fn	vmk_run	vm.kvm	pkgs	pkgs/vm	int vmk_run(vmk_vcpu *c)	KVM_RUN once: 0 with c->run describing the exit, -EINTR when a signal stopped it, or -errno.			pkgs/vm/kvm.cx:511
-fn	vmk_get_regs	vm.kvm	pkgs	pkgs/vm	int vmk_get_regs(vmk_vcpu *c, vmk_regs *r)				pkgs/vm/kvm.cx:516
-fn	vmk_set_regs	vm.kvm	pkgs	pkgs/vm	int vmk_set_regs(vmk_vcpu *c, const vmk_regs *r)				pkgs/vm/kvm.cx:521
-fn	vmk_get_sregs	vm.kvm	pkgs	pkgs/vm	int vmk_get_sregs(vmk_vcpu *c, vmk_sregs *s)				pkgs/vm/kvm.cx:526
-fn	vmk_set_sregs	vm.kvm	pkgs	pkgs/vm	int vmk_set_sregs(vmk_vcpu *c, const vmk_sregs *s)				pkgs/vm/kvm.cx:531
-fn	vmk_vcpu_ioctl	vm.kvm	pkgs	pkgs/vm	long vmk_vcpu_ioctl(vmk_vcpu *c, long req, void *arg)	Generic vCPU / VM ioctl for state calls this module does not wrap yet (snapshots).			pkgs/vm/kvm.cx:537
-fn	vmk_vm_ioctl	vm.kvm	pkgs	pkgs/vm	long vmk_vm_ioctl(vmk_vm *vm, long req, void *arg)				pkgs/vm/kvm.cx:542
-fn	vmk_exit_reason	vm.kvm	pkgs	pkgs/vm	int vmk_exit_reason(const vmk_vcpu *c)				pkgs/vm/kvm.cx:556
-fn	vmk_io_dir	vm.kvm	pkgs	pkgs/vm	int vmk_io_dir(const vmk_vcpu *c)	IO exit: direction (0 in, 1 out), access size, port, repeat count, and the data pointer inside kvm_run (count * size bytes: read them for out, fill them for in).			pkgs/vm/kvm.cx:560
-fn	vmk_io_size	vm.kvm	pkgs	pkgs/vm	int vmk_io_size(const vmk_vcpu *c)				pkgs/vm/kvm.cx:561
-fn	vmk_io_port	vm.kvm	pkgs	pkgs/vm	int vmk_io_port(const vmk_vcpu *c)				pkgs/vm/kvm.cx:562
-fn	vmk_io_count	vm.kvm	pkgs	pkgs/vm	int vmk_io_count(const vmk_vcpu *c)				pkgs/vm/kvm.cx:563
-fn	vmk_io_data	vm.kvm	pkgs	pkgs/vm	unsigned char *vmk_io_data(vmk_vcpu *c)				pkgs/vm/kvm.cx:565
-fn	vmk_mmio_addr	vm.kvm	pkgs	pkgs/vm	uint64_t vmk_mmio_addr(const vmk_vcpu *c)	MMIO exit: guest-physical address, length (1..8), 1 for a write; the data bytes at run+40.			pkgs/vm/kvm.cx:572
-fn	vmk_mmio_len	vm.kvm	pkgs	pkgs/vm	int vmk_mmio_len(const vmk_vcpu *c)				pkgs/vm/kvm.cx:573
-fn	vmk_mmio_is_write	vm.kvm	pkgs	pkgs/vm	int vmk_mmio_is_write(const vmk_vcpu *c)				pkgs/vm/kvm.cx:574
-fn	vmk_mmio_data	vm.kvm	pkgs	pkgs/vm	unsigned char *vmk_mmio_data(vmk_vcpu *c)				pkgs/vm/kvm.cx:575
-fn	vmk_exit_detail	vm.kvm	pkgs	pkgs/vm	uint64_t vmk_exit_detail(const vmk_vcpu *c)	Entry failure reason / internal error sub-code / system event type, by exit kind.			pkgs/vm/kvm.cx:578
-fn	vmk_ready_for_irq	vm.kvm	pkgs	pkgs/vm	int vmk_ready_for_irq(const vmk_vcpu *c)	1 when the guest has interrupts enabled and an interrupt can be injected now.			pkgs/vm/kvm.cx:581
-fn	vmk_request_irq_window	vm.kvm	pkgs	pkgs/vm	void vmk_request_irq_window(vmk_vcpu *c, int on)	Ask KVM_RUN to return as soon as the guest can take an interrupt (1) or not (0).			pkgs/vm/kvm.cx:584
-fn	vmk_immediate_exit	vm.kvm	pkgs	pkgs/vm	void vmk_immediate_exit(vmk_vcpu *c, int on)	Make the next KVM_RUN return at once with -EINTR (used to stop a vCPU from a signal handler).			pkgs/vm/kvm.cx:587
-type	vmk_buf	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_buf				pkgs/vm/kvm.cx:594
-fn	vmk_buf_free	vm.kvm	pkgs	pkgs/vm	void vmk_buf_free(vmk_buf *b)				pkgs/vm/kvm.cx:596
-fn	vmk_rec_put	vm.kvm	pkgs	pkgs/vm	void vmk_rec_put(vmk_buf *b, uint32_t tag, const void *data, long n)	Append record TAG with N bytes of DATA.			pkgs/vm/kvm.cx:605
-fn	vmk_rec_get	vm.kvm	pkgs	pkgs/vm	int vmk_rec_get(const unsigned char *p, long n, uint32_t tag, const unsigned char **data, long *dn)	The bytes of the first record TAG in P[0..N) into *DATA / *DN; 0, or -ENOENT.			pkgs/vm/kvm.cx:632
-fn	vmk_rec_copy	vm.kvm	pkgs	pkgs/vm	int vmk_rec_copy(const unsigned char *p, long n, uint32_t tag, void *dst, long want)	Like vmk_rec_get, but the record must be exactly WANT bytes; copied into DST.			pkgs/vm/kvm.cx:650
-fn	vmk_cpu_save	vm.kvm	pkgs	pkgs/vm	int vmk_cpu_save(vmk_vcpu *c, vmk_buf *b)	Save vCPU C's architectural state (registers, XSAVE, XCRs, MSRs, events, debug registers, LAPIC, MP state) as records in B.			pkgs/vm/kvm.cx:722
-fn	vmk_cpu_load	vm.kvm	pkgs	pkgs/vm	int vmk_cpu_load(vmk_vcpu *c, const unsigned char *p, long n)	Load the state vmk_cpu_save wrote (records in P[0..N)) into vCPU C, in the order KVM needs: special registers (APIC base) before the LAPIC, MSRs before events.			pkgs/vm/kvm.cx:765
-fn	vmk_vm_save	vm.kvm	pkgs	pkgs/vm	int vmk_vm_save(vmk_vm *vm, vmk_buf *b)	Save the in-kernel interrupt controllers (PIC master, PIC slave, IOAPIC), the PIT and the kvmclock of VM as records in B.			pkgs/vm/kvm.cx:828
-fn	vmk_vm_load	vm.kvm	pkgs	pkgs/vm	int vmk_vm_load(vmk_vm *vm, const unsigned char *p, long n)	Load what vmk_vm_save wrote into VM (created by vmk_vm_create, same irqchip and PIT).			pkgs/vm/kvm.cx:848
-fn	vmk_mem_map_file	vm.kvm	pkgs	pkgs/vm	int vmk_mem_map_file(void *host, long n, int fd)	Replace N bytes of guest RAM at HOST (an earlier vmk_mem_alloc mapping) with a private copy-on-write mapping of file FD from offset 0: many VMs restored from one RAM file share its pages until they wr...			pkgs/vm/kvm.cx:872
+const	VMK_EXIT_UNKNOWN	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_UNKNOWN = 0				pkgs/vm/kvm.cx:90
+const	VMK_EXIT_EXCEPTION	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_EXCEPTION = 1				pkgs/vm/kvm.cx:91
+const	VMK_EXIT_IO	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_IO = 2				pkgs/vm/kvm.cx:92
+const	VMK_EXIT_HYPERCALL	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_HYPERCALL = 3				pkgs/vm/kvm.cx:93
+const	VMK_EXIT_DEBUG	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_DEBUG = 4				pkgs/vm/kvm.cx:94
+const	VMK_EXIT_HLT	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_HLT = 5				pkgs/vm/kvm.cx:95
+const	VMK_EXIT_MMIO	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_MMIO = 6				pkgs/vm/kvm.cx:96
+const	VMK_EXIT_IRQ_WINDOW_OPEN	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_IRQ_WINDOW_OPEN = 7				pkgs/vm/kvm.cx:97
+const	VMK_EXIT_SHUTDOWN	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_SHUTDOWN = 8				pkgs/vm/kvm.cx:98
+const	VMK_EXIT_FAIL_ENTRY	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_FAIL_ENTRY = 9				pkgs/vm/kvm.cx:99
+const	VMK_EXIT_INTR	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_INTR = 10				pkgs/vm/kvm.cx:100
+const	VMK_EXIT_INTERNAL_ERROR	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_INTERNAL_ERROR = 17				pkgs/vm/kvm.cx:101
+const	VMK_EXIT_SYSTEM_EVENT	vm.kvm	pkgs	pkgs/vm	VMK_EXIT_SYSTEM_EVENT = 24				pkgs/vm/kvm.cx:102
+type	vmk_regs	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_regs	struct kvm_regs			pkgs/vm/kvm.cx:116
+type	vmk_seg	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_seg	struct kvm_segment (24 bytes)			pkgs/vm/kvm.cx:124
+type	vmk_dtable	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_dtable	struct kvm_dtable (16 bytes)			pkgs/vm/kvm.cx:131
+type	vmk_sregs	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_sregs	struct kvm_sregs (312 bytes)			pkgs/vm/kvm.cx:139
+type	vmk_cpuid_entry	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_cpuid_entry	struct kvm_cpuid_entry2 (40 bytes)			pkgs/vm/kvm.cx:145
+type	vmk_cpuid	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_cpuid				pkgs/vm/kvm.cx:150
+type	vmk_sys	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_sys				pkgs/vm/kvm.cx:155
+type	vmk_vm	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_vm				pkgs/vm/kvm.cx:160
+type	vmk_vcpu	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_vcpu	The kvm_run block is read through byte offsets (uapi layout, x86_64):   0 request_interrupt_window u8, 1 immediate_exit u8, 8 exit_reason u32,   12 ready_for_interrupt_injection u8, 13 if_flag u8, 32....			pkgs/vm/kvm.cx:175
+type	vmk_nr	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_nr				pkgs/vm/kvm.cx:181
+fn	vmk_unmap	vm.kvm	pkgs	pkgs/vm	int vmk_unmap(void *p, long n)	Unmap N bytes at P that a vmk_* call mapped.			pkgs/vm/kvm.cx:223
+fn	vmk_supported	vm.kvm	pkgs	pkgs/vm	int vmk_supported(void)	1 when this host can attempt the x86 PC machine (Linux x86_64), else 0.			pkgs/vm/kvm.cx:231
+fn	vmk_host_arch	vm.kvm	pkgs	pkgs/vm	const char *vmk_host_arch(void)	The KVM host architecture ("x86_64" or "arm64") when this is Linux on one of them, else 0.			pkgs/vm/kvm.cx:237
+fn	vmk_fd_ioctl	vm.kvm	pkgs	pkgs/vm	long vmk_fd_ioctl(int fd, long req, void *arg)	ioctl(2) on any KVM fd (system, VM, vCPU or device): the result or -errno.			pkgs/vm/kvm.cx:243
+fn	vmk_open	vm.kvm	pkgs	pkgs/vm	int vmk_open(vmk_sys *k)	Open /dev/kvm into K and check the stable API version (12) and the vCPU mmap size.			pkgs/vm/kvm.cx:250
+fn	vmk_check_ext	vm.kvm	pkgs	pkgs/vm	long vmk_check_ext(vmk_sys *k, long cap)	KVM_CHECK_EXTENSION on the system fd: the capability value (0 = absent) or -errno.			pkgs/vm/kvm.cx:276
+fn	vmk_close	vm.kvm	pkgs	pkgs/vm	void vmk_close(vmk_sys *k)	Close the system fd.			pkgs/vm/kvm.cx:282
+fn	vmk_vm_create	vm.kvm	pkgs	pkgs/vm	int vmk_vm_create(vmk_sys *k, vmk_vm *vm)	Create a VM with the x86 PC set-up every guest here needs: TSS and identity-map pages at 0xfeffc000..0xfeffffff (Intel VMX needs them for real mode; VMK_IDMAP_GPA / VMK_IDMAP_SIZE), in-kernel PIC + IO...			pkgs/vm/kvm.cx:290
+fn	vmk_vm_close	vm.kvm	pkgs	pkgs/vm	void vmk_vm_close(vmk_vm *vm)	Close the VM fd (its slots and vCPUs go with it once their fds are closed).			pkgs/vm/kvm.cx:317
+fn	vmk_mem_alloc	vm.kvm	pkgs	pkgs/vm	int vmk_mem_alloc(long n, unsigned char **p)	Map N bytes (a multiple of 4096) of zeroed anonymous memory for guest RAM into *P.			pkgs/vm/kvm.cx:324
+fn	vmk_mem_slot	vm.kvm	pkgs	pkgs/vm	int vmk_mem_slot(vmk_vm *vm, int slot, uint64_t gpa, void *host, uint64_t n, int flags)	Back guest-physical [GPA, GPA+N) with host memory HOST in slot SLOT (FLAGS: VMK_MEM_*).			pkgs/vm/kvm.cx:336
+fn	vmk_dirty_log	vm.kvm	pkgs	pkgs/vm	int vmk_dirty_log(vmk_vm *vm, int slot, void *bitmap)	KVM_GET_DIRTY_LOG for SLOT into BITMAP (one bit per 4 KiB page, 64-bit aligned, cleared by the kernel after the read).			pkgs/vm/kvm.cx:353
+fn	vmk_irq_line	vm.kvm	pkgs	pkgs/vm	int vmk_irq_line(vmk_vm *vm, int irq, int level)	Raise (LEVEL 1) or lower (0) interrupt line IRQ of the in-kernel PIC/IOAPIC.			pkgs/vm/kvm.cx:366
+fn	vmk_gsi_routing_pc	vm.kvm	pkgs	pkgs/vm	int vmk_gsi_routing_pc(vmk_vm *vm)	Route the 24 interrupt lines the way a PC wires them: line N to 8259 input N (N < 16, not 2) and to I/O APIC input N, except line 0 (the 8254), which reaches I/O APIC input 2.			pkgs/vm/kvm.cx:378
+fn	vmk_msi	vm.kvm	pkgs	pkgs/vm	int vmk_msi(vmk_vm *vm, uint64_t addr, uint32_t data)	Deliver the message-signalled interrupt a device would write: ADDR is the 64-bit message address (0xfeeXXXXX), DATA the message data (vector, delivery mode, trigger).			pkgs/vm/kvm.cx:406
+fn	vmk_vm_create_bare	vm.kvm	pkgs	pkgs/vm	int vmk_vm_create_bare(vmk_sys *k, vmk_vm *vm, long type)	Create a VM of machine TYPE (KVM_CREATE_VM argument; arm64: IPA bits, 0 = 40) with no architecture set-up: the arm64 machine (vm.virt) adds its own interrupt controller.			pkgs/vm/kvm.cx:440
+fn	vmk_vcpu_open	vm.kvm	pkgs	pkgs/vm	int vmk_vcpu_open(vmk_vm *vm, int id, vmk_vcpu *c)	Create vCPU ID of VM into C: its fd and the mmapped kvm_run block, no per-architecture state.			pkgs/vm/kvm.cx:452
+fn	vmk_vcpu_create	vm.kvm	pkgs	pkgs/vm	int vmk_vcpu_create(vmk_vm *vm, int id, vmk_vcpu *c)	Create vCPU ID of VM into C: its fd, the mmapped kvm_run block and the host-supported CPUID.			pkgs/vm/kvm.cx:473
+fn	vmk_vcpu_close	vm.kvm	pkgs	pkgs/vm	void vmk_vcpu_close(vmk_vcpu *c)	Unmap kvm_run and close the vCPU fd.			pkgs/vm/kvm.cx:504
+fn	vmk_run	vm.kvm	pkgs	pkgs/vm	int vmk_run(vmk_vcpu *c)	KVM_RUN once: 0 with c->run describing the exit, -EINTR when a signal stopped it, or -errno.			pkgs/vm/kvm.cx:513
+fn	vmk_get_regs	vm.kvm	pkgs	pkgs/vm	int vmk_get_regs(vmk_vcpu *c, vmk_regs *r)				pkgs/vm/kvm.cx:518
+fn	vmk_set_regs	vm.kvm	pkgs	pkgs/vm	int vmk_set_regs(vmk_vcpu *c, const vmk_regs *r)				pkgs/vm/kvm.cx:523
+fn	vmk_get_sregs	vm.kvm	pkgs	pkgs/vm	int vmk_get_sregs(vmk_vcpu *c, vmk_sregs *s)				pkgs/vm/kvm.cx:528
+fn	vmk_set_sregs	vm.kvm	pkgs	pkgs/vm	int vmk_set_sregs(vmk_vcpu *c, const vmk_sregs *s)				pkgs/vm/kvm.cx:533
+fn	vmk_vcpu_ioctl	vm.kvm	pkgs	pkgs/vm	long vmk_vcpu_ioctl(vmk_vcpu *c, long req, void *arg)	Generic vCPU / VM ioctl for state calls this module does not wrap yet (snapshots).			pkgs/vm/kvm.cx:539
+fn	vmk_vm_ioctl	vm.kvm	pkgs	pkgs/vm	long vmk_vm_ioctl(vmk_vm *vm, long req, void *arg)				pkgs/vm/kvm.cx:544
+fn	vmk_exit_reason	vm.kvm	pkgs	pkgs/vm	int vmk_exit_reason(const vmk_vcpu *c)				pkgs/vm/kvm.cx:558
+fn	vmk_io_dir	vm.kvm	pkgs	pkgs/vm	int vmk_io_dir(const vmk_vcpu *c)	IO exit: direction (0 in, 1 out), access size, port, repeat count, and the data pointer inside kvm_run (count * size bytes: read them for out, fill them for in).			pkgs/vm/kvm.cx:562
+fn	vmk_io_size	vm.kvm	pkgs	pkgs/vm	int vmk_io_size(const vmk_vcpu *c)				pkgs/vm/kvm.cx:563
+fn	vmk_io_port	vm.kvm	pkgs	pkgs/vm	int vmk_io_port(const vmk_vcpu *c)				pkgs/vm/kvm.cx:564
+fn	vmk_io_count	vm.kvm	pkgs	pkgs/vm	int vmk_io_count(const vmk_vcpu *c)				pkgs/vm/kvm.cx:565
+fn	vmk_io_data	vm.kvm	pkgs	pkgs/vm	unsigned char *vmk_io_data(vmk_vcpu *c)				pkgs/vm/kvm.cx:567
+fn	vmk_mmio_addr	vm.kvm	pkgs	pkgs/vm	uint64_t vmk_mmio_addr(const vmk_vcpu *c)	MMIO exit: guest-physical address, length (1..8), 1 for a write; the data bytes at run+40.			pkgs/vm/kvm.cx:574
+fn	vmk_mmio_len	vm.kvm	pkgs	pkgs/vm	int vmk_mmio_len(const vmk_vcpu *c)				pkgs/vm/kvm.cx:575
+fn	vmk_mmio_is_write	vm.kvm	pkgs	pkgs/vm	int vmk_mmio_is_write(const vmk_vcpu *c)				pkgs/vm/kvm.cx:576
+fn	vmk_mmio_data	vm.kvm	pkgs	pkgs/vm	unsigned char *vmk_mmio_data(vmk_vcpu *c)				pkgs/vm/kvm.cx:577
+fn	vmk_exit_detail	vm.kvm	pkgs	pkgs/vm	uint64_t vmk_exit_detail(const vmk_vcpu *c)	Entry failure reason / internal error sub-code / system event type, by exit kind.			pkgs/vm/kvm.cx:580
+fn	vmk_ready_for_irq	vm.kvm	pkgs	pkgs/vm	int vmk_ready_for_irq(const vmk_vcpu *c)	1 when the guest has interrupts enabled and an interrupt can be injected now.			pkgs/vm/kvm.cx:583
+fn	vmk_request_irq_window	vm.kvm	pkgs	pkgs/vm	void vmk_request_irq_window(vmk_vcpu *c, int on)	Ask KVM_RUN to return as soon as the guest can take an interrupt (1) or not (0).			pkgs/vm/kvm.cx:586
+fn	vmk_immediate_exit	vm.kvm	pkgs	pkgs/vm	void vmk_immediate_exit(vmk_vcpu *c, int on)	Make the next KVM_RUN return at once with -EINTR (used to stop a vCPU from a signal handler).			pkgs/vm/kvm.cx:589
+type	vmk_buf	vm.kvm	pkgs	pkgs/vm	typedef struct vmk_buf				pkgs/vm/kvm.cx:596
+fn	vmk_buf_free	vm.kvm	pkgs	pkgs/vm	void vmk_buf_free(vmk_buf *b)				pkgs/vm/kvm.cx:598
+fn	vmk_rec_put	vm.kvm	pkgs	pkgs/vm	void vmk_rec_put(vmk_buf *b, uint32_t tag, const void *data, long n)	Append record TAG with N bytes of DATA.			pkgs/vm/kvm.cx:607
+fn	vmk_rec_get	vm.kvm	pkgs	pkgs/vm	int vmk_rec_get(const unsigned char *p, long n, uint32_t tag, const unsigned char **data, long *dn)	The bytes of the first record TAG in P[0..N) into *DATA / *DN; 0, or -ENOENT.			pkgs/vm/kvm.cx:634
+fn	vmk_rec_copy	vm.kvm	pkgs	pkgs/vm	int vmk_rec_copy(const unsigned char *p, long n, uint32_t tag, void *dst, long want)	Like vmk_rec_get, but the record must be exactly WANT bytes; copied into DST.			pkgs/vm/kvm.cx:652
+fn	vmk_cpu_save	vm.kvm	pkgs	pkgs/vm	int vmk_cpu_save(vmk_vcpu *c, vmk_buf *b)	Save vCPU C's architectural state (registers, XSAVE, XCRs, MSRs, events, debug registers, LAPIC, MP state) as records in B.			pkgs/vm/kvm.cx:724
+fn	vmk_cpu_load	vm.kvm	pkgs	pkgs/vm	int vmk_cpu_load(vmk_vcpu *c, const unsigned char *p, long n)	Load the state vmk_cpu_save wrote (records in P[0..N)) into vCPU C, in the order KVM needs: special registers (APIC base) before the LAPIC, MSRs before events.			pkgs/vm/kvm.cx:776
+fn	vmk_vm_save	vm.kvm	pkgs	pkgs/vm	int vmk_vm_save(vmk_vm *vm, vmk_buf *b)	Save the in-kernel interrupt controllers (PIC master, PIC slave, IOAPIC), the PIT and the kvmclock of VM as records in B.			pkgs/vm/kvm.cx:844
+fn	vmk_vm_load	vm.kvm	pkgs	pkgs/vm	int vmk_vm_load(vmk_vm *vm, const unsigned char *p, long n)	Load what vmk_vm_save wrote into VM (created by vmk_vm_create, same irqchip and PIT).			pkgs/vm/kvm.cx:864
+fn	vmk_mem_map_file	vm.kvm	pkgs	pkgs/vm	int vmk_mem_map_file(void *host, long n, int fd)	Replace N bytes of guest RAM at HOST (an earlier vmk_mem_alloc mapping) with a private copy-on-write mapping of file FD from offset 0: many VMs restored from one RAM file share its pages until they wr...			pkgs/vm/kvm.cx:888
 module	vm.nvme	vm.nvme	pkgs	pkgs/vm	#pragma cx use vm.nvme	NVMe 1.4 controller with one namespace on a raw image or copy-on-write overlay (vm.vblk): admin and NVM commands, PRP lists, MSI-X or INTx, snapshot state (cxemu)			pkgs/vm/nvme.cx
 type	nv_queue	vm.nvme	pkgs	pkgs/vm	typedef struct nv_queue				pkgs/vm/nvme.cx:50
 type	nv_err	vm.nvme	pkgs	pkgs/vm	typedef struct nv_err				pkgs/vm/nvme.cx:57
@@ -3338,15 +3353,15 @@ fn	vmp_whp_trace	vm.pc	pkgs	pkgs/vm	void vmp_whp_trace(int on)				pkgs/vm/pc.cx:
 fn	vmp_whp_cpus	vm.pc	pkgs	pkgs/vm	void vmp_whp_cpus(int n)				pkgs/vm/pc.cx:1335
 fn	vmp_whp_report	vm.pc	pkgs	pkgs/vm	long vmp_whp_report(vmp_pc *pc, char *buf, long n)	Describe the WHP run for a report: exits by kind, interrupts injected, the CPU's registers, the code and stack it is at, and where the kicker found it lately.			pkgs/vm/pc.cx:1596
 type	vmp_kmt	vm.pc	pkgs	pkgs/vm	typedef struct vmp_kmt	cx has no threads yet: a thread is a raw clone() made by a few bytes of machine code in an executable page (the child runs FN(ARG) on its own stack and ends with exit(2) of the thread).			pkgs/vm/pc.cx:2142
-type	vmp_karg	vm.pc	pkgs	pkgs/vm	typedef struct vmp_karg				pkgs/vm/pc.cx:2227
-fn	vmp_threads_selftest	vm.pc	pkgs	pkgs/vm	long vmp_threads_selftest(int n)	N threads (1 ..			pkgs/vm/pc.cx:2364
-fn	vmp_cpus	vm.pc	pkgs	pkgs/vm	int vmp_cpus(vmp_pc *pc, int n)	Give the machine N vCPUs in all (1 ..			pkgs/vm/pc.cx:2382
-fn	vmp_run	vm.pc	pkgs	pkgs/vm	int vmp_run(vmp_pc *pc, long ms)	Run the vCPU until the guest resets, powers off or fails, or MS milliseconds pass (0: no limit).			pkgs/vm/pc.cx:2423
-type	vmp_snapcfg	vm.pc	pkgs	pkgs/vm	typedef struct vmp_snapcfg	The machine set-up a snapshot needs on restore (record CONF).			pkgs/vm/pc.cx:2499
-fn	vmp_snapshot	vm.pc	pkgs	pkgs/vm	int vmp_snapshot(vmp_pc *pc, const char *dir, const void *app, long an)	Save PC (stopped between vmp_run calls) into directory DIR (created), with the caller's APP bytes (its own set-up: disk path, options) stored alongside.			pkgs/vm/pc.cx:2543
-fn	vmp_snap_config	vm.pc	pkgs	pkgs/vm	int vmp_snap_config(const char *dir, vmp_snapcfg *cfg)	The CONF record of snapshot DIR: what the caller must set up before vmp_restore (vmp_create with mem_mb, vmp_fb_enable with fb_w x fb_h when fb_w, the same virtio devices in order).			pkgs/vm/pc.cx:2653
-fn	vmp_snap_app	vm.pc	pkgs	pkgs/vm	long vmp_snap_app(const char *dir, void *dst, long cap)	The caller's APP bytes of snapshot DIR into DST (at most CAP): the byte count, or -ENOENT.			pkgs/vm/pc.cx:2665
-fn	vmp_restore	vm.pc	pkgs	pkgs/vm	int vmp_restore(vmp_pc *pc, const char *dir)	Restore snapshot DIR into PC, which the caller set up as vmp_snap_config describes and has not run yet.			pkgs/vm/pc.cx:2683
+type	vmp_karg	vm.pc	pkgs	pkgs/vm	typedef struct vmp_karg				pkgs/vm/pc.cx:2226
+fn	vmp_threads_selftest	vm.pc	pkgs	pkgs/vm	long vmp_threads_selftest(int n)	N threads (1 ..			pkgs/vm/pc.cx:2363
+fn	vmp_cpus	vm.pc	pkgs	pkgs/vm	int vmp_cpus(vmp_pc *pc, int n)	Give the machine N vCPUs in all (1 ..			pkgs/vm/pc.cx:2381
+fn	vmp_run	vm.pc	pkgs	pkgs/vm	int vmp_run(vmp_pc *pc, long ms)	Run the vCPU until the guest resets, powers off or fails, or MS milliseconds pass (0: no limit).			pkgs/vm/pc.cx:2422
+type	vmp_snapcfg	vm.pc	pkgs	pkgs/vm	typedef struct vmp_snapcfg	The machine set-up a snapshot needs on restore (record CONF).			pkgs/vm/pc.cx:2498
+fn	vmp_snapshot	vm.pc	pkgs	pkgs/vm	int vmp_snapshot(vmp_pc *pc, const char *dir, const void *app, long an)	Save PC (stopped between vmp_run calls) into directory DIR (created), with the caller's APP bytes (its own set-up: disk path, options) stored alongside.			pkgs/vm/pc.cx:2542
+fn	vmp_snap_config	vm.pc	pkgs	pkgs/vm	int vmp_snap_config(const char *dir, vmp_snapcfg *cfg)	The CONF record of snapshot DIR: what the caller must set up before vmp_restore (vmp_create with mem_mb, vmp_fb_enable with fb_w x fb_h when fb_w, the same virtio devices in order).			pkgs/vm/pc.cx:2652
+fn	vmp_snap_app	vm.pc	pkgs	pkgs/vm	long vmp_snap_app(const char *dir, void *dst, long cap)	The caller's APP bytes of snapshot DIR into DST (at most CAP): the byte count, or -ENOENT.			pkgs/vm/pc.cx:2664
+fn	vmp_restore	vm.pc	pkgs	pkgs/vm	int vmp_restore(vmp_pc *pc, const char *dir)	Restore snapshot DIR into PC, which the caller set up as vmp_snap_config describes and has not run yet.			pkgs/vm/pc.cx:2682
 module	vm.pcboot	vm.pcboot	pkgs	pkgs/vm	#pragma cx use vm.pcboot	x86_64 Linux direct boot: bzImage 64-bit entry, zero page, E820, initrd, LFB screen_info, identity paging (cxemu)			pkgs/vm/pcboot.cx
 const	VMB_GDT	vm.pcboot	pkgs	pkgs/vm	VMB_GDT = 0x500				pkgs/vm/pcboot.cx:24
 const	VMB_ZERO_PAGE	vm.pcboot	pkgs	pkgs/vm	VMB_ZERO_PAGE = 0x7000				pkgs/vm/pcboot.cx:25
@@ -3881,18 +3896,18 @@ fn	xn_stat_l2d	vm.xnu	pkgs	pkgs/vm	void xn_stat_l2d(const unsigned char *l, unsi
 fn	xn_dents_l2d	vm.xnu	pkgs	pkgs/vm	long xn_dents_l2d(const unsigned char *in, long n, unsigned char *out, long cap, long *used)	Linux dirent64 records -> Darwin struct direntry (getdirentries64).			pkgs/vm/xnu.cx:268
 fn	__attribute__	vm.xnu	pkgs	pkgs/vm	__attribute__((section(".text"))) static const unsigned char xn_restorer[] =	rt_sigreturn trampoline inside the loader image (allowed by the dispatch range)			pkgs/vm/xnu.cx:372
 fn	xn_is_macho	vm.xnu	pkgs	pkgs/vm	int xn_is_macho(const char *path)				pkgs/vm/xnu.cx:417
-fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1068
-fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1134
-fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1153
-fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:1328
-fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:1330
-fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:1527
-fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:1541
-fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:1547
-fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:1557
-fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:1570
-fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:1572
-fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:1576
+fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1071
+fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1137
+fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1156
+fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:1569
+fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:1571
+fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:1768
+fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:1782
+fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:1788
+fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:1798
+fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:1811
+fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:1813
+fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:1817
 module	vm.xnuemu	vm.xnuemu	pkgs	pkgs/vm	#pragma cx use vm.xnuemu				pkgs/vm/xnuemu.cx
 fn	xne_install	vm.xnuemu	pkgs	pkgs/vm	int xne_install(void)				pkgs/vm/xnuemu.cx:228
 module	vt.parse	vt.parse	pkgs	pkgs/vt	#pragma cx use vt.parse	DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation			pkgs/vt/parse.cx
@@ -4286,12 +4301,12 @@ const	SY_CAP_TERMIOS	sys.capgen	std	std/sys	SY_CAP_TERMIOS = 11	Generated by too
 const	SY_CAP_COUNT	sys.capgen	std	std/sys	SY_CAP_COUNT = 12	Generated by tools/cap-gen.cx --write from build/std-surface.tsv; do not edit by hand.			std/sys/capgen.cx:19
 fn	sy_cap_tab_get	sys.capgen	std	std/sys	int sy_cap_tab_get(int cap, int col)	the table is module-private: cap.cx reads it through this exported getter	returns-table-ptr	all	std/sys/capgen.cx:50
 module	sys.dl	sys.dl	std	std/sys	#pragma cx use sys.dl				std/sys/dl.cx
-fn	sy_rtld_now	sys.dl	std	std/sys	int sy_rtld_now(void)		returns-neg-errno-or-null	linux,macos	std/sys/dl.cx:409
-fn	sy_dl_addr	sys.dl	std	std/sys	int sy_dl_addr(int slot, unsigned long long *out)	Slot 0 dlopen, 1 dlsym, 2 dlclose, 3 dlerror.	returns-neg-errno-or-null	linux,macos	std/sys/dl.cx:412
+fn	sy_rtld_now	sys.dl	std	std/sys	int sy_rtld_now(void)		returns-neg-errno-or-null	linux,macos	std/sys/dl.cx:416
+fn	sy_dl_addr	sys.dl	std	std/sys	int sy_dl_addr(int slot, unsigned long long *out)	Slot 0 dlopen, 1 dlsym, 2 dlclose, 3 dlerror.	returns-neg-errno-or-null	linux,macos	std/sys/dl.cx:419
 module	sys.dlcall	sys.dlcall	std	std/sys	#pragma cx use sys.dlcall				std/sys/dlcall.cx
-fn	sy_dlopen	sys.dlcall	std	std/sys	void *sy_dlopen(const char *path, int mode)		returns-null-or-neg-errno	linux,macos	std/sys/dlcall.cx:51
-fn	sy_dlsym	sys.dlcall	std	std/sys	void *sy_dlsym(void *handle, const char *name)		returns-null-or-neg-errno	linux,macos	std/sys/dlcall.cx:53
-fn	sy_dlclose	sys.dlcall	std	std/sys	int sy_dlclose(void *handle)		returns-null-or-neg-errno	linux,macos	std/sys/dlcall.cx:55
+fn	sy_dlopen	sys.dlcall	std	std/sys	void *sy_dlopen(const char *path, int mode)		returns-null-or-neg-errno	linux,macos	std/sys/dlcall.cx:56
+fn	sy_dlsym	sys.dlcall	std	std/sys	void *sy_dlsym(void *handle, const char *name)		returns-null-or-neg-errno	linux,macos	std/sys/dlcall.cx:58
+fn	sy_dlclose	sys.dlcall	std	std/sys	int sy_dlclose(void *handle)		returns-null-or-neg-errno	linux,macos	std/sys/dlcall.cx:60
 module	sys.env	sys.env	std	std/sys	#pragma cx use sys.env				std/sys/env.cx
 fn	sy_env	sys.env	std	std/sys	const char *sy_env(const char *name)		returns-neg-errno	all	std/sys/env.cx:164
 fn	sy_env_vec	sys.env	std	std/sys	char **sy_env_vec(void)	NULL-ended "NAME=value" vector, or 0 when this process has none.	returns-neg-errno	all	std/sys/env.cx:223
@@ -4328,69 +4343,70 @@ module	sys.fd	sys.fd	std	std/sys	#pragma cx use sys.fd				std/sys/fd.cx
 fn	sy_dup	sys.fd	std	std/sys	int sy_dup(int fd)		returns-neg-errno	linux,macos,windows	std/sys/fd.cx:37
 fn	sy_dup2	sys.fd	std	std/sys	int sy_dup2(int oldfd, int newfd)		returns-neg-errno	linux,macos,windows	std/sys/fd.cx:41
 module	sys.ffi	sys.ffi	std	std/sys	#pragma cx use sys.ffi				std/sys/ffi.cx
-const	SY_FFI_VOID	sys.ffi	std	std/sys	SY_FFI_VOID = 0				std/sys/ffi.cx:40
-const	SY_FFI_POINTER	sys.ffi	std	std/sys	SY_FFI_POINTER = 5				std/sys/ffi.cx:41
-const	SY_FFI_NOW	sys.ffi	std	std/sys	SY_FFI_NOW = 2	RTLD_NOW, the same on glibc and macOS			std/sys/ffi.cx:42
-const	SY_FFI_MAX_ARGS	sys.ffi	std	std/sys	SY_FFI_MAX_ARGS = 32				std/sys/ffi.cx:43
-fn	sy_ffi_default	sys.ffi	std	std/sys	void *sy_ffi_default(void)	the loader's RTLD_DEFAULT handle for sy_ffi_dlsym	returns-neg-errno	all	std/sys/ffi.cx:55
-fn	sy_ffi_now_global	sys.ffi	std	std/sys	int sy_ffi_now_global(void)	RTLD_NOW | RTLD_GLOBAL for this platform	returns-neg-errno	all	std/sys/ffi.cx:57
-fn	sy_ffi_dlopen	sys.ffi	std	std/sys	void *sy_ffi_dlopen(const char *path, int mode)		returns-neg-errno	all	std/sys/ffi.cx:143
-fn	sy_ffi_dlsym	sys.ffi	std	std/sys	void *sy_ffi_dlsym(void *handle, const char *name)		returns-neg-errno	all	std/sys/ffi.cx:144
-fn	sy_ffi_dlclose	sys.ffi	std	std/sys	int sy_ffi_dlclose(void *handle)		returns-neg-errno	all	std/sys/ffi.cx:145
-fn	sy_ffi_dlerror	sys.ffi	std	std/sys	const char *sy_ffi_dlerror(void)		returns-neg-errno	all	std/sys/ffi.cx:146
-fn	sy_ffi_set_bridge_mode	sys.ffi	std	std/sys	int sy_ffi_set_bridge_mode(int force_reread)	-1: (re)read UNISACC_FFI_BRIDGE and apply it; 0 known value applied, -1 unknown value refused.	returns-neg-errno	all	std/sys/ffi.cx:149
-fn	sy_ffi_last_error	sys.ffi	std	std/sys	const char *sy_ffi_last_error(void)		returns-neg-errno	all	std/sys/ffi.cx:151
-fn	sy_ffi_call	sys.ffi	std	std/sys	int sy_ffi_call(void *fn, int ret_kind, int *kinds, void **vals, int n, int nfixed, void *ret)		returns-neg-errno	all	std/sys/ffi.cx:153
+const	SY_FFI_VOID	sys.ffi	std	std/sys	SY_FFI_VOID = 0				std/sys/ffi.cx:36
+const	SY_FFI_POINTER	sys.ffi	std	std/sys	SY_FFI_POINTER = 5				std/sys/ffi.cx:37
+const	SY_FFI_NOW	sys.ffi	std	std/sys	SY_FFI_NOW = 2	RTLD_NOW, the same on glibc and macOS			std/sys/ffi.cx:38
+const	SY_FFI_MAX_ARGS	sys.ffi	std	std/sys	SY_FFI_MAX_ARGS = 32				std/sys/ffi.cx:39
+const	SY_FFI_ENOTSUP	sys.ffi	std	std/sys	SY_FFI_ENOTSUP = 95				std/sys/ffi.cx:40
+fn	sy_ffi_default	sys.ffi	std	std/sys	void *sy_ffi_default(void)		returns-neg-errno	all	std/sys/ffi.cx:59
+fn	sy_ffi_now_global	sys.ffi	std	std/sys	int sy_ffi_now_global(void)	RTLD_NOW | RTLD_GLOBAL for this platform	returns-neg-errno	all	std/sys/ffi.cx:61
+fn	sy_ffi_dlopen	sys.ffi	std	std/sys	void *sy_ffi_dlopen(const char *path, int mode)		returns-neg-errno	all	std/sys/ffi.cx:181
+fn	sy_ffi_dlsym	sys.ffi	std	std/sys	void *sy_ffi_dlsym(void *handle, const char *name)		returns-neg-errno	all	std/sys/ffi.cx:182
+fn	sy_ffi_dlclose	sys.ffi	std	std/sys	int sy_ffi_dlclose(void *handle)		returns-neg-errno	all	std/sys/ffi.cx:183
+fn	sy_ffi_dlerror	sys.ffi	std	std/sys	const char *sy_ffi_dlerror(void)		returns-neg-errno	all	std/sys/ffi.cx:184
+fn	sy_ffi_set_bridge_mode	sys.ffi	std	std/sys	int sy_ffi_set_bridge_mode(int force_reread)	-1: (re)read UNISACC_FFI_BRIDGE and apply it; 0 known value applied, -1 unknown value refused.	returns-neg-errno	all	std/sys/ffi.cx:187
+fn	sy_ffi_last_error	sys.ffi	std	std/sys	const char *sy_ffi_last_error(void)		returns-neg-errno	all	std/sys/ffi.cx:189
+fn	sy_ffi_call	sys.ffi	std	std/sys	int sy_ffi_call(void *fn, int ret_kind, int *kinds, void **vals, int n, int nfixed, void *ret)		returns-neg-errno	all	std/sys/ffi.cx:191
 module	sys.fs	sys.fs	std	std/sys	#pragma cx use sys.fs				std/sys/fs.cx
-type	sy_stat_t	sys.fs	std	std/sys	typedef struct sy_stat_t				std/sys/fs.cx:141
-type	sy_statvfs_t	sys.fs	std	std/sys	typedef struct sy_statvfs_t	Filesystem capacity.			std/sys/fs.cx:151
-fn	sy_fstat	sys.fs	std	std/sys	int sy_fstat(int fd, sy_stat_t *out)	fstat FD into OUT.	returns-neg-errno	all	std/sys/fs.cx:249
-fn	sy_fstat_links	sys.fs	std	std/sys	int sy_fstat_links(int fd, sy_stat_t *out, long *links)	Read the usual FD status and its link count in the same stat snapshot.	returns-neg-errno	all	std/sys/fs.cx:260
-fn	sy_stat_trusted_owner	sys.fs	std	std/sys	int sy_stat_trusted_owner(const sy_stat_t *st, long uid)	Root or the selected owner may write; group and others may not.	returns-neg-errno	all	std/sys/fs.cx:269
-fn	sy_reg_size	sys.fs	std	std/sys	long sy_reg_size(int fd)	Byte size of FD when it is a regular file.	returns-neg-errno	all	std/sys/fs.cx:276
-fn	sy_open	sys.fs	std	std/sys	int sy_open(const char *path, int flags, int mode)	Open PATH with the prelude's O_* FLAGS and MODE (used with O_CREAT), retrying EINTR.	returns-neg-errno	all	std/sys/fs.cx:283
-fn	sy_open_new	sys.fs	std	std/sys	int sy_open_new(const char *path, int mode)	Create a new file.	returns-neg-errno	all	std/sys/fs.cx:310
-fn	sy_open_read	sys.fs	std	std/sys	int sy_open_read(const char *path)	Open PATH for reading.	returns-neg-errno	all	std/sys/fs.cx:316
-fn	sy_open_read_nonblocking	sys.fs	std	std/sys	int sy_open_read_nonblocking(const char *path)	Open for reading with O_NONBLOCK from the first open, or fail before opening if the host cannot guarantee that flag.	returns-neg-errno	all	std/sys/fs.cx:331
-fn	sy_realpath	sys.fs	std	std/sys	int sy_realpath(const char *path, char *dst, int cap)	The canonical absolute path of PATH (symlinks, '.' and '..' resolved) into DST of CAP bytes.	returns-neg-errno	all	std/sys/fs.cx:416
-fn	sy_self_path	sys.fs	std	std/sys	int sy_self_path(char *dst, int cap)		returns-neg-errno	all	std/sys/fs.cx:531
-fn	sy_lseek	sys.fs	std	std/sys	long sy_lseek(int fd, long off, int whence)	Reposition FD to OFF from WHENCE (the prelude's SEEK_SET/SEEK_CUR/SEEK_END).	returns-neg-errno	all	std/sys/fs.cx:537
-fn	sy_read	sys.fs	std	std/sys	long sy_read(int fd, void *buf, long n)	Read up to N bytes from FD (retrying EINTR).	returns-neg-errno	all	std/sys/fs.cx:557
-fn	sy_read_once	sys.fs	std	std/sys	long sy_read_once(int fd, void *buf, long n)	One read, EINTR not retried: a single interrupted read is -EINTR.	returns-neg-errno	all	std/sys/fs.cx:567
-fn	sy_read_full	sys.fs	std	std/sys	int sy_read_full(int fd, void *buf, long n)	Read exactly N bytes into BUF (retrying EINTR, the read half of sy_write_all).	returns-neg-errno	all	std/sys/fs.cx:578
-fn	sy_write_all	sys.fs	std	std/sys	int sy_write_all(int fd, const void *buf, long n)	Write all N bytes of BUF to FD (a file or pipe; sockets: sy_send_all).	returns-neg-errno	all	std/sys/fs.cx:595
-fn	sy_fsync	sys.fs	std	std/sys	int sy_fsync(int fd)	fsync FD.	returns-neg-errno	all	std/sys/fs.cx:611
-fn	sy_fdatasync	sys.fs	std	std/sys	int sy_fdatasync(int fd)	Flush FD's data (not the inode metadata) to disk (Rust std::fs::File::sync_data, POSIX fdatasync).	returns-neg-errno	all	std/sys/fs.cx:641
-fn	sy_truncate	sys.fs	std	std/sys	int sy_truncate(int fd, long size)	Set FD's length to SIZE bytes (Rust std::fs::File::set_len, POSIX ftruncate).	returns-neg-errno	all	std/sys/fs.cx:661
-fn	sy_close	sys.fs	std	std/sys	int sy_close(int fd)	Close an owned file descriptor or socket token.	returns-neg-errno	all	std/sys/fs.cx:678
-fn	sy_mkdir	sys.fs	std	std/sys	int sy_mkdir(const char *path, int mode)	Make PATH (one level) with MODE.	returns-neg-errno	all	std/sys/fs.cx:684
-fn	sy_copy	sys.fs	std	std/sys	int sy_copy(const char *src, const char *dst, int mode)	Copy SRC to DST byte-for-byte (Rust std::fs::copy).	returns-neg-errno	all	std/sys/fs.cx:729
-fn	sy_mkfifo	sys.fs	std	std/sys	int sy_mkfifo(const char *path, int mode)	Make PATH a FIFO (named pipe) with MODE permission bits (Rust std::os::unix:: fs::symlink's sibling; POSIX mkfifo).	returns-neg-errno	all	std/sys/fs.cx:752
-fn	sy_chmod	sys.fs	std	std/sys	int sy_chmod(const char *path, int mode)	Set PATH's permission bits.	returns-neg-errno	all	std/sys/fs.cx:758
-fn	sy_chdir	sys.fs	std	std/sys	int sy_chdir(const char *path)	Make PATH this process's working directory.	returns-neg-errno	all	std/sys/fs.cx:766
-fn	sy_stat	sys.fs	std	std/sys	int sy_stat(const char *path, sy_stat_t *out)	stat PATH (following links) into OUT.	returns-neg-errno	all	std/sys/fs.cx:846
-fn	sy_statvfs	sys.fs	std	std/sys	int sy_statvfs(const char *path, sy_statvfs_t *out)		returns-neg-errno	all	std/sys/fs.cx:934
-fn	sy_disk_avail_mb	sys.fs	std	std/sys	long sy_disk_avail_mb(const char *path)	Unprivileged available bytes / 1048576.	returns-neg-errno	all	std/sys/fs.cx:940
-fn	sy_lstat	sys.fs	std	std/sys	int sy_lstat(const char *path, sy_stat_t *out)	lstat PATH without following the final component.	returns-neg-errno	all	std/sys/fs.cx:990
-fn	sy_lstatat	sys.fs	std	std/sys	int sy_lstatat(int dfd, const char *rel, sy_stat_t *out)	Metadata for nonempty relative REL from DFD.	returns-neg-errno	all	std/sys/fs.cx:1014
-fn	sy_is_reg	sys.fs	std	std/sys	int sy_is_reg(const char *path)	1 when PATH is a regular file, 0 when it exists and is not, -ENOENT when absent, otherwise -errno.	returns-neg-errno	all	std/sys/fs.cx:1021
-fn	sy_rename	sys.fs	std	std/sys	int sy_rename(const char *from, const char *to)	Rename FROM to TO.	returns-neg-errno	all	std/sys/fs.cx:1070
-fn	sy_unlink	sys.fs	std	std/sys	int sy_unlink(const char *path)	Unlink PATH.	returns-neg-errno	all	std/sys/fs.cx:1076
-fn	sy_rmdir	sys.fs	std	std/sys	int sy_rmdir(const char *path)	Remove the empty directory PATH (Rust std::fs::remove_dir).	returns-neg-errno	all	std/sys/fs.cx:1085
-fn	sy_symlink	sys.fs	std	std/sys	int sy_symlink(const char *target, const char *link)	Make LINK a symbolic link holding TARGET (not checked: a dangling link is allowed).	returns-neg-errno	all	std/sys/fs.cx:1105
-fn	sy_readlink	sys.fs	std	std/sys	long sy_readlink(const char *path, char *dst, long cap)	Read the target PATH of the symbolic link PATH into DST (Rust std::fs::read_link).	returns-neg-errno	all	std/sys/fs.cx:1131
-fn	sy_exists	sys.fs	std	std/sys	int sy_exists(const char *path)	1 when PATH exists, 0 only when it does not (ENOENT), -errno for every other failure (ENOTDIR, EACCES, ...) and for an empty PATH: those are not "absent".	returns-neg-errno	all	std/sys/fs.cx:1157
-fn	sy_access	sys.fs	std	std/sys	int sy_access(const char *path, int mode)	Test PATH's accessibility for MODE (R_OK|W_OK|X_OK or F_OK, the prelude's flags; Rust std::fs::metadata's permission half).	returns-neg-errno	all	std/sys/fs.cx:1177
-fn	sy_mkdir_all	sys.fs	std	std/sys	int sy_mkdir_all(const char *path, int mode)	mkdir -p (Rust create_dir_all; Node mkdir recursive).	returns-neg-errno	all	std/sys/fs.cx:1201
-fn	sy_read_file	sys.fs	std	std/sys	int sy_read_file(const char *path, unsigned char **out, int64_t *n, int64_t max)	Read all of PATH into a new buffer (*OUT, free with mm_free; one 0 byte follows the data and is not counted in *N).	returns-neg-errno	all	std/sys/fs.cx:1233
-fn	sy_write_file	sys.fs	std	std/sys	int sy_write_file(const char *path, const void *buf, int64_t n, int mode)	Create or truncate PATH (MODE when created) and write N bytes.	returns-neg-errno	all	std/sys/fs.cx:1298
-fn	sy_append_file	sys.fs	std	std/sys	int sy_append_file(const char *path, const void *buf, int64_t n, int mode)	Append N bytes to PATH, creating it with MODE.	returns-neg-errno	all	std/sys/fs.cx:1303
-fn	sy_write_atomic	sys.fs	std	std/sys	int sy_write_atomic(const char *path, const void *buf, int64_t n, int mode)	Replace PATH with N bytes: write a sibling temporary, fsync, rename over PATH.	returns-neg-errno	all	std/sys/fs.cx:1333
-fn	sy_mkdtemp	sys.fs	std	std/sys	int sy_mkdtemp(const char *dir, const char *prefix, char *path, int cap)	Make a fresh directory (mode 0700) DIR/PREFIXxxxxxxxx and write its path into PATH (CAP bytes).	returns-neg-errno	all	std/sys/fs.cx:1356
-fn	sy_privdir_open	sys.fs	std	std/sys	int sy_privdir_open(const char *path, int create)	Open (and optionally create) a private directory by walking components without following symlinks/reparse points and verifying owner + 0700 / private ACL.	returns-neg-errno	all	std/sys/fs.cx:2037
-fn	sy_privdir_open_file	sys.fs	std	std/sys	int sy_privdir_open_file(int dirfd, const char *name, int write_mode)	Open a single-component regular file inside a capability directory handle.	returns-neg-errno	all	std/sys/fs.cx:2044
-fn	sy_privdir_publish	sys.fs	std	std/sys	int sy_privdir_publish(int dirfd, const char *tmpname, const char *dstname)	Atomically replace DSTNAME with TMPNAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:2050
-fn	sy_privdir_unlink	sys.fs	std	std/sys	int sy_privdir_unlink(int dirfd, const char *name)	Unlink a single-component entry NAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:2056
+type	sy_stat_t	sys.fs	std	std/sys	typedef struct sy_stat_t				std/sys/fs.cx:150
+type	sy_statvfs_t	sys.fs	std	std/sys	typedef struct sy_statvfs_t	Filesystem capacity.			std/sys/fs.cx:160
+fn	sy_fstat	sys.fs	std	std/sys	int sy_fstat(int fd, sy_stat_t *out)	fstat FD into OUT.	returns-neg-errno	all	std/sys/fs.cx:258
+fn	sy_fstat_links	sys.fs	std	std/sys	int sy_fstat_links(int fd, sy_stat_t *out, long *links)	Read the usual FD status and its link count in the same stat snapshot.	returns-neg-errno	all	std/sys/fs.cx:269
+fn	sy_stat_trusted_owner	sys.fs	std	std/sys	int sy_stat_trusted_owner(const sy_stat_t *st, long uid)	Root or the selected owner may write; group and others may not.	returns-neg-errno	all	std/sys/fs.cx:278
+fn	sy_reg_size	sys.fs	std	std/sys	long sy_reg_size(int fd)	Byte size of FD when it is a regular file.	returns-neg-errno	all	std/sys/fs.cx:285
+fn	sy_open	sys.fs	std	std/sys	int sy_open(const char *path, int flags, int mode)	Open PATH with the prelude's O_* FLAGS and MODE (used with O_CREAT), retrying EINTR.	returns-neg-errno	all	std/sys/fs.cx:292
+fn	sy_open_new	sys.fs	std	std/sys	int sy_open_new(const char *path, int mode)	Create a new file.	returns-neg-errno	all	std/sys/fs.cx:319
+fn	sy_open_read	sys.fs	std	std/sys	int sy_open_read(const char *path)	Open PATH for reading.	returns-neg-errno	all	std/sys/fs.cx:325
+fn	sy_open_read_nonblocking	sys.fs	std	std/sys	int sy_open_read_nonblocking(const char *path)	Open for reading with O_NONBLOCK from the first open, or fail before opening if the host cannot guarantee that flag.	returns-neg-errno	all	std/sys/fs.cx:340
+fn	sy_realpath	sys.fs	std	std/sys	int sy_realpath(const char *path, char *dst, int cap)	The canonical absolute path of PATH (symlinks, '.' and '..' resolved) into DST of CAP bytes.	returns-neg-errno	all	std/sys/fs.cx:425
+fn	sy_self_path	sys.fs	std	std/sys	int sy_self_path(char *dst, int cap)		returns-neg-errno	all	std/sys/fs.cx:486
+fn	sy_lseek	sys.fs	std	std/sys	long sy_lseek(int fd, long off, int whence)	Reposition FD to OFF from WHENCE (the prelude's SEEK_SET/SEEK_CUR/SEEK_END).	returns-neg-errno	all	std/sys/fs.cx:492
+fn	sy_read	sys.fs	std	std/sys	long sy_read(int fd, void *buf, long n)	Read up to N bytes from FD (retrying EINTR).	returns-neg-errno	all	std/sys/fs.cx:512
+fn	sy_read_once	sys.fs	std	std/sys	long sy_read_once(int fd, void *buf, long n)	One read, EINTR not retried: a single interrupted read is -EINTR.	returns-neg-errno	all	std/sys/fs.cx:522
+fn	sy_read_full	sys.fs	std	std/sys	int sy_read_full(int fd, void *buf, long n)	Read exactly N bytes into BUF (retrying EINTR, the read half of sy_write_all).	returns-neg-errno	all	std/sys/fs.cx:533
+fn	sy_write_all	sys.fs	std	std/sys	int sy_write_all(int fd, const void *buf, long n)	Write all N bytes of BUF to FD (a file or pipe; sockets: sy_send_all).	returns-neg-errno	all	std/sys/fs.cx:550
+fn	sy_fsync	sys.fs	std	std/sys	int sy_fsync(int fd)	fsync FD.	returns-neg-errno	all	std/sys/fs.cx:566
+fn	sy_fdatasync	sys.fs	std	std/sys	int sy_fdatasync(int fd)	Flush FD's data (not the inode metadata) to disk (Rust std::fs::File::sync_data, POSIX fdatasync).	returns-neg-errno	all	std/sys/fs.cx:596
+fn	sy_truncate	sys.fs	std	std/sys	int sy_truncate(int fd, long size)	Set FD's length to SIZE bytes (Rust std::fs::File::set_len, POSIX ftruncate).	returns-neg-errno	all	std/sys/fs.cx:616
+fn	sy_close	sys.fs	std	std/sys	int sy_close(int fd)	Close an owned file descriptor or socket token.	returns-neg-errno	all	std/sys/fs.cx:633
+fn	sy_mkdir	sys.fs	std	std/sys	int sy_mkdir(const char *path, int mode)	Make PATH (one level) with MODE.	returns-neg-errno	all	std/sys/fs.cx:639
+fn	sy_copy	sys.fs	std	std/sys	int sy_copy(const char *src, const char *dst, int mode)	Copy SRC to DST byte-for-byte (Rust std::fs::copy).	returns-neg-errno	all	std/sys/fs.cx:684
+fn	sy_mkfifo	sys.fs	std	std/sys	int sy_mkfifo(const char *path, int mode)	Make PATH a FIFO (named pipe) with MODE permission bits (Rust std::os::unix:: fs::symlink's sibling; POSIX mkfifo).	returns-neg-errno	all	std/sys/fs.cx:707
+fn	sy_chmod	sys.fs	std	std/sys	int sy_chmod(const char *path, int mode)	Set PATH's permission bits.	returns-neg-errno	all	std/sys/fs.cx:713
+fn	sy_chdir	sys.fs	std	std/sys	int sy_chdir(const char *path)	Make PATH this process's working directory.	returns-neg-errno	all	std/sys/fs.cx:721
+fn	sy_stat	sys.fs	std	std/sys	int sy_stat(const char *path, sy_stat_t *out)	stat PATH (following links) into OUT.	returns-neg-errno	all	std/sys/fs.cx:801
+fn	sy_statvfs	sys.fs	std	std/sys	int sy_statvfs(const char *path, sy_statvfs_t *out)		returns-neg-errno	all	std/sys/fs.cx:889
+fn	sy_disk_avail_mb	sys.fs	std	std/sys	long sy_disk_avail_mb(const char *path)	Unprivileged available bytes / 1048576.	returns-neg-errno	all	std/sys/fs.cx:895
+fn	sy_lstat	sys.fs	std	std/sys	int sy_lstat(const char *path, sy_stat_t *out)	lstat PATH without following the final component.	returns-neg-errno	all	std/sys/fs.cx:945
+fn	sy_lstatat	sys.fs	std	std/sys	int sy_lstatat(int dfd, const char *rel, sy_stat_t *out)	Metadata for nonempty relative REL from DFD.	returns-neg-errno	all	std/sys/fs.cx:969
+fn	sy_is_reg	sys.fs	std	std/sys	int sy_is_reg(const char *path)	1 when PATH is a regular file, 0 when it exists and is not, -ENOENT when absent, otherwise -errno.	returns-neg-errno	all	std/sys/fs.cx:976
+fn	sy_rename	sys.fs	std	std/sys	int sy_rename(const char *from, const char *to)	Rename FROM to TO.	returns-neg-errno	all	std/sys/fs.cx:1025
+fn	sy_unlink	sys.fs	std	std/sys	int sy_unlink(const char *path)	Unlink PATH.	returns-neg-errno	all	std/sys/fs.cx:1031
+fn	sy_rmdir	sys.fs	std	std/sys	int sy_rmdir(const char *path)	Remove the empty directory PATH (Rust std::fs::remove_dir).	returns-neg-errno	all	std/sys/fs.cx:1040
+fn	sy_symlink	sys.fs	std	std/sys	int sy_symlink(const char *target, const char *link)	Make LINK a symbolic link holding TARGET (not checked: a dangling link is allowed).	returns-neg-errno	all	std/sys/fs.cx:1060
+fn	sy_readlink	sys.fs	std	std/sys	long sy_readlink(const char *path, char *dst, long cap)	Read the target PATH of the symbolic link PATH into DST (Rust std::fs::read_link).	returns-neg-errno	all	std/sys/fs.cx:1086
+fn	sy_exists	sys.fs	std	std/sys	int sy_exists(const char *path)	1 when PATH exists, 0 only when it does not (ENOENT), -errno for every other failure (ENOTDIR, EACCES, ...) and for an empty PATH: those are not "absent".	returns-neg-errno	all	std/sys/fs.cx:1112
+fn	sy_access	sys.fs	std	std/sys	int sy_access(const char *path, int mode)	Test PATH's accessibility for MODE (R_OK|W_OK|X_OK or F_OK, the prelude's flags; Rust std::fs::metadata's permission half).	returns-neg-errno	all	std/sys/fs.cx:1132
+fn	sy_mkdir_all	sys.fs	std	std/sys	int sy_mkdir_all(const char *path, int mode)	mkdir -p (Rust create_dir_all; Node mkdir recursive).	returns-neg-errno	all	std/sys/fs.cx:1156
+fn	sy_read_file	sys.fs	std	std/sys	int sy_read_file(const char *path, unsigned char **out, int64_t *n, int64_t max)	Read all of PATH into a new buffer (*OUT, free with mm_free; one 0 byte follows the data and is not counted in *N).	returns-neg-errno	all	std/sys/fs.cx:1188
+fn	sy_write_file	sys.fs	std	std/sys	int sy_write_file(const char *path, const void *buf, int64_t n, int mode)	Create or truncate PATH (MODE when created) and write N bytes.	returns-neg-errno	all	std/sys/fs.cx:1253
+fn	sy_append_file	sys.fs	std	std/sys	int sy_append_file(const char *path, const void *buf, int64_t n, int mode)	Append N bytes to PATH, creating it with MODE.	returns-neg-errno	all	std/sys/fs.cx:1258
+fn	sy_write_atomic	sys.fs	std	std/sys	int sy_write_atomic(const char *path, const void *buf, int64_t n, int mode)	Replace PATH with N bytes: write a sibling temporary, fsync, rename over PATH.	returns-neg-errno	all	std/sys/fs.cx:1288
+fn	sy_mkdtemp	sys.fs	std	std/sys	int sy_mkdtemp(const char *dir, const char *prefix, char *path, int cap)	Make a fresh directory (mode 0700) DIR/PREFIXxxxxxxxx and write its path into PATH (CAP bytes).	returns-neg-errno	all	std/sys/fs.cx:1311
+fn	sy_privdir_open	sys.fs	std	std/sys	int sy_privdir_open(const char *path, int create)	Open (and optionally create) a private directory by walking components without following symlinks/reparse points and verifying owner + 0700 / private ACL.	returns-neg-errno	all	std/sys/fs.cx:1992
+fn	sy_privdir_open_file	sys.fs	std	std/sys	int sy_privdir_open_file(int dirfd, const char *name, int write_mode)	Open a single-component regular file inside a capability directory handle.	returns-neg-errno	all	std/sys/fs.cx:1999
+fn	sy_privdir_publish	sys.fs	std	std/sys	int sy_privdir_publish(int dirfd, const char *tmpname, const char *dstname)	Atomically replace DSTNAME with TMPNAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:2005
+fn	sy_privdir_unlink	sys.fs	std	std/sys	int sy_privdir_unlink(int dirfd, const char *name)	Unlink a single-component entry NAME inside the capability directory DIRFD.	returns-neg-errno	all	std/sys/fs.cx:2011
 module	sys.guard	sys.guard	std	std/sys	#pragma cx use sys.guard				std/sys/guard.cx
 fn	sy_guard	sys.guard	std	std/sys	int sy_guard(void (*fn)(void *), void *ud)		returns-neg-errno	all	std/sys/guard.cx:22
 fn	sy_guard_fail	sys.guard	std	std/sys	void sy_guard_fail(void)		returns-neg-errno	all	std/sys/guard.cx:36
@@ -4455,79 +4471,79 @@ fn	sy_map_file	sys.mem	std	std/sys	int sy_map_file(int fd, long n, long max, voi
 module	sys.net	sys.net	std	std/sys	#pragma cx use sys.net				std/sys/net.cx
 fn	sy_tcp_listen	sys.net	std	std/sys	int sy_tcp_listen(int port, int backlog)	Listen on 127.0.0.1:PORT (0: any free port, see sy_tcp_port).	returns-neg-errno	all	std/sys/net.cx:193
 fn	sy_tcp_port	sys.net	std	std/sys	int sy_tcp_port(int fd)	The port FD is bound to, or -errno.	returns-neg-errno	all	std/sys/net.cx:209
-fn	sy_tcp_accept	sys.net	std	std/sys	int sy_tcp_accept(int fd, long ms)	Accept one connection on listening FD, waiting at most MS (negative: forever).	returns-neg-errno	all	std/sys/net.cx:218
-fn	sy_tcp_connect	sys.net	std	std/sys	int sy_tcp_connect(int port)	Connect to 127.0.0.1:PORT.	returns-neg-errno	all	std/sys/net.cx:227
-fn	sy_wait_port	sys.net	std	std/sys	int sy_wait_port(int port, long ms)	0 once 127.0.0.1:PORT accepts a connection, -ETIMEDOUT after MS.	returns-neg-errno	all	std/sys/net.cx:242
-fn	sy_send_all	sys.net	std	std/sys	int sy_send_all(int fd, const void *buf, long n)	Send all N bytes of BUF.	returns-neg-errno	all	std/sys/net.cx:254
-fn	sy_recv	sys.net	std	std/sys	long sy_recv(int fd, void *buf, long n)	Read up to N bytes.	returns-neg-errno	all	std/sys/net.cx:267
-fn	sy_send	sys.net	std	std/sys	long sy_send(int fd, const void *buf, long n)	Send what one send(MSG_NOSIGNAL) takes of the N bytes at BUF.	returns-neg-errno	all	std/sys/net.cx:278
-fn	sy_tcp_send_until	sys.net	std	std/sys	long sy_tcp_send_until(int fd, const void *buf, long n, sy_deadline_t d)	One completed send or receive on an owned, already nonblocking TCP socket.	returns-neg-errno	all	std/sys/net.cx:309
-fn	sy_tcp_recv_until	sys.net	std	std/sys	long sy_tcp_recv_until(int fd, void *buf, long n, sy_deadline_t d)		returns-neg-errno	all	std/sys/net.cx:313
-fn	sy_resolve4	sys.net	std	std/sys	int sy_resolve4(const char *host, char *ip, int cap)	Resolve HOST to its first IPv4 address, written dotted ("127.0.0.1") into IP (CAP bytes).	returns-neg-errno	all	std/sys/net.cx:375
-fn	sy_tcp_dial	sys.net	std	std/sys	int sy_tcp_dial(const char *host, int port)	Connect to HOST:PORT over IPv4 TCP, trying each resolved address in turn.	returns-neg-errno	all	std/sys/net.cx:396
-fn	sy_net_error	sys.net	std	std/sys	const char *sy_net_error(int rc)	The text for a code from any sy_* call: the resolver's message for an SY_EAI_BASE value, the errno text for -errno, "ok" for 0 or more.	returns-neg-errno	all	std/sys/net.cx:430
-const	SY_SO_RCVTIMEO_MS	sys.net	std	std/sys	SY_SO_RCVTIMEO_MS				std/sys/net.cx:474
-type	sy_addr_t	sys.net	std	std/sys	typedef struct { int family; int port; unsigned char ip[16]; unsigned scope; char path[108]; } sy_addr_t				std/sys/net.cx:475
-fn	sy_addr_parse	sys.net	std	std/sys	int sy_addr_parse(sy_addr_t *a, const char *text, int port)	Parse a v4 dotted or v6 colon address (optional %NUMERIC scope) into A.	returns-neg-errno	all	std/sys/net.cx:591
-fn	sy_addr_fmt	sys.net	std	std/sys	int sy_addr_fmt(const sy_addr_t *a, char *dst, int cap)	Text of A into DST (CAP bytes): v4 "1.2.3.4:80", v6 "[::1]:80", unix the path.	returns-neg-errno	all	std/sys/net.cx:617
-fn	sy_addr_loopback	sys.net	std	std/sys	int sy_addr_loopback(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:639
-fn	sy_addr_any	sys.net	std	std/sys	int sy_addr_any(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:648
-fn	sy_resolve	sys.net	std	std/sys	int sy_resolve(const char *host, int port, int family, sy_addr_t *out, int max)	Resolve HOST:PORT (FAMILY 0: v4 and v6, else SY_AF_INET4/6) into OUT (MAX entries).	returns-neg-errno	all	std/sys/net.cx:657
-fn	sy_tcp_bind	sys.net	std	std/sys	int sy_tcp_bind(const sy_addr_t *a)	A TCP socket bound to A and not listening: holds a port that refuses connections.	returns-neg-errno	all	std/sys/net.cx:694
-fn	sy_tcp_listen_at	sys.net	std	std/sys	int sy_tcp_listen_at(const sy_addr_t *a, int backlog, int flags)	Bind A and listen.	returns-neg-errno	all	std/sys/net.cx:700
-fn	sy_tcp_accept_from	sys.net	std	std/sys	int sy_tcp_accept_from(int fd, long ms, sy_addr_t *peer)	Accept like sy_tcp_accept and report the peer into PEER (may be NULL).	returns-neg-errno	all	std/sys/net.cx:710
-fn	sy_tcp_connect_to	sys.net	std	std/sys	int sy_tcp_connect_to(const sy_addr_t *a, long ms)	Connect to A within MS (negative: system default).	returns-neg-errno	all	std/sys/net.cx:776
-fn	sy_sock_local	sys.net	std	std/sys	int sy_sock_local(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:781
-fn	sy_sock_peer	sys.net	std	std/sys	int sy_sock_peer(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:791
-fn	sy_shutdown	sys.net	std	std/sys	int sy_shutdown(int fd, int how)	HOW: SY_SHUT_RD / SY_SHUT_WR / SY_SHUT_RDWR.	returns-neg-errno	all	std/sys/net.cx:802
-fn	sy_sockopt_set	sys.net	std	std/sys	int sy_sockopt_set(int fd, int opt, long val)	Set a socket option from the closed SY_SO_* set.	returns-neg-errno	all	std/sys/net.cx:875
-fn	sy_sockopt_get	sys.net	std	std/sys	int sy_sockopt_get(int fd, int opt, long *val)	Read a socket option (also SY_SO_ERROR).	returns-neg-errno	all	std/sys/net.cx:885
-fn	sy_tcp_connect_until	sys.net	std	std/sys	int sy_tcp_connect_until(const sy_addr_t *a, sy_deadline_t d)	Connect one resolved IPv4 or IPv6 address using a positive absolute monotonic deadline.	returns-neg-errno	all	std/sys/net.cx:965
-fn	sy_tcp_connect_start	sys.net	std	std/sys	int sy_tcp_connect_start(const sy_addr_t *a, int *in_progress)	Start connecting to one resolved IPv4 or IPv6 address without waiting: for event loops that watch the fd themselves.	returns-neg-errno	all	std/sys/net.cx:973
-fn	sy_udp_bind	sys.net	std	std/sys	int sy_udp_bind(const sy_addr_t *a)	Bind a UDP socket to A.	returns-neg-errno	all	std/sys/net.cx:998
-fn	sy_udp_send_to	sys.net	std	std/sys	long sy_udp_send_to(int fd, const void *buf, long n, const sy_addr_t *to)	Send one datagram of N bytes to TO.	returns-neg-errno	all	std/sys/net.cx:1004
-fn	sy_udp_recv_from	sys.net	std	std/sys	long sy_udp_recv_from(int fd, void *buf, long n, sy_addr_t *from, long ms)	Receive one datagram within MS (negative: forever).	returns-neg-errno	all	std/sys/net.cx:1037
-fn	sy_unix_listen	sys.net	std	std/sys	int sy_unix_listen(const char *path, int backlog)	Listen on a unix socket at PATH (not removed if present).	returns-neg-errno	all	std/sys/net.cx:1053
-fn	sy_unix_connect	sys.net	std	std/sys	int sy_unix_connect(const char *path, long ms)	Connect to the unix socket at PATH within MS (negative: none).	returns-neg-errno	all	std/sys/net.cx:1070
+fn	sy_tcp_accept	sys.net	std	std/sys	int sy_tcp_accept(int fd, long ms)	Accept one connection on listening FD, waiting at most MS (negative: forever).	returns-neg-errno	all	std/sys/net.cx:221
+fn	sy_tcp_connect	sys.net	std	std/sys	int sy_tcp_connect(int port)	Connect to 127.0.0.1:PORT.	returns-neg-errno	all	std/sys/net.cx:230
+fn	sy_wait_port	sys.net	std	std/sys	int sy_wait_port(int port, long ms)	0 once 127.0.0.1:PORT accepts a connection, -ETIMEDOUT after MS.	returns-neg-errno	all	std/sys/net.cx:245
+fn	sy_send_all	sys.net	std	std/sys	int sy_send_all(int fd, const void *buf, long n)	Send all N bytes of BUF.	returns-neg-errno	all	std/sys/net.cx:257
+fn	sy_recv	sys.net	std	std/sys	long sy_recv(int fd, void *buf, long n)	Read up to N bytes.	returns-neg-errno	all	std/sys/net.cx:270
+fn	sy_send	sys.net	std	std/sys	long sy_send(int fd, const void *buf, long n)	Send what one send(MSG_NOSIGNAL) takes of the N bytes at BUF.	returns-neg-errno	all	std/sys/net.cx:281
+fn	sy_tcp_send_until	sys.net	std	std/sys	long sy_tcp_send_until(int fd, const void *buf, long n, sy_deadline_t d)	One completed send or receive on an owned, already nonblocking TCP socket.	returns-neg-errno	all	std/sys/net.cx:312
+fn	sy_tcp_recv_until	sys.net	std	std/sys	long sy_tcp_recv_until(int fd, void *buf, long n, sy_deadline_t d)		returns-neg-errno	all	std/sys/net.cx:316
+fn	sy_resolve4	sys.net	std	std/sys	int sy_resolve4(const char *host, char *ip, int cap)	Resolve HOST to its first IPv4 address, written dotted ("127.0.0.1") into IP (CAP bytes).	returns-neg-errno	all	std/sys/net.cx:378
+fn	sy_tcp_dial	sys.net	std	std/sys	int sy_tcp_dial(const char *host, int port)	Connect to HOST:PORT over IPv4 TCP, trying each resolved address in turn.	returns-neg-errno	all	std/sys/net.cx:399
+fn	sy_net_error	sys.net	std	std/sys	const char *sy_net_error(int rc)	The text for a code from any sy_* call: the resolver's message for an SY_EAI_BASE value, the errno text for -errno, "ok" for 0 or more.	returns-neg-errno	all	std/sys/net.cx:433
+const	SY_SO_RCVTIMEO_MS	sys.net	std	std/sys	SY_SO_RCVTIMEO_MS				std/sys/net.cx:477
+type	sy_addr_t	sys.net	std	std/sys	typedef struct { int family; int port; unsigned char ip[16]; unsigned scope; char path[108]; } sy_addr_t				std/sys/net.cx:478
+fn	sy_addr_parse	sys.net	std	std/sys	int sy_addr_parse(sy_addr_t *a, const char *text, int port)	Parse a v4 dotted or v6 colon address (optional %NUMERIC scope) into A.	returns-neg-errno	all	std/sys/net.cx:594
+fn	sy_addr_fmt	sys.net	std	std/sys	int sy_addr_fmt(const sy_addr_t *a, char *dst, int cap)	Text of A into DST (CAP bytes): v4 "1.2.3.4:80", v6 "[::1]:80", unix the path.	returns-neg-errno	all	std/sys/net.cx:620
+fn	sy_addr_loopback	sys.net	std	std/sys	int sy_addr_loopback(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:642
+fn	sy_addr_any	sys.net	std	std/sys	int sy_addr_any(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:651
+fn	sy_resolve	sys.net	std	std/sys	int sy_resolve(const char *host, int port, int family, sy_addr_t *out, int max)	Resolve HOST:PORT (FAMILY 0: v4 and v6, else SY_AF_INET4/6) into OUT (MAX entries).	returns-neg-errno	all	std/sys/net.cx:660
+fn	sy_tcp_bind	sys.net	std	std/sys	int sy_tcp_bind(const sy_addr_t *a)	A TCP socket bound to A and not listening: holds a port that refuses connections.	returns-neg-errno	all	std/sys/net.cx:697
+fn	sy_tcp_listen_at	sys.net	std	std/sys	int sy_tcp_listen_at(const sy_addr_t *a, int backlog, int flags)	Bind A and listen.	returns-neg-errno	all	std/sys/net.cx:703
+fn	sy_tcp_accept_from	sys.net	std	std/sys	int sy_tcp_accept_from(int fd, long ms, sy_addr_t *peer)	Accept like sy_tcp_accept and report the peer into PEER (may be NULL).	returns-neg-errno	all	std/sys/net.cx:713
+fn	sy_tcp_connect_to	sys.net	std	std/sys	int sy_tcp_connect_to(const sy_addr_t *a, long ms)	Connect to A within MS (negative: system default).	returns-neg-errno	all	std/sys/net.cx:779
+fn	sy_sock_local	sys.net	std	std/sys	int sy_sock_local(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:784
+fn	sy_sock_peer	sys.net	std	std/sys	int sy_sock_peer(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:794
+fn	sy_shutdown	sys.net	std	std/sys	int sy_shutdown(int fd, int how)	HOW: SY_SHUT_RD / SY_SHUT_WR / SY_SHUT_RDWR.	returns-neg-errno	all	std/sys/net.cx:805
+fn	sy_sockopt_set	sys.net	std	std/sys	int sy_sockopt_set(int fd, int opt, long val)	Set a socket option from the closed SY_SO_* set.	returns-neg-errno	all	std/sys/net.cx:878
+fn	sy_sockopt_get	sys.net	std	std/sys	int sy_sockopt_get(int fd, int opt, long *val)	Read a socket option (also SY_SO_ERROR).	returns-neg-errno	all	std/sys/net.cx:888
+fn	sy_tcp_connect_until	sys.net	std	std/sys	int sy_tcp_connect_until(const sy_addr_t *a, sy_deadline_t d)	Connect one resolved IPv4 or IPv6 address using a positive absolute monotonic deadline.	returns-neg-errno	all	std/sys/net.cx:968
+fn	sy_tcp_connect_start	sys.net	std	std/sys	int sy_tcp_connect_start(const sy_addr_t *a, int *in_progress)	Start connecting to one resolved IPv4 or IPv6 address without waiting: for event loops that watch the fd themselves.	returns-neg-errno	all	std/sys/net.cx:976
+fn	sy_udp_bind	sys.net	std	std/sys	int sy_udp_bind(const sy_addr_t *a)	Bind a UDP socket to A.	returns-neg-errno	all	std/sys/net.cx:1001
+fn	sy_udp_send_to	sys.net	std	std/sys	long sy_udp_send_to(int fd, const void *buf, long n, const sy_addr_t *to)	Send one datagram of N bytes to TO.	returns-neg-errno	all	std/sys/net.cx:1007
+fn	sy_udp_recv_from	sys.net	std	std/sys	long sy_udp_recv_from(int fd, void *buf, long n, sy_addr_t *from, long ms)	Receive one datagram within MS (negative: forever).	returns-neg-errno	all	std/sys/net.cx:1040
+fn	sy_unix_listen	sys.net	std	std/sys	int sy_unix_listen(const char *path, int backlog)	Listen on a unix socket at PATH (not removed if present).	returns-neg-errno	all	std/sys/net.cx:1056
+fn	sy_unix_connect	sys.net	std	std/sys	int sy_unix_connect(const char *path, long ms)	Connect to the unix socket at PATH within MS (negative: none).	returns-neg-errno	all	std/sys/net.cx:1073
 module	sys.netmsg	sys.netmsg	std	std/sys	#pragma cx use sys.netmsg				std/sys/netmsg.cx
-fn	sy_snm_sendto	sys.netmsg	std	std/sys	long sy_snm_sendto(int fd, const void *buf, long n, const unsigned char *sa, int salen)	Send N bytes of BUF as one datagram to address SA (SALEN bytes) on FD.	returns-neg-errno	linux,macos	std/sys/netmsg.cx:56
-fn	sy_snm_recvfrom	sys.netmsg	std	std/sys	long sy_snm_recvfrom(int fd, void *buf, long n, unsigned char *sa, int *salen, int *flags)	Receive one datagram into BUF (room N).	returns-neg-errno	linux,macos	std/sys/netmsg.cx:66
-fn	sy_snm_recvmsg	sys.netmsg	std	std/sys	long sy_snm_recvmsg(int fd, void *msg, int flags)	Raw recvmsg(2) on FD with the caller's LP64 56-byte msghdr MSG (7 longs: name, namelen, iov, iovlen, control, controllen, flags; the kernel updates namelen, controllen and flags in place) and recvmsg ...	returns-neg-errno	linux,macos	std/sys/netmsg.cx:83
+fn	sy_snm_sendto	sys.netmsg	std	std/sys	long sy_snm_sendto(int fd, const void *buf, long n, const unsigned char *sa, int salen)	Send N bytes of BUF as one datagram to address SA (SALEN bytes) on FD.	returns-neg-errno	linux,macos	std/sys/netmsg.cx:64
+fn	sy_snm_recvfrom	sys.netmsg	std	std/sys	long sy_snm_recvfrom(int fd, void *buf, long n, unsigned char *sa, int *salen, int *flags)	Receive one datagram into BUF (room N).	returns-neg-errno	linux,macos	std/sys/netmsg.cx:74
+fn	sy_snm_recvmsg	sys.netmsg	std	std/sys	long sy_snm_recvmsg(int fd, void *msg, int flags)	Raw recvmsg(2) on FD with the caller's LP64 56-byte msghdr MSG (7 longs: name, namelen, iov, iovlen, control, controllen, flags; the kernel updates namelen, controllen and flags in place) and recvmsg ...	returns-neg-errno	linux,macos	std/sys/netmsg.cx:91
 module	sys.netnb	sys.netnb	std	std/sys	#pragma cx use sys.netnb				std/sys/netnb.cx
-fn	sy_snb_get	sys.netnb	std	std/sys	int sy_snb_get(int fd)	1 when FD is non-blocking, 0 when blocking, or -errno (-EBADF, -ENOSYS on Windows).	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:41
-fn	sy_snb_set_nonblock	sys.netnb	std	std/sys	int sy_snb_set_nonblock(int fd, int on)	Turn the non-blocking flag of FD on (ON nonzero) or off, keeping the other status flags.	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:51
+fn	sy_snb_get	sys.netnb	std	std/sys	int sy_snb_get(int fd)	1 when FD is non-blocking, 0 when blocking, or -errno (-EBADF, -ENOSYS on Windows).	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:49
+fn	sy_snb_set_nonblock	sys.netnb	std	std/sys	int sy_snb_set_nonblock(int fd, int on)	Turn the non-blocking flag of FD on (ON nonzero) or off, keeping the other status flags.	returns-neg-errno	linux,macos,windows	std/sys/netnb.cx:59
 module	sys.netpoll	sys.netpoll	std	std/sys	#pragma cx use sys.netpoll				std/sys/netpoll.cx
-const	SY_SP_SO_REUSEPORT	sys.netpoll	std	std/sys	SY_SP_SO_REUSEPORT = 1	Names for sy_sock_optnum.			std/sys/netpoll.cx:45
-const	SY_SP_SO_BROADCAST	sys.netpoll	std	std/sys	SY_SP_SO_BROADCAST = 5	Names for sy_sock_optnum.			std/sys/netpoll.cx:46
-const	SY_SP_IPPROTO_IPV6	sys.netpoll	std	std/sys	SY_SP_IPPROTO_IPV6 = 8	Names for sy_sock_optnum.			std/sys/netpoll.cx:47
-fn	sy_sock_optnum	sys.netpoll	std	std/sys	long sy_sock_optnum(int which)	The target's number for option name WHICH (SY_SP_*): 0 on a target without sockets, -EINVAL for an unknown name.	returns-neg-errno	linux,macos,windows	std/sys/netpoll.cx:52
-fn	sy_sock_poll	sys.netpoll	std	std/sys	int sy_sock_poll(int fd, int events, long timeout_ms)	Wait until FD has one of EVENTS (SY_POLL* bits) or TIMEOUT_MS passes (negative waits forever).	returns-neg-errno	linux,macos,windows	std/sys/netpoll.cx:71
-fn	sy_sock_pollv	sys.netpoll	std	std/sys	int sy_sock_pollv(int *pfd, int n, long timeout_ms)	Wait on N (1..16) descriptors at once: PFD is N Linux struct pollfd entries (each 8 bytes, as two ints: fd, then events in the low 16 bits and revents in the high 16 bits).	returns-neg-errno	linux,macos,windows	std/sys/netpoll.cx:92
+const	SY_SP_SO_REUSEPORT	sys.netpoll	std	std/sys	SY_SP_SO_REUSEPORT = 1	Names for sy_sock_optnum.			std/sys/netpoll.cx:53
+const	SY_SP_SO_BROADCAST	sys.netpoll	std	std/sys	SY_SP_SO_BROADCAST = 5	Names for sy_sock_optnum.			std/sys/netpoll.cx:54
+const	SY_SP_IPPROTO_IPV6	sys.netpoll	std	std/sys	SY_SP_IPPROTO_IPV6 = 8	Names for sy_sock_optnum.			std/sys/netpoll.cx:55
+fn	sy_sock_optnum	sys.netpoll	std	std/sys	long sy_sock_optnum(int which)	The target's number for option name WHICH (SY_SP_*): 0 on a target without sockets, -EINVAL for an unknown name.	returns-neg-errno	linux,macos,windows	std/sys/netpoll.cx:60
+fn	sy_sock_poll	sys.netpoll	std	std/sys	int sy_sock_poll(int fd, int events, long timeout_ms)	Wait until FD has one of EVENTS (SY_POLL* bits) or TIMEOUT_MS passes (negative waits forever).	returns-neg-errno	linux,macos,windows	std/sys/netpoll.cx:79
+fn	sy_sock_pollv	sys.netpoll	std	std/sys	int sy_sock_pollv(int *pfd, int n, long timeout_ms)	Wait on N (1..16) descriptors at once: PFD is N Linux struct pollfd entries (each 8 bytes, as two ints: fd, then events in the low 16 bits and revents in the high 16 bits).	returns-neg-errno	linux,macos,windows	std/sys/netpoll.cx:100
 module	sys.netraw	sys.netraw	std	std/sys	#pragma cx use sys.netraw				std/sys/netraw.cx
-const	SY_SN_AF_UNIX	sys.netraw	std	std/sys	SY_SN_AF_UNIX = 1	Names for sy_sock_num.			std/sys/netraw.cx:132
-const	SY_SN_SOCK_STREAM	sys.netraw	std	std/sys	SY_SN_SOCK_STREAM = 4	Names for sy_sock_num.			std/sys/netraw.cx:133
-const	SY_SN_SOL_SOCKET	sys.netraw	std	std/sys	SY_SN_SOL_SOCKET = 6	Names for sy_sock_num.			std/sys/netraw.cx:134
-const	SY_SN_SHUT_RD	sys.netraw	std	std/sys	SY_SN_SHUT_RD = 9	Names for sy_sock_num.			std/sys/netraw.cx:135
-fn	sy_sock_num	sys.netraw	std	std/sys	long sy_sock_num(int which)	Target constant, or -EINVAL for an unknown selector.	returns-neg-errno	all	std/sys/netraw.cx:160
-fn	sy_sock_have	sys.netraw	std	std/sys	int sy_sock_have(void)	1 when this target has the socket calls, 0 when every call below is -ENOSYS.	returns-neg-errno	all	std/sys/netraw.cx:179
-fn	sy_sa_inet4	sys.netraw	std	std/sys	int sy_sa_inet4(unsigned char *sa, int cap, const unsigned char *ip, int port)		returns-neg-errno	all	std/sys/netraw.cx:208
-fn	sy_sa_inet6	sys.netraw	std	std/sys	int sy_sa_inet6(unsigned char *sa, int cap, const unsigned char *ip, int port, unsigned scope)		returns-neg-errno	all	std/sys/netraw.cx:212
-fn	sy_sa_unix	sys.netraw	std	std/sys	int sy_sa_unix(unsigned char *sa, int cap, const char *path)	NUL-terminated pathname only: at most 103 bytes on Darwin, 107 on Linux.	returns-neg-errno	all	std/sys/netraw.cx:220
-fn	sy_sa_family	sys.netraw	std	std/sys	int sy_sa_family(const unsigned char *sa, int len)	Compare the native family with sy_sock_num().	returns-neg-errno	all	std/sys/netraw.cx:242
-fn	sy_sa_port	sys.netraw	std	std/sys	int sy_sa_port(const unsigned char *sa, int len)	The port of an IPv4 or IPv6 socket address, or -EINVAL for a short buffer, -EAFNOSUPPORT for any other family.	returns-neg-errno	all	std/sys/netraw.cx:249
-fn	sy_sa_ip	sys.netraw	std	std/sys	int sy_sa_ip(const unsigned char *sa, int len, unsigned char *ip, int cap)	Copy the IP bytes of SA into IP (CAP bytes): 4 for IPv4, 16 for IPv6.	returns-neg-errno	all	std/sys/netraw.cx:259
-fn	sy_sock_open	sys.netraw	std	std/sys	int sy_sock_open(int af, int type)	A new close-on-exec socket of family AF and type TYPE (both from sy_sock_num), default protocol.	returns-neg-errno	all	std/sys/netraw.cx:275
-fn	sy_sock_bind	sys.netraw	std	std/sys	int sy_sock_bind(int fd, const unsigned char *sa, int len)	Bind FD to the socket address SA of LEN bytes.	returns-neg-errno	all	std/sys/netraw.cx:281
-fn	sy_sock_listen	sys.netraw	std	std/sys	int sy_sock_listen(int fd, int backlog)	Start accepting on bound FD with a queue of BACKLOG.	returns-neg-errno	all	std/sys/netraw.cx:288
-fn	sy_sock_accept	sys.netraw	std	std/sys	int sy_sock_accept(int fd, unsigned char *sa, int *len)	Take one connection from listening FD; blocks unless FD is non-blocking.	returns-neg-errno	all	std/sys/netraw.cx:296
-fn	sy_sock_connect	sys.netraw	std	std/sys	int sy_sock_connect(int fd, const unsigned char *sa, int len)	Connect FD to SA.	returns-neg-errno	all	std/sys/netraw.cx:304
-fn	sy_sock_send	sys.netraw	std	std/sys	long sy_sock_send(int fd, const void *buf, long n)	Send up to N bytes on connected FD; never raises SIGPIPE.	returns-neg-errno	all	std/sys/netraw.cx:312
-fn	sy_sock_recv	sys.netraw	std	std/sys	long sy_sock_recv(int fd, void *buf, long n)	Receive up to N bytes from FD.	returns-neg-errno	all	std/sys/netraw.cx:319
-fn	sy_sock_name	sys.netraw	std	std/sys	int sy_sock_name(int fd, unsigned char *sa, int *len)	The local address of FD into SA; *LEN is the room on entry and the address length on return (larger than the room when it was truncated).	returns-neg-errno	all	std/sys/netraw.cx:327
-fn	sy_sock_peername	sys.netraw	std	std/sys	int sy_sock_peername(int fd, unsigned char *sa, int *len)	The peer address of connected FD, as sy_sock_name.	returns-neg-errno	all	std/sys/netraw.cx:334
-fn	sy_sock_setopt	sys.netraw	std	std/sys	int sy_sock_setopt(int fd, int level, int opt, int val)	Set integer option OPT at LEVEL (both from sy_sock_num) to VAL.	returns-neg-errno	all	std/sys/netraw.cx:341
-fn	sy_sock_getopt	sys.netraw	std	std/sys	int sy_sock_getopt(int fd, int level, int opt, int *val)	Read integer option OPT at LEVEL into *VAL.	returns-neg-errno	all	std/sys/netraw.cx:348
-fn	sy_sock_shutdown	sys.netraw	std	std/sys	int sy_sock_shutdown(int fd, int how)	Close one or both directions of connected FD; HOW is sy_sock_num(SY_SN_SHUT_*).	returns-neg-errno	all	std/sys/netraw.cx:367
+const	SY_SN_AF_UNIX	sys.netraw	std	std/sys	SY_SN_AF_UNIX = 1	Names for sy_sock_num.			std/sys/netraw.cx:140
+const	SY_SN_SOCK_STREAM	sys.netraw	std	std/sys	SY_SN_SOCK_STREAM = 4	Names for sy_sock_num.			std/sys/netraw.cx:141
+const	SY_SN_SOL_SOCKET	sys.netraw	std	std/sys	SY_SN_SOL_SOCKET = 6	Names for sy_sock_num.			std/sys/netraw.cx:142
+const	SY_SN_SHUT_RD	sys.netraw	std	std/sys	SY_SN_SHUT_RD = 9	Names for sy_sock_num.			std/sys/netraw.cx:143
+fn	sy_sock_num	sys.netraw	std	std/sys	long sy_sock_num(int which)	Target constant, or -EINVAL for an unknown selector.	returns-neg-errno	all	std/sys/netraw.cx:168
+fn	sy_sock_have	sys.netraw	std	std/sys	int sy_sock_have(void)	1 when this target has the socket calls, 0 when every call below is -ENOSYS.	returns-neg-errno	all	std/sys/netraw.cx:187
+fn	sy_sa_inet4	sys.netraw	std	std/sys	int sy_sa_inet4(unsigned char *sa, int cap, const unsigned char *ip, int port)		returns-neg-errno	all	std/sys/netraw.cx:216
+fn	sy_sa_inet6	sys.netraw	std	std/sys	int sy_sa_inet6(unsigned char *sa, int cap, const unsigned char *ip, int port, unsigned scope)		returns-neg-errno	all	std/sys/netraw.cx:220
+fn	sy_sa_unix	sys.netraw	std	std/sys	int sy_sa_unix(unsigned char *sa, int cap, const char *path)	NUL-terminated pathname only: at most 103 bytes on Darwin, 107 on Linux.	returns-neg-errno	all	std/sys/netraw.cx:228
+fn	sy_sa_family	sys.netraw	std	std/sys	int sy_sa_family(const unsigned char *sa, int len)	Compare the native family with sy_sock_num().	returns-neg-errno	all	std/sys/netraw.cx:250
+fn	sy_sa_port	sys.netraw	std	std/sys	int sy_sa_port(const unsigned char *sa, int len)	The port of an IPv4 or IPv6 socket address, or -EINVAL for a short buffer, -EAFNOSUPPORT for any other family.	returns-neg-errno	all	std/sys/netraw.cx:257
+fn	sy_sa_ip	sys.netraw	std	std/sys	int sy_sa_ip(const unsigned char *sa, int len, unsigned char *ip, int cap)	Copy the IP bytes of SA into IP (CAP bytes): 4 for IPv4, 16 for IPv6.	returns-neg-errno	all	std/sys/netraw.cx:267
+fn	sy_sock_open	sys.netraw	std	std/sys	int sy_sock_open(int af, int type)	A new close-on-exec socket of family AF and type TYPE (both from sy_sock_num), default protocol.	returns-neg-errno	all	std/sys/netraw.cx:283
+fn	sy_sock_bind	sys.netraw	std	std/sys	int sy_sock_bind(int fd, const unsigned char *sa, int len)	Bind FD to the socket address SA of LEN bytes.	returns-neg-errno	all	std/sys/netraw.cx:289
+fn	sy_sock_listen	sys.netraw	std	std/sys	int sy_sock_listen(int fd, int backlog)	Start accepting on bound FD with a queue of BACKLOG.	returns-neg-errno	all	std/sys/netraw.cx:296
+fn	sy_sock_accept	sys.netraw	std	std/sys	int sy_sock_accept(int fd, unsigned char *sa, int *len)	Take one connection from listening FD; blocks unless FD is non-blocking.	returns-neg-errno	all	std/sys/netraw.cx:304
+fn	sy_sock_connect	sys.netraw	std	std/sys	int sy_sock_connect(int fd, const unsigned char *sa, int len)	Connect FD to SA.	returns-neg-errno	all	std/sys/netraw.cx:312
+fn	sy_sock_send	sys.netraw	std	std/sys	long sy_sock_send(int fd, const void *buf, long n)	Send up to N bytes on connected FD; never raises SIGPIPE.	returns-neg-errno	all	std/sys/netraw.cx:320
+fn	sy_sock_recv	sys.netraw	std	std/sys	long sy_sock_recv(int fd, void *buf, long n)	Receive up to N bytes from FD.	returns-neg-errno	all	std/sys/netraw.cx:327
+fn	sy_sock_name	sys.netraw	std	std/sys	int sy_sock_name(int fd, unsigned char *sa, int *len)	The local address of FD into SA; *LEN is the room on entry and the address length on return (larger than the room when it was truncated).	returns-neg-errno	all	std/sys/netraw.cx:335
+fn	sy_sock_peername	sys.netraw	std	std/sys	int sy_sock_peername(int fd, unsigned char *sa, int *len)	The peer address of connected FD, as sy_sock_name.	returns-neg-errno	all	std/sys/netraw.cx:342
+fn	sy_sock_setopt	sys.netraw	std	std/sys	int sy_sock_setopt(int fd, int level, int opt, int val)	Set integer option OPT at LEVEL (both from sy_sock_num) to VAL.	returns-neg-errno	all	std/sys/netraw.cx:349
+fn	sy_sock_getopt	sys.netraw	std	std/sys	int sy_sock_getopt(int fd, int level, int opt, int *val)	Read integer option OPT at LEVEL into *VAL.	returns-neg-errno	all	std/sys/netraw.cx:356
+fn	sy_sock_shutdown	sys.netraw	std	std/sys	int sy_sock_shutdown(int fd, int how)	Close one or both directions of connected FD; HOW is sy_sock_num(SY_SN_SHUT_*).	returns-neg-errno	all	std/sys/netraw.cx:375
 module	sys.netwin	sys.netwin	std	std/sys	#pragma cx use sys.netwin				std/sys/netwin.cx
 const	SYNW_SOCKET	sys.netwin	std	std/sys	SYNW_SOCKET = 0	Internal L0 Winsock bridge.			std/sys/netwin.cx:14
 const	SYNW_ACCEPT	sys.netwin	std	std/sys	SYNW_ACCEPT = 4	Internal L0 Winsock bridge.			std/sys/netwin.cx:15
@@ -4550,133 +4566,133 @@ type	sy_pollfd_t	sys.poll	std	std/sys	typedef struct { int fd; short events; sho
 fn	sy_poll	sys.poll	std	std/sys	int sy_poll(sy_pollfd_t *fds, int n, long ms)	Wait up to MS milliseconds (negative: forever) until one of the N entries of FDS is ready; N 0 just sleeps.	returns-neg-errno	linux,macos,windows	std/sys/poll.cx:87
 fn	sy_poll_until	sys.poll	std	std/sys	int sy_poll_until(sy_pollfd_t *fds, int n, sy_deadline_t d)	Wait for readiness strictly before the positive monotonic deadline D.	returns-neg-errno	linux,macos,windows	std/sys/poll.cx:105
 module	sys.posix	sys.posix	std	std/sys	#pragma cx use sys.posix				std/sys/posix.cx
-fn	sy_setpgid	sys.posix	std	std/sys	int sy_setpgid(int pid, int pgid)	Put process PID (0: this one) into process group PGID (0: the group whose id is PID, a new group led by it).	returns-neg-errno	all	std/sys/posix.cx:193
-fn	sy_at_fdcwd	sys.posix	std	std/sys	int sy_at_fdcwd(void)	The directory fd that means "relative to the current directory" for sy_openat/sy_linkat (-1 where these calls are unavailable).	returns-neg-errno	all	std/sys/posix.cx:200
-fn	sy_setsid	sys.posix	std	std/sys	long sy_setsid(void)	Start a new session (the caller becomes its leader, with no controlling tty).	returns-neg-errno	all	std/sys/posix.cx:204
-fn	sy_getpgid	sys.posix	std	std/sys	long sy_getpgid(int pid)	The process group of PID (0: this process), or -errno.	returns-neg-errno	all	std/sys/posix.cx:207
-fn	sy_child_subreaper	sys.posix	std	std/sys	int sy_child_subreaper(void)	Adopt orphaned descendants of this process.	returns-neg-errno	all	std/sys/posix.cx:211
-fn	sy_killpg	sys.posix	std	std/sys	int sy_killpg(int pgrp, int sig)	Send SIG to every process of group PGRP.	returns-neg-errno	all	std/sys/posix.cx:227
-fn	sy_socketpair	sys.posix	std	std/sys	int sy_socketpair(int sv[2])	A connected pair of AF_UNIX stream sockets into SV.	returns-neg-errno	all	std/sys/posix.cx:233
-fn	sy_tcgetpgrp	sys.posix	std	std/sys	long sy_tcgetpgrp(int fd)	The foreground process group of the terminal on FD, or -errno (-ENOTTY).	returns-neg-errno	all	std/sys/posix.cx:239
-fn	sy_tcsetpgrp	sys.posix	std	std/sys	int sy_tcsetpgrp(int fd, int pgrp)	Make PGRP the foreground process group of the terminal on FD.	returns-neg-errno	all	std/sys/posix.cx:246
-fn	sy_pty_open	sys.posix	std	std/sys	int sy_pty_open(int *master, char *name, int cap)	Open a new pseudo-terminal: the master side (opened read-write, not as a controlling terminal) goes to *MASTER and the slave's path ("/dev/pts/3", "/dev/ttys004") to NAME, NUL-terminated, at most CAP ...	returns-neg-errno	all	std/sys/posix.cx:261
-fn	sy_pty_slave	sys.posix	std	std/sys	int sy_pty_slave(const char *name)	Open the slave side NAME (from sy_pty_open) read-write, close-on-exec and NOT as a controlling terminal (O_NOCTTY): a host that is a session leader without a terminal keeps none, and a child started w...	returns-neg-errno	all	std/sys/posix.cx:297
-fn	sy_tty_make_ctty	sys.posix	std	std/sys	int sy_tty_make_ctty(int fd)	Make the terminal on FD the controlling terminal of this process, which must be a session leader without one (call sy_setsid first).	returns-neg-errno	all	std/sys/posix.cx:312
-type	SypWinsize	sys.posix	std	std/sys	typedef struct { unsigned short row, col, xpixel, ypixel; } SypWinsize	struct winsize: rows, columns, then two pixel sizes, four unsigned shorts on every target.			std/sys/posix.cx:318
-fn	sy_pty_resize	sys.posix	std	std/sys	int sy_pty_resize(int fd, int rows, int cols)	Set the window size of the terminal on FD (master or slave) to ROWS x COLS (TIOCSWINSZ); the kernel sends SIGWINCH to the terminal's foreground group when the size changes.	returns-neg-errno	all	std/sys/posix.cx:324
-fn	sy_pty_size	sys.posix	std	std/sys	int sy_pty_size(int fd, int *rows, int *cols)	The window size of the terminal on FD (TIOCGWINSZ) into *ROWS and *COLS.	returns-neg-errno	all	std/sys/posix.cx:336
-fn	sy_openat	sys.posix	std	std/sys	int sy_openat(int dfd, const char *path, int flags, int mode)	openat(2): PATH relative to directory DFD (sy_at_fdcwd() for the cwd).	returns-neg-errno	all	std/sys/posix.cx:350
-fn	sy_readlinkat	sys.posix	std	std/sys	long sy_readlinkat(int dfd, const char *rel, char *dst, long cap)	Read the final symlink relative to DFD without resolving its target.	returns-neg-errno	all	std/sys/posix.cx:366
-fn	sy_openat_read_nofollow	sys.posix	std	std/sys	int sy_openat_read_nofollow(int dfd, const char *rel)	Open REL without following a final symlink.	returns-neg-errno	all	std/sys/posix.cx:380
-fn	sy_openat_dir_nofollow	sys.posix	std	std/sys	int sy_openat_dir_nofollow(int dfd, const char *name)	Open one child directory of borrowed DFD using O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC.	returns-neg-errno	all	std/sys/posix.cx:392
-fn	sy_open_dir_nofollow	sys.posix	std	std/sys	int sy_open_dir_nofollow(const char *path)	Open directory PATH without following a final symlink (O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC), normalizing trailing '/' so POSIX does not dereference a symlink before O_NOFOLLOW.	returns-neg-errno	all	std/sys/posix.cx:405
-fn	sy_linkat	sys.posix	std	std/sys	int sy_linkat(int oldd, const char *oldp, int newd, const char *newp, int flags)	linkat(2): a new hard link NEWP (in NEWD) to OLDP (in OLDD).	returns-neg-errno	all	std/sys/posix.cx:460
-fn	sy_mkdirat	sys.posix	std	std/sys	int sy_mkdirat(int dfd, const char *name, int mode)	mkdirat(2): directory NAME in DFD with MODE.	returns-neg-errno	all	std/sys/posix.cx:466
-fn	sy_unlinkat	sys.posix	std	std/sys	int sy_unlinkat(int dfd, const char *name, int dir)	unlinkat(2): remove NAME in DFD; DIR 1 removes an (empty) directory.	returns-neg-errno	all	std/sys/posix.cx:474
-fn	sy_dir_names	sys.posix	std	std/sys	int sy_dir_names(int dfd, char *out, int cap)	The entry names of the open directory DFD (without "." and ".."), each NUL-terminated, one after another in OUT.	returns-neg-errno	all	std/sys/posix.cx:485
-type	sy_tty_t	sys.posix	std	std/sys	typedef struct { unsigned char b[128]; } sy_tty_t	Terminal modes, saved and put back whole (the kernel's termios through its ioctl: TCGETS/TCSETS[F] on Linux, TIOCGETA/TIOCSETA[F] on macOS).			std/sys/posix.cx:520
-fn	sy_tty_get	sys.posix	std	std/sys	int sy_tty_get(int fd, sy_tty_t *t)	The modes of the terminal on FD into T.	returns-neg-errno	all	std/sys/posix.cx:529
-fn	sy_tty_set	sys.posix	std	std/sys	int sy_tty_set(int fd, const sy_tty_t *t, int flush)	Set the terminal on FD to T.	returns-neg-errno	all	std/sys/posix.cx:539
-fn	sy_tty_same	sys.posix	std	std/sys	int sy_tty_same(const sy_tty_t *a, const sy_tty_t *b)	1 when A and B hold the same modes.	returns-neg-errno	all	std/sys/posix.cx:545
-fn	sy_flock	sys.posix	std	std/sys	int sy_flock(int fd, int op)	flock(2) on FD: OP is 1 shared, 2 exclusive, 8 unlock, |4 not to wait.	returns-neg-errno	all	std/sys/posix.cx:672
-fn	sy_lockf	sys.posix	std	std/sys	int sy_lockf(int fd, int write, int wait)		returns-neg-errno	all	std/sys/posix.cx:694
-fn	sy_unlockf	sys.posix	std	std/sys	int sy_unlockf(int fd)		returns-neg-errno	all	std/sys/posix.cx:696
-fn	sy_trylock_ex	sys.posix	std	std/sys	int sy_trylock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:745
-fn	sy_unlock_ex	sys.posix	std	std/sys	int sy_unlock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:747
-type	sy_rlimit_t	sys.posix	std	std/sys	typedef struct sy_rlimit_t	Generic POSIX resource limits (rlimit).			std/sys/posix.cx:755
-const	SY_RLIM_CPU	sys.posix	std	std/sys	SY_RLIM_CPU = 0				std/sys/posix.cx:758
-const	SY_RLIM_FSIZE	sys.posix	std	std/sys	SY_RLIM_FSIZE = 1				std/sys/posix.cx:759
-const	SY_RLIM_DATA	sys.posix	std	std/sys	SY_RLIM_DATA = 2				std/sys/posix.cx:760
-const	SY_RLIM_STACK	sys.posix	std	std/sys	SY_RLIM_STACK = 3				std/sys/posix.cx:761
-const	SY_RLIM_CORE	sys.posix	std	std/sys	SY_RLIM_CORE = 4				std/sys/posix.cx:762
-const	SY_RLIM_AS	sys.posix	std	std/sys	SY_RLIM_AS = 5				std/sys/posix.cx:763
-const	SY_RLIM_NOFILE	sys.posix	std	std/sys	SY_RLIM_NOFILE = 6				std/sys/posix.cx:764
-fn	sy_getrlimit	sys.posix	std	std/sys	int sy_getrlimit(int res, sy_rlimit_t *out)		returns-neg-errno	all	std/sys/posix.cx:774
-fn	sy_setrlimit	sys.posix	std	std/sys	int sy_setrlimit(int res, const sy_rlimit_t *lim)		returns-neg-errno	all	std/sys/posix.cx:786
-fn	sy_rlimit_as	sys.posix	std	std/sys	long sy_rlimit_as(void)	Current RLIMIT_AS soft limit in bytes, -1 when unlimited (or no address-space limit on Windows), or negative -errno on syscall failure.	returns-neg-errno	all	std/sys/posix.cx:800
-type	sy_dir_t	sys.posix	std	std/sys	typedef struct { int h; int kind; long name_n; char name[256]; } sy_dir_t				std/sys/posix.cx:815
-fn	sy_dir_open	sys.posix	std	std/sys	int sy_dir_open(sy_dir_t *d, const char *path)	Open directory PATH for iteration with sy_dir_next.	returns-neg-errno	all	std/sys/posix.cx:965
-fn	sy_dir_next	sys.posix	std	std/sys	int sy_dir_next(sy_dir_t *d)	The next entry of D (not "." or ".."): 1 with D->name, D->name_n and D->kind set ('f' 'd' 'l' 's' 'p' or '?'), 0 at the end, -errno otherwise (-ENAMETOOLONG: the name is over 255 bytes; the entry is s...	returns-neg-errno	all	std/sys/posix.cx:982
-fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	returns-neg-errno	all	std/sys/posix.cx:988
-fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:999
-fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:1051
-fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:1057
-fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:1064
-fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1100
-fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1106
-fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1114
-fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1123
-fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1134
-const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1142
-const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1143
-fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1150
+fn	sy_setpgid	sys.posix	std	std/sys	int sy_setpgid(int pid, int pgid)	Put process PID (0: this one) into process group PGID (0: the group whose id is PID, a new group led by it).	returns-neg-errno	all	std/sys/posix.cx:201
+fn	sy_at_fdcwd	sys.posix	std	std/sys	int sy_at_fdcwd(void)	The directory fd that means "relative to the current directory" for sy_openat/sy_linkat (-1 where these calls are unavailable).	returns-neg-errno	all	std/sys/posix.cx:208
+fn	sy_setsid	sys.posix	std	std/sys	long sy_setsid(void)	Start a new session (the caller becomes its leader, with no controlling tty).	returns-neg-errno	all	std/sys/posix.cx:212
+fn	sy_getpgid	sys.posix	std	std/sys	long sy_getpgid(int pid)	The process group of PID (0: this process), or -errno.	returns-neg-errno	all	std/sys/posix.cx:215
+fn	sy_child_subreaper	sys.posix	std	std/sys	int sy_child_subreaper(void)	Adopt orphaned descendants of this process.	returns-neg-errno	all	std/sys/posix.cx:219
+fn	sy_killpg	sys.posix	std	std/sys	int sy_killpg(int pgrp, int sig)	Send SIG to every process of group PGRP.	returns-neg-errno	all	std/sys/posix.cx:235
+fn	sy_socketpair	sys.posix	std	std/sys	int sy_socketpair(int sv[2])	A connected pair of AF_UNIX stream sockets into SV.	returns-neg-errno	all	std/sys/posix.cx:241
+fn	sy_tcgetpgrp	sys.posix	std	std/sys	long sy_tcgetpgrp(int fd)	The foreground process group of the terminal on FD, or -errno (-ENOTTY).	returns-neg-errno	all	std/sys/posix.cx:247
+fn	sy_tcsetpgrp	sys.posix	std	std/sys	int sy_tcsetpgrp(int fd, int pgrp)	Make PGRP the foreground process group of the terminal on FD.	returns-neg-errno	all	std/sys/posix.cx:254
+fn	sy_pty_open	sys.posix	std	std/sys	int sy_pty_open(int *master, char *name, int cap)	Open a new pseudo-terminal: the master side (opened read-write, not as a controlling terminal) goes to *MASTER and the slave's path ("/dev/pts/3", "/dev/ttys004") to NAME, NUL-terminated, at most CAP ...	returns-neg-errno	all	std/sys/posix.cx:269
+fn	sy_pty_slave	sys.posix	std	std/sys	int sy_pty_slave(const char *name)	Open the slave side NAME (from sy_pty_open) read-write, close-on-exec and NOT as a controlling terminal (O_NOCTTY): a host that is a session leader without a terminal keeps none, and a child started w...	returns-neg-errno	all	std/sys/posix.cx:305
+fn	sy_tty_make_ctty	sys.posix	std	std/sys	int sy_tty_make_ctty(int fd)	Make the terminal on FD the controlling terminal of this process, which must be a session leader without one (call sy_setsid first).	returns-neg-errno	all	std/sys/posix.cx:320
+type	SypWinsize	sys.posix	std	std/sys	typedef struct { unsigned short row, col, xpixel, ypixel; } SypWinsize	struct winsize: rows, columns, then two pixel sizes, four unsigned shorts on every target.			std/sys/posix.cx:326
+fn	sy_pty_resize	sys.posix	std	std/sys	int sy_pty_resize(int fd, int rows, int cols)	Set the window size of the terminal on FD (master or slave) to ROWS x COLS (TIOCSWINSZ); the kernel sends SIGWINCH to the terminal's foreground group when the size changes.	returns-neg-errno	all	std/sys/posix.cx:332
+fn	sy_pty_size	sys.posix	std	std/sys	int sy_pty_size(int fd, int *rows, int *cols)	The window size of the terminal on FD (TIOCGWINSZ) into *ROWS and *COLS.	returns-neg-errno	all	std/sys/posix.cx:344
+fn	sy_openat	sys.posix	std	std/sys	int sy_openat(int dfd, const char *path, int flags, int mode)	openat(2): PATH relative to directory DFD (sy_at_fdcwd() for the cwd).	returns-neg-errno	all	std/sys/posix.cx:358
+fn	sy_readlinkat	sys.posix	std	std/sys	long sy_readlinkat(int dfd, const char *rel, char *dst, long cap)	Read the final symlink relative to DFD without resolving its target.	returns-neg-errno	all	std/sys/posix.cx:374
+fn	sy_openat_read_nofollow	sys.posix	std	std/sys	int sy_openat_read_nofollow(int dfd, const char *rel)	Open REL without following a final symlink.	returns-neg-errno	all	std/sys/posix.cx:388
+fn	sy_openat_dir_nofollow	sys.posix	std	std/sys	int sy_openat_dir_nofollow(int dfd, const char *name)	Open one child directory of borrowed DFD using O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC.	returns-neg-errno	all	std/sys/posix.cx:400
+fn	sy_open_dir_nofollow	sys.posix	std	std/sys	int sy_open_dir_nofollow(const char *path)	Open directory PATH without following a final symlink (O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC), normalizing trailing '/' so POSIX does not dereference a symlink before O_NOFOLLOW.	returns-neg-errno	all	std/sys/posix.cx:413
+fn	sy_linkat	sys.posix	std	std/sys	int sy_linkat(int oldd, const char *oldp, int newd, const char *newp, int flags)	linkat(2): a new hard link NEWP (in NEWD) to OLDP (in OLDD).	returns-neg-errno	all	std/sys/posix.cx:468
+fn	sy_mkdirat	sys.posix	std	std/sys	int sy_mkdirat(int dfd, const char *name, int mode)	mkdirat(2): directory NAME in DFD with MODE.	returns-neg-errno	all	std/sys/posix.cx:474
+fn	sy_unlinkat	sys.posix	std	std/sys	int sy_unlinkat(int dfd, const char *name, int dir)	unlinkat(2): remove NAME in DFD; DIR 1 removes an (empty) directory.	returns-neg-errno	all	std/sys/posix.cx:482
+fn	sy_dir_names	sys.posix	std	std/sys	int sy_dir_names(int dfd, char *out, int cap)	The entry names of the open directory DFD (without "." and ".."), each NUL-terminated, one after another in OUT.	returns-neg-errno	all	std/sys/posix.cx:493
+type	sy_tty_t	sys.posix	std	std/sys	typedef struct { unsigned char b[128]; } sy_tty_t	Terminal modes, saved and put back whole (the kernel's termios through its ioctl: TCGETS/TCSETS[F] on Linux, TIOCGETA/TIOCSETA[F] on macOS).			std/sys/posix.cx:528
+fn	sy_tty_get	sys.posix	std	std/sys	int sy_tty_get(int fd, sy_tty_t *t)	The modes of the terminal on FD into T.	returns-neg-errno	all	std/sys/posix.cx:537
+fn	sy_tty_set	sys.posix	std	std/sys	int sy_tty_set(int fd, const sy_tty_t *t, int flush)	Set the terminal on FD to T.	returns-neg-errno	all	std/sys/posix.cx:547
+fn	sy_tty_same	sys.posix	std	std/sys	int sy_tty_same(const sy_tty_t *a, const sy_tty_t *b)	1 when A and B hold the same modes.	returns-neg-errno	all	std/sys/posix.cx:553
+fn	sy_flock	sys.posix	std	std/sys	int sy_flock(int fd, int op)	flock(2) on FD: OP is 1 shared, 2 exclusive, 8 unlock, |4 not to wait.	returns-neg-errno	all	std/sys/posix.cx:680
+fn	sy_lockf	sys.posix	std	std/sys	int sy_lockf(int fd, int write, int wait)		returns-neg-errno	all	std/sys/posix.cx:702
+fn	sy_unlockf	sys.posix	std	std/sys	int sy_unlockf(int fd)		returns-neg-errno	all	std/sys/posix.cx:704
+fn	sy_trylock_ex	sys.posix	std	std/sys	int sy_trylock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:753
+fn	sy_unlock_ex	sys.posix	std	std/sys	int sy_unlock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:755
+type	sy_rlimit_t	sys.posix	std	std/sys	typedef struct sy_rlimit_t	Generic POSIX resource limits (rlimit).			std/sys/posix.cx:763
+const	SY_RLIM_CPU	sys.posix	std	std/sys	SY_RLIM_CPU = 0				std/sys/posix.cx:766
+const	SY_RLIM_FSIZE	sys.posix	std	std/sys	SY_RLIM_FSIZE = 1				std/sys/posix.cx:767
+const	SY_RLIM_DATA	sys.posix	std	std/sys	SY_RLIM_DATA = 2				std/sys/posix.cx:768
+const	SY_RLIM_STACK	sys.posix	std	std/sys	SY_RLIM_STACK = 3				std/sys/posix.cx:769
+const	SY_RLIM_CORE	sys.posix	std	std/sys	SY_RLIM_CORE = 4				std/sys/posix.cx:770
+const	SY_RLIM_AS	sys.posix	std	std/sys	SY_RLIM_AS = 5				std/sys/posix.cx:771
+const	SY_RLIM_NOFILE	sys.posix	std	std/sys	SY_RLIM_NOFILE = 6				std/sys/posix.cx:772
+fn	sy_getrlimit	sys.posix	std	std/sys	int sy_getrlimit(int res, sy_rlimit_t *out)		returns-neg-errno	all	std/sys/posix.cx:782
+fn	sy_setrlimit	sys.posix	std	std/sys	int sy_setrlimit(int res, const sy_rlimit_t *lim)		returns-neg-errno	all	std/sys/posix.cx:794
+fn	sy_rlimit_as	sys.posix	std	std/sys	long sy_rlimit_as(void)	Current RLIMIT_AS soft limit in bytes, -1 when unlimited (or no address-space limit on Windows), or negative -errno on syscall failure.	returns-neg-errno	all	std/sys/posix.cx:808
+type	sy_dir_t	sys.posix	std	std/sys	typedef struct { int h; int kind; long name_n; char name[256]; } sy_dir_t				std/sys/posix.cx:823
+fn	sy_dir_open	sys.posix	std	std/sys	int sy_dir_open(sy_dir_t *d, const char *path)	Open directory PATH for iteration with sy_dir_next.	returns-neg-errno	all	std/sys/posix.cx:1006
+fn	sy_dir_next	sys.posix	std	std/sys	int sy_dir_next(sy_dir_t *d)	The next entry of D (not "." or ".."): 1 with D->name, D->name_n and D->kind set ('f' 'd' 'l' 's' 'p' or '?'), 0 at the end, -errno otherwise (-ENAMETOOLONG: the name is over 255 bytes; the entry is s...	returns-neg-errno	all	std/sys/posix.cx:1023
+fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	returns-neg-errno	all	std/sys/posix.cx:1029
+fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:1040
+fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:1092
+fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:1098
+fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:1105
+fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1141
+fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1147
+fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1155
+fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1164
+fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1175
+const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1183
+const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1184
+fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1191
 module	sys.proc	sys.proc	std	std/sys	#pragma cx use sys.proc				std/sys/proc.cx
-fn	sy_atspawn	sys.proc	std	std/sys	int sy_atspawn(void (*fn)(void))		returns-neg-errno	all	std/sys/proc.cx:135
-fn	sy_run	sys.proc	std	std/sys	int sy_run(char **argv, char *out, int cap, int *cut)		returns-neg-errno	all	std/sys/proc.cx:203
-fn	sy_spawn	sys.proc	std	std/sys	int sy_spawn(char **argv)		returns-neg-errno	all	std/sys/proc.cx:226
-fn	sy_spawn_inherit	sys.proc	std	std/sys	int sy_spawn_inherit(char **argv, int keep)		returns-neg-errno	all	std/sys/proc.cx:268
-fn	sy_fork_session	sys.proc	std	std/sys	int sy_fork_session(int (*fn)(void *), void *ud, int fds[2])		returns-neg-errno	all	std/sys/proc.cx:305
-const	SY_SPAWN_STDERR_SPLIT	sys.proc	std	std/sys	SY_SPAWN_STDERR_SPLIT = 1	stderr into its own pipe (*err_fd), not merged into *out_fd			std/sys/proc.cx:308
-const	SY_SPAWN_STDIN_INHERIT	sys.proc	std	std/sys	SY_SPAWN_STDIN_INHERIT = 2	keep the caller's stdin instead of /dev/null			std/sys/proc.cx:309
-const	SY_SPAWN_NO_PATH	sys.proc	std	std/sys	SY_SPAWN_NO_PATH = 4	argv[0] is a path: execv, not looked up on PATH			std/sys/proc.cx:310
-fn	sy_pipe	sys.proc	std	std/sys	int sy_pipe(int fds[2])		returns-neg-errno	all	std/sys/proc.cx:333
-fn	sy_fork	sys.proc	std	std/sys	int sy_fork(void)		returns-neg-errno	all	std/sys/proc.cx:350
-fn	sy_execve	sys.proc	std	std/sys	int sy_execve(const char *path, char **argv, char **envp)		returns-neg-errno	all	std/sys/proc.cx:367
-fn	sy_pipe2	sys.proc	std	std/sys	int sy_pipe2(int fds[2], int flags)		returns-neg-errno	all	std/sys/proc.cx:399
-const	SY_STDIO_INHERIT	sys.proc	std	std/sys	SY_STDIO_INHERIT = -1	keep the caller's descriptor			std/sys/proc.cx:407
-const	SY_STDIO_NULL	sys.proc	std	std/sys	SY_STDIO_NULL = -2	/dev/null			std/sys/proc.cx:408
-const	SY_STDIO_PIPE	sys.proc	std	std/sys	SY_STDIO_PIPE = -3	a pipe; the parent's end comes back in sy_child_t			std/sys/proc.cx:409
-const	SY_SPAWN_ERR_TO_OUT	sys.proc	std	std/sys	SY_SPAWN_ERR_TO_OUT = 8	stderr is stdout's descriptor (after the stdout setup)			std/sys/proc.cx:410
-const	SY_SPAWN_PTY	sys.proc	std	std/sys	SY_SPAWN_PTY = 16	run in a new session on the terminal pty_fd (see sy_spawn_t)			std/sys/proc.cx:411
-type	sy_spawn_t	sys.proc	std	std/sys	typedef struct sy_spawn_t				std/sys/proc.cx:427
-type	sy_child_t	sys.proc	std	std/sys	typedef struct sy_child_t				std/sys/proc.cx:436
-type	sy_exit_t	sys.proc	std	std/sys	typedef struct { int exited; int code; int sig; int timed_out; int raw; } sy_exit_t				std/sys/proc.cx:438
-fn	sy_spawn_init	sys.proc	std	std/sys	void sy_spawn_init(sy_spawn_t *o)	All inherit, no deadline.	returns-neg-errno	all	std/sys/proc.cx:441
-fn	sy_spawn_mem_limit_kind	sys.proc	std	std/sys	int sy_spawn_mem_limit_kind(void)		returns-neg-errno	all	std/sys/proc.cx:459
-fn	sy_exit_decode	sys.proc	std	std/sys	int sy_exit_decode(int raw, sy_exit_t *st)	A wait status taken apart.	returns-neg-errno	all	std/sys/proc.cx:475
-fn	sy_exit_code	sys.proc	std	std/sys	int sy_exit_code(const sy_exit_t *st)	The shell's view: the code, 128+sig for a signal, 124 for a timeout.	returns-neg-errno	all	std/sys/proc.cx:482
-type	SypOwnSlot	sys.proc	std	std/sys	typedef struct SypOwnSlot				std/sys/proc.cx:585
-type	sy_proc_test_slot_t	sys.proc	std	std/sys	typedef struct { int state; int pid; int pgid; unsigned gen; } sy_proc_test_slot_t				std/sys/proc.cx:592
-type	sy_proc_test_ev_t	sys.proc	std	std/sys	typedef struct { int kind; int slot; int pid; int rc; int extra; } sy_proc_test_ev_t				std/sys/proc.cx:593
-const	SYP_EV_ATEXIT_ARM	sys.proc	std	std/sys	SYP_EV_ATEXIT_ARM = 1				std/sys/proc.cx:595
-const	SYP_EV_RESERVE	sys.proc	std	std/sys	SYP_EV_RESERVE = 2				std/sys/proc.cx:596
-const	SYP_EV_SETUP	sys.proc	std	std/sys	SYP_EV_SETUP = 3				std/sys/proc.cx:597
-const	SYP_EV_FORK	sys.proc	std	std/sys	SYP_EV_FORK = 4				std/sys/proc.cx:598
-const	SYP_EV_COMMIT	sys.proc	std	std/sys	SYP_EV_COMMIT = 5				std/sys/proc.cx:599
-const	SYP_EV_HANDSHAKE	sys.proc	std	std/sys	SYP_EV_HANDSHAKE = 6				std/sys/proc.cx:600
-const	SYP_EV_DRAIN_KILL	sys.proc	std	std/sys	SYP_EV_DRAIN_KILL = 7				std/sys/proc.cx:601
-const	SYP_EV_DRAIN_WAIT	sys.proc	std	std/sys	SYP_EV_DRAIN_WAIT = 8				std/sys/proc.cx:602
-type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsite; int pid; int count; int err; } syp_test_inj_t				std/sys/proc.cx:611
-fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:772
-fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:835
-fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:1502
-fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:1554
-fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:1607
-fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:1626
-fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:1663
-fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes and drop the child's handles; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:1694
-fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1747
-fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1753
-fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:1773
-fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:1781
-fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:1825
-fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:1833
-fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:1880
-type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:1882
-fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:1925
-fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:1941
-fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:1963
-fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:1981
-fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:1990
-fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:1992
-fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:2002
-fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:2011
-fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:2018
-fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:2019
-fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:2024
-fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:2028
-fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:2031
-fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:2044
+fn	sy_atspawn	sys.proc	std	std/sys	int sy_atspawn(void (*fn)(void))		returns-neg-errno	all	std/sys/proc.cx:145
+fn	sy_run	sys.proc	std	std/sys	int sy_run(char **argv, char *out, int cap, int *cut)		returns-neg-errno	all	std/sys/proc.cx:213
+fn	sy_spawn	sys.proc	std	std/sys	int sy_spawn(char **argv)		returns-neg-errno	all	std/sys/proc.cx:236
+fn	sy_spawn_inherit	sys.proc	std	std/sys	int sy_spawn_inherit(char **argv, int keep)		returns-neg-errno	all	std/sys/proc.cx:278
+fn	sy_fork_session	sys.proc	std	std/sys	int sy_fork_session(int (*fn)(void *), void *ud, int fds[2])		returns-neg-errno	all	std/sys/proc.cx:315
+const	SY_SPAWN_STDERR_SPLIT	sys.proc	std	std/sys	SY_SPAWN_STDERR_SPLIT = 1	stderr into its own pipe (*err_fd), not merged into *out_fd			std/sys/proc.cx:318
+const	SY_SPAWN_STDIN_INHERIT	sys.proc	std	std/sys	SY_SPAWN_STDIN_INHERIT = 2	keep the caller's stdin instead of /dev/null			std/sys/proc.cx:319
+const	SY_SPAWN_NO_PATH	sys.proc	std	std/sys	SY_SPAWN_NO_PATH = 4	argv[0] is a path: execv, not looked up on PATH			std/sys/proc.cx:320
+fn	sy_pipe	sys.proc	std	std/sys	int sy_pipe(int fds[2])		returns-neg-errno	all	std/sys/proc.cx:343
+fn	sy_fork	sys.proc	std	std/sys	int sy_fork(void)		returns-neg-errno	all	std/sys/proc.cx:361
+fn	sy_execve	sys.proc	std	std/sys	int sy_execve(const char *path, char **argv, char **envp)		returns-neg-errno	all	std/sys/proc.cx:378
+fn	sy_pipe2	sys.proc	std	std/sys	int sy_pipe2(int fds[2], int flags)		returns-neg-errno	all	std/sys/proc.cx:410
+const	SY_STDIO_INHERIT	sys.proc	std	std/sys	SY_STDIO_INHERIT = -1	keep the caller's descriptor			std/sys/proc.cx:418
+const	SY_STDIO_NULL	sys.proc	std	std/sys	SY_STDIO_NULL = -2	/dev/null			std/sys/proc.cx:419
+const	SY_STDIO_PIPE	sys.proc	std	std/sys	SY_STDIO_PIPE = -3	a pipe; the parent's end comes back in sy_child_t			std/sys/proc.cx:420
+const	SY_SPAWN_ERR_TO_OUT	sys.proc	std	std/sys	SY_SPAWN_ERR_TO_OUT = 8	stderr is stdout's descriptor (after the stdout setup)			std/sys/proc.cx:421
+const	SY_SPAWN_PTY	sys.proc	std	std/sys	SY_SPAWN_PTY = 16	run in a new session on the terminal pty_fd (see sy_spawn_t)			std/sys/proc.cx:422
+type	sy_spawn_t	sys.proc	std	std/sys	typedef struct sy_spawn_t				std/sys/proc.cx:438
+type	sy_child_t	sys.proc	std	std/sys	typedef struct sy_child_t				std/sys/proc.cx:447
+type	sy_exit_t	sys.proc	std	std/sys	typedef struct { int exited; int code; int sig; int timed_out; int raw; } sy_exit_t				std/sys/proc.cx:449
+fn	sy_spawn_init	sys.proc	std	std/sys	void sy_spawn_init(sy_spawn_t *o)	All inherit, no deadline.	returns-neg-errno	all	std/sys/proc.cx:452
+fn	sy_spawn_mem_limit_kind	sys.proc	std	std/sys	int sy_spawn_mem_limit_kind(void)		returns-neg-errno	all	std/sys/proc.cx:470
+fn	sy_exit_decode	sys.proc	std	std/sys	int sy_exit_decode(int raw, sy_exit_t *st)	A wait status taken apart.	returns-neg-errno	all	std/sys/proc.cx:486
+fn	sy_exit_code	sys.proc	std	std/sys	int sy_exit_code(const sy_exit_t *st)	The shell's view: the code, 128+sig for a signal, 124 for a timeout.	returns-neg-errno	all	std/sys/proc.cx:493
+type	SypOwnSlot	sys.proc	std	std/sys	typedef struct SypOwnSlot				std/sys/proc.cx:596
+type	sy_proc_test_slot_t	sys.proc	std	std/sys	typedef struct { int state; int pid; int pgid; unsigned gen; } sy_proc_test_slot_t				std/sys/proc.cx:603
+type	sy_proc_test_ev_t	sys.proc	std	std/sys	typedef struct { int kind; int slot; int pid; int rc; int extra; } sy_proc_test_ev_t				std/sys/proc.cx:604
+const	SYP_EV_ATEXIT_ARM	sys.proc	std	std/sys	SYP_EV_ATEXIT_ARM = 1				std/sys/proc.cx:606
+const	SYP_EV_RESERVE	sys.proc	std	std/sys	SYP_EV_RESERVE = 2				std/sys/proc.cx:607
+const	SYP_EV_SETUP	sys.proc	std	std/sys	SYP_EV_SETUP = 3				std/sys/proc.cx:608
+const	SYP_EV_FORK	sys.proc	std	std/sys	SYP_EV_FORK = 4				std/sys/proc.cx:609
+const	SYP_EV_COMMIT	sys.proc	std	std/sys	SYP_EV_COMMIT = 5				std/sys/proc.cx:610
+const	SYP_EV_HANDSHAKE	sys.proc	std	std/sys	SYP_EV_HANDSHAKE = 6				std/sys/proc.cx:611
+const	SYP_EV_DRAIN_KILL	sys.proc	std	std/sys	SYP_EV_DRAIN_KILL = 7				std/sys/proc.cx:612
+const	SYP_EV_DRAIN_WAIT	sys.proc	std	std/sys	SYP_EV_DRAIN_WAIT = 8				std/sys/proc.cx:613
+type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsite; int pid; int count; int err; } syp_test_inj_t				std/sys/proc.cx:622
+fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:783
+fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:846
+fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:1554
+fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:1606
+fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:1659
+fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:1678
+fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:1715
+fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes and drop the child's handles; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:1746
+fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1799
+fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:1805
+fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:1825
+fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:1833
+fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:1877
+fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:1885
+fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:1932
+type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:1934
+fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:1977
+fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:1993
+fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:2015
+fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:2033
+fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:2042
+fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:2044
+fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:2054
+fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:2063
+fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:2070
+fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:2071
+fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:2076
+fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:2080
+fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:2083
+fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:2096
 module	sys.refusals	sys.refusals	std	std/sys	#pragma cx use sys.refusals				std/sys/refusals.cx
 const	SY_REFUSAL_NONE	sys.refusals	std	std/sys	SY_REFUSAL_NONE = 0	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:16
 const	SY_REFUSAL_FS_FDATASYNC_WIN	sys.refusals	std	std/sys	SY_REFUSAL_FS_FDATASYNC_WIN = 1	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:17
@@ -4708,16 +4724,16 @@ module	sys.sha	sys.sha	std	std/sys	#pragma cx use sys.sha				std/sys/sha.cx
 fn	sy_sha256_hex	sys.sha	std	std/sys	int sy_sha256_hex(const void *data, long n, char hex[65])		returns-neg-errno	all	std/sys/sha.cx:58
 fn	sy_sha256_any_hex	sys.sha	std	std/sys	int sy_sha256_any_hex(const void *data, long n, char hex[65])	SHA-256 of N bytes, always answered.	returns-neg-errno	all	std/sys/sha.cx:70
 module	sys.sig	sys.sig	std	std/sys	#pragma cx use sys.sig				std/sys/sig.cx
-fn	sy_abort	sys.sig	std	std/sys	void sy_abort(void)		never-returns	all	std/sys/sig.cx:29
-fn	sy_sig_c99_abi	sys.sig	std	std/sys	int sy_sig_c99_abi(int signals[6], long dispositions[3])		returns-six-standard-signals-and-three-dispositions	all	std/sys/sig.cx:31
-fn	sy_sig_win_thunk	sys.sig	std	std/sys	void *sy_sig_win_thunk(void)		returns-ptr-or-null	all	std/sys/sig.cx:205
-fn	sy_sig_handle	sys.sig	std	std/sys	int sy_sig_handle(int sig, void (*fn)(int))	Run FN(sig) when SIG arrives, from the kernel or sy_raise.	returns-neg-errno	all	std/sys/sig.cx:410
-fn	sy_sig_default	sys.sig	std	std/sys	int sy_sig_default(int sig)	Give SIG its default action back.	returns-neg-errno	all	std/sys/sig.cx:425
-fn	sy_sig_ignore	sys.sig	std	std/sys	int sy_sig_ignore(int sig)	Ignore SIG (SIGPIPE: a write to a closed pipe then returns -EPIPE).	returns-neg-errno	all	std/sys/sig.cx:434
-fn	sy_sig_poll	sys.sig	std	std/sys	int sy_sig_poll(void)	Dispatch any deferred signals recorded by the Windows console control callback on the calling (main) thread.	returns-neg-errno	all	std/sys/sig.cx:458
-fn	sy_raise	sys.sig	std	std/sys	int sy_raise(int sig)	Send SIG to this process through the kernel (its handler, if any, has run when this returns, unless SIG is blocked, e.g.	returns-neg-errno	all	std/sys/sig.cx:462
-fn	sy_atexit	sys.sig	std	std/sys	int sy_atexit(void (*fn)(void))	Run FN when the program ends by returning from main or by sy_exit (last registered first, at most 32).	returns-neg-errno	all	std/sys/sig.cx:482
-fn	sy_exit	sys.sig	std	std/sys	void sy_exit(int code)	Run the sy_atexit handlers, then exit(CODE).	returns-neg-errno	all	std/sys/sig.cx:492
+fn	sy_abort	sys.sig	std	std/sys	void sy_abort(void)		never-returns	all	std/sys/sig.cx:37
+fn	sy_sig_c99_abi	sys.sig	std	std/sys	int sy_sig_c99_abi(int signals[6], long dispositions[3])		returns-six-standard-signals-and-three-dispositions	all	std/sys/sig.cx:39
+fn	sy_sig_win_thunk	sys.sig	std	std/sys	void *sy_sig_win_thunk(void)		returns-ptr-or-null	all	std/sys/sig.cx:213
+fn	sy_sig_handle	sys.sig	std	std/sys	int sy_sig_handle(int sig, void (*fn)(int))	Run FN(sig) when SIG arrives, from the kernel or sy_raise.	returns-neg-errno	all	std/sys/sig.cx:425
+fn	sy_sig_default	sys.sig	std	std/sys	int sy_sig_default(int sig)	Give SIG its default action back.	returns-neg-errno	all	std/sys/sig.cx:440
+fn	sy_sig_ignore	sys.sig	std	std/sys	int sy_sig_ignore(int sig)	Ignore SIG (SIGPIPE: a write to a closed pipe then returns -EPIPE).	returns-neg-errno	all	std/sys/sig.cx:449
+fn	sy_sig_poll	sys.sig	std	std/sys	int sy_sig_poll(void)	Dispatch any deferred signals recorded by the Windows console control callback on the calling (main) thread.	returns-neg-errno	all	std/sys/sig.cx:473
+fn	sy_raise	sys.sig	std	std/sys	int sy_raise(int sig)	Send SIG to this process through the kernel (its handler, if any, has run when this returns, unless SIG is blocked, e.g.	returns-neg-errno	all	std/sys/sig.cx:477
+fn	sy_atexit	sys.sig	std	std/sys	int sy_atexit(void (*fn)(void))	Run FN when the program ends by returning from main or by sy_exit (last registered first, at most 32).	returns-neg-errno	all	std/sys/sig.cx:497
+fn	sy_exit	sys.sig	std	std/sys	void sy_exit(int code)	Run the sy_atexit handlers, then exit(CODE).	returns-neg-errno	all	std/sys/sig.cx:507
 module	sys.signalnums	sys.signalnums	std	std/sys	#pragma cx use sys.signalnums				std/sys/signalnums.cx
 const	sn_lnx_SIGHUP	sys.signalnums	std	std/sys	sn_lnx_SIGHUP = 1	Generated by tools/gen-signalnums.cx from std/sys/signal-targets.tsv.			std/sys/signalnums.cx:11
 const	sn_lnx_SIGINT	sys.signalnums	std	std/sys	sn_lnx_SIGINT = 2	Generated by tools/gen-signalnums.cx from std/sys/signal-targets.tsv.			std/sys/signalnums.cx:12
@@ -4754,9 +4770,9 @@ module	sys.sigwatch	sys.sigwatch	std	std/sys	#pragma cx use sys.sigwatch				std/
 fn	sy_sig_watch	sys.sigwatch	std	std/sys	int sy_sig_watch(int sig)	0, or -errno: -EINVAL for a bad number, SIGKILL or SIGSTOP; -ENOSYS where handlers cannot run.	returns-neg-errno	linux,macos	std/sys/sigwatch.cx:22
 fn	sy_sig_taken	sys.sigwatch	std	std/sys	int sy_sig_taken(int sig)	Arrivals of SIG since the last call (then cleared); 0 when never watched; -EINVAL for a bad number.	returns-neg-errno	linux,macos	std/sys/sigwatch.cx:31
 module	sys.syscall	sys.syscall	std	std/sys	#pragma cx use sys.syscall				std/sys/syscall.cx
-fn	sy_syscall6	sys.syscall	std	std/sys	long sy_syscall6(long nr, long a0, long a1, long a2, long a3, long a4)		returns-neg-errno	all	std/sys/syscall.cx:63
-fn	sy_host_syscall6	sys.syscall	std	std/sys	long sy_host_syscall6(long nr, long a0, long a1, long a2, long a3, long a4)		returns-neg-errno	all	std/sys/syscall.cx:91
-fn	sy_random	sys.syscall	std	std/sys	int sy_random(void *buf, long n)		returns-neg-errno	all	std/sys/syscall.cx:141
+fn	sy_syscall6	sys.syscall	std	std/sys	long sy_syscall6(long nr, long a0, long a1, long a2, long a3, long a4)		returns-neg-errno	all	std/sys/syscall.cx:102
+fn	sy_host_syscall6	sys.syscall	std	std/sys	long sy_host_syscall6(long nr, long a0, long a1, long a2, long a3, long a4)		returns-neg-errno	all	std/sys/syscall.cx:208
+fn	sy_random	sys.syscall	std	std/sys	int sy_random(void *buf, long n)		returns-neg-errno	all	std/sys/syscall.cx:258
 module	sys.sysinfo	sys.sysinfo	std	std/sys	#pragma cx use sys.sysinfo				std/sys/sysinfo.cx
 fn	sy_os_name	sys.sysinfo	std	std/sys	const char *sy_os_name(void)	Target OS word: "linux", "macos" or "windows".	returns-neg-errno	all	std/sys/sysinfo.cx:47
 fn	sy_arch_name	sys.sysinfo	std	std/sys	const char *sy_arch_name(void)	Target architecture word: "x86_64" or "arm64".	returns-neg-errno	all	std/sys/sysinfo.cx:58
@@ -5449,30 +5465,30 @@ const	sn_win_x86_64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_win_x86_64_syp_
 const	sn_win_arm64_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_win_arm64_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:682
 const	sn_fallback_syp_tiocgwinsz_hi	sys.sysnums	std	std/sys	sn_fallback_syp_tiocgwinsz_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:683
 module	sys.time	sys.time	std	std/sys	#pragma cx use sys.time				std/sys/time.cx
-fn	sy_now_ms	sys.time	std	std/sys	long sy_now_ms(void)	Monotonic milliseconds from an arbitrary origin.	returns-neg-errno	all	std/sys/time.cx:119
-fn	sy_wall_s	sys.time	std	std/sys	long sy_wall_s(void)	Wall-clock seconds since the epoch, or -1.	returns-neg-errno	all	std/sys/time.cx:126
-type	sy_ts_t	sys.time	std	std/sys	typedef struct { long sec; long nsec; } sy_ts_t	A clock reading: whole seconds and nanoseconds (0..999999999).			std/sys/time.cx:133
-fn	sy_mono	sys.time	std	std/sys	int sy_mono(sy_ts_t *t)	The monotonic clock (same origin as sy_now_ms, retaining nanoseconds) into T.	returns-neg-errno	all	std/sys/time.cx:147
-fn	sy_wall	sys.time	std	std/sys	int sy_wall(sy_ts_t *t)	The wall clock (since the epoch) into T.	returns-neg-errno	all	std/sys/time.cx:150
-fn	sy_ts_ms	sys.time	std	std/sys	long sy_ts_ms(const sy_ts_t *from, const sy_ts_t *to)	TO minus FROM in milliseconds (negative when TO is earlier), rounded toward zero.	returns-neg-errno	all	std/sys/time.cx:153
-fn	sy_local_fmt	sys.time	std	std/sys	int sy_local_fmt(char *out, int cap, const char *fmt, long sec)	SEC (seconds since the epoch) as local time, formatted by strftime FMT into OUT (CAP bytes, NUL-terminated).	returns-neg-errno	all	std/sys/time.cx:163
-fn	sy_utc_fmt	sys.time	std	std/sys	int sy_utc_fmt(char *out, int cap, const char *fmt, long sec)	UTC equivalent of sy_local_fmt; never changes the process timezone.	returns-neg-errno	all	std/sys/time.cx:185
-fn	sy_sleep_ms	sys.time	std	std/sys	int sy_sleep_ms(long ms)	Sleep MS milliseconds (poll with no fds; Windows: Sleep); an interruption resumes for what is left and the whole call never runs past MS.	returns-neg-errno	all	std/sys/time.cx:298
-fn	sy_readable	sys.time	std	std/sys	int sy_readable(int fd, long ms)	Wait up to MS (negative: forever) for FD to be readable (or hung up).	returns-neg-errno	all	std/sys/time.cx:312
-fn	sy_set_mtime	sys.time	std	std/sys	int sy_set_mtime(const char *path, long sec)	Set PATH's access and modification times to SEC (whole seconds).	returns-neg-errno	all	std/sys/time.cx:423
-fn	sy_mono_ns	sys.time	std	std/sys	int64_t sy_mono_ns(void)	Monotonic nanoseconds (same origin as sy_now_ms), 64 bits wide so Windows' 32-bit long does not limit it.	returns-neg-errno	all	std/sys/time.cx:430
-type	sy_deadline_t	sys.time	std	std/sys	typedef struct { int64_t at_ns; } sy_deadline_t	A point on the monotonic clock; at_ns 0 means no deadline.			std/sys/time.cx:438
-fn	sy_deadline_never	sys.time	std	std/sys	sy_deadline_t sy_deadline_never(void)		returns-neg-errno	all	std/sys/time.cx:440
-fn	sy_deadline_in	sys.time	std	std/sys	sy_deadline_t sy_deadline_in(long ms)	MS from now; MS <= 0 gives a deadline that has already passed.	returns-neg-errno	all	std/sys/time.cx:447
-fn	sy_deadline_left	sys.time	std	std/sys	long sy_deadline_left(const sy_deadline_t *d)	Milliseconds left, rounded up: 0 once passed, -1 for no deadline.	returns-neg-errno	all	std/sys/time.cx:457
-fn	sy_deadline_passed	sys.time	std	std/sys	int sy_deadline_passed(const sy_deadline_t *d)	1 when the deadline has passed, 0 otherwise (no deadline: 0).	returns-neg-errno	all	std/sys/time.cx:469
-fn	sy_deadline_min	sys.time	std	std/sys	sy_deadline_t sy_deadline_min(const sy_deadline_t *a, const sy_deadline_t *b)	The earlier of two deadlines; a missing one (at_ns 0) yields to the other.	returns-neg-errno	all	std/sys/time.cx:475
-fn	sy_sleep_until	sys.time	std	std/sys	int sy_sleep_until(const sy_deadline_t *d)	Sleep up to D, resuming after an interruption.	returns-neg-errno	all	std/sys/time.cx:482
-fn	sy_timer_next	sys.time	std	std/sys	int sy_timer_next(const sy_deadline_t *ds, int n, long *wait_ms)	Index of the earliest of DS[0..N), with *WAIT_MS its sy_deadline_left; -1 when none has a deadline (*WAIT_MS -1); -EINVAL for a bad argument.	returns-neg-errno	all	std/sys/time.cx:494
+fn	sy_now_ms	sys.time	std	std/sys	long sy_now_ms(void)	Monotonic milliseconds from an arbitrary origin.	returns-neg-errno	all	std/sys/time.cx:127
+fn	sy_wall_s	sys.time	std	std/sys	long sy_wall_s(void)	Wall-clock seconds since the epoch, or -1.	returns-neg-errno	all	std/sys/time.cx:134
+type	sy_ts_t	sys.time	std	std/sys	typedef struct { long sec; long nsec; } sy_ts_t	A clock reading: whole seconds and nanoseconds (0..999999999).			std/sys/time.cx:141
+fn	sy_mono	sys.time	std	std/sys	int sy_mono(sy_ts_t *t)	The monotonic clock (same origin as sy_now_ms, retaining nanoseconds) into T.	returns-neg-errno	all	std/sys/time.cx:155
+fn	sy_wall	sys.time	std	std/sys	int sy_wall(sy_ts_t *t)	The wall clock (since the epoch) into T.	returns-neg-errno	all	std/sys/time.cx:158
+fn	sy_ts_ms	sys.time	std	std/sys	long sy_ts_ms(const sy_ts_t *from, const sy_ts_t *to)	TO minus FROM in milliseconds (negative when TO is earlier), rounded toward zero.	returns-neg-errno	all	std/sys/time.cx:161
+fn	sy_local_fmt	sys.time	std	std/sys	int sy_local_fmt(char *out, int cap, const char *fmt, long sec)	SEC (seconds since the epoch) as local time, formatted by strftime FMT into OUT (CAP bytes, NUL-terminated).	returns-neg-errno	all	std/sys/time.cx:171
+fn	sy_utc_fmt	sys.time	std	std/sys	int sy_utc_fmt(char *out, int cap, const char *fmt, long sec)	UTC equivalent of sy_local_fmt; never changes the process timezone.	returns-neg-errno	all	std/sys/time.cx:193
+fn	sy_sleep_ms	sys.time	std	std/sys	int sy_sleep_ms(long ms)	Sleep MS milliseconds (poll with no fds; Windows: Sleep); an interruption resumes for what is left and the whole call never runs past MS.	returns-neg-errno	all	std/sys/time.cx:331
+fn	sy_readable	sys.time	std	std/sys	int sy_readable(int fd, long ms)	Wait up to MS (negative: forever) for FD to be readable (or hung up).	returns-neg-errno	all	std/sys/time.cx:345
+fn	sy_set_mtime	sys.time	std	std/sys	int sy_set_mtime(const char *path, long sec)	Set PATH's access and modification times to SEC (whole seconds).	returns-neg-errno	all	std/sys/time.cx:456
+fn	sy_mono_ns	sys.time	std	std/sys	int64_t sy_mono_ns(void)	Monotonic nanoseconds (same origin as sy_now_ms), 64 bits wide so Windows' 32-bit long does not limit it.	returns-neg-errno	all	std/sys/time.cx:463
+type	sy_deadline_t	sys.time	std	std/sys	typedef struct { int64_t at_ns; } sy_deadline_t	A point on the monotonic clock; at_ns 0 means no deadline.			std/sys/time.cx:471
+fn	sy_deadline_never	sys.time	std	std/sys	sy_deadline_t sy_deadline_never(void)		returns-neg-errno	all	std/sys/time.cx:473
+fn	sy_deadline_in	sys.time	std	std/sys	sy_deadline_t sy_deadline_in(long ms)	MS from now; MS <= 0 gives a deadline that has already passed.	returns-neg-errno	all	std/sys/time.cx:480
+fn	sy_deadline_left	sys.time	std	std/sys	long sy_deadline_left(const sy_deadline_t *d)	Milliseconds left, rounded up: 0 once passed, -1 for no deadline.	returns-neg-errno	all	std/sys/time.cx:490
+fn	sy_deadline_passed	sys.time	std	std/sys	int sy_deadline_passed(const sy_deadline_t *d)	1 when the deadline has passed, 0 otherwise (no deadline: 0).	returns-neg-errno	all	std/sys/time.cx:502
+fn	sy_deadline_min	sys.time	std	std/sys	sy_deadline_t sy_deadline_min(const sy_deadline_t *a, const sy_deadline_t *b)	The earlier of two deadlines; a missing one (at_ns 0) yields to the other.	returns-neg-errno	all	std/sys/time.cx:508
+fn	sy_sleep_until	sys.time	std	std/sys	int sy_sleep_until(const sy_deadline_t *d)	Sleep up to D, resuming after an interruption.	returns-neg-errno	all	std/sys/time.cx:515
+fn	sy_timer_next	sys.time	std	std/sys	int sy_timer_next(const sy_deadline_t *ds, int n, long *wait_ms)	Index of the earliest of DS[0..N), with *WAIT_MS its sy_deadline_left; -1 when none has a deadline (*WAIT_MS -1); -EINVAL for a bad argument.	returns-neg-errno	all	std/sys/time.cx:527
 module	sys.tty	sys.tty	std	std/sys	#pragma cx use sys.tty				std/sys/tty.cx
-fn	sy_tty_raw	sys.tty	std	std/sys	int sy_tty_raw(sy_tty_t *t)	Turn the modes in T (filled by sy_tty_get) into raw mode as cfmakeraw does: no echo, no line editing, no signal keys, no CR/NL translation, no output processing, 8-bit characters, a read returns after...	returns-neg-errno	linux,macos	std/sys/tty.cx:107
-fn	sy_tty_size	sys.tty	std	std/sys	int sy_tty_size(int fd, int *rows, int *cols)	The size of the terminal on FD in character cells.	returns-neg-errno	linux,macos	std/sys/tty.cx:115
-fn	sy_tty_noecho	sys.tty	std	std/sys	int sy_tty_noecho(int fd, int on)	Toggle terminal echo on FD while preserving canonical line editing and all other termios flags (for password prompts).	returns-neg-errno	linux,macos	std/sys/tty.cx:124
+fn	sy_tty_raw	sys.tty	std	std/sys	int sy_tty_raw(sy_tty_t *t)	Turn the modes in T (filled by sy_tty_get) into raw mode as cfmakeraw does: no echo, no line editing, no signal keys, no CR/NL translation, no output processing, 8-bit characters, a read returns after...	returns-neg-errno	linux,macos	std/sys/tty.cx:74
+fn	sy_tty_size	sys.tty	std	std/sys	int sy_tty_size(int fd, int *rows, int *cols)	The size of the terminal on FD in character cells.	returns-neg-errno	linux,macos	std/sys/tty.cx:82
+fn	sy_tty_noecho	sys.tty	std	std/sys	int sy_tty_noecho(int fd, int on)	Toggle terminal echo on FD while preserving canonical line editing and all other termios flags (for password prompts).	returns-neg-errno	linux,macos	std/sys/tty.cx:91
 module	sys.winbridge	sys.winbridge	std	std/sys	#pragma cx use sys.winbridge				std/sys/winbridge.cx
 fn	sy_win_addr0	sys.winbridge	std	std/sys	unsigned long long sy_win_addr0(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:849
 fn	sy_win_addr1	sys.winbridge	std	std/sys	unsigned long long sy_win_addr1(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:850
@@ -5572,6 +5588,8 @@ module	base.builtins	base.builtins	base	base/builtins	built in, no #pragma cx us
 builtin	asm_file_extern_label	builtin.asm	base	base/builtins	asm_file_extern_label	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
 builtin	asm_compiler_barrier	builtin.asm	base	base/builtins	asm_compiler_barrier	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
 builtin	asm_inline_general	builtin.asm	base	base/builtins	asm_inline_general	Supported on 0 of 6 targets.			cx:facts/builtins-support.tsv
+builtin	attr_weak	builtin.attribute	base	base/builtins	attr_weak	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
+builtin	attr_noreturn	builtin.attribute	base	base/builtins	attr_noreturn	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
 builtin	__builtin_offsetof	builtin.builtin	base	base/builtins	__builtin_offsetof	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
 builtin	__builtin_expect	builtin.builtin	base	base/builtins	__builtin_expect	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
 builtin	__builtin_expect_with_probability	builtin.builtin	base	base/builtins	__builtin_expect_with_probability	Supported on 6 of 6 targets.		lnx/x86_64,lnx/arm64,osx/x86_64,osx/arm64,win/x86_64,win/arm64	cx:facts/builtins-support.tsv
@@ -5758,6 +5776,8 @@ fn	CreateProcessA	libc	base	base/posix	CreateProcessA	libc function; host symbol
 fn	FindClose	libc	base	base/posix	FindClose	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	FindFirstFileA	libc	base	base/posix	FindFirstFileA	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	FindNextFileA	libc	base	base/posix	FindNextFileA	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	FlushInstructionCache	libc	base	base/posix	FlushInstructionCache	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	GetCurrentProcess	libc	base	base/posix	GetCurrentProcess	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	GetCurrentProcessId	libc	base	base/posix	GetCurrentProcessId	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	GetEnvironmentVariableA	libc	base	base/posix	GetEnvironmentVariableA	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	GetExitCodeProcess	libc	base	base/posix	GetExitCodeProcess	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
@@ -5797,6 +5817,7 @@ fn	_initterm	libc	base	base/posix	_initterm	libc function; host symbol glibc -, 
 fn	_putenv_s	libc	base	base/posix	_putenv_s	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_set_app_type	libc	base	base/posix	_set_app_type	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_set_fmode	libc	base	base/posix	_set_fmode	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	_set_invalid_parameter_handler	libc	base	base/posix	_set_invalid_parameter_handler	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_setmode	libc	base	base/posix	_setmode	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_spawnv	libc	base	base/posix	_spawnv	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_time64	libc	base	base/posix	_time64	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv

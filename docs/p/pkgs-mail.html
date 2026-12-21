@@ -33,42 +33,42 @@
 <tr><td><a href="#mailsmtp"><code>mail.smtp</code></a></td><td><code>#pragma cx use mail.smtp</code></td><td>0.1.1</td><td>http.tlsconn,http.x509chain,http.httperr,crypto.b64,sysx.net</td><td><code>pkgs/mail/check-smtp.cx</code></td><td>SMTP submission client (AUTH LOGIN, plaintext/STARTTLS/implicit TLS, dot-stuffing)</td></tr>
 </tbody></table></div>
 <h2 id="mailsmtp">mail.smtp</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx"><code>pkgs/mail/smtp.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx"><code>pkgs/mail/smtp.cx</code></a></p>
 <p>SMTP submission client (AUTH LOGIN, plaintext/STARTTLS/implicit TLS, dot-stuffing)</p>
 <h3 id="smtp_parse_reply"><a class="self" href="#smtp_parse_reply">smtp_parse_reply</a></h3>
 <pre class="code"><code>int smtp_parse_reply(const char *buf, long n, SmtpReply *r)
 </code></pre>
 <p>Parse the first reply line in buf[0..n).  Returns 0, or HC_EPROTO when the line is not
 &quot;&lt;ddd&gt;&lt;SP|-&gt;...CRLF&quot;.  Returns HC_ETIMEOUT_IDLE when no complete line is available yet.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L61">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L61">source</a></p>
 <h3 id="smtp_stuff"><a class="self" href="#smtp_stuff">smtp_stuff</a></h3>
 <pre class="code"><code>long smtp_stuff(const char *msg, long n, char *out, long cap)
 </code></pre>
 <p>Dot-stuff and normalise a message body for DATA: bare LF becomes CRLF, a leading '.' on a
 line is doubled, and the terminating &quot;.\r\n&quot; is appended.  Returns the written length, or
 HC_ETOO_LARGE when cap is insufficient.  out may not alias msg.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L81">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L81">source</a></p>
 <h3 id="smtp_auth_token"><a class="self" href="#smtp_auth_token">smtp_auth_token</a></h3>
 <pre class="code"><code>long smtp_auth_token(const char *s, char *out, long cap)
 </code></pre>
 <p>base64(s) + CRLF, as AUTH LOGIN challenges expect.  Returns length or HC_ETOO_LARGE.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L119">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L119">source</a></p>
 <h3 id="smtp_open"><a class="self" href="#smtp_open">smtp_open</a></h3>
 <pre class="code"><code>int smtp_open(SmtpConn *c, const char *host, int port, int mode, const char *ca_pem_path, long timeout_ms, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L261">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L261">source</a></p>
 <h3 id="smtp_auth_login"><a class="self" href="#smtp_auth_login">smtp_auth_login</a></h3>
 <pre class="code"><code>int smtp_auth_login(SmtpConn *c, const char *user, const char *pass, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L302">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L302">source</a></p>
 <h3 id="smtp_send_multi"><a class="self" href="#smtp_send_multi">smtp_send_multi</a></h3>
 <pre class="code"><code>int smtp_send_multi(SmtpConn *c, const char *from, const char *const *rcpts, int nrcpt, const char *msg, long msglen, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L318">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L318">source</a></p>
 <h3 id="smtp_close"><a class="self" href="#smtp_close">smtp_close</a></h3>
 <pre class="code"><code>void smtp_close(SmtpConn *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/mail/smtp.cx#L360">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/mail/smtp.cx#L360">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="smtp_line_cap"><td><code>SMTP_LINE_CAP</code></td><td>const</td><td><code>SMTP_LINE_CAP = 1024</code></td><td></td></tr>
@@ -82,7 +82,7 @@ HC_ETOO_LARGE when cap is insufficient.  out may not alias msg.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/docs/api">cx-pkgs docs/api</a> at <code>4d4ba9a9e8f0</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a6328e09b8db31e00823dacf0b75eb2917beea1a/docs/api">cx-pkgs docs/api</a> at <code>a6328e09b8db</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

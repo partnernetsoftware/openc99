@@ -39,7 +39,7 @@
 <tr><td><a href="#globglob"><code>glob.glob</code></a></td><td><code>#pragma cx use glob.glob</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/glob/check-glob.cx</code></td><td>Path glob and bounded C/POSIX basename matching with optional ASCII folding</td></tr>
 </tbody></table></div>
 <h2 id="globcsv">glob.csv</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/csv.cx"><code>pkgs/glob/csv.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/csv.cx"><code>pkgs/glob/csv.cx</code></a></p>
 <p>RFC 4180 CSV row and field parser over caller-owned spans.
 Supports double-quoted fields, embedded commas, escaped quotes (&quot;&quot;),
 embedded newlines inside quoted fields, and LF / CRLF line endings.
@@ -47,35 +47,35 @@ Allocation-free. Failure returns negative codes (-EINVAL, -ERANGE).</p>
 <h3 id="csv_iter_init"><a class="self" href="#csv_iter_init">csv_iter_init</a></h3>
 <pre class="code"><code>void csv_iter_init(csv_iter_t *it, const char *s, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/csv.cx#L16">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/csv.cx#L16">source</a></p>
 <h3 id="csv_row_next"><a class="self" href="#csv_row_next">csv_row_next</a></h3>
 <pre class="code"><code>int csv_row_next(csv_iter_t *it)
 </code></pre>
 <p>Advance to next RFC 4180 record.
 Returns 1 if a record was read, 0 at EOF, -EINVAL on invalid args or unclosed quote.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/csv.cx#L28">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/csv.cx#L28">source</a></p>
 <h3 id="csv_field_count"><a class="self" href="#csv_field_count">csv_field_count</a></h3>
 <pre class="code"><code>int csv_field_count(const char *row, long row_len)
 </code></pre>
 <p>Count fields in a single CSV row (excluding trailing CRLF/LF).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/csv.cx#L131">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/csv.cx#L131">source</a></p>
 <h3 id="csv_field_get"><a class="self" href="#csv_field_get">csv_field_get</a></h3>
 <pre class="code"><code>int csv_field_get(const char *row, long row_len, int idx, char *out, long out_cap, long *out_len)
 </code></pre>
 <p>Extract and unescape field idx (0-based) from row[0..row_len).
 Pass out == 0 to measure decoded length in *out_len.
 Returns 0 on success, -ERANGE on out-of-range idx or buffer too small, -EINVAL on bad input.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/csv.cx#L156">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/csv.cx#L156">source</a></p>
 <h3 id="csv_row_field"><a class="self" href="#csv_row_field">csv_row_field</a></h3>
 <pre class="code"><code>int csv_row_field(const csv_iter_t *it, int idx, char *out, long out_cap, long *out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/csv.cx#L194">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/csv.cx#L194">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="csv_iter_t"><td><code>csv_iter_t</code></td><td>type</td><td><code>typedef struct csv_iter_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="globglob">glob.glob</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/glob.cx"><code>pkgs/glob/glob.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/glob.cx"><code>pkgs/glob/glob.cx</code></a></p>
 <p>Path glob and bounded C/POSIX basename matching with optional ASCII folding</p>
 <p>Glob path matching: *, ?, ** (cross-directory), and character classes [abc], [a-z], [!a-z].
 Allocation-free over caller-owned spans.
@@ -83,11 +83,11 @@ Returns 1 on match, 0 on mismatch, -EINVAL on invalid arguments.</p>
 <h3 id="glob_match_n"><a class="self" href="#glob_match_n">glob_match_n</a></h3>
 <pre class="code"><code>int glob_match_n(const char *pat, long patn, const char *str, long strn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/glob.cx#L117">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/glob.cx#L117">source</a></p>
 <h3 id="glob_match"><a class="self" href="#glob_match">glob_match</a></h3>
 <pre class="code"><code>int glob_match(const char *pat, const char *str)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/glob.cx#L123">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/glob.cx#L123">source</a></p>
 <h3 id="glob_basename_compile"><a class="self" href="#glob_basename_compile">glob_basename_compile</a></h3>
 <pre class="code"><code>int glob_basename_compile(const char *pat, int pat_len, glob_basename_token *tokens, int token_cap, long *remaining)
 </code></pre>
@@ -96,7 +96,7 @@ Returns 1 on match, 0 on mismatch, -EINVAL on invalid arguments.</p>
 or -EOPNOTSUPP (unknown named class). Pattern and tokens must not overlap.
 On failure, discard the token scratch; work already spent stays charged.
 A terminal escape cannot match; literal-pattern policy belongs to callers.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/glob.cx#L362">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/glob.cx#L362">source</a></p>
 <h3 id="glob_basename_compile_fold_ascii"><a class="self" href="#glob_basename_compile_fold_ascii">glob_basename_compile_fold_ascii</a></h3>
 <pre class="code"><code>int glob_basename_compile_fold_ascii(const char *pat, int pat_len, glob_basename_token *tokens, int token_cap, long *remaining)
 </code></pre>
@@ -104,7 +104,7 @@ A terminal escape cannot match; literal-pattern policy belongs to callers.</p>
 Bracket classes and single-byte collating and equivalence elements remain
 byte-sensitive. Special range endpoints and non-single-byte special
 elements return -EOPNOTSUPP. Uses the same buffers and errors as above.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/glob.cx#L371">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/glob.cx#L371">source</a></p>
 <h3 id="glob_basename_match"><a class="self" href="#glob_basename_match">glob_basename_match</a></h3>
 <pre class="code"><code>int glob_basename_match(const glob_basename_token *tokens, int count, const char *name, long name_len, unsigned char *row, int row_cap, long *remaining)
 </code></pre>
@@ -112,7 +112,7 @@ elements return -EOPNOTSUPP. Uses the same buffers and errors as above.</p>
 Returns 1 or 0, or -EINVAL, -ENOSPC (row shorter than count + 1 bytes),
 or -E2BIG (work exhausted). Slash and NUL cannot match.
 Short storage and insufficient work leave both row and budget unchanged.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/pkgs/glob/glob.cx#L381">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/glob/glob.cx#L381">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="glob_basename_token"><td><code>glob_basename_token</code></td><td>type</td><td><code>typedef struct glob_basename_token</code></td><td>C/POSIX basename dialect, without the path API's globstar semantics.</td></tr>
@@ -120,7 +120,7 @@ Short storage and insufficient work leave both row and budget unchanged.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/4d4ba9a9e8f0fed4bdb2e755495298d61e1887c7/docs/api">cx-pkgs docs/api</a> at <code>4d4ba9a9e8f0</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a6328e09b8db31e00823dacf0b75eb2917beea1a/docs/api">cx-pkgs docs/api</a> at <code>a6328e09b8db</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

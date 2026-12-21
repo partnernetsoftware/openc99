@@ -26,7 +26,7 @@
 </ul></nav>
 <article>
 <h1>posix — <code>base/posix</code></h1>
-<p>The POSIX subset cx carries, with the evidence per target from <a href="https://github.com/partnernetsoftware/cx/blob/c0a761529369d3abac4ece213e9de724943fc6b2/facts/posix-features.tsv"><code>facts/posix-features.tsv</code></a>: <code>native</code> ran on that target, <code>emulated</code> ran under emulation, <code>mapped</code> names a test without a run on this snapshot, <code>unverified</code> has no evidence, <code>refused</code>/<code>gap</code>/<code>excluded</code> are recorded exceptions. No claim of full POSIX compliance.</p>
+<p>The POSIX subset cx carries, with the evidence per target from <a href="https://github.com/partnernetsoftware/cx/blob/b61d8ad305bbc5c1420354f4f61fe99488009fd8/facts/posix-features.tsv"><code>facts/posix-features.tsv</code></a>: <code>native</code> ran on that target, <code>emulated</code> ran under emulation, <code>mapped</code> names a test without a run on this snapshot, <code>unverified</code> has no evidence, <code>refused</code>/<code>gap</code>/<code>excluded</code> are recorded exceptions. No claim of full POSIX compliance.</p>
 <h2 id="features">Features</h2>
 <div class="table-scroll"><table><thead><tr><th>Feature</th><th>Header</th><th>Functions</th><th>Linux x64</th><th>Linux arm64</th><th>macOS x64</th><th>macOS arm64</th><th>Win x64</th><th>Win arm64</th></tr></thead><tbody>
 <tr id="posix-dirent-directory"><td><code>POSIX-DIRENT-DIRECTORY</code></td><td><code>&lt;dirent.h&gt;</code></td><td><code>opendir</code>, <code>readdir</code>, <code>closedir</code></td><td>unverified</td><td>unverified</td><td>mapped</td><td>unverified</td><td>unverified</td><td>unverified</td></tr>
@@ -78,7 +78,7 @@
 <tr id="posix-wait-child"><td><code>POSIX-WAIT-CHILD</code></td><td>Child identity and exit status; a separate Linux ARM64 fixture also checks EINTR and ECHILD.</td></tr>
 </tbody></table></div>
 <h2 id="hostlibcmapping">Host libc mapping</h2>
-<p>The libc names a program uses and the host symbol each one maps to, from <a href="https://github.com/partnernetsoftware/cx/blob/c0a761529369d3abac4ece213e9de724943fc6b2/facts/libc-bridge.tsv"><code>facts/libc-bridge.tsv</code></a>. <code>-</code> means no host symbol: cx provides it itself.</p>
+<p>The libc names a program uses and the host symbol each one maps to, from <a href="https://github.com/partnernetsoftware/cx/blob/b61d8ad305bbc5c1420354f4f61fe99488009fd8/facts/libc-bridge.tsv"><code>facts/libc-bridge.tsv</code></a>. <code>-</code> means no host symbol: cx provides it itself.</p>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>glibc</th><th>musl</th><th>Darwin x86_64</th><th>Darwin arm64</th><th>Windows</th><th>Variadic</th><th>Errors</th></tr></thead><tbody>
 <tr id="stdin"><td><code>stdin</code></td><td>stdin</td><td>stdin</td><td>__stdinp</td><td>__stdinp</td><td>-</td><td>no</td><td>value</td></tr>
 <tr id="stdout"><td><code>stdout</code></td><td>stdout</td><td>stdout</td><td>__stdoutp</td><td>__stdoutp</td><td>-</td><td>no</td><td>value</td></tr>
@@ -180,6 +180,8 @@
 <tr id="findclose"><td><code>FindClose</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>FindClose:i</td><td>no</td><td>value</td></tr>
 <tr id="findfirstfilea"><td><code>FindFirstFileA</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>FindFirstFileA:q</td><td>no</td><td>value</td></tr>
 <tr id="findnextfilea"><td><code>FindNextFileA</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>FindNextFileA:i</td><td>no</td><td>value</td></tr>
+<tr id="flushinstructioncache"><td><code>FlushInstructionCache</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>FlushInstructionCache:i</td><td>no</td><td>value</td></tr>
+<tr id="getcurrentprocess"><td><code>GetCurrentProcess</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>GetCurrentProcess:q</td><td>no</td><td>value</td></tr>
 <tr id="getcurrentprocessid"><td><code>GetCurrentProcessId</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>GetCurrentProcessId:u</td><td>no</td><td>value</td></tr>
 <tr id="getenvironmentvariablea"><td><code>GetEnvironmentVariableA</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>GetEnvironmentVariableA:u</td><td>no</td><td>value</td></tr>
 <tr id="getexitcodeprocess"><td><code>GetExitCodeProcess</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>GetExitCodeProcess:i</td><td>no</td><td>value</td></tr>
@@ -219,6 +221,7 @@
 <tr id="_putenv_s"><td><code>_putenv_s</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_putenv_s:i</td><td>no</td><td>value</td></tr>
 <tr id="_set_app_type"><td><code>_set_app_type</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_set_app_type:v</td><td>no</td><td>value</td></tr>
 <tr id="_set_fmode"><td><code>_set_fmode</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_set_fmode:i</td><td>no</td><td>value</td></tr>
+<tr id="_set_invalid_parameter_handler"><td><code>_set_invalid_parameter_handler</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_set_invalid_parameter_handler:q</td><td>no</td><td>value</td></tr>
 <tr id="_setmode"><td><code>_setmode</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_setmode:i</td><td>no</td><td>value</td></tr>
 <tr id="_spawnv"><td><code>_spawnv</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_spawnv:q</td><td>no</td><td>value</td></tr>
 <tr id="_time64"><td><code>_time64</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>_time64:q</td><td>no</td><td>value</td></tr>
@@ -229,7 +232,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/c0a761529369d3abac4ece213e9de724943fc6b2/facts">cx</a> at <code>c0a761529369</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
+<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/b61d8ad305bbc5c1420354f4f61fe99488009fd8/facts">cx</a> at <code>b61d8ad305bb</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
