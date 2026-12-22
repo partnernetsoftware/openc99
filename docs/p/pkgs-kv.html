@@ -46,12 +46,12 @@
 </ul></nav>
 <article>
 <h1>kv — <code>pkgs/kv</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/README.md"><code>pkgs/kv/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/README.md"><code>pkgs/kv/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#kvkv"><code>kv.kv</code></a></td><td><code>#pragma cx use kv.kv</code></td><td>0.1.1</td><td>mem.heap,mem.bytes,sys.fs,sys.io,sys.posix</td><td><code>pkgs/kv/check-kv.cx</code></td><td>Single-file copy-on-write B+ tree key-value store: snapshots, cursors, overflow values, freelist reuse, crash-consistent commits</td></tr>
 </tbody></table></div>
 <h2 id="kvkv">kv.kv</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx"><code>pkgs/kv/kv.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx"><code>pkgs/kv/kv.cx</code></a></p>
 <p>Single-file copy-on-write B+ tree key-value store: snapshots, cursors, overflow values, freelist reuse, crash-consistent commits</p>
 <p>single-file copy-on-write B+ tree key-value store (module kv.kv, prefix kv_).</p>
 <p>One writer and any number of readers in one process; the file is locked against other
@@ -78,103 +78,103 @@ refuses further write txns (KV_E_FAILED): reopening finds whichever state is on 
 <h3 id="kv_crc32c_bytes"><a class="self" href="#kv_crc32c_bytes">kv_crc32c_bytes</a></h3>
 <pre class="code"><code>unsigned kv_crc32c_bytes(const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L166">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L166">source</a></p>
 <h3 id="kv_strerror"><a class="self" href="#kv_strerror">kv_strerror</a></h3>
 <pre class="code"><code>const char *kv_strerror(int e)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L201">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L201">source</a></p>
 <h3 id="kv_io_default"><a class="self" href="#kv_io_default">kv_io_default</a></h3>
 <pre class="code"><code>void kv_io_default(kv_io *io)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L225">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L225">source</a></p>
 <h3 id="kv_set_io"><a class="self" href="#kv_set_io">kv_set_io</a></h3>
 <pre class="code"><code>void kv_set_io(kv_db *db, const kv_io *io)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L232">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L232">source</a></p>
 <h3 id="kv_open"><a class="self" href="#kv_open">kv_open</a></h3>
 <pre class="code"><code>int kv_open(const char *path, int flags, kv_db **out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L629">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L629">source</a></p>
 <h3 id="kv_open_io"><a class="self" href="#kv_open_io">kv_open_io</a></h3>
 <pre class="code"><code>int kv_open_io(const char *path, int flags, const kv_io *io, kv_db **out)
 </code></pre>
 <p>kv_open with IO in place of the default pread/pwrite/sync from the start (creation included).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L632">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L632">source</a></p>
 <h3 id="kv_close"><a class="self" href="#kv_close">kv_close</a></h3>
 <pre class="code"><code>int kv_close(kv_db *db)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L676">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L676">source</a></p>
 <h3 id="kv_begin"><a class="self" href="#kv_begin">kv_begin</a></h3>
 <pre class="code"><code>int kv_begin(kv_db *db, int write, kv_txn **out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L690">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L690">source</a></p>
 <h3 id="kv_abort"><a class="self" href="#kv_abort">kv_abort</a></h3>
 <pre class="code"><code>void kv_abort(kv_txn *t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L742">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L742">source</a></p>
 <h3 id="kv_get"><a class="self" href="#kv_get">kv_get</a></h3>
 <pre class="code"><code>int kv_get(kv_txn *t, const void *key, long kn, const unsigned char **v, long *vn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L901">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L901">source</a></p>
 <h3 id="kv_put"><a class="self" href="#kv_put">kv_put</a></h3>
 <pre class="code"><code>int kv_put(kv_txn *t, const void *key, long kn, const void *val, long vn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1064">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1064">source</a></p>
 <h3 id="kv_del"><a class="self" href="#kv_del">kv_del</a></h3>
 <pre class="code"><code>int kv_del(kv_txn *t, const void *key, long kn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1159">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1159">source</a></p>
 <h3 id="kv_commit"><a class="self" href="#kv_commit">kv_commit</a></h3>
 <pre class="code"><code>int kv_commit(kv_txn *t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1221">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1221">source</a></p>
 <h3 id="kv_cursor_open"><a class="self" href="#kv_cursor_open">kv_cursor_open</a></h3>
 <pre class="code"><code>int kv_cursor_open(kv_txn *t, kv_cursor **out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1312">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1312">source</a></p>
 <h3 id="kv_cursor_close"><a class="self" href="#kv_cursor_close">kv_cursor_close</a></h3>
 <pre class="code"><code>void kv_cursor_close(kv_cursor *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1323">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1323">source</a></p>
 <h3 id="kv_first"><a class="self" href="#kv_first">kv_first</a></h3>
 <pre class="code"><code>int kv_first(kv_cursor *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1380">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1380">source</a></p>
 <h3 id="kv_last"><a class="self" href="#kv_last">kv_last</a></h3>
 <pre class="code"><code>int kv_last(kv_cursor *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1388">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1388">source</a></p>
 <h3 id="kv_next"><a class="self" href="#kv_next">kv_next</a></h3>
 <pre class="code"><code>int kv_next(kv_cursor *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1417">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1417">source</a></p>
 <h3 id="kv_prev"><a class="self" href="#kv_prev">kv_prev</a></h3>
 <pre class="code"><code>int kv_prev(kv_cursor *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1418">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1418">source</a></p>
 <h3 id="kv_seek"><a class="self" href="#kv_seek">kv_seek</a></h3>
 <pre class="code"><code>int kv_seek(kv_cursor *c, const void *key, long kn)
 </code></pre>
 <p>Position at the first key &gt;= KEY.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1421">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1421">source</a></p>
 <h3 id="kv_cursor_key"><a class="self" href="#kv_cursor_key">kv_cursor_key</a></h3>
 <pre class="code"><code>void kv_cursor_key(const kv_cursor *c, const unsigned char **k, long *kn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1452">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1452">source</a></p>
 <h3 id="kv_cursor_val"><a class="self" href="#kv_cursor_val">kv_cursor_val</a></h3>
 <pre class="code"><code>void kv_cursor_val(const kv_cursor *c, const unsigned char **v, long *vn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1453">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1453">source</a></p>
 <h3 id="kv_stat"><a class="self" href="#kv_stat">kv_stat</a></h3>
 <pre class="code"><code>int kv_stat(kv_db *db, kv_stat_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1457">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1457">source</a></p>
 <h3 id="kv_check"><a class="self" href="#kv_check">kv_check</a></h3>
 <pre class="code"><code>int kv_check(kv_db *db, char *err, long cap)
 </code></pre>
 <p>Walk the committed state: tree invariants, page checksums, the key count, and every page in
 the file is exactly one of meta, tree, overflow, freelist, or free.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/a6328e09b8db31e00823dacf0b75eb2917beea1a/pkgs/kv/kv.cx#L1588">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/kv/kv.cx#L1588">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="kv_page"><td><code>KV_PAGE</code></td><td>const</td><td><code>KV_PAGE = 4096</code></td><td></td></tr>
@@ -205,7 +205,7 @@ the file is exactly one of meta, tree, overflow, freelist, or free.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/a6328e09b8db31e00823dacf0b75eb2917beea1a/docs/api">cx-pkgs docs/api</a> at <code>a6328e09b8db</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/7e93676e12f4320f87fe6f6c785f56b87342682a/docs/api">cx-pkgs docs/api</a> at <code>7e93676e12f4</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
