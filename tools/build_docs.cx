@@ -186,11 +186,11 @@ static void head(Buf *b, const char *title, const char *desc) {
     bs(b, "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
           "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>");
     besc(b, title, strlen(title));
-    bs(b, " · cx API</title>\n<meta name=\"description\" content=\"");
+    bs(b, " \302\267 cx API</title>\n<meta name=\"description\" content=\"");
     besc(b, desc, strlen(desc));
     bs(b, "\">\n<link rel=\"stylesheet\" href=\"../docs.css\">\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\">\n</head>\n<body class=\"pkg\">\n"
           "<header class=\"top\"><div class=\"wrap\">\n"
-          "  <a class=\"brand\" href=\"/\"><svg class=\"mark\" viewBox=\"0 0 440 440\" aria-hidden=\"true\" focusable=\"false\"><mask id=\"o99m\"><rect width=\"440\" height=\"440\" rx=\"96\" fill=\"#fff\"/><path d=\"M326.5 145.4A130 130 0 1 0 326.5 294.6\" fill=\"none\" stroke=\"#000\" stroke-width=\"58\"/><rect x=\"300\" y=\"190\" width=\"64\" height=\"60\"/><circle cx=\"200\" cy=\"220\" r=\"30\"/></mask><rect width=\"440\" height=\"440\" rx=\"96\" fill=\"currentColor\" mask=\"url(#o99m)\"/></svg><span class=\"word\">openc99<sup>™</sup></span> <small>/ cx</small></a>\n"
+          "  <a class=\"brand\" href=\"/\"><svg class=\"mark\" viewBox=\"0 0 440 440\" aria-hidden=\"true\" focusable=\"false\"><mask id=\"o99m\"><rect width=\"440\" height=\"440\" rx=\"96\" fill=\"#fff\"/><path d=\"M326.5 145.4A130 130 0 1 0 326.5 294.6\" fill=\"none\" stroke=\"#000\" stroke-width=\"58\"/><rect x=\"300\" y=\"190\" width=\"64\" height=\"60\"/><circle cx=\"200\" cy=\"220\" r=\"30\"/></mask><rect width=\"440\" height=\"440\" rx=\"96\" fill=\"currentColor\" mask=\"url(#o99m)\"/></svg><span class=\"word\">openc99<sup>\342\204\242</sup></span> <small>/ cx</small></a>\n"
           "  <nav aria-label=\"Sections\"><form class=\"hsearch\" action=\"../\" role=\"search\">"
           "<input name=\"q\" type=\"search\" placeholder=\"Search the API  /\" aria-label=\"Search the API\"></form>"
           "<a href=\"../\" aria-current=\"page\">API docs</a>"
@@ -443,7 +443,7 @@ static int gen_base(Buf *ix, const char *index, int *pages, int *fns) {
     if (cols < 10) return fail("facts/builtins-support.tsv", "columns");
     {
         Buf m = {0};
-        bs(&m, "# builtins — `base/builtins`\n\nCompiler builtins, C11 `<stdatomic.h>` and GCC-style atomics. They need no `#pragma cx use` and no "
+        bs(&m, "# builtins \342\200\224 `base/builtins`\n\nCompiler builtins, C11 `<stdatomic.h>` and GCC-style atomics. They need no `#pragma cx use` and no "
                "cx-pkgs checkout. Support per target comes from ");
         cxlink(&m, "facts/builtins-support.tsv");
         bs(&m, "; `refused` means the compiler rejects the construct on that target.\n");
@@ -464,7 +464,7 @@ static int gen_base(Buf *ix, const char *index, int *pages, int *fns) {
             for (int k = 0; k < 6; k++) {
                 int sup = !strcmp(f[3 + k], "supported");
                 ok += sup;
-                bs(&m, " "); bs(&m, sup ? "✓" : f[3 + k]); bs(&m, " |");
+                bs(&m, " "); bs(&m, sup ? "\342\234\223" : f[3 + k]); bs(&m, " |");
                 if (sup) { if (*plat) strcat(plat, ","); strcat(plat, (const char *[]){"lnx/x86_64","lnx/arm64","osx/x86_64","osx/arm64","win/x86_64","win/arm64"}[k]); }
             }
             bs(&m, " "); bs(&m, f[9]); bs(&m, " |\n");
@@ -480,7 +480,7 @@ static int gen_base(Buf *ix, const char *index, int *pages, int *fns) {
     /* POSIX subset and the host libc mapping */
     {
         Buf m = {0}, notes = {0};
-        bs(&m, "# posix — `base/posix`\n\nThe POSIX subset cx carries, with the evidence per target from ");
+        bs(&m, "# posix \342\200\224 `base/posix`\n\nThe POSIX subset cx carries, with the evidence per target from ");
         cxlink(&m, "facts/posix-features.tsv");
         bs(&m, ": `native` ran on that target, `emulated` ran under emulation, `mapped` names a test without a run on "
                "this snapshot, `unverified` has no evidence, `refused`/`gap`/`excluded` are recorded exceptions. No claim of full "
@@ -541,7 +541,7 @@ static int gen_base(Buf *ix, const char *index, int *pages, int *fns) {
     /* intrinsics and dock: std only */
     {
         Buf m = {0};
-        bs(&m, "# internal — `base/internal`\n\nStd only. These reach the host directly. Applications, pkgs and ports must not use them: "
+        bs(&m, "# internal \342\200\224 `base/internal`\n\nStd only. These reach the host directly. Applications, pkgs and ports must not use them: "
                "they go through std (`sys.*`) or the libc instead. They are listed so the layering is complete.\n\n"
                "| Name | Kind | What it does | Where std uses it |\n| --- | --- | --- | --- |\n"
                "| `__syscall6` | intrinsic | Raw system call by number with register arguments. | [`std/sys/dl.cx`](../../../std/sys/dl.cx) |\n"
