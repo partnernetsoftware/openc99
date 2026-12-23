@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/cpu · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package cpu.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/cpu</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#cpufeat">cpu.feat</a><ul>
+<li><a href="#cf_mask">cf_mask</a></li>
+<li><a href="#cf_limit">cf_limit</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>cpu — <code>pkgs/cpu</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#cpufeat"><code>cpu.feat</code></a></td><td><code>#pragma cx use cpu.feat</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Run-time CPU feature mask (x86_64 CPUID, arm64 OS query) for modules that carry instruction units</td></tr>
+</tbody></table></div>
+<h2 id="cpufeat">cpu.feat</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/cpu/feat.cx"><code>pkgs/cpu/feat.cx</code></a></p>
+<p>Run-time CPU feature mask (x86_64 CPUID, arm64 OS query) for modules that carry instruction units</p>
+<h3 id="cf_mask"><a class="self" href="#cf_mask">cf_mask</a></h3>
+<pre class="code"><code>long cf_mask(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/cpu/feat.cx#L120">source</a></p>
+<h3 id="cf_limit"><a class="self" href="#cf_limit">cf_limit</a></h3>
+<pre class="code"><code>void cf_limit(long keep)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/cpu/feat.cx#L125">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="cf_sse2"><td><code>CF_SSE2</code></td><td>const</td><td><code>CF_SSE2 = 1</code></td><td></td></tr>
+<tr id="cf_avx"><td><code>CF_AVX</code></td><td>const</td><td><code>CF_AVX = 64</code></td><td></td></tr>
+<tr id="cf_neon"><td><code>CF_NEON</code></td><td>const</td><td><code>CF_NEON = 1 &lt;&lt; 16</code></td><td></td></tr>
+<tr id="cf_arm_sha2"><td><code>CF_ARM_SHA2</code></td><td>const</td><td><code>CF_ARM_SHA2 = 1 &lt;&lt; 20</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

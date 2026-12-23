@@ -38,78 +38,78 @@
 <tr><td><a href="#posixnsposixns"><code>posixns.posixns</code></a></td><td><code>#pragma cx use posixns.posixns</code></td><td>0.1.0</td><td>mem.heap,sys.env,sys.fs,sys.io,sys.proc,sys.sysinfo,sys.winbridge,text.fmt,text.text</td><td><code>pkgs/posixns/check-posixns.cx</code></td><td>POSIX path namespace for Windows programs: mount table (drive mounts, /tmp, /dev/null), generated /etc, installed on the std path hook</td></tr>
 </tbody></table></div>
 <h2 id="posixnsposixns">posixns.posixns</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx"><code>pkgs/posixns/posixns.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx"><code>pkgs/posixns/posixns.cx</code></a></p>
 <p>POSIX path namespace for Windows programs: mount table (drive mounts, /tmp, /dev/null), generated /etc, installed on the std path hook</p>
 <h3 id="px_reset"><a class="self" href="#px_reset">px_reset</a></h3>
 <pre class="code"><code>void px_reset(void)
 </code></pre>
 <p>Remove the mounts.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L29">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L29">source</a></p>
 <h3 id="px_add"><a class="self" href="#px_add">px_add</a></h3>
 <pre class="code"><code>int px_add(const char *posix, const char *win)
 </code></pre>
 <p>Mount POSIX (an absolute path without a trailing slash, e.g. &quot;/tmp&quot;) on WIN (a Windows directory or file).
 A later entry for the same POSIX path replaces the earlier one. 0, -EINVAL for a bad argument, -ENOSPC when the table is full.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L33">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L33">source</a></p>
 <h3 id="px_defaults"><a class="self" href="#px_defaults">px_defaults</a></h3>
 <pre class="code"><code>void px_defaults(const char *tmp)
 </code></pre>
 <p>The built-in mounts: /dev/null on NUL and /tmp on TMP (when not null). Drive mounts need no entry.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L49">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L49">source</a></p>
 <h3 id="px_map"><a class="self" href="#px_map">px_map</a></h3>
 <pre class="code"><code>int px_map(const char *in, char *out, int cap)
 </code></pre>
 <p>Map the POSIX path IN to its Windows path in OUT (CAP bytes). The length written, 0 when IN is not mapped
 (not absolute POSIX, already a Windows path, or under no mount), -ENAMETOOLONG when OUT is too small.
 The longest matching mount wins and matches whole path components only.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L66">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L66">source</a></p>
 <h3 id="px_unmap"><a class="self" href="#px_unmap">px_unmap</a></h3>
 <pre class="code"><code>int px_unmap(const char *win, char *out, int cap)
 </code></pre>
 <p>The POSIX form of the Windows path WIN in OUT (CAP bytes): under a mount (longest first) the mount name,
 else the drive form C:\x -&gt; /c/x. The length, 0 when WIN has no POSIX form (relative, UNC, NUL), -ENAMETOOLONG.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L103">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L103">source</a></p>
 <h3 id="px_etc_build"><a class="self" href="#px_etc_build">px_etc_build</a></h3>
 <pre class="code"><code>int px_etc_build(const char *user, const char *home, const char *roothome, char *passwd, int pcap, char *group, int gcap, char *shells, int scap)
 </code></pre>
 <p>The text of the generated /etc files for the account USER with home HOME and the administrator's home ROOTHOME
 (POSIX paths). PASSWD, GROUP and SHELLS get NUL-terminated text; 0, -ENAMETOOLONG when a buffer is too small.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L143">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L143">source</a></p>
 <h3 id="px_etc_install"><a class="self" href="#px_etc_install">px_etc_install</a></h3>
 <pre class="code"><code>int px_etc_install(void)
 </code></pre>
 <p>Generate /etc (passwd, group, shells) from the Windows account in &lt;LOCALAPPDATA&gt;\cx\posix\etc and mount it.
 0, or -errno (the namespace then has no /etc).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L168">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L168">source</a></p>
 <h3 id="px_owner_is_me"><a class="self" href="#px_owner_is_me">px_owner_is_me</a></h3>
 <pre class="code"><code>int px_owner_is_me(const char *path)
 </code></pre>
 <p>1 when PATH (POSIX or Windows form) is owned by the user of this process, 0 when not, -errno when it cannot be told
 (-ENOSYS off Windows).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L260">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L260">source</a></p>
 <h3 id="px_group_is_me"><a class="self" href="#px_group_is_me">px_group_is_me</a></h3>
 <pre class="code"><code>int px_group_is_me(const char *path)
 </code></pre>
 <p>The same for the file's group.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L263">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L263">source</a></p>
 <h3 id="px_bin_add"><a class="self" href="#px_bin_add">px_bin_add</a></h3>
 <pre class="code"><code>int px_bin_add(const char *name, const char *exe)
 </code></pre>
 <p>Mount /usr/bin and /bin on &lt;LOCALAPPDATA&gt;\cx\posix\bin and put a copy of the executable EXE there as NAME.exe
-(refreshed when its size differs). A program calls this for the commands it provides, e.g. a shell as &quot;sh&quot;.
+(refreshed when its size differs or the executable is newer). A program calls this for the commands it provides, e.g. a shell as &quot;sh&quot;.
 0, or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L268">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L268">source</a></p>
 <h3 id="px_install"><a class="self" href="#px_install">px_install</a></h3>
 <pre class="code"><code>int px_install(void)
 </code></pre>
 <p>Install the namespace for this program: the default mounts, the temp directory (sy_tmpdir), and the std path hook.
 Nothing happens on POSIX hosts or when CX_POSIXNS=off. 1 when installed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L292">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L292">source</a></p>
 <h3 id="px_uninstall"><a class="self" href="#px_uninstall">px_uninstall</a></h3>
 <pre class="code"><code>void px_uninstall(void)
 </code></pre>
 <p>Remove the std path hook again (tests).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/posixns/posixns.cx#L306">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/posixns/posixns.cx#L306">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="px_mount_t"><td><code>px_mount_t</code></td><td>type</td><td><code>typedef struct { char posix[PX_PATH_MAX]; char win[PX_PATH_MAX]; long plen; } px_mount_t</code></td><td></td></tr>
@@ -117,7 +117,7 @@ Nothing happens on POSIX hosts or when CX_POSIXNS=off. 1 when installed.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/7e93676e12f4320f87fe6f6c785f56b87342682a/docs/api">cx-pkgs docs/api</a> at <code>7e93676e12f4</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

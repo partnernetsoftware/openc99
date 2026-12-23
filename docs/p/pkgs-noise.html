@@ -35,7 +35,7 @@
 <tr><td><a href="#noisenoise"><code>noise.noise</code></a></td><td><code>#pragma cx use noise.noise</code></td><td>0.1.0</td><td>crypto.blake2s,crypto.chacha20poly1305,crypto.x25519,mem.bytes,sys.syscall</td><td><code>pkgs/noise/check-noise.cx</code></td><td>Noise_IK_25519_ChaChaPoly_BLAKE2s handshake and transport cipher states (initiator knows responder static key)</td></tr>
 </tbody></table></div>
 <h2 id="noisenoise">noise.noise</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx"><code>pkgs/noise/noise.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx"><code>pkgs/noise/noise.cx</code></a></p>
 <p>Noise_IK_25519_ChaChaPoly_BLAKE2s handshake and transport cipher states (initiator knows responder static key)</p>
 <p>noise.noise -- Noise_IK_25519_ChaChaPoly_BLAKE2s handshake and transport (Noise Protocol Framework rev. 34), no third-party code.</p>
 <p>IK = the initiator knows the responder's static key in advance (a pinned device key) and sends its own static key encrypted in the
@@ -55,40 +55,40 @@ Errors: -EBADMSG authentication or key failure (the handshake is then dead), -EP
 <h3 id="nz_init"><a class="self" href="#nz_init">nz_init</a></h3>
 <pre class="code"><code>int nz_init(nz_t *h, int initiator, const unsigned char s_priv[32], const unsigned char rs_pub[32], const void *prologue, long plen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L111">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L111">source</a></p>
 <h3 id="nz_set_ephemeral"><a class="self" href="#nz_set_ephemeral">nz_set_ephemeral</a></h3>
 <pre class="code"><code>int nz_set_ephemeral(nz_t *h, const unsigned char e_priv[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L129">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L129">source</a></p>
 <h3 id="nz_done"><a class="self" href="#nz_done">nz_done</a></h3>
 <pre class="code"><code>int nz_done(const nz_t *h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L146">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L146">source</a></p>
 <h3 id="nz_remote_static"><a class="self" href="#nz_remote_static">nz_remote_static</a></h3>
 <pre class="code"><code>const unsigned char *nz_remote_static(const nz_t *h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L147">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L147">source</a></p>
 <h3 id="nz_write"><a class="self" href="#nz_write">nz_write</a></h3>
 <pre class="code"><code>long nz_write(nz_t *h, const void *payload, long plen, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L149">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L149">source</a></p>
 <h3 id="nz_read"><a class="self" href="#nz_read">nz_read</a></h3>
 <pre class="code"><code>long nz_read(nz_t *h, const unsigned char *in, long len, unsigned char *payload, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L176">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L176">source</a></p>
 <h3 id="nz_split"><a class="self" href="#nz_split">nz_split</a></h3>
 <pre class="code"><code>int nz_split(nz_t *h, nz_cs_t *send, nz_cs_t *recv)
 </code></pre>
 <p>Split: initiator sends with the first key, responder with the second</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L206">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L206">source</a></p>
 <h3 id="nz_cs_encrypt"><a class="self" href="#nz_cs_encrypt">nz_cs_encrypt</a></h3>
 <pre class="code"><code>long nz_cs_encrypt(nz_cs_t *c, const void *ad, long adl, const void *in, long n, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L219">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L219">source</a></p>
 <h3 id="nz_cs_decrypt"><a class="self" href="#nz_cs_decrypt">nz_cs_decrypt</a></h3>
 <pre class="code"><code>long nz_cs_decrypt(nz_cs_t *c, const void *ad, long adl, const unsigned char *in, long n, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/7e93676e12f4320f87fe6f6c785f56b87342682a/pkgs/noise/noise.cx#L227">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/noise/noise.cx#L227">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="nz_cs_t"><td><code>nz_cs_t</code></td><td>type</td><td><code>typedef struct { unsigned char k[32]; unsigned long long n; int has_k; } nz_cs_t</code></td><td></td></tr>
@@ -97,7 +97,7 @@ Errors: -EBADMSG authentication or key failure (the handshake is then dead), -EP
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/7e93676e12f4320f87fe6f6c785f56b87342682a/docs/api">cx-pkgs docs/api</a> at <code>7e93676e12f4</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

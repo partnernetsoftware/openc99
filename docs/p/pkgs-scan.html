@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/scan · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package scan.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/scan</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#scanbytes">scan.bytes</a><ul>
+<li><a href="#scn_rare">scn_rare</a></li>
+<li><a href="#scn_byte">scn_byte</a></li>
+<li><a href="#scn_byte_last">scn_byte_last</a></li>
+<li><a href="#scn_count">scn_count</a></li>
+<li><a href="#scn_find">scn_find</a></li>
+<li><a href="#scn_find_fold">scn_find_fold</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>scan — <code>pkgs/scan</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#scanbytes"><code>scan.bytes</code></a></td><td><code>#pragma cx use scan.bytes</code></td><td>0.2.1</td><td>cpu.feat</td><td>-</td><td>Byte search over a span: first/last byte, count, substring, ASCII case-insensitive substring (word-at-a-time); AVX2 on x86_64 when the CPU has it, chosen at run time</td></tr>
+</tbody></table></div>
+<h2 id="scanbytes">scan.bytes</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx"><code>pkgs/scan/bytes.cx</code></a></p>
+<p>Byte search over a span: first/last byte, count, substring, ASCII case-insensitive substring (word-at-a-time); AVX2 on x86_64 when the CPU has it, chosen at run time</p>
+<p>scan.bytes: fast search over a caller-owned byte span.</p>
+<p>  scn_byte(s, n, c)            offset of the first byte equal to c in s[0..n), or -1
+  scn_byte_last(s, n, c)       offset of the last byte equal to c in s[0..n), or -1
+  scn_count(s, n, c)           number of bytes equal to c in s[0..n)
+  scn_find(s, n, p, m)         offset of the first p[0..m) in s[0..n), or -1; an empty p is at 0
+  scn_find_fold(s, n, p, m)    the same, ASCII letters matching in either case
+  scn_rare(p, m, fold)         index of the byte of p the searches look for first</p>
+<p>A null span, a negative length or a needle longer than the span gives -1 (scn_count: 0).
+No byte outside s[0..n) or p[0..m) is read, so spans need no padding and no alignment.
+Nothing is allocated and there is no state: every function may be called from any thread.</p>
+<p>Method (portable path, all six targets): 64-bit words, four per step.  With x = word ^ (c in
+every byte), (x - 0x01..) &amp; ~x &amp; 0x80.. is non-zero exactly when some byte of x is zero, so a
+step that holds no c costs a handful of operations for 32 bytes.  scn_find looks for the
+needle byte that is rarest in text and source code, then compares the needle around each hit.
+All targets are little-endian with 8-byte long (cx data model).</p>
+<p>x86_64 with AVX2 (asked of cpu.feat at run time; cf_limit(0) forces the portable path): spans of
+64 bytes or more go to the routines in bytes_x86_64.c.  scn_find then looks for two needle bytes
+at their distance at once, 32 positions a step.  Results are the same on both paths.</p>
+<h3 id="scn_rare"><a class="self" href="#scn_rare">scn_rare</a></h3>
+<pre class="code"><code>long scn_rare(const void *p, long m, int fold)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L44">source</a></p>
+<h3 id="scn_byte"><a class="self" href="#scn_byte">scn_byte</a></h3>
+<pre class="code"><code>long scn_byte(const void *p, long n, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L83">source</a></p>
+<h3 id="scn_byte_last"><a class="self" href="#scn_byte_last">scn_byte_last</a></h3>
+<pre class="code"><code>long scn_byte_last(const void *p, long n, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L94">source</a></p>
+<h3 id="scn_count"><a class="self" href="#scn_count">scn_count</a></h3>
+<pre class="code"><code>long scn_count(const void *p, long n, int c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L115">source</a></p>
+<h3 id="scn_find"><a class="self" href="#scn_find">scn_find</a></h3>
+<pre class="code"><code>long scn_find(const void *s, long n, const void *p, long m)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L225">source</a></p>
+<h3 id="scn_find_fold"><a class="self" href="#scn_find_fold">scn_find_fold</a></h3>
+<pre class="code"><code>long scn_find_fold(const void *s, long n, const void *p, long m)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L229">source</a></p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>
