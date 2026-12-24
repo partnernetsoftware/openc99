@@ -20,6 +20,21 @@
 <li><a href="#procpsparse">proc.psparse</a><ul>
 <li><a href="#ps_parse">ps_parse</a></li>
 </ul></li>
+<li><a href="#procsuper">proc.super</a><ul>
+<li><a href="#sup_cfg_init">sup_cfg_init</a></li>
+<li><a href="#sup_new">sup_new</a></li>
+<li><a href="#sup_reload">sup_reload</a></li>
+<li><a href="#sup_stop">sup_stop</a></li>
+<li><a href="#sup_send">sup_send</a></li>
+<li><a href="#sup_broadcast">sup_broadcast</a></li>
+<li><a href="#sup_info">sup_info</a></li>
+<li><a href="#sup_pid">sup_pid</a></li>
+<li><a href="#sup_free">sup_free</a></li>
+<li><a href="#wrk_init">wrk_init</a></li>
+<li><a href="#wrk_attach">wrk_attach</a></li>
+<li><a href="#wrk_ready">wrk_ready</a></li>
+<li><a href="#wrk_send">wrk_send</a></li>
+</ul></li>
 <li><a href="#procsysprofile">proc.sysprofile</a><ul>
 <li><a href="#sp_load">sp_load</a></li>
 <li><a href="#sp_memory">sp_memory</a></li>
@@ -27,34 +42,138 @@
 </ul></nav>
 <article>
 <h1>proc — <code>pkgs/proc</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/README.md"><code>pkgs/proc/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#procpsparse"><code>proc.psparse</code></a></td><td><code>#pragma cx use proc.psparse</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/proc/check-psparse.cx</code></td><td>Pure parser for ps output into process samples</td></tr>
+<tr><td><a href="#procsuper"><code>proc.super</code></a></td><td><code>#pragma cx use proc.super</code></td><td>0.1.0</td><td>ipc.chan,sys.fs,sys.io,sys.env,sys.proc,sys.sigwatch,sys.time,sys.aio</td><td><code>pkgs/proc/check-super.cx</code></td><td>Worker supervisor on a sys.aio loop: N workers on shared listeners, restart with back-off, reload without dropping connections, drain and stop; the worker side</td></tr>
 <tr><td><a href="#procsysprofile"><code>proc.sysprofile</code></a></td><td><code>#pragma cx use proc.sysprofile</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/proc/check-sysprofile.cx</code></td><td>Pure parser for sysctl vm.loadavg and vm_stat output</td></tr>
 </tbody></table></div>
 <h2 id="procpsparse">proc.psparse</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/proc/psparse.cx"><code>pkgs/proc/psparse.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/psparse.cx"><code>pkgs/proc/psparse.cx</code></a></p>
 <p>Pure parser for ps output into process samples</p>
 <h3 id="ps_parse"><a class="self" href="#ps_parse">ps_parse</a></h3>
 <pre class="code"><code>int ps_parse(const char *s, long n, PsSample *out, int max)
 </code></pre>
 <p>Parse S[0..n) into OUT.  Returns the number of samples written (at most MAX).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/proc/psparse.cx#L56">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/psparse.cx#L56">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="pssample"><td><code>PsSample</code></td><td>type</td><td><code>typedef struct PsSample</code></td><td></td></tr>
 </tbody></table></div>
+<h2 id="procsuper">proc.super</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx"><code>pkgs/proc/super.cx</code></a></p>
+<p>Worker supervisor on a sys.aio loop: N workers on shared listeners, restart with back-off, reload without dropping connections, drain and stop; the worker side</p>
+<p>proc.super -- a worker supervisor: start N copies of a program, restart one that dies (with
+back-off), replace the whole set without dropping a connection, stop cleanly.</p>
+<p>The supervisor owns the listening sockets. Workers get them as inherited descriptors, so every
+worker accepts from one queue on every OS and a replaced set loses nothing: connections wait in
+the kernel while the old workers stop accepting and the new ones start. Each worker also gets a
+control channel (ipc.chan) for ready / drain / messages. Everything runs on one sys.aio loop.</p>
+<p>Supervisor side (call sy_aio_run(L) yourself):
+  sup_cfg_init(&amp;cfg)                       defaults: 1 worker, back-off 100 ms .. 30 s, a worker
+                                           counts as stable after 10 s, drain 10 s, ready 10 s
+  sup_new(&amp;s, L, &amp;cfg)                     start the first generation (workers begin as STARTING)
+  sup_reload(s)                            start a new generation; when all of it said ready the old
+                                           one is told to drain and killed after cfg.drain_ms; if
+                                           the new one is not ready within cfg.ready_ms it is killed
+                                           and the old one keeps serving (-EBUSY while one is running)
+  sup_stop(s)                              drain every worker, kill after cfg.drain_ms, then on_done
+  sup_send(s, slot, buf, n) / sup_broadcast(s, buf, n)   user messages to workers
+  sup_info(s, &amp;info)                       counts and totals, for tests and status pages
+  sup_free(s)                              after on_done (-EBUSY while workers or timers are live)
+  SIGTERM/SIGINT stop and SIGHUP reload when cfg.signals is set (Unix; sy_aio_signal).
+A worker's exit is heard through sy_aio_child, so an idle supervisor wakes for nothing. Where the loop
+cannot do that (an error from sy_aio_child or sy_aio_signal) the worker or signal is polled every
+20 ms instead; sup_info_t.polling says whether that is in use.
+Each event is one log line (cfg.log, default stderr): start, ready, exit with code/signal,
+restart with its delay, reload begin/done/abort, drain, kill, stop.</p>
+<p>Worker side (in the program the supervisor starts):
+  wrk_init(&amp;w)                             -ENOENT when not started by a supervisor; else fills slot,
+                                           gen, the inherited listening descriptors, the channel
+  wrk_attach(&amp;w, L, on_drain, on_msg, ctx) attach the control channel to the worker's own loop
+  wrk_ready(&amp;w)                            tell the supervisor this worker accepts now
+  wrk_send(&amp;w, buf, n)                     a user message to the supervisor
+  on_drain(L, ctx) runs once, on the supervisor's drain message or when the supervisor is gone:
+                                           stop accepting, finish what is open, exit.</p>
+<p>Start-up contract (environment of a worker): CX_WORKER=&lt;slot&gt;, CX_WORKER_GEN=&lt;n&gt;,
+CX_WORKER_LISTEN=&lt;count&gt;; the control channel is descriptor 3, listeners are 4, 5, ...
+Windows starts workers the same way (the program is run again) but cannot map sockets into a child's
+descriptor table: CX_WORKER_BOOT=&lt;port&gt;:&lt;token&gt; names a loopback listener; wrk_init connects, sends the
+token, receives the listeners with sy_fd_recv, and that connection is the control channel.</p>
+<h3 id="sup_cfg_init"><a class="self" href="#sup_cfg_init">sup_cfg_init</a></h3>
+<pre class="code"><code>void sup_cfg_init(sup_cfg_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L111">source</a></p>
+<h3 id="sup_new"><a class="self" href="#sup_new">sup_new</a></h3>
+<pre class="code"><code>int sup_new(sup_t **out, sy_aio_t *L, const sup_cfg_t *cfg)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L600">source</a></p>
+<h3 id="sup_reload"><a class="self" href="#sup_reload">sup_reload</a></h3>
+<pre class="code"><code>int sup_reload(sup_t *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L633">source</a></p>
+<h3 id="sup_stop"><a class="self" href="#sup_stop">sup_stop</a></h3>
+<pre class="code"><code>int sup_stop(sup_t *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L669">source</a></p>
+<h3 id="sup_send"><a class="self" href="#sup_send">sup_send</a></h3>
+<pre class="code"><code>int sup_send(sup_t *s, int slot, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L686">source</a></p>
+<h3 id="sup_broadcast"><a class="self" href="#sup_broadcast">sup_broadcast</a></h3>
+<pre class="code"><code>int sup_broadcast(sup_t *s, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L706">source</a></p>
+<h3 id="sup_info"><a class="self" href="#sup_info">sup_info</a></h3>
+<pre class="code"><code>int sup_info(const sup_t *s, sup_info_t *out)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L713">source</a></p>
+<h3 id="sup_pid"><a class="self" href="#sup_pid">sup_pid</a></h3>
+<pre class="code"><code>int sup_pid(const sup_t *s, int slot)
+</code></pre>
+<p>pid of the live worker in SLOT of the current generation, 0 when none</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L736">source</a></p>
+<h3 id="sup_free"><a class="self" href="#sup_free">sup_free</a></h3>
+<pre class="code"><code>int sup_free(sup_t *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L744">source</a></p>
+<h3 id="wrk_init"><a class="self" href="#wrk_init">wrk_init</a></h3>
+<pre class="code"><code>int wrk_init(wrk_t *w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L768">source</a></p>
+<h3 id="wrk_attach"><a class="self" href="#wrk_attach">wrk_attach</a></h3>
+<pre class="code"><code>int wrk_attach(wrk_t *w, sy_aio_t *L, wrk_drain_fn on_drain, wrk_msg_fn on_msg, void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L822">source</a></p>
+<h3 id="wrk_ready"><a class="self" href="#wrk_ready">wrk_ready</a></h3>
+<pre class="code"><code>int wrk_ready(wrk_t *w)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L836">source</a></p>
+<h3 id="wrk_send"><a class="self" href="#wrk_send">wrk_send</a></h3>
+<pre class="code"><code>int wrk_send(wrk_t *w, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/super.cx#L842">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="sup_t"><td><code>sup_t</code></td><td>type</td><td><code>typedef struct sup sup_t</code></td><td></td></tr>
+<tr id="sup_cfg_t"><td><code>sup_cfg_t</code></td><td>type</td><td><code>typedef struct sup_cfg_t</code></td><td></td></tr>
+<tr id="sup_info_t"><td><code>sup_info_t</code></td><td>type</td><td><code>typedef struct sup_info_t</code></td><td></td></tr>
+<tr id="sup_w"><td><code>sup_w</code></td><td>type</td><td><code>typedef struct sup_w</code></td><td></td></tr>
+<tr id="sup"><td><code>sup</code></td><td>type</td><td><code>struct sup</code></td><td></td></tr>
+<tr id="wrk_t"><td><code>wrk_t</code></td><td>type</td><td><code>typedef struct wrk_t</code></td><td></td></tr>
+</tbody></table></div>
 <h2 id="procsysprofile">proc.sysprofile</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/proc/sysprofile.cx"><code>pkgs/proc/sysprofile.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/sysprofile.cx"><code>pkgs/proc/sysprofile.cx</code></a></p>
 <p>Pure parser for sysctl vm.loadavg and vm_stat output</p>
 <h3 id="sp_load"><a class="self" href="#sp_load">sp_load</a></h3>
 <pre class="code"><code>void sp_load(const char *text, long n, SpLoad *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/proc/sysprofile.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/sysprofile.cx#L71">source</a></p>
 <h3 id="sp_memory"><a class="self" href="#sp_memory">sp_memory</a></h3>
 <pre class="code"><code>void sp_memory(const char *text, long n, SpMem *out)
 </code></pre>
 <p>memory: page size (default 16384), then the wanted &quot;Name:  count.&quot; lines.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/proc/sysprofile.cx#L98">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/proc/sysprofile.cx#L98">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="spload"><td><code>SpLoad</code></td><td>type</td><td><code>typedef struct SpLoad</code></td><td></td></tr>
@@ -63,7 +182,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

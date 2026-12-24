@@ -38,7 +38,7 @@
 <tr><td><a href="#bitsbits"><code>bits.bits</code></a></td><td><code>#pragma cx use bits.bits</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/bits/check-bits.cx</code></td><td>Bounded forward and backward LSB-first bit readers (DEFLATE/zstd style)</td></tr>
 </tbody></table></div>
 <h2 id="bitsbits">bits.bits</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx"><code>pkgs/bits/bits.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx"><code>pkgs/bits/bits.cx</code></a></p>
 <p>Bounded forward and backward LSB-first bit readers (DEFLATE/zstd style)</p>
 <p>Bounded bit readers over a caller-owned byte buffer.</p>
 <p>Bit k of a stream is (buf[k &gt;&gt; 3] &gt;&gt; (k &amp; 7)) &amp; 1 (LSB-first, the order used by
@@ -55,55 +55,55 @@ is read. Errors: BITS_EINVAL (bad argument), BITS_ERANGE (not enough bits).</p>
 <h3 id="bits_fwd_init"><a class="self" href="#bits_fwd_init">bits_fwd_init</a></h3>
 <pre class="code"><code>int bits_fwd_init(bits_reader_t *r, const void *buf, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L63">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L63">source</a></p>
 <h3 id="bits_fwd_left"><a class="self" href="#bits_fwd_left">bits_fwd_left</a></h3>
 <pre class="code"><code>long bits_fwd_left(const bits_reader_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L67">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L67">source</a></p>
 <h3 id="bits_fwd_peek"><a class="self" href="#bits_fwd_peek">bits_fwd_peek</a></h3>
 <pre class="code"><code>int bits_fwd_peek(const bits_reader_t *r, int n, unsigned long *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L71">source</a></p>
 <h3 id="bits_fwd_read"><a class="self" href="#bits_fwd_read">bits_fwd_read</a></h3>
 <pre class="code"><code>int bits_fwd_read(bits_reader_t *r, int n, unsigned long *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L78">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L78">source</a></p>
 <h3 id="bits_fwd_skip"><a class="self" href="#bits_fwd_skip">bits_fwd_skip</a></h3>
 <pre class="code"><code>int bits_fwd_skip(bits_reader_t *r, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L84">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L84">source</a></p>
 <h3 id="bits_fwd_align"><a class="self" href="#bits_fwd_align">bits_fwd_align</a></h3>
 <pre class="code"><code>int bits_fwd_align(bits_reader_t *r)
 </code></pre>
 <p>Skip to the next byte boundary; returns the number of bits dropped (0..7).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L92">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L92">source</a></p>
 <h3 id="bits_bwd_init"><a class="self" href="#bits_bwd_init">bits_bwd_init</a></h3>
 <pre class="code"><code>int bits_bwd_init(bits_reader_t *r, const void *buf, long len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L102">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L102">source</a></p>
 <h3 id="bits_bwd_left"><a class="self" href="#bits_bwd_left">bits_bwd_left</a></h3>
 <pre class="code"><code>long bits_bwd_left(const bits_reader_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L108">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L108">source</a></p>
 <h3 id="bits_bwd_peek"><a class="self" href="#bits_bwd_peek">bits_bwd_peek</a></h3>
 <pre class="code"><code>int bits_bwd_peek(const bits_reader_t *r, int n, unsigned long *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L112">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L112">source</a></p>
 <h3 id="bits_bwd_read"><a class="self" href="#bits_bwd_read">bits_bwd_read</a></h3>
 <pre class="code"><code>int bits_bwd_read(bits_reader_t *r, int n, unsigned long *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L119">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L119">source</a></p>
 <h3 id="bits_bwd_skip"><a class="self" href="#bits_bwd_skip">bits_bwd_skip</a></h3>
 <pre class="code"><code>int bits_bwd_skip(bits_reader_t *r, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L125">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L125">source</a></p>
 <h3 id="bits_bwd_skip_padding"><a class="self" href="#bits_bwd_skip_padding">bits_bwd_skip_padding</a></h3>
 <pre class="code"><code>int bits_bwd_skip_padding(bits_reader_t *r)
 </code></pre>
 <p>Drop the leading zero bits and the marker 1 bit of the last byte.
 Must be called on a fresh backward reader. BITS_EINVAL when the last byte is 0
 or the reader is empty or already advanced.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/bits/bits.cx#L135">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/bits/bits.cx#L135">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="bits_reader_t"><td><code>bits_reader_t</code></td><td>type</td><td><code>typedef struct bits_reader_t</code></td><td></td></tr>
@@ -111,7 +111,7 @@ or the reader is empty or already advanced.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

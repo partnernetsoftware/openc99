@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/ipc · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package ipc.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/ipc</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#ipcchan">ipc.chan</a><ul>
+<li><a href="#chan_open">chan_open</a></li>
+<li><a href="#chan_pair_fds">chan_pair_fds</a></li>
+<li><a href="#chan_pair">chan_pair</a></li>
+<li><a href="#chan_set_limits">chan_set_limits</a></li>
+<li><a href="#chan_queued">chan_queued</a></li>
+<li><a href="#chan_send">chan_send</a></li>
+<li><a href="#chan_recv">chan_recv</a></li>
+<li><a href="#chan_attach">chan_attach</a></li>
+<li><a href="#chan_post">chan_post</a></li>
+<li><a href="#chan_reply">chan_reply</a></li>
+<li><a href="#chan_call">chan_call</a></li>
+<li><a href="#chan_close">chan_close</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>ipc — <code>pkgs/ipc</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/README.md"><code>pkgs/ipc/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#ipcchan"><code>ipc.chan</code></a></td><td><code>#pragma cx use ipc.chan</code></td><td>0.1.0</td><td>sys.fs,sys.io,sys.posix,sys.time,sys.net,sys.aio</td><td><code>pkgs/ipc/check-chan.cx</code></td><td>Framed messages between two processes over one stream descriptor: back-pressure, request/reply matching, one close event; blocking or on a sys.aio loop</td></tr>
+</tbody></table></div>
+<h2 id="ipcchan">ipc.chan</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx"><code>pkgs/ipc/chan.cx</code></a></p>
+<p>Framed messages between two processes over one stream descriptor: back-pressure, request/reply matching, one close event; blocking or on a sys.aio loop</p>
+<p>ipc.chan -- framed messages between two processes over one stream descriptor.</p>
+<p>A channel wraps a connected stream: a socketpair (sy_socketpair), a Unix socket, a Windows named
+pipe or a TCP connection. It cuts the byte stream into frames and puts the three things a pair of
+processes keeps needing on top: back-pressure, request/reply matching and one close event.</p>
+<p>Frame on the wire (12 bytes of header, little endian, then BODY):
+    u32 length of BODY, u32 id, u8 kind, 3 bytes zero (reserved, ignored on receipt)
+kind: CHAN_MSG (0) a message, CHAN_REQ (1) a request, CHAN_REP (2) the reply to the request with
+the same id. A frame longer than the channel's max_frame is a protocol error: the channel ends.  The length is
+checked against max_frame before anything is allocated, and a bad frame shuts the stream down
+(the peer reads end of stream) after one on_close with -EMSGSIZE.</p>
+<p>Two modes, chosen per channel, never mixed:
+  blocking   chan_send / chan_recv on the descriptor as it is (no loop).
+  on a loop  chan_attach(L, ...) hands the descriptor to a sys.aio loop (it becomes non-blocking);
+             then use chan_post / chan_reply / chan_call; callbacks come from sy_aio_step/run.</p>
+<p>  chan_open(&amp;c, fd, max_frame)            take over FD (closed by chan_close); max_frame 0 = 1 MiB
+  chan_pair(&amp;a, &amp;b, max_frame)            two connected channels (sy_socketpair)
+  chan_pair_fds(sv)                       the descriptor pair itself (sy_socketpair, or loopback TCP where there is none)
+  chan_send(c, kind, id, buf, n)          blocking: whole frame or -errno
+  chan_recv(c, &amp;kind, &amp;id, buf, cap, ms)  blocking: body length, -ETIMEDOUT after MS (negative:
+                                          wait forever), -EPIPE when the peer closed, -EMSGSIZE
+                                          when CAP is smaller than the body (frame stays queued)
+  chan_attach(L, c, on_msg, on_close, ctx)
+  chan_post(c, kind, id, buf, n)          queue a frame; -EAGAIN above the high-water mark (the
+                                          frame was NOT queued: try again after on_drain or later)
+  chan_reply(c, id, buf, n)               chan_post of a CHAN_REP for request ID
+  chan_call(c, buf, n, on_reply, ctx, timeout_ms)
+                                          post a request with a new id; ON_REPLY once, with ERR 0
+                                          and the body, or -ETIMEDOUT / -ECONNRESET (channel
+                                          ended); at most CHAN_MAX_CALLS open calls (-EAGAIN)
+  chan_set_limits(c, hiwater, max_frame)  bytes allowed in the output queue (0 = 4 MiB); the first
+                                          frame into an empty queue always passes, even above hiwater
+  chan_queued(c)                          bytes waiting in the output queue
+  chan_close(c)                           end the channel and close the descriptor</p>
+<p>Callbacks: on_msg for every MSG or REQ frame (a REQ is answered with chan_reply); on_close once
+when the peer closed (ERR 0) or the stream failed (-errno), after which the channel only accepts
+chan_close. Calls still open at that moment get -ECONNRESET first. chan_close may be called from
+inside any callback. A closed channel's memory is released after the loop has delivered the last
+callback of its operations, so keep stepping the loop (or let sy_aio_run finish).</p>
+<h3 id="chan_open"><a class="self" href="#chan_open">chan_open</a></h3>
+<pre class="code"><code>int chan_open(chan_t **out, int fd, long max_frame)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L109">source</a></p>
+<h3 id="chan_pair_fds"><a class="self" href="#chan_pair_fds">chan_pair_fds</a></h3>
+<pre class="code"><code>int chan_pair_fds(int sv[2])
+</code></pre>
+<p>A connected pair of descriptors: sy_socketpair, or on a target without it (Windows) a TCP
+connection over the loopback interface.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L127">source</a></p>
+<h3 id="chan_pair"><a class="self" href="#chan_pair">chan_pair</a></h3>
+<pre class="code"><code>int chan_pair(chan_t **a, chan_t **b, long max_frame)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L144">source</a></p>
+<h3 id="chan_set_limits"><a class="self" href="#chan_set_limits">chan_set_limits</a></h3>
+<pre class="code"><code>int chan_set_limits(chan_t *c, long hiwater, long max_frame)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L158">source</a></p>
+<h3 id="chan_queued"><a class="self" href="#chan_queued">chan_queued</a></h3>
+<pre class="code"><code>long chan_queued(const chan_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L165">source</a></p>
+<h3 id="chan_send"><a class="self" href="#chan_send">chan_send</a></h3>
+<pre class="code"><code>int chan_send(chan_t *c, int kind, unsigned id, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L169">source</a></p>
+<h3 id="chan_recv"><a class="self" href="#chan_recv">chan_recv</a></h3>
+<pre class="code"><code>long chan_recv(chan_t *c, int *kind, unsigned *id, void *buf, long cap, long ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L212">source</a></p>
+<h3 id="chan_attach"><a class="self" href="#chan_attach">chan_attach</a></h3>
+<pre class="code"><code>int chan_attach(sy_aio_t *L, chan_t *c, chan_msg_fn on_msg, chan_close_fn on_close, void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L419">source</a></p>
+<h3 id="chan_post"><a class="self" href="#chan_post">chan_post</a></h3>
+<pre class="code"><code>int chan_post(chan_t *c, int kind, unsigned id, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L432">source</a></p>
+<h3 id="chan_reply"><a class="self" href="#chan_reply">chan_reply</a></h3>
+<pre class="code"><code>int chan_reply(chan_t *c, unsigned id, const void *buf, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L457">source</a></p>
+<h3 id="chan_call"><a class="self" href="#chan_call">chan_call</a></h3>
+<pre class="code"><code>int chan_call(chan_t *c, const void *buf, long n, chan_reply_fn on_reply, void *ctx, long timeout_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L478">source</a></p>
+<h3 id="chan_close"><a class="self" href="#chan_close">chan_close</a></h3>
+<pre class="code"><code>int chan_close(chan_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L503">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="chan_t"><td><code>chan_t</code></td><td>type</td><td><code>typedef struct chan chan_t</code></td><td></td></tr>
+<tr id="chan_call_t"><td><code>chan_call_t</code></td><td>type</td><td><code>typedef struct chan_call_t</code></td><td></td></tr>
+<tr id="chan"><td><code>chan</code></td><td>type</td><td><code>struct chan</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

@@ -57,7 +57,7 @@
 <tr><td><a href="#tsvxtable"><code>tsvx.table</code></a></td><td><code>#pragma cx use tsvx.table</code></td><td>0.1.0</td><td>tsvx.read</td><td>-</td><td>In-memory TSV table loader, query, and atomic writer</td></tr>
 </tbody></table></div>
 <h2 id="tsvxmerge3">tsvx.merge3</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/merge3.cx"><code>pkgs/tsvx/merge3.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/merge3.cx"><code>pkgs/tsvx/merge3.cx</code></a></p>
 <p>Three-way keyed TSV merge helper</p>
 <p>Owned strict TSV three-way merge, mechanically extracted from appendmerge.
 keymode: 0 complete row, 1 first column. Return 0 success, 1 conflict,
@@ -67,22 +67,22 @@ theirs first appearance. Identical repeated rows are idempotent.</p>
 <h3 id="tsm_put"><a class="self" href="#tsm_put">tsm_put</a></h3>
 <pre class="code"><code>void tsm_put(tsm_buf *b,const char *s,size_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/merge3.cx#L12">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/merge3.cx#L12">source</a></p>
 <h3 id="tsm_puts"><a class="self" href="#tsm_puts">tsm_puts</a></h3>
 <pre class="code"><code>void tsm_puts(tsm_buf *b,const char *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/merge3.cx#L19">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/merge3.cx#L19">source</a></p>
 <h3 id="tsm_merge_schema"><a class="self" href="#tsm_merge_schema">tsm_merge_schema</a></h3>
 <pre class="code"><code>int tsm_merge_schema(const char *header,int columns,int keymode,const char *base,size_t bn,const char *ours,size_t on,const char *theirs,size_t tn,tsm_buf *out,tsm_buf *conflicts,int inherited_min_columns)
 </code></pre>
 <p>out is published only on success. conflicts contains all competing keys and
 their exact base/ours/theirs rows, including explicit absence.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/merge3.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/merge3.cx#L47">source</a></p>
 <h3 id="tsm_merge"><a class="self" href="#tsm_merge">tsm_merge</a></h3>
 <pre class="code"><code>int tsm_merge(const char *header,int columns,int keymode,const char *base,size_t bn,const char *ours,size_t on,const char *theirs,size_t tn,tsm_buf *out,tsm_buf *conflicts)
 </code></pre>
 <p>Strict public entry; schema-aware callers use the same merge engine.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/merge3.cx#L69">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/merge3.cx#L69">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="tsm_buf"><td><code>tsm_buf</code></td><td>type</td><td><code>typedef struct {char *p;size_t n,cap;int failed;} tsm_buf</code></td><td></td></tr>
@@ -90,7 +90,7 @@ their exact base/ours/theirs rows, including explicit absence.</p>
 <tr id="tsm_slot"><td><code>tsm_slot</code></td><td>type</td><td><code>typedef struct {tsm_span key,row[3];int used;} tsm_slot</code></td><td>Optional inherited-width schema: zero is strict.</td></tr>
 </tbody></table></div>
 <h2 id="tsvxread">tsvx.read</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/read.cx"><code>pkgs/tsvx/read.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/read.cx"><code>pkgs/tsvx/read.cx</code></a></p>
 <p>Zero-allocation TSV row/column reader over explicit-length spans</p>
 <p>TSV row reader over a caller-owned span: allocation-free, no escaping, no quoting.
 Rows are LF or CRLF lines (tx_line_next); empty lines and lines starting with '#' are skipped.
@@ -99,22 +99,22 @@ it-&gt;off/it-&gt;len point back into the original string. Failure: negative cod
 <h3 id="tv_row_next"><a class="self" href="#tv_row_next">tv_row_next</a></h3>
 <pre class="code"><code>int tv_row_next(tx_iter_t *it, int *cols)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/read.cx#L15">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/read.cx#L15">source</a></p>
 <h3 id="tv_field"><a class="self" href="#tv_field">tv_field</a></h3>
 <pre class="code"><code>int tv_field(const tx_iter_t *it, int idx, long *off, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/read.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/read.cx#L26">source</a></p>
 <h3 id="tv_col"><a class="self" href="#tv_col">tv_col</a></h3>
 <pre class="code"><code>int tv_col(const tx_iter_t *it, const char *name, long namen)
 </code></pre>
 <p>Column index of NAME in the current row (use on a header row); -ERANGE when absent, -EINVAL on bad args.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/read.cx#L41">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/read.cx#L41">source</a></p>
 <h3 id="tv_expect_cols"><a class="self" href="#tv_expect_cols">tv_expect_cols</a></h3>
 <pre class="code"><code>int tv_expect_cols(const char *s, long n, int cols, long *bad_line)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/read.cx#L49">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/read.cx#L49">source</a></p>
 <h2 id="tsvxtable">tsvx.table</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx"><code>pkgs/tsvx/table.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx"><code>pkgs/tsvx/table.cx</code></a></p>
 <p>In-memory TSV table loader, query, and atomic writer</p>
 <p>TSV table loader: one load, header by name, key index, duplicate-key refusal, atomic append.
 Format rules match tests/*.tsv: TAB separated, LF lines (a CR before LF is dropped), empty lines
@@ -130,73 +130,73 @@ Rows are walked cursor-style by index: for (r = 0; r &lt; tt_rows(t); r++).</p>
 <h3 id="tt_err"><a class="self" href="#tt_err">tt_err</a></h3>
 <pre class="code"><code>const char *tt_err(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L46">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L46">source</a></p>
 <h3 id="tt_parse"><a class="self" href="#tt_parse">tt_parse</a></h3>
 <pre class="code"><code>int tt_parse(int *t, const char *text, long n, int flags)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L124">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L124">source</a></p>
 <h3 id="tt_load"><a class="self" href="#tt_load">tt_load</a></h3>
 <pre class="code"><code>int tt_load(int *t, const char *path, long max, int flags)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L135">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L135">source</a></p>
 <h3 id="tt_close"><a class="self" href="#tt_close">tt_close</a></h3>
 <pre class="code"><code>int tt_close(int t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L144">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L144">source</a></p>
 <h3 id="tt_rows"><a class="self" href="#tt_rows">tt_rows</a></h3>
 <pre class="code"><code>long tt_rows(int t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L145">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L145">source</a></p>
 <h3 id="tt_cols"><a class="self" href="#tt_cols">tt_cols</a></h3>
 <pre class="code"><code>int tt_cols(int t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L146">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L146">source</a></p>
 <h3 id="tt_line"><a class="self" href="#tt_line">tt_line</a></h3>
 <pre class="code"><code>long tt_line(int t, long row)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L147">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L147">source</a></p>
 <h3 id="tt_col"><a class="self" href="#tt_col">tt_col</a></h3>
 <pre class="code"><code>int tt_col(int t, const char *name)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L154">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L154">source</a></p>
 <h3 id="tt_need"><a class="self" href="#tt_need">tt_need</a></h3>
 <pre class="code"><code>int tt_need(int t, const char *const *names, int n, int *idx)
 </code></pre>
 <p>All N names must exist; their indexes go to IDX.  -ENOENT names the first missing one in tt_err.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L168">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L168">source</a></p>
 <h3 id="tt_get"><a class="self" href="#tt_get">tt_get</a></h3>
 <pre class="code"><code>int tt_get(int t, long row, int col, const char **s, long *n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L176">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L176">source</a></p>
 <h3 id="tt_getz"><a class="self" href="#tt_getz">tt_getz</a></h3>
 <pre class="code"><code>int tt_getz(int t, long row, int col, char *dst, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L188">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L188">source</a></p>
 <h3 id="tt_index_cols"><a class="self" href="#tt_index_cols">tt_index_cols</a></h3>
 <pre class="code"><code>int tt_index_cols(int t, const int *cols, int n)
 </code></pre>
 <p>Index rows on the composite key COLS[0..N-1].  -EEXIST on a duplicate key: tt_dup gives both rows
 and tt_err the source lines.  A row missing a key column is -ERANGE.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L225">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L225">source</a></p>
 <h3 id="tt_index"><a class="self" href="#tt_index">tt_index</a></h3>
 <pre class="code"><code>int tt_index(int t, int col)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L253">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L253">source</a></p>
 <h3 id="tt_dup"><a class="self" href="#tt_dup">tt_dup</a></h3>
 <pre class="code"><code>int tt_dup(int t, long *row, long *first)
 </code></pre>
 <p>Rows of the last duplicate found by tt_index*: later row in *ROW, earlier in *FIRST.  -ENOENT if none.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L256">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L256">source</a></p>
 <h3 id="tt_find_keys"><a class="self" href="#tt_find_keys">tt_find_keys</a></h3>
 <pre class="code"><code>long tt_find_keys(int t, const char *const *keys, const long *kns)
 </code></pre>
 <p>Row with the composite key KEYS (lengths KNS) on the current index; -ENOENT absent, -EINVAL no index.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L278">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L278">source</a></p>
 <h3 id="tt_find"><a class="self" href="#tt_find">tt_find</a></h3>
 <pre class="code"><code>long tt_find(int t, int col, const char *key, long kn)
 </code></pre>
 <p>Row whose column COL equals KEY: binary search when the index is on COL alone, else a scan.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L295">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L295">source</a></p>
 <h3 id="tt_append_row"><a class="self" href="#tt_append_row">tt_append_row</a></h3>
 <pre class="code"><code>int tt_append_row(const char *path, const char *const *fields, int n, int expect_cols)
 </code></pre>
@@ -204,7 +204,7 @@ and tt_err the source lines.  A row missing a key column is -ERANGE.</p>
 hold TAB, CR or LF.  The row goes out in one write under an exclusive flock on an O_APPEND fd; a
 missing final LF in the file is supplied first; a failed write truncates back, so no half row stays.
 On refusal the file bytes are unchanged.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/tsvx/table.cx#L310">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/tsvx/table.cx#L310">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="tt_tab_t"><td><code>tt_tab_t</code></td><td>type</td><td><code>typedef struct tt_tab_t</code></td><td></td></tr>
@@ -212,7 +212,7 @@ On refusal the file bytes are unchanged.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

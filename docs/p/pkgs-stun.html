@@ -31,7 +31,7 @@
 <tr><td><a href="#stunstun"><code>stun.stun</code></a></td><td><code>#pragma cx use stun.stun</code></td><td>0.1.0</td><td>crypto.crc32,mem.bytes,sys.io,sys.net,sys.syscall,sys.time,text.text</td><td><code>pkgs/stun/check-stun.cx</code></td><td>STUN Binding (RFC 8489) codec, client with retransmit and server: XOR-MAPPED-ADDRESS v4/v6, FINGERPRINT</td></tr>
 </tbody></table></div>
 <h2 id="stunstun">stun.stun</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/stun/stun.cx"><code>pkgs/stun/stun.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stun/stun.cx"><code>pkgs/stun/stun.cx</code></a></p>
 <p>STUN Binding (RFC 8489) codec, client with retransmit and server: XOR-MAPPED-ADDRESS v4/v6, FINGERPRINT</p>
 <p>stun.stun -- STUN Binding (RFC 8489) client, server and codec, no third-party code.</p>
 <p>Scope: Binding request/response only (no TURN, no long-term auth): XOR-MAPPED-ADDRESS (IPv4 and IPv6) with MAPPED-ADDRESS
@@ -46,25 +46,25 @@ Responses whose transaction id, magic cookie or fingerprint do not match are ign
 <h3 id="stun_build_request"><a class="self" href="#stun_build_request">stun_build_request</a></h3>
 <pre class="code"><code>long stun_build_request(const unsigned char txid[12], unsigned char *buf, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/stun/stun.cx#L48">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stun/stun.cx#L48">source</a></p>
 <h3 id="stun_build_response"><a class="self" href="#stun_build_response">stun_build_response</a></h3>
 <pre class="code"><code>long stun_build_response(const unsigned char txid[12], const sy_addr_t *peer, unsigned char *buf, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/stun/stun.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stun/stun.cx#L54">source</a></p>
 <h3 id="stun_parse"><a class="self" href="#stun_parse">stun_parse</a></h3>
 <pre class="code"><code>int stun_parse(const unsigned char *b, long len, int *kind, unsigned char txid[12], sy_addr_t *mapped)
 </code></pre>
 <p>classify and decode one datagram. 0 ok; -EBADMSG not STUN / bad fingerprint; -EPROTO error response</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/stun/stun.cx#L72">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stun/stun.cx#L72">source</a></p>
 <h3 id="stun_binding"><a class="self" href="#stun_binding">stun_binding</a></h3>
 <pre class="code"><code>int stun_binding(int fd, const sy_addr_t *server, sy_addr_t *mapped, long timeout_ms)
 </code></pre>
 <p>Binding transaction: retransmit at 250 ms doubling; ignore everything that is not our transaction</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/stun/stun.cx#L112">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stun/stun.cx#L112">source</a></p>
 <h3 id="stun_serve_once"><a class="self" href="#stun_serve_once">stun_serve_once</a></h3>
 <pre class="code"><code>int stun_serve_once(int fd, long wait_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/stun/stun.cx#L138">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stun/stun.cx#L138">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="stun_hdr"><td><code>STUN_HDR</code></td><td>const</td><td><code>STUN_HDR = 20</code></td><td></td></tr>
@@ -74,7 +74,7 @@ Responses whose transaction id, magic cookie or fingerprint do not match are ign
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

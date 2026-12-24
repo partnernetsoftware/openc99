@@ -32,7 +32,7 @@
 <tr><td><a href="#scanbytes"><code>scan.bytes</code></a></td><td><code>#pragma cx use scan.bytes</code></td><td>0.2.1</td><td>cpu.feat</td><td>-</td><td>Byte search over a span: first/last byte, count, substring, ASCII case-insensitive substring (word-at-a-time); AVX2 on x86_64 when the CPU has it, chosen at run time</td></tr>
 </tbody></table></div>
 <h2 id="scanbytes">scan.bytes</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx"><code>pkgs/scan/bytes.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx"><code>pkgs/scan/bytes.cx</code></a></p>
 <p>Byte search over a span: first/last byte, count, substring, ASCII case-insensitive substring (word-at-a-time); AVX2 on x86_64 when the CPU has it, chosen at run time</p>
 <p>scan.bytes: fast search over a caller-owned byte span.</p>
 <p>  scn_byte(s, n, c)            offset of the first byte equal to c in s[0..n), or -1
@@ -55,31 +55,31 @@ at their distance at once, 32 positions a step.  Results are the same on both pa
 <h3 id="scn_rare"><a class="self" href="#scn_rare">scn_rare</a></h3>
 <pre class="code"><code>long scn_rare(const void *p, long m, int fold)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L44">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx#L44">source</a></p>
 <h3 id="scn_byte"><a class="self" href="#scn_byte">scn_byte</a></h3>
 <pre class="code"><code>long scn_byte(const void *p, long n, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx#L83">source</a></p>
 <h3 id="scn_byte_last"><a class="self" href="#scn_byte_last">scn_byte_last</a></h3>
 <pre class="code"><code>long scn_byte_last(const void *p, long n, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L94">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx#L94">source</a></p>
 <h3 id="scn_count"><a class="self" href="#scn_count">scn_count</a></h3>
 <pre class="code"><code>long scn_count(const void *p, long n, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L115">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx#L115">source</a></p>
 <h3 id="scn_find"><a class="self" href="#scn_find">scn_find</a></h3>
 <pre class="code"><code>long scn_find(const void *s, long n, const void *p, long m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L225">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx#L225">source</a></p>
 <h3 id="scn_find_fold"><a class="self" href="#scn_find_fold">scn_find_fold</a></h3>
 <pre class="code"><code>long scn_find_fold(const void *s, long n, const void *p, long m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/scan/bytes.cx#L229">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/scan/bytes.cx#L229">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

@@ -22,15 +22,15 @@
 <h1>internal — <code>base/internal</code></h1>
 <p>Std only. These reach the host directly. Applications, pkgs and ports must not use them: they go through std (<code>sys.*</code>) or the libc instead. They are listed so the layering is complete.</p>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>What it does</th><th>Where std uses it</th></tr></thead><tbody>
-<tr id="__syscall6"><td><code>__syscall6</code></td><td>intrinsic</td><td>Raw system call by number with register arguments.</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/std/sys/dl.cx"><code>std/sys/dl.cx</code></a></td></tr>
-<tr id="__hostcall12"><td><code>__hostcall12</code></td><td>intrinsic</td><td>Legacy host-call intrinsic from unisacc; on Windows std calls host functions through function pointers instead.</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/std/sys/winbridge.cx"><code>std/sys/winbridge.cx</code></a></td></tr>
-<tr id="dock"><td><code>dock</code></td><td>pragma</td><td><code>#pragma cx dock</code> marks a unit as a host-interop boundary (cx language spec CX-M-3).</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/std/sys/time.cx"><code>std/sys/time.cx</code></a></td></tr>
+<tr id="__syscall6"><td><code>__syscall6</code></td><td>intrinsic</td><td>Raw system call by number with register arguments.</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/sys/dl.cx"><code>std/sys/dl.cx</code></a></td></tr>
+<tr id="__hostcall12"><td><code>__hostcall12</code></td><td>intrinsic</td><td>Legacy host-call intrinsic from unisacc; on Windows std calls host functions through function pointers instead.</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/sys/winbridge.cx"><code>std/sys/winbridge.cx</code></a></td></tr>
+<tr id="dock"><td><code>dock</code></td><td>pragma</td><td><code>#pragma cx dock</code> marks a unit as a host-interop boundary (cx language spec CX-M-3).</td><td><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/sys/time.cx"><code>std/sys/time.cx</code></a></td></tr>
 </tbody></table></div>
-<p>The language spec: <a href="https://github.com/partnernetsoftware/cx/blob/f8793a16950906afa9bed8928ac4fed61f342f34/spec/cx-language-spec.md"><code>spec/cx-language-spec.md</code></a>, section CX-M-3 Host docking and layering.</p>
+<p>The language spec: <a href="https://github.com/partnernetsoftware/cx/blob/bbfb698d70c3887346fb3c9cc9c51a16cbe03714/spec/cx-language-spec.md"><code>spec/cx-language-spec.md</code></a>, section CX-M-3 Host docking and layering.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/f8793a16950906afa9bed8928ac4fed61f342f34/facts">cx</a> at <code>f8793a169509</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
+<footer class="foot"><div class="wrap">Generated from the fact tables of <a href="https://github.com/partnernetsoftware/cx/tree/bbfb698d70c3887346fb3c9cc9c51a16cbe03714/facts">cx</a> at <code>bbfb698d70c3</code>. The base surface table (<code>facts/base-surface.tsv</code>) replaces them in cx v0.5.136.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

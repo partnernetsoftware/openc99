@@ -46,12 +46,12 @@
 </ul></nav>
 <article>
 <h1>testx — <code>pkgs/testx</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/README.md"><code>pkgs/testx/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/README.md"><code>pkgs/testx/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#testxcheck"><code>testx.check</code></a></td><td><code>#pragma cx use testx.check</code></td><td>0.2.13</td><td>-</td><td>-</td><td>Minimal assertion and test check helper</td></tr>
 </tbody></table></div>
 <h2 id="testxcheck">testx.check</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx"><code>pkgs/testx/check.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx"><code>pkgs/testx/check.cx</code></a></p>
 <p>Minimal assertion and test check helper</p>
 <p>testx.check: the shared skeleton of check programs (prefix tk_).</p>
 <p>Output contract, byte-compatible with the hand-written ck() most checks carried:
@@ -79,7 +79,7 @@ cleanup failure.  README.md: the guard should handle Windows itself (to do).</p>
 <h3 id="tk_begin"><a class="self" href="#tk_begin">tk_begin</a></h3>
 <pre class="code"><code>void tk_begin(const char *prefix)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L51">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L51">source</a></p>
 <h3 id="tk_ok"><a class="self" href="#tk_ok">tk_ok</a></h3>
 <pre class="code"><code>int tk_ok(int cond, const char *name)
 </code></pre>
@@ -87,38 +87,38 @@ cleanup failure.  README.md: the guard should handle Windows itself (to do).</p>
 its output, so a failure on a remote runner can be read from the log. Output only; the verdict
 is COND's. Verdict and INFO lines go straight to descriptor 1, one write per line, so a log
 shows every case up to the moment a run is killed (a buffered line would die with it).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L79">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L79">source</a></p>
 <h3 id="tk_failed"><a class="self" href="#tk_failed">tk_failed</a></h3>
 <pre class="code"><code>int tk_failed(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L94">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L94">source</a></p>
 <h3 id="tk_passed"><a class="self" href="#tk_passed">tk_passed</a></h3>
 <pre class="code"><code>int tk_passed(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L95">source</a></p>
 <h3 id="tk_has"><a class="self" href="#tk_has">tk_has</a></h3>
 <pre class="code"><code>int tk_has(const char *hay, const char *needle)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L97">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L97">source</a></p>
 <h3 id="tk_line"><a class="self" href="#tk_line">tk_line</a></h3>
 <pre class="code"><code>int tk_line(const char *hay, const char *line)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L102">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L102">source</a></p>
 <h3 id="tk_cmd_init"><a class="self" href="#tk_cmd_init">tk_cmd_init</a></h3>
 <pre class="code"><code>void tk_cmd_init(tk_cmd *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L141">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L141">source</a></p>
 <h3 id="tk_exec"><a class="self" href="#tk_exec">tk_exec</a></h3>
 <pre class="code"><code>int tk_exec(const tk_cmd *c)
 </code></pre>
 <p>run C: its exit code (128+sig, 124 past the deadline), or -errno when it could not run;
 stdout and stderr in tk_out() / tk_err() until the next run</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L149">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L149">source</a></p>
 <h3 id="tk_driver"><a class="self" href="#tk_driver">tk_driver</a></h3>
 <pre class="code"><code>const char *tk_driver(void)
 </code></pre>
 <p>the compiler checks build with: $CX_DRIVER, else &quot;cx&quot;</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L166">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L166">source</a></p>
 <h3 id="tk_build"><a class="self" href="#tk_build">tk_build</a></h3>
 <pre class="code"><code>int tk_build(const char *src, const char *out)
 </code></pre>
@@ -126,60 +126,60 @@ stdout and stderr in tk_out() / tk_err() until the next run</p>
 tk_err()). A driver the system cannot execute directly (-ENOEXEC: an APE cx.com on POSIX) is
 run as &quot;sh DRIVER&quot;; where /usr/bin/codesign exists (macOS) OUT is signed ad hoc, as a built
 binary must be before it runs there.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L175">source</a></p>
 <h3 id="tk_run"><a class="self" href="#tk_run">tk_run</a></h3>
 <pre class="code"><code>int tk_run(char **argv, const char *cwd, long deadline_ms)
 </code></pre>
 <p>exit code (128+sig, 124 past the deadline), or -errno when the child could not run</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L196">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L196">source</a></p>
 <h3 id="tk_runm"><a class="self" href="#tk_runm">tk_runm</a></h3>
 <pre class="code"><code>int tk_runm(char **argv, const char *cwd, long deadline_ms)
 </code></pre>
 <p>the same with stderr merged into tk_out()</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L198">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L198">source</a></p>
 <h3 id="tk_rc"><a class="self" href="#tk_rc">tk_rc</a></h3>
 <pre class="code"><code>int tk_rc(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L200">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L200">source</a></p>
 <h3 id="tk_outn"><a class="self" href="#tk_outn">tk_outn</a></h3>
 <pre class="code"><code>long tk_outn(void)
 </code></pre>
 <p>the bytes of tk_out(), which may hold NUL bytes of binary output</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L202">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L202">source</a></p>
 <h3 id="tk_out"><a class="self" href="#tk_out">tk_out</a></h3>
 <pre class="code"><code>const char *tk_out(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L203">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L203">source</a></p>
 <h3 id="tk_err"><a class="self" href="#tk_err">tk_err</a></h3>
 <pre class="code"><code>const char *tk_err(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L204">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L204">source</a></p>
 <h3 id="tk_timed_out"><a class="self" href="#tk_timed_out">tk_timed_out</a></h3>
 <pre class="code"><code>int tk_timed_out(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L205">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L205">source</a></p>
 <h3 id="tk_truncated"><a class="self" href="#tk_truncated">tk_truncated</a></h3>
 <pre class="code"><code>int tk_truncated(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L206">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L206">source</a></p>
 <h3 id="tk_scratch"><a class="self" href="#tk_scratch">tk_scratch</a></h3>
 <pre class="code"><code>int tk_scratch(const char *tag, char *dir, long cap)
 </code></pre>
 <p>a new empty directory sy_tmpdir()/TAG-XXXXXX into DIR; 0 or -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L209">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L209">source</a></p>
 <h3 id="tk_write"><a class="self" href="#tk_write">tk_write</a></h3>
 <pre class="code"><code>int tk_write(const char *dir, const char *rel, const char *text)
 </code></pre>
 <p>DIR/REL := TEXT, parent directories made; 0 or -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L239">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L239">source</a></p>
 <h3 id="tk_cases_init"><a class="self" href="#tk_cases_init">tk_cases_init</a></h3>
 <pre class="code"><code>void tk_cases_init(int argc, char **argv)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L251">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L251">source</a></p>
 <h3 id="tk_case"><a class="self" href="#tk_case">tk_case</a></h3>
 <pre class="code"><code>int tk_case(const char *name)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L257">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L257">source</a></p>
 <h3 id="tk_cleanup"><a class="self" href="#tk_cleanup">tk_cleanup</a></h3>
 <pre class="code"><code>int tk_cleanup(void)
 </code></pre>
@@ -187,11 +187,11 @@ binary must be before it runs there.</p>
 A program built into the directory may stay locked for a moment after it exited (Windows
 keeps the image open while a scanner reads it), so the removal is tried up to 20 times,
 100 ms apart, before it counts as failed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L294">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L294">source</a></p>
 <h3 id="tk_end"><a class="self" href="#tk_end">tk_end</a></h3>
 <pre class="code"><code>int tk_end(const char *marker, const char *extra)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/testx/check.cx#L315">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/testx/check.cx#L315">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="tk_cmd"><td><code>tk_cmd</code></td><td>type</td><td><code>typedef struct tk_cmd</code></td><td>What a check runs, without a shell: tk_exec takes the place of &quot;/bin/sh -c 'exec ...</td></tr>
@@ -199,7 +199,7 @@ keeps the image open while a scanner reads it), so the removal is tried up to 20
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

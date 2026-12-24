@@ -26,12 +26,26 @@
 <li><a href="#gd_hresult">gd_hresult</a></li>
 <li><a href="#gd_reason">gd_reason</a></li>
 <li><a href="#gd_submit">gd_submit</a></li>
+<li><a href="#gd_event_waits">gd_event_waits</a></li>
 <li><a href="#gd_poll">gd_poll</a></li>
 <li><a href="#gd_wait">gd_wait</a></li>
 <li><a href="#gd_finish">gd_finish</a></li>
 <li><a href="#gd_reused">gd_reused</a></li>
 <li><a href="#gd_submit_n">gd_submit_n</a></li>
 <li><a href="#gd_finish_n">gd_finish_n</a></li>
+<li><a href="#gd_mem_free">gd_mem_free</a></li>
+<li><a href="#gd_mem_new">gd_mem_new</a></li>
+<li><a href="#gd_submit_m">gd_submit_m</a></li>
+<li><a href="#gd_finish_m">gd_finish_m</a></li>
+</ul></li>
+<li><a href="#gpugaio">gpu.gaio</a><ul>
+<li><a href="#ga_open">ga_open</a></li>
+<li><a href="#ga_close">ga_close</a></li>
+<li><a href="#ga_start">ga_start</a></li>
+<li><a href="#ga_start_kern">ga_start_kern</a></li>
+<li><a href="#ga_cancel">ga_cancel</a></li>
+<li><a href="#ga_running">ga_running</a></li>
+<li><a href="#ga_polls">ga_polls</a></li>
 </ul></li>
 <li><a href="#gpugpu">gpu.gpu</a><ul>
 <li><a href="#gg_open">gg_open</a></li>
@@ -40,6 +54,7 @@
 <li><a href="#gg_software">gg_software</a></li>
 <li><a href="#gg_error">gg_error</a></li>
 <li><a href="#gg_code">gg_code</a></li>
+<li><a href="#gg_event_waits">gg_event_waits</a></li>
 <li><a href="#gg_backend_name">gg_backend_name</a></li>
 <li><a href="#gg_name">gg_name</a></li>
 <li><a href="#gg_submit">gg_submit</a></li>
@@ -47,6 +62,8 @@
 <li><a href="#gg_wait">gg_wait</a></li>
 <li><a href="#gg_finish">gg_finish</a></li>
 <li><a href="#gg_kern_reused">gg_kern_reused</a></li>
+<li><a href="#gg_small">gg_small</a></li>
+<li><a href="#gg_small_runs">gg_small_runs</a></li>
 <li><a href="#gg_kern_on_device">gg_kern_on_device</a></li>
 <li><a href="#gg_kern_submit">gg_kern_submit</a></li>
 <li><a href="#gg_mem_new">gg_mem_new</a></li>
@@ -139,10 +156,11 @@
 </ul></nav>
 <article>
 <h1>gpu — <code>pkgs/gpu</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/README.md"><code>pkgs/gpu/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/README.md"><code>pkgs/gpu/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#gpud3d"><code>gpu.d3d</code></a></td><td><code>#pragma cx use gpu.d3d</code></td><td>0.1.0</td><td>sys.ffi,sys.winbridge,sys.time</td><td>-</td><td>GPU compute through Direct3D 12 on Windows, loaded at run time and called through the interface method tables: adapter choice with software (WARP) fallback, submit, poll or wait, finish</td></tr>
-<tr><td><a href="#gpugpu"><code>gpu.gpu</code></a></td><td><code>#pragma cx use gpu.gpu</code></td><td>0.1.0</td><td>gpu.spv,gpu.vk,gpu.msl,gpu.mtl,gpu.hlsl,gpu.d3d,gpu.kern,gpu.ksl,gpu.ksv</td><td><code>pkgs/gpu/check-gpu.cx</code></td><td>One set of GPU compute calls over Metal, Direct3D 12 and Vulkan with the CPU as the fallback: device search (hardware only unless software devices are allowed), submit, poll or wait, finish</td></tr>
+<tr><td><a href="#gpugaio"><code>gpu.gaio</code></a></td><td><code>#pragma cx use gpu.gaio</code></td><td>0.1.0</td><td>gpu.gpu,sys.aio</td><td><code>pkgs/gpu/check-gaio.cx</code></td><td>GPU jobs of gpu.gpu as operations of a sys.aio loop: callback when the device is done, cancel, no blocking</td></tr>
+<tr><td><a href="#gpugpu"><code>gpu.gpu</code></a></td><td><code>#pragma cx use gpu.gpu</code></td><td>0.1.0</td><td>gpu.spv,gpu.vk,gpu.msl,gpu.mtl,gpu.hlsl,gpu.d3d,gpu.kern,gpu.ksl</td><td><code>pkgs/gpu/check-gpu.cx</code></td><td>One set of GPU compute calls over Metal, Direct3D 12 and Vulkan with the CPU as the fallback: device search (hardware only unless software devices are allowed), submit, poll or wait, finish</td></tr>
 <tr><td><a href="#gpuhlsl"><code>gpu.hlsl</code></a></td><td><code>#pragma cx use gpu.hlsl</code></td><td>0.1.0</td><td>gpu.spv</td><td>-</td><td>HLSL writer for the element-wise compute maps of gpu.spv: source text for a Direct3D compute shader named main0, compiled by the system at run time</td></tr>
 <tr><td><a href="#gpukern"><code>gpu.kern</code></a></td><td><code>#pragma cx use gpu.kern</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/gpu/check-kern.cx</code></td><td>Description of a GPU kernel (typed buffers, parameters, arithmetic, bounded loops) with fixed results and a CPU evaluator</td></tr>
 <tr><td><a href="#gpuksl"><code>gpu.ksl</code></a></td><td><code>#pragma cx use gpu.ksl</code></td><td>0.1.0</td><td>gpu.kern</td><td>-</td><td>Writes a gpu.kern kernel as Metal Shading Language and as HLSL text</td></tr>
@@ -153,73 +171,100 @@
 <tr><td><a href="#gpuvk"><code>gpu.vk</code></a></td><td><code>#pragma cx use gpu.vk</code></td><td>0.1.0</td><td>sys.dlcall,sys.ffi,sys.winbridge</td><td>-</td><td>GPU compute through the system Vulkan library, loaded at run time: device choice, one compute shader over one buffer, submit, poll or wait, finish</td></tr>
 </tbody></table></div>
 <h2 id="gpud3d">gpu.d3d</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx"><code>pkgs/gpu/d3d.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx"><code>pkgs/gpu/d3d.cx</code></a></p>
 <p>GPU compute through Direct3D 12 on Windows, loaded at run time and called through the interface method tables: adapter choice with software (WARP) fallback, submit, poll or wait, finish</p>
 <h3 id="gd_close"><a class="self" href="#gd_close">gd_close</a></h3>
 <pre class="code"><code>void gd_close(gd_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L215">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L236">source</a></p>
 <h3 id="gd_open"><a class="self" href="#gd_open">gd_open</a></h3>
 <pre class="code"><code>int gd_open(gd_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L229">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L250">source</a></p>
 <h3 id="gd_name"><a class="self" href="#gd_name">gd_name</a></h3>
 <pre class="code"><code>const char *gd_name(const gd_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L256">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L277">source</a></p>
 <h3 id="gd_error"><a class="self" href="#gd_error">gd_error</a></h3>
 <pre class="code"><code>const char *gd_error(const gd_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L257">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L278">source</a></p>
 <h3 id="gd_software"><a class="self" href="#gd_software">gd_software</a></h3>
 <pre class="code"><code>int gd_software(const gd_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L258">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L279">source</a></p>
 <h3 id="gd_hresult"><a class="self" href="#gd_hresult">gd_hresult</a></h3>
 <pre class="code"><code>unsigned int gd_hresult(const gd_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L259">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L280">source</a></p>
 <h3 id="gd_reason"><a class="self" href="#gd_reason">gd_reason</a></h3>
 <pre class="code"><code>unsigned int gd_reason(const gd_ctx *c)
 </code></pre>
 <p>Why the device stopped, if it did (ID3D12Device::GetDeviceRemovedReason, slot 37); else the
 code of the last failed call.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L263">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L284">source</a></p>
 <h3 id="gd_submit"><a class="self" href="#gd_submit">gd_submit</a></h3>
 <pre class="code"><code>int gd_submit(gd_ctx *c, const char *hlsl, const void *data, long nbytes, unsigned int count, gd_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L422">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L450">source</a></p>
+<h3 id="gd_event_waits"><a class="self" href="#gd_event_waits">gd_event_waits</a></h3>
+<pre class="code"><code>int gd_event_waits(const gd_ctx *c)
+</code></pre>
+<p>how many blocking waits of this context were ended by a fence event (0: it only slept)</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L500">source</a></p>
 <h3 id="gd_poll"><a class="self" href="#gd_poll">gd_poll</a></h3>
 <pre class="code"><code>int gd_poll(gd_ctx *c, gd_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L448">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L502">source</a></p>
 <h3 id="gd_wait"><a class="self" href="#gd_wait">gd_wait</a></h3>
 <pre class="code"><code>int gd_wait(gd_ctx *c, gd_job *j, long timeout_ns)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L453">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L507">source</a></p>
 <h3 id="gd_finish"><a class="self" href="#gd_finish">gd_finish</a></h3>
 <pre class="code"><code>int gd_finish(gd_ctx *c, gd_job *j, void *out, long nbytes)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L472">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L526">source</a></p>
 <h3 id="gd_reused"><a class="self" href="#gd_reused">gd_reused</a></h3>
 <pre class="code"><code>int gd_reused(const gd_ctx *c)
 </code></pre>
 <p>how many gd_submit_n calls found their compiled kernel already kept by this context</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L614">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L668">source</a></p>
 <h3 id="gd_submit_n"><a class="self" href="#gd_submit_n">gd_submit_n</a></h3>
 <pre class="code"><code>int gd_submit_n(gd_ctx *c, const char *hlsl, void *const *data, const long *nbytes, int nbuf, const unsigned int *block, unsigned int count, gd_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L616">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L670">source</a></p>
 <h3 id="gd_finish_n"><a class="self" href="#gd_finish_n">gd_finish_n</a></h3>
 <pre class="code"><code>int gd_finish_n(gd_ctx *c, gd_job *j, void *const *out)
 </code></pre>
 <p>waits, copies buffer b back to out[b] where out[b] is not null, and releases the job</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/d3d.cx#L640">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L694">source</a></p>
+<h3 id="gd_mem_free"><a class="self" href="#gd_mem_free">gd_mem_free</a></h3>
+<pre class="code"><code>void gd_mem_free(gd_ctx *c, gd_mem *m)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L717">source</a></p>
+<h3 id="gd_mem_new"><a class="self" href="#gd_mem_new">gd_mem_new</a></h3>
+<pre class="code"><code>int gd_mem_new(gd_ctx *c, long nbytes, gd_mem *m)
+</code></pre>
+<p>nbytes of zeroed memory shared with the device. 0, -EINVAL, or -EIO when the adapter does not
+offer such memory (gd_hresult has the code); the caller then uses ordinary memory and
+gd_submit_n.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L727">source</a></p>
+<h3 id="gd_submit_m"><a class="self" href="#gd_submit_m">gd_submit_m</a></h3>
+<pre class="code"><code>int gd_submit_m(gd_ctx *c, const char *hlsl, const gd_mem *const *mem, int nbuf, const unsigned int *block, unsigned int count, gd_job *j)
+</code></pre>
+<p>gd_submit_n over gd_mem: nothing is copied in, and gd_finish_m copies nothing back.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L743">source</a></p>
+<h3 id="gd_finish_m"><a class="self" href="#gd_finish_m">gd_finish_m</a></h3>
+<pre class="code"><code>int gd_finish_m(gd_ctx *c, gd_job *j)
+</code></pre>
+<p>gd_submit_m's finish: waits and releases the job; the results are in the memory already.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/d3d.cx#L782">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gd_u64"><td><code>gd_u64</code></td><td>type</td><td><code>typedef unsigned long long gd_u64</code></td><td></td></tr>
 <tr id="gd_ctx"><td><code>gd_ctx</code></td><td>type</td><td><code>typedef struct gd_ctx</code></td><td></td></tr>
 <tr id="gd_job"><td><code>gd_job</code></td><td>type</td><td><code>typedef struct gd_job</code></td><td></td></tr>
+<tr id="gd_mem"><td><code>gd_mem</code></td><td>type</td><td><code>typedef struct gd_mem</code></td><td>Memory the device and the program both read and write in place: a buffer on a custom heap the CPU can map (write-back pages, memory pool L0) that also allows unordered access.</td></tr>
 <tr id="gd_release"><td><code>GD_RELEASE</code></td><td>const</td><td><code>GD_RELEASE = 2</code></td><td>method slots (slot 0 QueryInterface, 2 Release on every interface)</td></tr>
 <tr id="gd_blob_ptr"><td><code>GD_BLOB_PTR</code></td><td>const</td><td><code>GD_BLOB_PTR = 3</code></td><td>method slots (slot 0 QueryInterface, 2 Release on every interface)</td></tr>
 <tr id="gd_factory_enum_adapters1"><td><code>GD_FACTORY_ENUM_ADAPTERS1</code></td><td>const</td><td><code>GD_FACTORY_ENUM_ADAPTERS1 = 12</code></td><td>method slots (slot 0 QueryInterface, 2 Release on every interface)</td></tr>
@@ -238,89 +283,148 @@ code of the last failed call.</p>
 <tr id="gd_state_generic_read"><td><code>GD_STATE_GENERIC_READ</code></td><td>const</td><td><code>GD_STATE_GENERIC_READ = 0xAC3</code></td><td>resource states and heap kinds</td></tr>
 <tr id="gd_heap_default"><td><code>GD_HEAP_DEFAULT</code></td><td>const</td><td><code>GD_HEAP_DEFAULT = 1</code></td><td>resource states and heap kinds</td></tr>
 </tbody></table></div>
+<h2 id="gpugaio">gpu.gaio</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx"><code>pkgs/gpu/gaio.cx</code></a></p>
+<p>GPU jobs of gpu.gpu as operations of a sys.aio loop: callback when the device is done, cancel, no blocking</p>
+<h3 id="ga_open"><a class="self" href="#ga_open">ga_open</a></h3>
+<pre class="code"><code>int ga_open(ga_set *s, sy_aio_t *L, gg_ctx *c, long poll_us)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L150">source</a></p>
+<h3 id="ga_close"><a class="self" href="#ga_close">ga_close</a></h3>
+<pre class="code"><code>int ga_close(ga_set *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L160">source</a></p>
+<h3 id="ga_start"><a class="self" href="#ga_start">ga_start</a></h3>
+<pre class="code"><code>int ga_start(ga_set *s, ga_job *a, gg_job *job, unsigned int *out, ga_fn fn, void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L193">source</a></p>
+<h3 id="ga_start_kern"><a class="self" href="#ga_start_kern">ga_start_kern</a></h3>
+<pre class="code"><code>int ga_start_kern(ga_set *s, ga_job *a, gg_job *job, ga_fn fn, void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L198">source</a></p>
+<h3 id="ga_cancel"><a class="self" href="#ga_cancel">ga_cancel</a></h3>
+<pre class="code"><code>int ga_cancel(ga_set *s, ga_job *a)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L203">source</a></p>
+<h3 id="ga_running"><a class="self" href="#ga_running">ga_running</a></h3>
+<pre class="code"><code>int ga_running(const ga_set *s)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L210">source</a></p>
+<h3 id="ga_polls"><a class="self" href="#ga_polls">ga_polls</a></h3>
+<pre class="code"><code>long ga_polls(const ga_set *s)
+</code></pre>
+<p>how many times the idle source asked the jobs: what the loop paid for waiting</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gaio.cx#L213">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="ga_set"><td><code>ga_set</code></td><td>type</td><td><code>typedef struct ga_set ga_set</code></td><td></td></tr>
+<tr id="ga_job"><td><code>ga_job</code></td><td>type</td><td><code>typedef struct ga_job ga_job</code></td><td></td></tr>
+<tr id="ga_job"><td><code>ga_job</code></td><td>type</td><td><code>struct ga_job</code></td><td></td></tr>
+<tr id="ga_set"><td><code>ga_set</code></td><td>type</td><td><code>struct ga_set</code></td><td></td></tr>
+</tbody></table></div>
 <h2 id="gpugpu">gpu.gpu</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx"><code>pkgs/gpu/gpu.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx"><code>pkgs/gpu/gpu.cx</code></a></p>
 <p>One set of GPU compute calls over Metal, Direct3D 12 and Vulkan with the CPU as the fallback: device search (hardware only unless software devices are allowed), submit, poll or wait, finish</p>
 <h3 id="gg_open"><a class="self" href="#gg_open">gg_open</a></h3>
 <pre class="code"><code>int gg_open(gg_ctx *c, int flags)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L113">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L124">source</a></p>
 <h3 id="gg_close"><a class="self" href="#gg_close">gg_close</a></h3>
 <pre class="code"><code>void gg_close(gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L138">source</a></p>
 <h3 id="gg_backend"><a class="self" href="#gg_backend">gg_backend</a></h3>
 <pre class="code"><code>int gg_backend(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L136">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L147">source</a></p>
 <h3 id="gg_software"><a class="self" href="#gg_software">gg_software</a></h3>
 <pre class="code"><code>int gg_software(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L137">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L148">source</a></p>
 <h3 id="gg_error"><a class="self" href="#gg_error">gg_error</a></h3>
 <pre class="code"><code>const char *gg_error(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L138">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L149">source</a></p>
 <h3 id="gg_code"><a class="self" href="#gg_code">gg_code</a></h3>
 <pre class="code"><code>unsigned int gg_code(const gg_ctx *c)
 </code></pre>
 <p>the code of the last device call that failed, where the system gives one (D3D12: the HRESULT;
 after a device removal, the reason for it); else 0</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L142">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L153">source</a></p>
+<h3 id="gg_event_waits"><a class="self" href="#gg_event_waits">gg_event_waits</a></h3>
+<pre class="code"><code>int gg_event_waits(const gg_ctx *c)
+</code></pre>
+<p>How many blocking waits (gg_wait, gg_finish, gg_kern_finish) were ended by the device's own
+wake-up instead of a timed sleep. Counted on D3D12, where a sleep is a tick of the system
+timer long; 0 on the other backends, which block in the system already.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L161">source</a></p>
 <h3 id="gg_backend_name"><a class="self" href="#gg_backend_name">gg_backend_name</a></h3>
 <pre class="code"><code>const char *gg_backend_name(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L147">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L166">source</a></p>
 <h3 id="gg_name"><a class="self" href="#gg_name">gg_name</a></h3>
 <pre class="code"><code>const char *gg_name(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L155">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L174">source</a></p>
 <h3 id="gg_submit"><a class="self" href="#gg_submit">gg_submit</a></h3>
 <pre class="code"><code>int gg_submit(gg_ctx *c, const sp_op *ops, int n, const unsigned int *data, unsigned int count, gg_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L222">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L241">source</a></p>
 <h3 id="gg_poll"><a class="self" href="#gg_poll">gg_poll</a></h3>
 <pre class="code"><code>int gg_poll(gg_ctx *c, gg_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L240">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L259">source</a></p>
 <h3 id="gg_wait"><a class="self" href="#gg_wait">gg_wait</a></h3>
 <pre class="code"><code>int gg_wait(gg_ctx *c, gg_job *j, long timeout_ns)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L249">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L268">source</a></p>
 <h3 id="gg_finish"><a class="self" href="#gg_finish">gg_finish</a></h3>
 <pre class="code"><code>int gg_finish(gg_ctx *c, gg_job *j, unsigned int *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L258">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L277">source</a></p>
 <h3 id="gg_kern_reused"><a class="self" href="#gg_kern_reused">gg_kern_reused</a></h3>
 <pre class="code"><code>int gg_kern_reused(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L287">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L306">source</a></p>
+<h3 id="gg_small"><a class="self" href="#gg_small">gg_small</a></h3>
+<pre class="code"><code>int gg_small(gg_ctx *c, unsigned int elements)
+</code></pre>
+<p>Kernel jobs of fewer than <code>elements</code> elements run on the CPU from now on, even when the
+context has a device: below some size a device costs more than it saves. 0 (the state after
+gg_open) sends every job to the device. Results are the same either way, except for the
+device-defined float rules of gpu.kern.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L315">source</a></p>
+<h3 id="gg_small_runs"><a class="self" href="#gg_small_runs">gg_small_runs</a></h3>
+<pre class="code"><code>int gg_small_runs(const gg_ctx *c)
+</code></pre>
+<p>how many kernel jobs gg_small has kept on the CPU in this context</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L322">source</a></p>
 <h3 id="gg_kern_on_device"><a class="self" href="#gg_kern_on_device">gg_kern_on_device</a></h3>
 <pre class="code"><code>int gg_kern_on_device(const gg_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L292">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L327">source</a></p>
 <h3 id="gg_kern_submit"><a class="self" href="#gg_kern_submit">gg_kern_submit</a></h3>
 <pre class="code"><code>int gg_kern_submit(gg_ctx *c, const gk_kern *k, gk_args *g, gg_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L344">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L379">source</a></p>
 <h3 id="gg_mem_new"><a class="self" href="#gg_mem_new">gg_mem_new</a></h3>
 <pre class="code"><code>int gg_mem_new(gg_ctx *c, unsigned int len, gg_mem *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L363">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L399">source</a></p>
 <h3 id="gg_mem_free"><a class="self" href="#gg_mem_free">gg_mem_free</a></h3>
 <pre class="code"><code>void gg_mem_free(gg_ctx *c, gg_mem *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L386">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L425">source</a></p>
 <h3 id="gg_mem_ptr"><a class="self" href="#gg_mem_ptr">gg_mem_ptr</a></h3>
 <pre class="code"><code>void *gg_mem_ptr(const gg_mem *m)
 </code></pre>
 <p>where the elements are; null for memory that is not live</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L395">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L435">source</a></p>
 <h3 id="gg_mem_inplace"><a class="self" href="#gg_mem_inplace">gg_mem_inplace</a></h3>
 <pre class="code"><code>int gg_mem_inplace(const gg_mem *m)
 </code></pre>
 <p>1 when the device works on the memory itself, 0 when jobs copy (D3D12) or run on the CPU</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L398">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L438">source</a></p>
 <h3 id="gg_kern_submit_mem"><a class="self" href="#gg_kern_submit_mem">gg_kern_submit_mem</a></h3>
 <pre class="code"><code>int gg_kern_submit_mem(gg_ctx *c, const gk_kern *k, gk_args *g, gg_mem *const *mem, gg_job *j)
 </code></pre>
@@ -328,11 +432,11 @@ after a device removal, the reason for it); else 0</p>
 order. g supplies count and the parameters; its buf and len are filled in from the memory.
 Finish with gg_kern_finish. The results are then in the memory: read them through
 gg_mem_ptr. A kernel with no buffer goes through gg_kern_submit.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L441">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L492">source</a></p>
 <h3 id="gg_kern_finish"><a class="self" href="#gg_kern_finish">gg_kern_finish</a></h3>
 <pre class="code"><code>int gg_kern_finish(gg_ctx *c, gg_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/gpu.cx#L465">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/gpu.cx#L516">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gg_ctx"><td><code>gg_ctx</code></td><td>type</td><td><code>typedef struct gg_ctx</code></td><td></td></tr>
@@ -340,135 +444,135 @@ gg_mem_ptr. A kernel with no buffer goes through gg_kern_submit.</p>
 <tr id="gg_mem"><td><code>gg_mem</code></td><td>type</td><td><code>typedef struct gg_mem</code></td><td>Memory for kernel buffers that lives across jobs: <code>len</code> 32-bit elements, zeroed.</td></tr>
 </tbody></table></div>
 <h2 id="gpuhlsl">gpu.hlsl</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/hlsl.cx"><code>pkgs/gpu/hlsl.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/hlsl.cx"><code>pkgs/gpu/hlsl.cx</code></a></p>
 <p>HLSL writer for the element-wise compute maps of gpu.spv: source text for a Direct3D compute shader named main0, compiled by the system at run time</p>
 <h3 id="hs_map_u32"><a class="self" href="#hs_map_u32">hs_map_u32</a></h3>
 <pre class="code"><code>int hs_map_u32(const sp_op *ops, int n, char *out, long cap, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/hlsl.cx#L63">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/hlsl.cx#L63">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="hs_w"><td><code>hs_w</code></td><td>type</td><td><code>typedef struct hs_w</code></td><td></td></tr>
 <tr id="hs_val"><td><code>hs_val</code></td><td>type</td><td><code>typedef struct hs_val</code></td><td>a stack slot: 0 = x, 1 = i, 2 = constant <code>v</code>, 3 = temporary t&lt;v&gt;</td></tr>
 </tbody></table></div>
 <h2 id="gpukern">gpu.kern</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx"><code>pkgs/gpu/kern.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx"><code>pkgs/gpu/kern.cx</code></a></p>
 <p>Description of a GPU kernel (typed buffers, parameters, arithmetic, bounded loops) with fixed results and a CPU evaluator</p>
 <h3 id="gk_begin"><a class="self" href="#gk_begin">gk_begin</a></h3>
 <pre class="code"><code>void gk_begin(gk_kern *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L78">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L78">source</a></p>
 <h3 id="gk_buffer"><a class="self" href="#gk_buffer">gk_buffer</a></h3>
 <pre class="code"><code>int gk_buffer(gk_kern *k, int type, int access)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L83">source</a></p>
 <h3 id="gk_param"><a class="self" href="#gk_param">gk_param</a></h3>
 <pre class="code"><code>int gk_param(gk_kern *k, int type)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L94">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L94">source</a></p>
 <h3 id="gk_var"><a class="self" href="#gk_var">gk_var</a></h3>
 <pre class="code"><code>int gk_var(gk_kern *k, int type)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L104">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L104">source</a></p>
 <h3 id="gk_const_u32"><a class="self" href="#gk_const_u32">gk_const_u32</a></h3>
 <pre class="code"><code>int gk_const_u32(gk_kern *k, unsigned int v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L134">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L134">source</a></p>
 <h3 id="gk_const_i32"><a class="self" href="#gk_const_i32">gk_const_i32</a></h3>
 <pre class="code"><code>int gk_const_i32(gk_kern *k, int v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L140">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L140">source</a></p>
 <h3 id="gk_const_f32"><a class="self" href="#gk_const_f32">gk_const_f32</a></h3>
 <pre class="code"><code>int gk_const_f32(gk_kern *k, float v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L146">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L146">source</a></p>
 <h3 id="gk_get_param"><a class="self" href="#gk_get_param">gk_get_param</a></h3>
 <pre class="code"><code>int gk_get_param(gk_kern *k, int p)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L154">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L154">source</a></p>
 <h3 id="gk_index"><a class="self" href="#gk_index">gk_index</a></h3>
 <pre class="code"><code>int gk_index(gk_kern *k)
 </code></pre>
 <p>the element index this run of the kernel is for, and the count it was started with</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L162">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L162">source</a></p>
 <h3 id="gk_count"><a class="self" href="#gk_count">gk_count</a></h3>
 <pre class="code"><code>int gk_count(gk_kern *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L168">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L168">source</a></p>
 <h3 id="gk_len"><a class="self" href="#gk_len">gk_len</a></h3>
 <pre class="code"><code>int gk_len(gk_kern *k, int b)
 </code></pre>
 <p>the number of elements of buffer b</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L175">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L175">source</a></p>
 <h3 id="gk_load"><a class="self" href="#gk_load">gk_load</a></h3>
 <pre class="code"><code>int gk_load(gk_kern *k, int b, int at)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L182">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L182">source</a></p>
 <h3 id="gk_store"><a class="self" href="#gk_store">gk_store</a></h3>
 <pre class="code"><code>int gk_store(gk_kern *k, int b, int at, int v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L189">source</a></p>
 <h3 id="gk_get"><a class="self" href="#gk_get">gk_get</a></h3>
 <pre class="code"><code>int gk_get(gk_kern *k, int var)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L198">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L198">source</a></p>
 <h3 id="gk_set"><a class="self" href="#gk_set">gk_set</a></h3>
 <pre class="code"><code>int gk_set(gk_kern *k, int var, int v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L205">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L205">source</a></p>
 <h3 id="gk_bin"><a class="self" href="#gk_bin">gk_bin</a></h3>
 <pre class="code"><code>int gk_bin(gk_kern *k, int op, int a, int b)
 </code></pre>
 <p>a op b. Both operands have the same type. Bit operations and % are for integers; comparisons
 give an unsigned 0 or 1.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L215">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L215">source</a></p>
 <h3 id="gk_un"><a class="self" href="#gk_un">gk_un</a></h3>
 <pre class="code"><code>int gk_un(gk_kern *k, int op, int a)
 </code></pre>
 <p>GK_NEG (signed, float), GK_NOT (integers, all bits), GK_ABS (signed, float), GK_SQRT and
 GK_FLOOR (float)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L228">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L228">source</a></p>
 <h3 id="gk_cast"><a class="self" href="#gk_cast">gk_cast</a></h3>
 <pre class="code"><code>int gk_cast(gk_kern *k, int type, int a)
 </code></pre>
 <p>value conversion (not a reinterpretation of the bits)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L242">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L242">source</a></p>
 <h3 id="gk_select"><a class="self" href="#gk_select">gk_select</a></h3>
 <pre class="code"><code>int gk_select(gk_kern *k, int c, int a, int b)
 </code></pre>
 <p>c != 0 ? a : b</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L250">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L250">source</a></p>
 <h3 id="gk_if"><a class="self" href="#gk_if">gk_if</a></h3>
 <pre class="code"><code>int gk_if(gk_kern *k, int c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L274">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L274">source</a></p>
 <h3 id="gk_else"><a class="self" href="#gk_else">gk_else</a></h3>
 <pre class="code"><code>int gk_else(gk_kern *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L284">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L284">source</a></p>
 <h3 id="gk_loop"><a class="self" href="#gk_loop">gk_loop</a></h3>
 <pre class="code"><code>int gk_loop(gk_kern *k, int var, int limit, unsigned int cap)
 </code></pre>
 <p>Runs the block min(limit, cap) times; variable <code>var</code> (unsigned) is set to 0, 1, 2, ... at the
 start of each pass. The limit is read once, before the first pass. A loop of no passes leaves
 the variable as it was.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L301">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L301">source</a></p>
 <h3 id="gk_end_block"><a class="self" href="#gk_end_block">gk_end_block</a></h3>
 <pre class="code"><code>int gk_end_block(gk_kern *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L312">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L312">source</a></p>
 <h3 id="gk_end"><a class="self" href="#gk_end">gk_end</a></h3>
 <pre class="code"><code>int gk_end(gk_kern *k)
 </code></pre>
 <p>0 when the kernel is complete and well formed, else the first error</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L328">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L328">source</a></p>
 <h3 id="gk_eval"><a class="self" href="#gk_eval">gk_eval</a></h3>
 <pre class="code"><code>int gk_eval(const gk_kern *k, const gk_args *g)
 </code></pre>
 <p>Runs the kernel for every index below g-&gt;count, in order. 0 or -errno. A loop keeps its own
 count: its variable is set at the start of every pass, so assigning to it inside the body
 changes what the rest of that pass reads and nothing else.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/kern.cx#L532">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/kern.cx#L532">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gk_max_iter"><td><code>GK_MAX_ITER</code></td><td>const</td><td><code>GK_MAX_ITER = 65536</code></td><td></td></tr>
@@ -484,32 +588,32 @@ changes what the rest of that pass reads and nothing else.</p>
 <tr id="gk_args"><td><code>gk_args</code></td><td>type</td><td><code>typedef struct gk_args</code></td><td>what gk_eval and the devices run a kernel over</td></tr>
 </tbody></table></div>
 <h2 id="gpuksl">gpu.ksl</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/ksl.cx"><code>pkgs/gpu/ksl.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/ksl.cx"><code>pkgs/gpu/ksl.cx</code></a></p>
 <p>Writes a gpu.kern kernel as Metal Shading Language and as HLSL text</p>
 <h3 id="ks_msl"><a class="self" href="#ks_msl">ks_msl</a></h3>
 <pre class="code"><code>int ks_msl(const gk_kern *k, char *out, long cap, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/ksl.cx#L321">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/ksl.cx#L321">source</a></p>
 <h3 id="ks_hlsl"><a class="self" href="#ks_hlsl">ks_hlsl</a></h3>
 <pre class="code"><code>int ks_hlsl(const gk_kern *k, char *out, long cap, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/ksl.cx#L322">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/ksl.cx#L322">source</a></p>
 <h3 id="ks_block"><a class="self" href="#ks_block">ks_block</a></h3>
 <pre class="code"><code>void ks_block(const gk_args *g, unsigned int *block)
 </code></pre>
 <p>the sixteen-word block a device binds beside the buffers</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/ksl.cx#L325">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/ksl.cx#L325">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ks_w"><td><code>ks_w</code></td><td>type</td><td><code>typedef struct ks_w</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="gpuksv">gpu.ksv</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/ksv.cx"><code>pkgs/gpu/ksv.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/ksv.cx"><code>pkgs/gpu/ksv.cx</code></a></p>
 <p>Writes a gpu.kern kernel as a SPIR-V compute module for Vulkan</p>
 <h3 id="kv_spirv"><a class="self" href="#kv_spirv">kv_spirv</a></h3>
 <pre class="code"><code>int kv_spirv(const gk_kern *k, unsigned int *out, long cap, long *nwords)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/ksv.cx#L455">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/ksv.cx#L455">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="kv_main"><td><code>KV_MAIN</code></td><td>const</td><td><code>KV_MAIN = 1</code></td><td></td></tr>
@@ -520,86 +624,86 @@ changes what the rest of that pass reads and nothing else.</p>
 <tr id="kv_s"><td><code>kv_s</code></td><td>type</td><td><code>typedef struct kv_s</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="gpumsl">gpu.msl</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/msl.cx"><code>pkgs/gpu/msl.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/msl.cx"><code>pkgs/gpu/msl.cx</code></a></p>
 <p>Metal Shading Language writer for the element-wise compute maps of gpu.spv: source text for a kernel that Metal compiles at run time</p>
 <h3 id="ms_map_u32"><a class="self" href="#ms_map_u32">ms_map_u32</a></h3>
 <pre class="code"><code>int ms_map_u32(const sp_op *ops, int n, char *out, long cap, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/msl.cx#L62">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/msl.cx#L62">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ms_w"><td><code>ms_w</code></td><td>type</td><td><code>typedef struct ms_w</code></td><td></td></tr>
 <tr id="ms_val"><td><code>ms_val</code></td><td>type</td><td><code>typedef struct ms_val</code></td><td>a stack slot: 0 = x, 1 = i, 2 = constant <code>v</code>, 3 = temporary t&lt;v&gt;</td></tr>
 </tbody></table></div>
 <h2 id="gpumtl">gpu.mtl</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx"><code>pkgs/gpu/mtl.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx"><code>pkgs/gpu/mtl.cx</code></a></p>
 <p>GPU compute through Metal on macOS, loaded at run time and driven through objc_msgSend (no SDK): compile MSL text, one-buffer compute jobs with submit, poll, wait and finish</p>
 <h3 id="gm_close"><a class="self" href="#gm_close">gm_close</a></h3>
 <pre class="code"><code>void gm_close(gm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L166">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L166">source</a></p>
 <h3 id="gm_open"><a class="self" href="#gm_open">gm_open</a></h3>
 <pre class="code"><code>int gm_open(gm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L177">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L177">source</a></p>
 <h3 id="gm_name"><a class="self" href="#gm_name">gm_name</a></h3>
 <pre class="code"><code>const char *gm_name(const gm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L203">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L203">source</a></p>
 <h3 id="gm_error"><a class="self" href="#gm_error">gm_error</a></h3>
 <pre class="code"><code>const char *gm_error(const gm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L204">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L204">source</a></p>
 <h3 id="gm_submit"><a class="self" href="#gm_submit">gm_submit</a></h3>
 <pre class="code"><code>int gm_submit(gm_ctx *c, const char *msl, const void *data, long nbytes, unsigned int count, gm_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L264">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L264">source</a></p>
 <h3 id="gm_reused"><a class="self" href="#gm_reused">gm_reused</a></h3>
 <pre class="code"><code>int gm_reused(const gm_ctx *c)
 </code></pre>
 <p>how many gm_submit_n calls found their compiled kernel already kept by this context</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L325">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L325">source</a></p>
 <h3 id="gm_submit_n"><a class="self" href="#gm_submit_n">gm_submit_n</a></h3>
 <pre class="code"><code>int gm_submit_n(gm_ctx *c, const char *msl, void *const *data, const long *nbytes, int nbuf, const void *block, long block_bytes, int block_index, unsigned int count, gm_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L327">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L327">source</a></p>
 <h3 id="gm_mem_new"><a class="self" href="#gm_mem_new">gm_mem_new</a></h3>
 <pre class="code"><code>int gm_mem_new(gm_ctx *c, long nbytes, gm_mem *m)
 </code></pre>
 <p>nbytes of zeroed memory shared with the device. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L369">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L369">source</a></p>
 <h3 id="gm_mem_free"><a class="self" href="#gm_mem_free">gm_mem_free</a></h3>
 <pre class="code"><code>void gm_mem_free(gm_ctx *c, gm_mem *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L382">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L382">source</a></p>
 <h3 id="gm_submit_m"><a class="self" href="#gm_submit_m">gm_submit_m</a></h3>
 <pre class="code"><code>int gm_submit_m(gm_ctx *c, const char *msl, const gm_mem *const *mem, int nbuf, const void *block, long block_bytes, int block_index, unsigned int count, gm_job *j)
 </code></pre>
 <p>gm_submit_n over gm_mem: nothing is copied in, and gm_finish_m copies nothing back.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L389">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L389">source</a></p>
 <h3 id="gm_poll"><a class="self" href="#gm_poll">gm_poll</a></h3>
 <pre class="code"><code>int gm_poll(gm_ctx *c, gm_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L434">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L434">source</a></p>
 <h3 id="gm_wait"><a class="self" href="#gm_wait">gm_wait</a></h3>
 <pre class="code"><code>int gm_wait(gm_ctx *c, gm_job *j, long timeout_ns)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L439">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L439">source</a></p>
 <h3 id="gm_finish"><a class="self" href="#gm_finish">gm_finish</a></h3>
 <pre class="code"><code>int gm_finish(gm_ctx *c, gm_job *j, void *out, long nbytes)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L458">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L458">source</a></p>
 <h3 id="gm_finish_n"><a class="self" href="#gm_finish_n">gm_finish_n</a></h3>
 <pre class="code"><code>int gm_finish_n(gm_ctx *c, gm_job *j, void *const *out)
 </code></pre>
 <p>gm_submit_n's finish: waits, copies buffer b back to out[b] where out[b] is not null, and
 releases the job.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L471">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L471">source</a></p>
 <h3 id="gm_finish_m"><a class="self" href="#gm_finish_m">gm_finish_m</a></h3>
 <pre class="code"><code>int gm_finish_m(gm_ctx *c, gm_job *j)
 </code></pre>
 <p>gm_submit_m's finish: waits and releases the job; the results are in the memory already.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/mtl.cx#L487">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/mtl.cx#L487">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gm_u64"><td><code>gm_u64</code></td><td>type</td><td><code>typedef unsigned long long gm_u64</code></td><td></td></tr>
@@ -608,18 +712,18 @@ releases the job.</p>
 <tr id="gm_mem"><td><code>gm_mem</code></td><td>type</td><td><code>typedef struct gm_mem</code></td><td>Memory the device and the program both read and write in place (shared storage).</td></tr>
 </tbody></table></div>
 <h2 id="gpuspv">gpu.spv</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/spv.cx"><code>pkgs/gpu/spv.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/spv.cx"><code>pkgs/gpu/spv.cx</code></a></p>
 <p>SPIR-V writer for element-wise unsigned 32-bit compute maps (one storage buffer, bounds-checked), with a CPU evaluator of the same formula as the reference</p>
 <h3 id="sp_eval_u32"><a class="self" href="#sp_eval_u32">sp_eval_u32</a></h3>
 <pre class="code"><code>int sp_eval_u32(const sp_op *ops, int n, unsigned int x, unsigned int i, unsigned int *out)
 </code></pre>
 <p>The CPU reference: *out = f(x, i).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/spv.cx#L64">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/spv.cx#L64">source</a></p>
 <h3 id="sp_map_u32"><a class="self" href="#sp_map_u32">sp_map_u32</a></h3>
 <pre class="code"><code>int sp_map_u32(const sp_op *ops, int n, unsigned int *out, long cap, long *nwords)
 </code></pre>
 <p>Writes the module into out[0..cap) and its length in words into *nwords.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/spv.cx#L136">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/spv.cx#L136">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sp_x"><td><code>SP_X</code></td><td>const</td><td><code>SP_X = 1</code></td><td></td></tr>
@@ -632,80 +736,80 @@ releases the job.</p>
 <tr id="sp_w"><td><code>sp_w</code></td><td>type</td><td><code>typedef struct sp_w</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="gpuvk">gpu.vk</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx"><code>pkgs/gpu/vk.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx"><code>pkgs/gpu/vk.cx</code></a></p>
 <p>GPU compute through the system Vulkan library, loaded at run time: device choice, one compute shader over one buffer, submit, poll or wait, finish</p>
 <h3 id="gv_close"><a class="self" href="#gv_close">gv_close</a></h3>
 <pre class="code"><code>void gv_close(gv_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L356">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L356">source</a></p>
 <h3 id="gv_open"><a class="self" href="#gv_open">gv_open</a></h3>
 <pre class="code"><code>int gv_open(gv_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L370">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L370">source</a></p>
 <h3 id="gv_name"><a class="self" href="#gv_name">gv_name</a></h3>
 <pre class="code"><code>const char *gv_name(const gv_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L394">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L394">source</a></p>
 <h3 id="gv_kind"><a class="self" href="#gv_kind">gv_kind</a></h3>
 <pre class="code"><code>int gv_kind(const gv_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L395">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L395">source</a></p>
 <h3 id="gv_vkerr"><a class="self" href="#gv_vkerr">gv_vkerr</a></h3>
 <pre class="code"><code>int gv_vkerr(const gv_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L396">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L396">source</a></p>
 <h3 id="gv_submit"><a class="self" href="#gv_submit">gv_submit</a></h3>
 <pre class="code"><code>int gv_submit(gv_ctx *c, const unsigned int *spv, long nwords, const void *data, long nbytes, unsigned int groups, gv_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L529">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L529">source</a></p>
 <h3 id="gv_poll"><a class="self" href="#gv_poll">gv_poll</a></h3>
 <pre class="code"><code>int gv_poll(gv_ctx *c, gv_job *j)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L544">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L544">source</a></p>
 <h3 id="gv_wait"><a class="self" href="#gv_wait">gv_wait</a></h3>
 <pre class="code"><code>int gv_wait(gv_ctx *c, gv_job *j, long timeout_ns)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L553">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L553">source</a></p>
 <h3 id="gv_finish"><a class="self" href="#gv_finish">gv_finish</a></h3>
 <pre class="code"><code>int gv_finish(gv_ctx *c, gv_job *j, void *out, long nbytes)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L561">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L561">source</a></p>
 <h3 id="gv_reused"><a class="self" href="#gv_reused">gv_reused</a></h3>
 <pre class="code"><code>int gv_reused(const gv_ctx *c)
 </code></pre>
 <p>how many gv_submit_n calls found their compiled kernel already kept by this context</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L636">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L636">source</a></p>
 <h3 id="gv_submit_n"><a class="self" href="#gv_submit_n">gv_submit_n</a></h3>
 <pre class="code"><code>int gv_submit_n(gv_ctx *c, const unsigned int *spv, long nwords, void *const *data, const long *nbytes, int nbuf, const void *push, long push_bytes, unsigned int groups, gv_job *j)
 </code></pre>
 <p>Several buffers: data[i] holds nbytes[i] bytes (0 is allowed, the shader then sees one zero
 element) and is bound at binding i; <code>push</code> is copied into the push constants.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L738">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L738">source</a></p>
 <h3 id="gv_mem_free"><a class="self" href="#gv_mem_free">gv_mem_free</a></h3>
 <pre class="code"><code>void gv_mem_free(gv_ctx *c, gv_mem *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L760">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L760">source</a></p>
 <h3 id="gv_mem_new"><a class="self" href="#gv_mem_new">gv_mem_new</a></h3>
 <pre class="code"><code>int gv_mem_new(gv_ctx *c, long nbytes, gv_mem *m)
 </code></pre>
 <p>nbytes of zeroed memory shared with the device. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L770">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L770">source</a></p>
 <h3 id="gv_submit_m"><a class="self" href="#gv_submit_m">gv_submit_m</a></h3>
 <pre class="code"><code>int gv_submit_m(gv_ctx *c, const unsigned int *spv, long nwords, const gv_mem *const *mem, int nbuf, const void *push, long push_bytes, unsigned int groups, gv_job *j)
 </code></pre>
 <p>gv_submit_n over gv_mem: nothing is copied in, and gv_finish_m copies nothing back.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L785">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L785">source</a></p>
 <h3 id="gv_finish_m"><a class="self" href="#gv_finish_m">gv_finish_m</a></h3>
 <pre class="code"><code>int gv_finish_m(gv_ctx *c, gv_job *j)
 </code></pre>
 <p>gv_submit_m's finish: waits and frees the job; the results are in the memory already.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L808">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L808">source</a></p>
 <h3 id="gv_finish_n"><a class="self" href="#gv_finish_n">gv_finish_n</a></h3>
 <pre class="code"><code>int gv_finish_n(gv_ctx *c, gv_job *j, void *const *out)
 </code></pre>
 <p>Waits if the job is still running, copies buffer i into out[i] where out[i] is not null, and
 frees the job.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/2eb8ab030009e92903b8b7d792442caa6c6b3d11/pkgs/gpu/vk.cx#L818">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/gpu/vk.cx#L818">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gv_kind_other"><td><code>GV_KIND_OTHER</code></td><td>const</td><td><code>GV_KIND_OTHER = 0</code></td><td></td></tr>
@@ -757,7 +861,7 @@ frees the job.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/2eb8ab030009e92903b8b7d792442caa6c6b3d11/docs/api">cx-pkgs docs/api</a> at <code>2eb8ab030009</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
