@@ -41,72 +41,72 @@
 <tr><td><a href="#streamrw"><code>stream.rw</code></a></td><td><code>#pragma cx use stream.rw</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Buffered stream reader and writer</td></tr>
 </tbody></table></div>
 <h2 id="streamrw">stream.rw</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx"><code>pkgs/stream/rw.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx"><code>pkgs/stream/rw.cx</code></a></p>
 <p>Buffered stream reader and writer</p>
 <h3 id="xs_reader_fd"><a class="self" href="#xs_reader_fd">xs_reader_fd</a></h3>
 <pre class="code"><code>int xs_reader_fd(int *r, int fd, long bufcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L164">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L164">source</a></p>
 <h3 id="xs_reader_mem"><a class="self" href="#xs_reader_mem">xs_reader_mem</a></h3>
 <pre class="code"><code>int xs_reader_mem(int *r, const unsigned char *p, int64_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L171">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L171">source</a></p>
 <h3 id="xs_read"><a class="self" href="#xs_read">xs_read</a></h3>
 <pre class="code"><code>int64_t xs_read(int r, void *buf, int64_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L214">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L214">source</a></p>
 <h3 id="xs_read_full"><a class="self" href="#xs_read_full">xs_read_full</a></h3>
 <pre class="code"><code>int xs_read_full(int r, void *buf, int64_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L241">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L241">source</a></p>
 <h3 id="xs_read_line"><a class="self" href="#xs_read_line">xs_read_line</a></h3>
 <pre class="code"><code>int xs_read_line(int r, mg_buf *line, long max)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L256">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L256">source</a></p>
 <h3 id="xs_reader_count"><a class="self" href="#xs_reader_count">xs_reader_count</a></h3>
 <pre class="code"><code>int64_t xs_reader_count(int r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L305">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L305">source</a></p>
 <h3 id="xs_reader_close"><a class="self" href="#xs_reader_close">xs_reader_close</a></h3>
 <pre class="code"><code>int xs_reader_close(int r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L311">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L311">source</a></p>
 <h3 id="xs_writer_fd"><a class="self" href="#xs_writer_fd">xs_writer_fd</a></h3>
 <pre class="code"><code>int xs_writer_fd(int *w, int fd, long bufcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L327">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L327">source</a></p>
 <h3 id="xs_writer_buf"><a class="self" href="#xs_writer_buf">xs_writer_buf</a></h3>
 <pre class="code"><code>int xs_writer_buf(int *w, mg_buf *dst, int64_t limit)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L334">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L334">source</a></p>
 <h3 id="xs_write"><a class="self" href="#xs_write">xs_write</a></h3>
 <pre class="code"><code>int xs_write(int w, const void *p, int64_t n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L359">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L359">source</a></p>
 <h3 id="xs_flush"><a class="self" href="#xs_flush">xs_flush</a></h3>
 <pre class="code"><code>int xs_flush(int w)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L405">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L405">source</a></p>
 <h3 id="xs_writer_count"><a class="self" href="#xs_writer_count">xs_writer_count</a></h3>
 <pre class="code"><code>int64_t xs_writer_count(int w)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L412">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L412">source</a></p>
 <h3 id="xs_writer_close"><a class="self" href="#xs_writer_close">xs_writer_close</a></h3>
 <pre class="code"><code>int xs_writer_close(int w)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L418">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L418">source</a></p>
 <h3 id="xs_copy"><a class="self" href="#xs_copy">xs_copy</a></h3>
 <pre class="code"><code>int xs_copy(int r, int w, int64_t limit, int64_t *copied)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L438">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L438">source</a></p>
 <h3 id="xs_pipe_pair"><a class="self" href="#xs_pipe_pair">xs_pipe_pair</a></h3>
 <pre class="code"><code>int xs_pipe_pair(int *r, int *w, long bufcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/stream/rw.cx#L469">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/stream/rw.cx#L469">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

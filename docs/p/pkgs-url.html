@@ -33,7 +33,7 @@
 <tr><td><a href="#urlurl"><code>url.url</code></a></td><td><code>#pragma cx use url.url</code></td><td>0.1.0</td><td>mem.bytes</td><td><code>pkgs/url/check-url.cx</code></td><td>RFC 3986 URL parser, percent-encoding/decoding, and query string iterator</td></tr>
 </tbody></table></div>
 <h2 id="urlurl">url.url</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx"><code>pkgs/url/url.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx"><code>pkgs/url/url.cx</code></a></p>
 <p>RFC 3986 URL parser, percent-encoding/decoding, and query string iterator</p>
 <p>RFC 3986 URL parser, percent-encoding/decoding, and query string iterator/lookup.
 Allocation-free: parsed fields and query pairs reference spans in the caller's buffer.
@@ -41,31 +41,31 @@ Failure returns negative errno codes (-EINVAL, -ERANGE, -ENOENT).</p>
 <h3 id="url_parse"><a class="self" href="#url_parse">url_parse</a></h3>
 <pre class="code"><code>int url_parse(const char *s, long n, url_t *u)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L60">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L60">source</a></p>
 <h3 id="url_encode"><a class="self" href="#url_encode">url_encode</a></h3>
 <pre class="code"><code>long url_encode(const char *src, long srclen, char *dst, long dstcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L165">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L165">source</a></p>
 <h3 id="url_decode"><a class="self" href="#url_decode">url_decode</a></h3>
 <pre class="code"><code>long url_decode(const char *src, long srclen, char *dst, long dstcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L234">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L234">source</a></p>
 <h3 id="url_decode_form"><a class="self" href="#url_decode_form">url_decode_form</a></h3>
 <pre class="code"><code>long url_decode_form(const char *src, long srclen, char *dst, long dstcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L238">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L238">source</a></p>
 <h3 id="url_qiter_init"><a class="self" href="#url_qiter_init">url_qiter_init</a></h3>
 <pre class="code"><code>void url_qiter_init(url_qiter_t *it, const char *q, long qlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L242">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L242">source</a></p>
 <h3 id="url_qiter_next"><a class="self" href="#url_qiter_next">url_qiter_next</a></h3>
 <pre class="code"><code>int url_qiter_next(url_qiter_t *it)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L250">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L250">source</a></p>
 <h3 id="url_query_get"><a class="self" href="#url_query_get">url_query_get</a></h3>
 <pre class="code"><code>int url_query_get(const char *q, long qlen, const char *key, long keylen, long *val_off, long *val_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/url/url.cx#L281">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/url/url.cx#L281">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="url_t"><td><code>url_t</code></td><td>type</td><td><code>typedef struct url_t</code></td><td></td></tr>
@@ -74,7 +74,7 @@ Failure returns negative errno codes (-EINVAL, -ERANGE, -ENOENT).</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

@@ -49,50 +49,50 @@
 </ul></nav>
 <article>
 <h1>npu — <code>pkgs/npu</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/README.md"><code>pkgs/npu/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/README.md"><code>pkgs/npu/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#npucoreml"><code>npu.coreml</code></a></td><td><code>#pragma cx use npu.coreml</code></td><td>0.1.0</td><td>sys.dlcall</td><td>-</td><td>Runs a model through Core ML on macOS, the system route to the Neural Engine, loaded at run time</td></tr>
 <tr><td><a href="#npumlw"><code>npu.mlw</code></a></td><td><code>#pragma cx use npu.mlw</code></td><td>0.1.0</td><td>-</td><td>-</td><td>A small fully connected neural network as data: CPU evaluator and writer of a Core ML model file</td></tr>
 <tr><td><a href="#npurt"><code>npu.rt</code></a></td><td><code>#pragma cx use npu.rt</code></td><td>0.1.0</td><td>npu.mlw,npu.coreml,sys.fs,sys.env</td><td>-</td><td>One set of calls to run a small network on the system model runtime (Core ML), with the CPU as the fallback</td></tr>
 </tbody></table></div>
 <h2 id="npucoreml">npu.coreml</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx"><code>pkgs/npu/coreml.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx"><code>pkgs/npu/coreml.cx</code></a></p>
 <p>Runs a model through Core ML on macOS, the system route to the Neural Engine, loaded at run time</p>
 <h3 id="cm_open"><a class="self" href="#cm_open">cm_open</a></h3>
 <pre class="code"><code>int cm_open(cm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L100">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L100">source</a></p>
 <h3 id="cm_close"><a class="self" href="#cm_close">cm_close</a></h3>
 <pre class="code"><code>void cm_close(cm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L118">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L118">source</a></p>
 <h3 id="cm_error"><a class="self" href="#cm_error">cm_error</a></h3>
 <pre class="code"><code>const char *cm_error(const cm_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L122">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L122">source</a></p>
 <h3 id="cm_devices"><a class="self" href="#cm_devices">cm_devices</a></h3>
 <pre class="code"><code>int cm_devices(cm_ctx *c)
 </code></pre>
 <p>What Core ML lists as this machine's processors for models (+[MLModel availableComputeDevices],
 macOS 14 and later): CM_HAS_CPU, CM_HAS_GPU, CM_HAS_NPU. On an older system, where the list
 does not exist, CM_HAS_UNKNOWN.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L127">source</a></p>
 <h3 id="cm_load"><a class="self" href="#cm_load">cm_load</a></h3>
 <pre class="code"><code>int cm_load(cm_ctx *c, cm_model *m, const char *path, int units)
 </code></pre>
 <p>Compile the .mlmodel file at <code>path</code> and load it, allowing the processors <code>units</code> names.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L154">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L154">source</a></p>
 <h3 id="cm_unload"><a class="self" href="#cm_unload">cm_unload</a></h3>
 <pre class="code"><code>void cm_unload(cm_ctx *c, cm_model *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L189">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L189">source</a></p>
 <h3 id="cm_predict"><a class="self" href="#cm_predict">cm_predict</a></h3>
 <pre class="code"><code>int cm_predict(cm_ctx *c, cm_model *m, const char *in_name, const float *in, long n_in, const char *out_name, float *out, long n_out)
 </code></pre>
 <p>One prediction. The model's input <code>in_name</code> is a one-dimensional float32 array of n_in
 values; its output <code>out_name</code> is an array of at least n_out values, in whatever number type
 Core ML returns, converted to float.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/coreml.cx#L215">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/coreml.cx#L215">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cm_u64"><td><code>cm_u64</code></td><td>type</td><td><code>typedef unsigned long long cm_u64</code></td><td></td></tr>
@@ -100,40 +100,40 @@ Core ML returns, converted to float.</p>
 <tr id="cm_model"><td><code>cm_model</code></td><td>type</td><td><code>typedef struct cm_model</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="npumlw">npu.mlw</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx"><code>pkgs/npu/mlw.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx"><code>pkgs/npu/mlw.cx</code></a></p>
 <p>A small fully connected neural network as data: CPU evaluator and writer of a Core ML model file</p>
 <h3 id="nw_begin"><a class="self" href="#nw_begin">nw_begin</a></h3>
 <pre class="code"><code>void nw_begin(nw_net *m, unsigned int inputs)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L40">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L40">source</a></p>
 <h3 id="nw_dense"><a class="self" href="#nw_dense">nw_dense</a></h3>
 <pre class="code"><code>int nw_dense(nw_net *m, unsigned int outputs, const float *w, const float *b, int act)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L47">source</a></p>
 <h3 id="nw_end"><a class="self" href="#nw_end">nw_end</a></h3>
 <pre class="code"><code>int nw_end(nw_net *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L63">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L63">source</a></p>
 <h3 id="nw_inputs"><a class="self" href="#nw_inputs">nw_inputs</a></h3>
 <pre class="code"><code>unsigned int nw_inputs(const nw_net *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L69">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L69">source</a></p>
 <h3 id="nw_outputs"><a class="self" href="#nw_outputs">nw_outputs</a></h3>
 <pre class="code"><code>unsigned int nw_outputs(const nw_net *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L70">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L70">source</a></p>
 <h3 id="nw_eval"><a class="self" href="#nw_eval">nw_eval</a></h3>
 <pre class="code"><code>int nw_eval(const nw_net *m, const float *in, float *out)
 </code></pre>
 <p>The network on the CPU, in the order a plain loop gives: sums are accumulated in float from
 the bias on, one input after the other. A device may add in another order and in 16-bit
 floats, so its result is compared within a tolerance, not bit for bit.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L106">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L106">source</a></p>
 <h3 id="nw_write_mlmodel"><a class="self" href="#nw_write_mlmodel">nw_write_mlmodel</a></h3>
 <pre class="code"><code>long nw_write_mlmodel(const nw_net *m, unsigned char *out, long cap)
 </code></pre>
 <p>The bytes of the .mlmodel file. With out null, the size needed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/mlw.cx#L279">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/mlw.cx#L279">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="nw_layer"><td><code>nw_layer</code></td><td>type</td><td><code>typedef struct nw_layer</code></td><td></td></tr>
@@ -141,44 +141,44 @@ floats, so its result is compared within a tolerance, not bit for bit.</p>
 <tr id="nw_pb"><td><code>nw_pb</code></td><td>type</td><td><code>typedef struct nw_pb</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="npurt">npu.rt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx"><code>pkgs/npu/rt.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx"><code>pkgs/npu/rt.cx</code></a></p>
 <p>One set of calls to run a small network on the system model runtime (Core ML), with the CPU as the fallback</p>
 <h3 id="nr_open"><a class="self" href="#nr_open">nr_open</a></h3>
 <pre class="code"><code>int nr_open(nr_ctx *c, int flags)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L47">source</a></p>
 <h3 id="nr_close"><a class="self" href="#nr_close">nr_close</a></h3>
 <pre class="code"><code>void nr_close(nr_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L60">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L60">source</a></p>
 <h3 id="nr_backend"><a class="self" href="#nr_backend">nr_backend</a></h3>
 <pre class="code"><code>int nr_backend(const nr_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L66">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L66">source</a></p>
 <h3 id="nr_backend_name"><a class="self" href="#nr_backend_name">nr_backend_name</a></h3>
 <pre class="code"><code>const char *nr_backend_name(const nr_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L68">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L68">source</a></p>
 <h3 id="nr_has_npu"><a class="self" href="#nr_has_npu">nr_has_npu</a></h3>
 <pre class="code"><code>int nr_has_npu(const nr_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L73">source</a></p>
 <h3 id="nr_error"><a class="self" href="#nr_error">nr_error</a></h3>
 <pre class="code"><code>const char *nr_error(const nr_ctx *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L75">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L75">source</a></p>
 <h3 id="nr_load"><a class="self" href="#nr_load">nr_load</a></h3>
 <pre class="code"><code>int nr_load(nr_ctx *c, nr_model *m, const nw_net *net, int allow)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L101">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L101">source</a></p>
 <h3 id="nr_predict"><a class="self" href="#nr_predict">nr_predict</a></h3>
 <pre class="code"><code>int nr_predict(nr_ctx *c, nr_model *m, const float *in, float *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L116">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L116">source</a></p>
 <h3 id="nr_unload"><a class="self" href="#nr_unload">nr_unload</a></h3>
 <pre class="code"><code>void nr_unload(nr_ctx *c, nr_model *m)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/npu/rt.cx#L126">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/npu/rt.cx#L126">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="nr_ctx"><td><code>nr_ctx</code></td><td>type</td><td><code>typedef struct nr_ctx</code></td><td></td></tr>
@@ -187,7 +187,7 @@ floats, so its result is compared within a tolerance, not bit for bit.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

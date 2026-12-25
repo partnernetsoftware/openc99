@@ -44,7 +44,7 @@
 <tr><td><a href="#loglog"><code>log.log</code></a></td><td><code>#pragma cx use log.log</code></td><td>0.1.0</td><td>-</td><td><code>pkgs/log/check-log.cx</code></td><td>Structured logging (text/JSON, levels, KV fields, buffer and callback sinks)</td></tr>
 </tbody></table></div>
 <h2 id="logerrormon">log.errormon</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/errormon.cx"><code>pkgs/log/errormon.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/errormon.cx"><code>pkgs/log/errormon.cx</code></a></p>
 <p>Severity classifier, alert-level mapper, and JSONL error logger</p>
 <h3 id="em_determine_severity"><a class="self" href="#em_determine_severity">em_determine_severity</a></h3>
 <pre class="code"><code>const char *em_determine_severity(const char *message)
@@ -54,69 +54,69 @@
   database | critical  -&gt; &quot;critical&quot;
   parse | validation   -&gt; &quot;low&quot;
   otherwise            -&gt; &quot;medium&quot;</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/errormon.cx#L35">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/errormon.cx#L35">source</a></p>
 <h3 id="em_map_alert_severity"><a class="self" href="#em_map_alert_severity">em_map_alert_severity</a></h3>
 <pre class="code"><code>const char *em_map_alert_severity(const char *sev)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/errormon.cx#L45">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/errormon.cx#L45">source</a></p>
 <h3 id="em_should_alert"><a class="self" href="#em_should_alert">em_should_alert</a></h3>
 <pre class="code"><code>int em_should_alert(const char *sev)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/errormon.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/errormon.cx#L54">source</a></p>
 <h3 id="em_append_error_log"><a class="self" href="#em_append_error_log">em_append_error_log</a></h3>
 <pre class="code"><code>int em_append_error_log(const char *log_dir, const char *date_iso10, long long timestamp_ms, const char *script, const char *error_message, const char *stack_trace, const char *severity)
 </code></pre>
 <p>Append one ErrorLog JSON line to &lt;log_dir&gt;/error-&lt;date10&gt;.json.
 Returns 0 on success, -1 on failure.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/errormon.cx#L60">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/errormon.cx#L60">source</a></p>
 <h2 id="loglog">log.log</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx"><code>pkgs/log/log.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx"><code>pkgs/log/log.cx</code></a></p>
 <p>Structured logging (text/JSON, levels, KV fields, buffer and callback sinks)</p>
 <p>Structured logging package (tracing/pino style): levels, filtering, KV fields, JSON/text formatting, buffer and callback sinks.</p>
 <h3 id="log_level_name"><a class="self" href="#log_level_name">log_level_name</a></h3>
 <pre class="code"><code>const char *log_level_name(int level)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L44">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L44">source</a></p>
 <h3 id="log_init_buf"><a class="self" href="#log_init_buf">log_init_buf</a></h3>
 <pre class="code"><code>void log_init_buf(log_logger_t *lg, int min_level, int fmt, char *buf, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L51">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L51">source</a></p>
 <h3 id="log_init_sink"><a class="self" href="#log_init_sink">log_init_sink</a></h3>
 <pre class="code"><code>void log_init_sink(log_logger_t *lg, int min_level, int fmt, log_sink_fn sink, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L63">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L63">source</a></p>
 <h3 id="log_set_level"><a class="self" href="#log_set_level">log_set_level</a></h3>
 <pre class="code"><code>void log_set_level(log_logger_t *lg, int min_level)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L74">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L74">source</a></p>
 <h3 id="log_set_fmt"><a class="self" href="#log_set_fmt">log_set_fmt</a></h3>
 <pre class="code"><code>void log_set_fmt(log_logger_t *lg, int fmt)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L78">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L78">source</a></p>
 <h3 id="log_buf_reset"><a class="self" href="#log_buf_reset">log_buf_reset</a></h3>
 <pre class="code"><code>void log_buf_reset(log_logger_t *lg)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L82">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L82">source</a></p>
 <h3 id="log_begin"><a class="self" href="#log_begin">log_begin</a></h3>
 <pre class="code"><code>int log_begin(log_rec_t *r, log_logger_t *lg, int level, const char *msg)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L156">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L156">source</a></p>
 <h3 id="log_kv_str"><a class="self" href="#log_kv_str">log_kv_str</a></h3>
 <pre class="code"><code>void log_kv_str(log_rec_t *r, const char *key, const char *val)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L182">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L182">source</a></p>
 <h3 id="log_kv_int"><a class="self" href="#log_kv_int">log_kv_int</a></h3>
 <pre class="code"><code>void log_kv_int(log_rec_t *r, const char *key, long val)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L198">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L198">source</a></p>
 <h3 id="log_kv_bool"><a class="self" href="#log_kv_bool">log_kv_bool</a></h3>
 <pre class="code"><code>void log_kv_bool(log_rec_t *r, const char *key, int val)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L213">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L213">source</a></p>
 <h3 id="log_end"><a class="self" href="#log_end">log_end</a></h3>
 <pre class="code"><code>long log_end(log_rec_t *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/log/log.cx#L229">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/log/log.cx#L229">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="log_debug"><td><code>LOG_DEBUG</code></td><td>const</td><td><code>LOG_DEBUG = 10</code></td><td></td></tr>
@@ -131,7 +131,7 @@ Returns 0 on success, -1 on failure.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

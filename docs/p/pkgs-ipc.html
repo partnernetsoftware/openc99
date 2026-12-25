@@ -34,12 +34,12 @@
 </ul></nav>
 <article>
 <h1>ipc — <code>pkgs/ipc</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/README.md"><code>pkgs/ipc/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/README.md"><code>pkgs/ipc/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#ipcchan"><code>ipc.chan</code></a></td><td><code>#pragma cx use ipc.chan</code></td><td>0.1.0</td><td>sys.fs,sys.io,sys.posix,sys.time,sys.net,sys.aio</td><td><code>pkgs/ipc/check-chan.cx</code></td><td>Framed messages between two processes over one stream descriptor: back-pressure, request/reply matching, one close event; blocking or on a sys.aio loop</td></tr>
 </tbody></table></div>
 <h2 id="ipcchan">ipc.chan</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx"><code>pkgs/ipc/chan.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx"><code>pkgs/ipc/chan.cx</code></a></p>
 <p>Framed messages between two processes over one stream descriptor: back-pressure, request/reply matching, one close event; blocking or on a sys.aio loop</p>
 <p>ipc.chan -- framed messages between two processes over one stream descriptor.</p>
 <p>A channel wraps a connected stream: a socketpair (sy_socketpair), a Unix socket, a Windows named
@@ -82,53 +82,53 @@ callback of its operations, so keep stepping the loop (or let sy_aio_run finish)
 <h3 id="chan_open"><a class="self" href="#chan_open">chan_open</a></h3>
 <pre class="code"><code>int chan_open(chan_t **out, int fd, long max_frame)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L109">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L109">source</a></p>
 <h3 id="chan_pair_fds"><a class="self" href="#chan_pair_fds">chan_pair_fds</a></h3>
 <pre class="code"><code>int chan_pair_fds(int sv[2])
 </code></pre>
 <p>A connected pair of descriptors: sy_socketpair, or on a target without it (Windows) a TCP
 connection over the loopback interface.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L127">source</a></p>
 <h3 id="chan_pair"><a class="self" href="#chan_pair">chan_pair</a></h3>
 <pre class="code"><code>int chan_pair(chan_t **a, chan_t **b, long max_frame)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L144">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L144">source</a></p>
 <h3 id="chan_set_limits"><a class="self" href="#chan_set_limits">chan_set_limits</a></h3>
 <pre class="code"><code>int chan_set_limits(chan_t *c, long hiwater, long max_frame)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L158">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L158">source</a></p>
 <h3 id="chan_queued"><a class="self" href="#chan_queued">chan_queued</a></h3>
 <pre class="code"><code>long chan_queued(const chan_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L165">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L165">source</a></p>
 <h3 id="chan_send"><a class="self" href="#chan_send">chan_send</a></h3>
 <pre class="code"><code>int chan_send(chan_t *c, int kind, unsigned id, const void *buf, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L169">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L169">source</a></p>
 <h3 id="chan_recv"><a class="self" href="#chan_recv">chan_recv</a></h3>
 <pre class="code"><code>long chan_recv(chan_t *c, int *kind, unsigned *id, void *buf, long cap, long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L212">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L212">source</a></p>
 <h3 id="chan_attach"><a class="self" href="#chan_attach">chan_attach</a></h3>
 <pre class="code"><code>int chan_attach(sy_aio_t *L, chan_t *c, chan_msg_fn on_msg, chan_close_fn on_close, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L419">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L419">source</a></p>
 <h3 id="chan_post"><a class="self" href="#chan_post">chan_post</a></h3>
 <pre class="code"><code>int chan_post(chan_t *c, int kind, unsigned id, const void *buf, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L432">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L432">source</a></p>
 <h3 id="chan_reply"><a class="self" href="#chan_reply">chan_reply</a></h3>
 <pre class="code"><code>int chan_reply(chan_t *c, unsigned id, const void *buf, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L457">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L457">source</a></p>
 <h3 id="chan_call"><a class="self" href="#chan_call">chan_call</a></h3>
 <pre class="code"><code>int chan_call(chan_t *c, const void *buf, long n, chan_reply_fn on_reply, void *ctx, long timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L478">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L478">source</a></p>
 <h3 id="chan_close"><a class="self" href="#chan_close">chan_close</a></h3>
 <pre class="code"><code>int chan_close(chan_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/pkgs/ipc/chan.cx#L503">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/ipc/chan.cx#L503">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="chan_t"><td><code>chan_t</code></td><td>type</td><td><code>typedef struct chan chan_t</code></td><td></td></tr>
@@ -138,7 +138,7 @@ connection over the loopback interface.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

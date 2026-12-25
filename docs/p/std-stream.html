@@ -42,69 +42,69 @@
 <tr><td><a href="#streampipe"><code>stream.pipe</code></a></td><td><code>#pragma cx use stream.pipe</code></td><td>-</td><td>-</td><td>-</td><td></td></tr>
 </tbody></table></div>
 <h2 id="streamitem">stream.item</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/item.cx"><code>std/stream/item.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/item.cx"><code>std/stream/item.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="xs_item_init"><a class="self" href="#xs_item_init">xs_item_init</a></h3>
 <pre class="code"><code>void xs_item_init(xs_item *it)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/item.cx#L27">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/item.cx#L27">source</a></p>
 <h3 id="xs_item_drop"><a class="self" href="#xs_item_drop">xs_item_drop</a></h3>
 <pre class="code"><code>void xs_item_drop(xs_item *it)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/item.cx#L33">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/item.cx#L33">source</a></p>
 <h3 id="xs_item_set"><a class="self" href="#xs_item_set">xs_item_set</a></h3>
 <pre class="code"><code>int xs_item_set(xs_item *it, int shape, unsigned char *data, long len, long cap)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/item.cx#L39">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/item.cx#L39">source</a></p>
 <h3 id="xs_item_bytes"><a class="self" href="#xs_item_bytes">xs_item_bytes</a></h3>
 <pre class="code"><code>ms_slice xs_item_bytes(const xs_item *it)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/item.cx#L51">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/item.cx#L51">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="xs_item"><td><code>xs_item</code></td><td>type</td><td><code>typedef struct { mg_buf buf; int shape; } xs_item</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="streampipe">stream.pipe</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx"><code>std/stream/pipe.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx"><code>std/stream/pipe.cx</code></a> · explicit exports (<code>std/api.tsv</code>)</p>
 <h3 id="xs_open"><a class="self" href="#xs_open">xs_open</a></h3>
 <pre class="code"><code>int xs_open(int *h, long bound)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L169">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L169">source</a></p>
 <h3 id="xs_add"><a class="self" href="#xs_add">xs_add</a></h3>
 <pre class="code"><code>int xs_add(int h, int id, int in_shape, int out_shape, int (*fn)(void *, void *, void *, char *, int), void *ctx)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L188">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L188">source</a></p>
 <h3 id="xs_tap"><a class="self" href="#xs_tap">xs_tap</a></h3>
 <pre class="code"><code>int xs_tap(int h, void (*fn)(void *, int, int, int, const unsigned char *, long), void *ctx)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L205">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L205">source</a></p>
 <h3 id="xs_run"><a class="self" href="#xs_run">xs_run</a></h3>
 <pre class="code"><code>int xs_run(int h, xs_item *in, xs_item *out, char *why, int cap)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L254">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L254">source</a></p>
 <h3 id="xs_receipt_count"><a class="self" href="#xs_receipt_count">xs_receipt_count</a></h3>
 <pre class="code"><code>int xs_receipt_count(int h)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L277">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L277">source</a></p>
 <h3 id="xs_receipt"><a class="self" href="#xs_receipt">xs_receipt</a></h3>
 <pre class="code"><code>int xs_receipt(int h, int i, int *id, int *rc, long *in_n, long *out_n)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L283">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L283">source</a></p>
 <h3 id="xs_receipt64"><a class="self" href="#xs_receipt64">xs_receipt64</a></h3>
 <pre class="code"><code>int xs_receipt64(int h, int i, int *id, int *rc, int64_t *in_n, int64_t *out_n)
 </code></pre>
 <p>As xs_receipt with 64-bit counts (a long is 32 bits on win). 0, -EBADF for a closed,
 stale or running handle, -EINVAL for a null result or an index outside the last run.</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L296">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L296">source</a></p>
 <h3 id="xs_receipt_id"><a class="self" href="#xs_receipt_id">xs_receipt_id</a></h3>
 <pre class="code"><code>int xs_receipt_id(int h, char *hex, long cap)
 </code></pre>
 <p>The identity is the sha256 of: &quot;XSR1&quot;, LE32 record count, then per record (88 bytes)
 LE32 id, LE32 result, LE64 input length, input digest, LE64 output length, output digest.</p>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L315">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L315">source</a></p>
 <h3 id="xs_close"><a class="self" href="#xs_close">xs_close</a></h3>
 <pre class="code"><code>int xs_close(int h)
 </code></pre>
-<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ef500fa918b22c29c2defec708f945be9ab17567/std/stream/pipe.cx#L344">source</a></p>
+<p>Errors: <code>returns-neg-on-error</code> · platforms: <code>all</code> · test: <code>tests/check-std-floor.cx</code> · <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/std/stream/pipe.cx#L344">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="xs_record"><td><code>xs_record</code></td><td>type</td><td><code>typedef struct { int id, rc; long in_n, out_n; unsigned char in_d[32], out_d[32]; } xs_record</code></td><td></td></tr>
@@ -113,7 +113,7 @@ LE32 id, LE32 result, LE64 input length, input digest, LE64 output length, outpu
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ef500fa918b22c29c2defec708f945be9ab17567/docs/api">cx-pkgs docs/api</a> at <code>ef500fa918b2</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
