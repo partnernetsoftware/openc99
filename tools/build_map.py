@@ -19,21 +19,18 @@ DENY = re.compile(
     r"unisacc|moltbaby|company-dev-hub|nomad|cxlink|cxsb|cxrb|cxmail|acctbook|claude|anthropic|cmsg_|channel_private|"
     r"\bcc\b|\bM4\b|\bTH\b|\bpp\b|\b(?:\d{1,3}\.){3}\d{1,3}\b|老板|客户(?!端)|审计|漏洞|账单|费用|"
     r"\bowner\b|\bclient'?s\b|\baudit|vulnerab|billing|[\w.+-]+@[\w-]+\.\w+", re.I)
-ROOMS = {"compiler": "⚒️", "concurrency": "⚙️", "runtime": "📚", "apps": "🧩", "platform": "🖥️", "longterm": "🔭"}
 STATES = ("done", "doing", "planned")
 L = {
     "en": dict(lang="en", path="/map/", title="openc99 · project map", h1="Project map",
                desc="What cx and cx-pkgs have released, what is being worked on, and where each part lives.",
                lead="What has shipped and what is being worked on in cx and cx-pkgs. Every card links to its public source.",
                done="Done", doing="In progress", planned="Planned", releases="Releases", latest="Latest releases",
-               all="All releases", updated="Latest release: ", foot=".",
-               home="Home", map="Map", label="Language", source="Source"),
+               all="All releases", updated="Latest release: ", foot="."),
     "zh": dict(lang="zh", path="/zh/map/", title="openc99 · 项目地图", h1="项目地图",
                desc="cx 和 cx-pkgs 已发布了什么、正在做什么、各部分在哪里。",
                lead="cx 和 cx-pkgs 已经交付的和正在做的工作。每张卡片都链接到它的公开来源。",
                done="完成", doing="进行中", planned="计划", releases="版本", latest="最近发布",
-               all="全部版本", updated="最新版本：", foot="。",
-               home="首页", map="地图", label="语言", source="来源"),
+               all="全部版本", updated="最新版本：", foot="。"),
 }
 
 
@@ -93,56 +90,53 @@ def load(tree, released):
     return rooms
 
 
-CSS = """:root{--bg:#f4f6f5;--surface:#fff;--ink:#14201c;--muted:#56645f;--line:#d5ddd9;--accent:#1f4fd8;--done:#2a9d62;--doing:#1f6feb;--planned:#7a8494;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1311;--surface:#141c19;--ink:#e6efea;--muted:#9aaba4;--line:#26332e;--accent:#7ea2ff;--done:#5fd08a;--doing:#5aa2ff;--planned:#8d98a8;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font:700 18px var(--mono);color:var(--ink);text-decoration:none}
-.brand svg{width:26px;height:26px}.brand sup{font-size:9px;font-weight:400}
-nav{display:flex;gap:16px;align-items:center;font-size:14px}nav>a{color:var(--muted);text-decoration:none}
-.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.lang a,.lang span{font:500 12px var(--mono);color:var(--muted);padding:5px 10px;text-decoration:none}
-.lang span{background:var(--ink);color:var(--bg)}
-h1{font:600 30px/1.2 var(--mono);margin:28px 0 8px}
-.lead,.foot{color:var(--muted)}
-.rel{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
-.rel a{flex:none;border:1px solid var(--line);border-top:4px solid var(--done);border-radius:8px;background:var(--surface);padding:6px 10px;text-decoration:none;color:var(--ink);font:600 13px var(--mono)}
+# The map has no look of its own: style, header and footer are taken from the home
+# page of the same language, so a change of the site's design carries over on the
+# next build. Only the grid below is added, in the site's variables.
+MAP_CSS = """.mh{padding:44px 0 8px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600}.mh p{color:var(--muted);max-width:60ch}
+.rel{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.rel a{font:500 13px var(--display);border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:8px 12px;text-decoration:none;color:var(--ink)}
 .rel small{display:block;font-weight:400;color:var(--muted)}
-h2{font-size:14px;margin:22px 0 8px}
-.room{border:2px solid var(--c);border-radius:14px;background:var(--surface);margin:14px 0;overflow:hidden}
-.rh{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
-.rh .ic{font-size:24px}.rh h2{margin:0;font-size:16px}.rh p{margin:0;font-size:12.5px;color:var(--muted)}
-.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.col{padding:8px 10px;border-left:1px dashed var(--line)}.col:first-child{border-left:0}
-.col h3{margin:2px 0 6px;font-size:12px;color:var(--muted)}
-.card{display:block;border:1px solid var(--line);border-left:5px solid var(--s);border-radius:7px;padding:6px 9px;margin:6px 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.card b{display:block;font-size:13.5px}.card span{display:block;font-size:12.5px;color:var(--muted)}
-@media (max-width:640px){.cols{grid-template-columns:1fr}.col{border-left:0;border-top:1px dashed var(--line)}.col:first-child{border-top:0}.col:empty{display:none}}
-footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 40px;color:var(--muted);font-size:13px}"""
-COLORS = ["#e4572e", "#1f6feb", "#7c4dcc", "#0a8f7f", "#d4358a", "#b8860b"]
+.lane+.lane{margin-top:22px}.lane h3{margin:0 0 10px}
+.facts a.fact{display:block;color:var(--ink);text-decoration:none}
+a.fact:hover{border-color:var(--accent)}a.fact b{display:block;font:600 14px var(--display);margin-bottom:6px;overflow-wrap:anywhere}
+a.fact span{font-size:14px;color:var(--muted)}
+nav a[aria-current=page]{color:var(--ink)}"""
 
 
-def page(lang, rooms, rel, brand, icon):
+def part(doc, pattern, what):
+    m = re.search(pattern, doc, re.S)
+    if not m:
+        fail("%s not found in the home page" % what)
+    return m.group(0)
+
+
+def page(lang, rooms, rel, home_doc):
     t, e = L[lang], html.escape
-    other = "zh" if lang == "en" else "en"
     home = "/" if lang == "en" else "/zh/"
-    switch = ('<span aria-current="page">EN</span><a href="/zh/map/" hreflang="zh" lang="zh">中文</a>' if lang == "en"
-              else '<a href="/map/" hreflang="en" lang="en">EN</a><span aria-current="page">中文</span>')
-    cols = [s for s in STATES if any(i["st"] == s for r in rooms for i in r["items"])]
+    icon = part(home_doc, r'<link rel="icon"[^>]*>', "icon")
+    style = part(home_doc, r"<style>.*?</style>", "style")
+    header = part(home_doc, r'<header class="top">.*?</header>', "header")
+    footer = part(home_doc, r"<footer>.*?</footer>", "footer")
+    # the home page's own section links have to lead back to it
+    header = header.replace('href="#', 'href="%s#' % home)
+    header = header.replace('<a href="%s">' % t["path"], '<a href="%s" aria-current="page">' % t["path"])
+    switch = ('<span aria-current="page">EN</span>\n      <a href="/zh/map/" hreflang="zh" lang="zh">中文</a>' if lang == "en"
+              else '<a href="/map/" hreflang="en" lang="en">EN</a>\n      <span aria-current="page">中文</span>')
+    header, n = re.subn(r'(<div class="lang"[^>]*>).*?(</div>)', lambda m: m.group(1) + "\n      " + switch + "\n    " + m.group(2), header, flags=re.S)
+    if n != 1:
+        fail("language switch not found in the home page")
+    pill = {"done": "ok", "doing": "wip", "planned": "plan"}
     body = []
-    for n, r in enumerate(rooms):
-        out = ['<section class="room" style="--c:%s"><div class="rh"><span class="ic" aria-hidden="true">%s</span><div><h2>%s</h2><p>%s</p></div></div><div class="cols" style="--n:%d">'
-               % (COLORS[n % len(COLORS)], ROOMS.get(r["key"], "🚪"), e(r[lang][0]), e(r[lang][1]), len(cols))]
-        for s in cols:
-            cards = "".join('<a class="card" style="--s:var(--%s)" href="%s"><b>%s</b><span>%s</span></a>'
-                            % (s, e(i["src"]), e(i[lang][0]), e(i[lang][1])) for i in r["items"] if i["st"] == s)
-            out.append('<div class="col">%s</div>' % ("<h3>%s</h3>%s" % (t[s], cards) if cards else ""))
+    for r in rooms:
+        out = ['<section class="block" id="%s"><div class="wrap">\n<h2>%s</h2>\n<p class="sub">%s</p>' % (e(r["key"]), e(r[lang][0]), e(r[lang][1]))]
+        for s in STATES:
+            cards = "".join('<a class="fact" href="%s"><b>%s</b><span>%s</span></a>' % (e(i["src"]), e(i[lang][0]), e(i[lang][1]))
+                            for i in r["items"] if i["st"] == s)
+            if cards:
+                out.append('<div class="lane"><h3><span class="st %s">%s</span></h3><div class="facts">%s</div></div>' % (pill[s], t[s], cards))
         out.append("</div></section>")
-        body.append("".join(out))
+        body.append("\n".join(out))
     strip = "".join('<a href="https://github.com/%s/releases/tag/%s">%s<small>%s</small></a>' % (REPO, v, v, d) for v, d in rel)
     return """<!DOCTYPE html>
 <html lang="%(lang)s">
@@ -155,28 +149,31 @@ def page(lang, rooms, rel, brand, icon):
 <link rel="alternate" hreflang="en" href="%(site)s/map/">
 <link rel="alternate" hreflang="zh" href="%(site)s/zh/map/">
 %(icon)s
+%(style)s
 <style>
-%(css)s
+%(mapcss)s
 </style>
 </head>
 <body>
-<header><div class="wrap">%(brand)s
-<nav><a href="%(home)s">%(homet)s</a><div class="lang" role="group" aria-label="%(label)s">%(switch)s</div></nav>
-</div></header>
-<main class="wrap">
+%(header)s
+<main>
+<div class="mh"><div class="wrap">
 <h1>%(h1)s</h1>
-<p class="lead">%(lead)s</p>
+<p>%(lead)s</p>
+</div></div>
+<section class="block"><div class="wrap">
 <h2>%(latest)s</h2>
+<p class="sub">%(updated)s%(newest)s%(foot)s</p>
 <div class="rel">%(strip)s</div>
-<p><a href="https://github.com/%(repo)s/releases">%(all)s</a></p>
+<a href="https://github.com/%(repo)s/releases">%(all)s</a>
+</div></section>
 %(body)s
-<p class="foot">%(updated)s%(newest)s%(foot)s</p>
 </main>
-<footer><div class="wrap">openc99™ · <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a></div></footer>
+%(footer)s
 </body>
 </html>
-""" % dict(t, site=SITE, css=CSS, brand=brand.replace('href="/"', 'href="%s"' % home), icon=icon, home=home, homet=t["home"],
-           switch=switch, strip=strip, repo=REPO, body="\n".join(body), newest="%s (%s)" % rel[0])
+""" % dict(t, site=SITE, icon=icon, style=style, mapcss=MAP_CSS, header=header, footer=footer,
+           strip=strip, repo=REPO, body="\n".join(body), newest="%s (%s)" % rel[0])
 
 
 def main(argv):
@@ -186,13 +183,8 @@ def main(argv):
     tree = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
     rel = releases(argv[argv.index("--releases") + 1] if "--releases" in argv else None)
     rooms = load(tree, {v for v, _ in rel})
-    home = (root / "index.html").read_text(encoding="utf-8")
-    brand = re.search(r'<a class="brand".*?</a>', home, re.S)
-    icon = re.search(r'<link rel="icon"[^>]*>', home)
-    if not brand or not icon:
-        fail("brand or icon not found in index.html")
-    out = {p: page(lang, rooms, rel, brand.group(0).replace(" <small>/ cx</small>", ""), icon.group(0))
-           for lang, p in (("en", "map/index.html"), ("zh", "zh/map/index.html"))}
+    out = {name: page(lang, rooms, rel, (root / home).read_text(encoding="utf-8"))
+           for lang, name, home in (("en", "map/index.html", "index.html"), ("zh", "zh/map/index.html", "zh/index.html"))}
     for name, doc in out.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         (root / name).write_text(doc, encoding="utf-8")

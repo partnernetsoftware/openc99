@@ -10,56 +10,185 @@
 <link rel="alternate" hreflang="zh" href="https://openc99.com/zh/map/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f4f6f5;--surface:#fff;--ink:#14201c;--muted:#56645f;--line:#d5ddd9;--accent:#1f4fd8;--done:#2a9d62;--doing:#1f6feb;--planned:#7a8494;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1311;--surface:#141c19;--ink:#e6efea;--muted:#9aaba4;--line:#26332e;--accent:#7ea2ff;--done:#5fd08a;--doing:#5aa2ff;--planned:#8d98a8;color-scheme:dark}}
+/* openc99.com: one narrow column, mono headings, code blocks as the main visual. No web fonts, no CDN. */
+:root{--bg:#f4f6f5;--surface:#fff;--ink:#14201c;--muted:#56645f;--line:#d5ddd9;--accent:#1f4fd8;--accent-ink:#fff;--code-bg:#101815;--code-ink:#dfeae4;--code-dim:#7f918a;--ok:#17803d;
+--display:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Microsoft YaHei",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1311;--surface:#141c19;--ink:#e6efea;--muted:#9aaba4;--line:#26332e;--accent:#7ea2ff;--accent-ink:#0d1311;--code-bg:#0a0f0d;--code-dim:#6f817a;--ok:#4cc27a;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
-a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:8px;font:700 18px var(--mono);color:var(--ink);text-decoration:none}
-.brand svg{width:26px;height:26px}.brand sup{font-size:9px;font-weight:400}
-nav{display:flex;gap:16px;align-items:center;font-size:14px}nav>a{color:var(--muted);text-decoration:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code{font-family:var(--display);font-size:.92em}
+[hidden]{display:none!important}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{font:700 18px var(--display);display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.brand .mark{width:26px;height:26px;flex:none}
+.brand sup{font-size:9px;font-weight:400;margin-left:1px;vertical-align:top;position:relative;top:-2px}
+.brand small{font:400 12px var(--display);color:var(--muted)}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.lang a,.lang span{font:500 12px var(--mono);color:var(--muted);padding:5px 10px;text-decoration:none}
-.lang span{background:var(--ink);color:var(--bg)}
-h1{font:600 30px/1.2 var(--mono);margin:28px 0 8px}
-.lead,.foot{color:var(--muted)}
-.rel{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
-.rel a{flex:none;border:1px solid var(--line);border-top:4px solid var(--done);border-radius:8px;background:var(--surface);padding:6px 10px;text-decoration:none;color:var(--ink);font:600 13px var(--mono)}
+.lang a,.lang span{font:500 12px var(--display);color:var(--muted);padding:5px 10px}
+.lang [aria-current]{background:var(--ink);color:var(--bg)}
+.lang button{font:500 12px var(--display);background:transparent;color:var(--muted);border:0;padding:5px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.hero .wrap>*{min-width:0}
+.eyebrow{font:500 13px var(--display);color:var(--muted);margin:0 0 14px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:600}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:18px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;font:500 14px var(--display);padding:10px 16px;border-radius:6px;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.08)}
+pre.code{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:8px;padding:16px 18px;font:400 13px/1.65 var(--display);overflow-x:auto;border:1px solid var(--line)}
+pre.code .c{color:var(--code-dim)}
+pre.code .p{color:#8fb0ff;user-select:none}
+.term .bar{font:400 11px var(--display);color:var(--code-dim);background:var(--code-bg);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:7px 14px}
+.term .bar+pre.code{border-radius:0 0 8px 8px}
+.term pre.code+pre.code{margin-top:12px}
+.bar.tabs{padding:0 6px;display:flex}
+.bar.tabs button{font:500 12px var(--display);background:transparent;color:var(--code-dim);border:0;border-bottom:2px solid transparent;padding:8px 10px;cursor:pointer}
+.bar.tabs button[aria-selected="true"]{color:var(--code-ink);border-bottom-color:#8fb0ff}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+
+section.block{padding:44px 0;border-top:1px solid var(--line)}
+section.block h2{font-size:24px;font-weight:600;margin-bottom:8px}
+section.block .sub{color:var(--muted);max-width:60ch;margin:0 0 26px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.step h3{font-size:14px;margin-bottom:6px}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+.step.alt{border-style:dashed}
+.arrow{align-self:center;font:500 20px var(--display);color:var(--muted)}
+.split{display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-block;font:500 11px var(--display);color:var(--accent);margin-bottom:6px}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);font-size:15px}
+tr:last-child td{border-bottom:0}
+th{font:500 12px var(--display);color:var(--muted)}
+td.fmt{font-family:var(--display);color:var(--muted);font-size:13px}
+.ok{font:600 13px var(--display);color:var(--ok)}
+.cross{margin-top:22px;font-size:13px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.cols>*{min-width:0}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+ol.steps li::marker{font-family:var(--display);color:var(--muted)}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.fact h3{font-size:14px;margin-bottom:6px}
+.fact p{margin:0;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+.st{display:inline-block;font:500 11px var(--display);padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:var(--ok)}
+.st.wip{color:#a15c00}
+.st.plan{color:var(--muted)}
+@media (prefers-color-scheme:dark){.st.wip{color:#e3a44a}}
+table.sf td,table.cmp td{font-size:14px;vertical-align:top}
+table.sf td:first-child,td.rowh{font-weight:500}
+table.cmp{min-width:640px}
+table.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.h2b{margin-top:44px}
+</style>
+<style>
+.mh{padding:44px 0 8px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600}.mh p{color:var(--muted);max-width:60ch}
+.rel{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.rel a{font:500 13px var(--display);border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:8px 12px;text-decoration:none;color:var(--ink)}
 .rel small{display:block;font-weight:400;color:var(--muted)}
-h2{font-size:14px;margin:22px 0 8px}
-.room{border:2px solid var(--c);border-radius:14px;background:var(--surface);margin:14px 0;overflow:hidden}
-.rh{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface))}
-.rh .ic{font-size:24px}.rh h2{margin:0;font-size:16px}.rh p{margin:0;font-size:12.5px;color:var(--muted)}
-.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.col{padding:8px 10px;border-left:1px dashed var(--line)}.col:first-child{border-left:0}
-.col h3{margin:2px 0 6px;font-size:12px;color:var(--muted)}
-.card{display:block;border:1px solid var(--line);border-left:5px solid var(--s);border-radius:7px;padding:6px 9px;margin:6px 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-.card b{display:block;font-size:13.5px}.card span{display:block;font-size:12.5px;color:var(--muted)}
-@media (max-width:640px){.cols{grid-template-columns:1fr}.col{border-left:0;border-top:1px dashed var(--line)}.col:first-child{border-top:0}.col:empty{display:none}}
-footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 0 40px;color:var(--muted);font-size:13px}
+.lane+.lane{margin-top:22px}.lane h3{margin:0 0 10px}
+.facts a.fact{display:block;color:var(--ink);text-decoration:none}
+a.fact:hover{border-color:var(--accent)}a.fact b{display:block;font:600 14px var(--display);margin-bottom:6px;overflow-wrap:anywhere}
+a.fact span{font-size:14px;color:var(--muted)}
+nav a[aria-current=page]{color:var(--ink)}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/zh/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span></a>
-<nav><a href="/zh/">首页</a><div class="lang" role="group" aria-label="语言"><a href="/map/" hreflang="en" lang="en">EN</a><span aria-current="page">中文</span></div></nav>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/zh/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections">
+    <a href="/zh/#how">原理</a>
+    <a href="/zh/#modules">模块</a>
+    <a href="/zh/#safety">安全</a>
+    <a href="/zh/#targets">目标平台</a>
+    <a href="/zh/#install">安装</a>
+    <a href="/zh/#trust">可信度</a>
+    <span><a href="/zh/docs/">API 文档</a></span>
+    <span><a href="/zh/blog/">博客</a></span>
+    <span><a href="/zh/map/" aria-current="page">项目地图</a></span>
+    <div class="lang" role="group" aria-label="语言">
+      <a href="/map/" hreflang="en" lang="en">EN</a>
+      <span aria-current="page">中文</span>
+    </div>
+  </nav>
 </div></header>
-<main class="wrap">
+<main>
+<div class="mh"><div class="wrap">
 <h1>项目地图</h1>
-<p class="lead">cx 和 cx-pkgs 已经交付的和正在做的工作。每张卡片都链接到它的公开来源。</p>
+<p>cx 和 cx-pkgs 已经交付的和正在做的工作。每张卡片都链接到它的公开来源。</p>
+</div></div>
+<section class="block"><div class="wrap">
 <h2>最近发布</h2>
+<p class="sub">最新版本：v0.5.156 (2026-12-26)。</p>
 <div class="rel"><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.156">v0.5.156<small>2026-12-26</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.155">v0.5.155<small>2026-12-25</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.154">v0.5.154<small>2026-12-24</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.153">v0.5.153<small>2026-12-23</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.152">v0.5.152<small>2026-12-23</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.151">v0.5.151<small>2026-12-23</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.150">v0.5.150<small>2026-12-23</small></a><a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.149">v0.5.149<small>2026-12-22</small></a></div>
-<p><a href="https://github.com/partnernetsoftware/cx/releases">全部版本</a></p>
-<section class="room" style="--c:#e4572e"><div class="rh"><span class="ic" aria-hidden="true">⚒️</span><div><h2>编译器</h2><p>cx.com：单文件 C99 编译器和它的工具</p></div></div><div class="cols" style="--n:2"><div class="col"><h3>完成</h3><a class="card" style="--s:var(--done)" href="https://github.com/partnernetsoftware/cx/releases"><b>公开版本发布</b><span>每个版本带发布说明、校验和与已知问题</span></a><a class="card" style="--s:var(--done)" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/docs/INSTRUCTION-UNITS.md"><b>CPU 指令单元</b><span>按运行时检测到的 CPU 特性使用专门指令；目前只有 x86_64 的单元</span></a></div><div class="col"><h3>进行中</h3><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx/blob/main/README.md"><b>cx.com 编译器主线</b><span>单文件，面向 Linux、macOS、Windows 的 x86_64 和 arm64 六个目标</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx/blob/main/prd.md"><b>下一个版本</b><span>当前开发版本及范围见 prd.md</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx/blob/main/spec/tape-v1.md"><b>Tape 中间表示</b><span>前端与后端之间的目标无关指令表示，有公开规格；默认后端仍是另一套</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/proof"><b>形式化推理</b><span>用 cx 写的证明内核和 C 子集翻译</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxdis"><b>汇编与反汇编</b><span>cxas 与 cxdis，支持 x86_64 和 arm64</span></a></div></div></section>
-<section class="room" style="--c:#1f6feb"><div class="rh"><span class="ic" aria-hidden="true">⚙️</span><div><h2>并发</h2><p>给服务程序用的异步、多进程和线程</p></div></div><div class="cols" style="--n:2"><div class="col"><h3>完成</h3><a class="card" style="--s:var(--done)" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/std/sys/aio.cx"><b>异步核心 sys.aio</b><span>I/O 事件、定时器、信号和子进程的统一接口</span></a><a class="card" style="--s:var(--done)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/proc"><b>多进程底座</b><span>进程间通道与进程监管</span></a></div><div class="col"><h3>进行中</h3><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx/blob/main/release/notes-v0.5.156.md"><b>线程</b><span>v0.5.156 起为 Linux 多线程程序的内存分配和标准流加锁</span></a></div></div></section>
-<section class="room" style="--c:#7c4dcc"><div class="rh"><span class="ic" aria-hidden="true">📚</span><div><h2>运行库</h2><p>cx-pkgs：网络、加密和系统层</p></div></div><div class="cols" style="--n:2"><div class="col"></div><div class="col"><h3>进行中</h3><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/http"><b>网络：HTTP 与 TLS</b><span>HTTP/1.1 与 HTTP/2 客户端，TLS 1.3（可回退到 TLS 1.2）；另有不带 TLS 的 HTTP 服务端</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/docs/P2P-NET.md"><b>自建私有网络</b><span>建立在 libp2p 层上的节点组网；直连穿透只在实验环境测过</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/sshd"><b>SSH 服务端库</b><span>公钥登录、命令与终端会话、SFTP</span></a></div></div></section>
-<section class="room" style="--c:#0a8f7f"><div class="rh"><span class="ic" aria-hidden="true">🧩</span><div><h2>应用</h2><p>用 cx 写的程序</p></div></div><div class="cols" style="--n:2"><div class="col"><h3>完成</h3><a class="card" style="--s:var(--done)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cx-img"><b>cx-img</b><span>不用 Docker，把静态程序打成最小容器镜像</span></a></div><div class="col"><h3>进行中</h3><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxbun"><b>cxbun</b><span>把 Bun 的部分功能逐个用 cx 重写，用来检验 cx</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxbox"><b>cxbox 基础命令</b><span>脚本常用命令合在一个程序里</span></a></div></div></section>
-<section class="room" style="--c:#d4358a"><div class="rh"><span class="ic" aria-hidden="true">🖥️</span><div><h2>平台</h2><p>跨系统运行、虚拟机和加速硬件</p></div></div><div class="cols" style="--n:2"><div class="col"></div><div class="col"><h3>进行中</h3><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxemu"><b>cxemu 虚拟机</b><span>用 cx 写的虚拟机</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cx-win32"><b>cx-win32</b><span>在 Linux 上运行 Windows 命令行程序，用于检查</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxsh"><b>cxsh</b><span>用 cx 写的 POSIX shell</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cx-darwin"><b>cx-darwin</b><span>在 Linux 上运行 cx 编出的 macOS 程序，用于检查</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/docs/P2P.md"><b>libp2p / IPFS</b><span>按公开规格用 cx 实现，并与参考实现互通检查；QUIC 尚未实现</span></a><a class="card" style="--s:var(--doing)" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/gpu"><b>GPU / NPU</b><span>GPU 计算与 NPU 模型运行的实验性库；目前只在 macOS 的真实硬件上跑过</span></a></div></div></section>
-<section class="room" style="--c:#b8860b"><div class="rh"><span class="ic" aria-hidden="true">🔭</span><div><h2>项目</h2><p>项目自身</p></div></div><div class="cols" style="--n:2"><div class="col"><h3>完成</h3><a class="card" style="--s:var(--done)" href="https://github.com/partnernetsoftware/openc99"><b>openc99.com</b><span>本网站与 API 文档</span></a></div><div class="col"></div></div></section>
-<p class="foot">最新版本：v0.5.156 (2026-12-26)。</p>
+<a href="https://github.com/partnernetsoftware/cx/releases">全部版本</a>
+</div></section>
+<section class="block" id="compiler"><div class="wrap">
+<h2>编译器</h2>
+<p class="sub">cx.com：单文件 C99 编译器和它的工具</p>
+<div class="lane"><h3><span class="st ok">完成</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx/releases"><b>公开版本发布</b><span>每个版本带发布说明、校验和与已知问题</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/docs/INSTRUCTION-UNITS.md"><b>CPU 指令单元</b><span>按运行时检测到的 CPU 特性使用专门指令；目前只有 x86_64 的单元</span></a></div></div>
+<div class="lane"><h3><span class="st wip">进行中</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx/blob/main/README.md"><b>cx.com 编译器主线</b><span>单文件，面向 Linux、macOS、Windows 的 x86_64 和 arm64 六个目标</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx/blob/main/prd.md"><b>下一个版本</b><span>当前开发版本及范围见 prd.md</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx/blob/main/spec/tape-v1.md"><b>Tape 中间表示</b><span>前端与后端之间的目标无关指令表示，有公开规格；默认后端仍是另一套</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/proof"><b>形式化推理</b><span>用 cx 写的证明内核和 C 子集翻译</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxdis"><b>汇编与反汇编</b><span>cxas 与 cxdis，支持 x86_64 和 arm64</span></a></div></div>
+</div></section>
+<section class="block" id="concurrency"><div class="wrap">
+<h2>并发</h2>
+<p class="sub">给服务程序用的异步、多进程和线程</p>
+<div class="lane"><h3><span class="st ok">完成</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/std/sys/aio.cx"><b>异步核心 sys.aio</b><span>I/O 事件、定时器、信号和子进程的统一接口</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/proc"><b>多进程底座</b><span>进程间通道与进程监管</span></a></div></div>
+<div class="lane"><h3><span class="st wip">进行中</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx/blob/main/release/notes-v0.5.156.md"><b>线程</b><span>v0.5.156 起为 Linux 多线程程序的内存分配和标准流加锁</span></a></div></div>
+</div></section>
+<section class="block" id="runtime"><div class="wrap">
+<h2>运行库</h2>
+<p class="sub">cx-pkgs：网络、加密和系统层</p>
+<div class="lane"><h3><span class="st wip">进行中</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/http"><b>网络：HTTP 与 TLS</b><span>HTTP/1.1 与 HTTP/2 客户端，TLS 1.3（可回退到 TLS 1.2）；另有不带 TLS 的 HTTP 服务端</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/docs/P2P-NET.md"><b>自建私有网络</b><span>建立在 libp2p 层上的节点组网；直连穿透只在实验环境测过</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/sshd"><b>SSH 服务端库</b><span>公钥登录、命令与终端会话、SFTP</span></a></div></div>
+</div></section>
+<section class="block" id="apps"><div class="wrap">
+<h2>应用</h2>
+<p class="sub">用 cx 写的程序</p>
+<div class="lane"><h3><span class="st ok">完成</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cx-img"><b>cx-img</b><span>不用 Docker，把静态程序打成最小容器镜像</span></a></div></div>
+<div class="lane"><h3><span class="st wip">进行中</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxbun"><b>cxbun</b><span>把 Bun 的部分功能逐个用 cx 重写，用来检验 cx</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxbox"><b>cxbox 基础命令</b><span>脚本常用命令合在一个程序里</span></a></div></div>
+</div></section>
+<section class="block" id="platform"><div class="wrap">
+<h2>平台</h2>
+<p class="sub">跨系统运行、虚拟机和加速硬件</p>
+<div class="lane"><h3><span class="st wip">进行中</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxemu"><b>cxemu 虚拟机</b><span>用 cx 写的虚拟机</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cx-win32"><b>cx-win32</b><span>在 Linux 上运行 Windows 命令行程序，用于检查</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxsh"><b>cxsh</b><span>用 cx 写的 POSIX shell</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cx-darwin"><b>cx-darwin</b><span>在 Linux 上运行 cx 编出的 macOS 程序，用于检查</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/docs/P2P.md"><b>libp2p / IPFS</b><span>按公开规格用 cx 实现，并与参考实现互通检查；QUIC 尚未实现</span></a><a class="fact" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs/gpu"><b>GPU / NPU</b><span>GPU 计算与 NPU 模型运行的实验性库；目前只在 macOS 的真实硬件上跑过</span></a></div></div>
+</div></section>
+<section class="block" id="longterm"><div class="wrap">
+<h2>项目</h2>
+<p class="sub">项目自身</p>
+<div class="lane"><h3><span class="st ok">完成</span></h3><div class="facts"><a class="fact" href="https://github.com/partnernetsoftware/openc99"><b>openc99.com</b><span>本网站与 API 文档</span></a></div></div>
+</div></section>
 </main>
-<footer><div class="wrap">openc99™ · <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a></div></footer>
+<footer><div class="wrap">
+  <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>
+  <span><a href="https://github.com/partnernetsoftware/openc99">网站源代码</a> · MIT OR Apache-2.0</span>
+</div></footer>
 </body>
 </html>
