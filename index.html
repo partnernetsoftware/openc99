@@ -211,8 +211,8 @@ hello from cx</pre>
     <thead><tr><th>Error</th><th>Status</th><th>What cx does</th></tr></thead>
     <tbody>
       <tr><td>Returning the address of a local variable</td><td><span class="st ok">shipped</span></td><td>Refused at compile time (<code>CXM-E290</code>).</td></tr>
-      <tr><td>Array index out of bounds, constant index</td><td><span class="st ok">shipped</span></td><td>Refused at compile time.</td></tr>
-      <tr><td>Array index out of bounds, run-time index</td><td><span class="st ok">shipped</span></td><td>Fixed-size arrays: the program traps before the access.</td></tr>
+      <tr><td>Array index out of bounds, constant index</td><td><span class="st ok">shipped</span></td><td>Local arrays: refused at compile time. Global arrays and struct members: refused on arm64 only; the default x86_64 back end builds them and the access is not checked. With <code>--via-tape</code> nothing is refused at compile time and the access traps at run time. Checked on Linux with cx 0.5.153.</td></tr>
+      <tr><td>Array index out of bounds, run-time index</td><td><span class="st wip">partial</span></td><td>Fixed-size arrays trap before the access on arm64 and with <code>--via-tape</code>. The default x86_64 back end checks local and static local arrays only: global arrays, struct members, two-dimensional arrays and pointers to arrays are not checked there. Checked on Linux with cx 0.5.153.</td></tr>
       <tr><td>Freeing the same local pointer twice</td><td><span class="st ok">shipped</span></td><td>Refused at compile time.</td></tr>
       <tr><td>Heap use-after-free, double free, invalid free</td><td><span class="st ok">shipped, Linux</span></td><td>Detected at run time with <code>cx run --check</code> (exit code 120). Executables from <code>cx build</code> do not carry these checks.</td></tr>
       <tr><td>Reading uninitialized memory</td><td><span class="st ok">shipped, safe modules</span></td><td>In <code>#pragma cx safe</code> modules, reading a local variable before it is definitely initialized is refused at compile time (<code>CXM-E293</code>). Reads cx cannot prove are reported as warnings (<code>CXM-W293</code>).</td></tr>
@@ -220,7 +220,7 @@ hello from cx</pre>
       <tr><td>Borrow and alias checking</td><td><span class="st wip">partial</span></td><td>In <code>#pragma cx safe</code> modules, pointers declared with ownership marker types are checked at compile time: use after move, conflicting borrows, and borrows used after their owner is moved or out of scope (<code>CXM-E294</code> to <code>CXM-E297</code>).</td></tr>
     </tbody>
   </table></div>
-  <p class="note cross">Checked with cx 0.5.137: compile-time refusals on all six targets, run-time checks on Linux x86_64. Details: <a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">safety model</a> and each release's Known issues.</p>
+  <p class="note cross">The two array-bounds rows were checked with cx 0.5.153 on Linux x86_64 and arm64; the other rows with cx 0.5.137 (run-time checks on Linux x86_64). Details: <a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">safety model</a> and each release's Known issues.</p>
 
   <h2 class="h2b" id="rust">cx and Rust</h2>
   <p class="sub">Rust proves memory safety at compile time for safe code. cx starts from C and adds checks while staying a single file. This table shows where each stands today.</p>
@@ -234,7 +234,7 @@ hello from cx</pre>
       <tr><td class="rowh">Modules</td><td><code>#pragma cx use</code>, acyclic module graph, imports per function.</td><td><code>mod</code> and <code>use</code>; crate dependencies are acyclic.</td></tr>
       <tr><td class="rowh">Packages</td><td>cx-pkgs, <code>cx.toml</code> and <code>cx.lock</code> with SHA-256.</td><td>crates.io, <code>Cargo.toml</code> and <code>Cargo.lock</code> with checksums.</td></tr>
       <tr><td class="rowh">Pointer to a dead local</td><td>Refused at compile time.</td><td>Refused at compile time by the borrow checker.</td></tr>
-      <tr><td class="rowh">Out-of-bounds index</td><td>Constant: refused. Run time: trap (fixed-size arrays).</td><td>Constant: refused by a deny-by-default lint. Run time: panic.</td></tr>
+      <tr><td class="rowh">Out-of-bounds index</td><td>Constant: refused for local arrays (on arm64 for all arrays). Run time: trap on arm64 and with <code>--via-tape</code>; the default x86_64 back end checks local arrays only.</td><td>Constant: refused by a deny-by-default lint. Run time: panic.</td></tr>
       <tr><td class="rowh">Use-after-free, double free</td><td>Local double free refused; heap cases detected at run time with <code>cx run --check</code> on Linux.</td><td>Prevented at compile time by ownership in safe Rust.</td></tr>
       <tr><td class="rowh">Aliasing and data races</td><td>Partial: borrow checks for ownership-marked pointers in safe modules. No data-race checks.</td><td>Prevented at compile time in safe Rust.</td></tr>
       <tr><td class="rowh">Using existing C code</td><td>It is C99: C sources compile directly.</td><td>Through FFI declarations, called in <code>unsafe</code> blocks.</td></tr>
