@@ -100,7 +100,7 @@
 <tr><td><a href="#guix11"><code>gui.x11</code></a></td><td><code>#pragma cx use gui.x11</code></td><td>0.1.0</td><td>gui.ev,sys.net,sys.poll,sys.time,sys.env,sys.fs,sys.proc</td><td>-</td><td>X11 client over the core wire protocol (no Xlib/xcb): MIT-MAGIC-COOKIE-1 auth, windows, ICCCM/EWMH hints, keysym mapping, PutImage blits, CLIPBOARD/PRIMARY selections, XTEST with keysym rebinding (any...</td></tr>
 </tbody></table></div>
 <h2 id="guiev">gui.ev</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/ev.cx"><code>pkgs/gui/ev.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/ev.cx"><code>pkgs/gui/ev.cx</code></a></p>
 <p>Backend-neutral window events (gu_event), key codes and modifier bits for pkgs/gui backends</p>
 <p>gui.ev: backend-neutral window events and key codes shared by every pkgs/gui backend.</p>
 <p>A backend (gui.x11 today; Win32 and AppKit later) turns its native input into one gu_event
@@ -112,12 +112,12 @@ Shift and Caps Lock say. Constants are enums so that importers see them.</p>
 <pre class="code"><code>void gu_event_clear(gu_event *e)
 </code></pre>
 <p>Zero an event.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/ev.cx#L93">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/ev.cx#L93">source</a></p>
 <h3 id="gu_event_name"><a class="self" href="#gu_event_name">gu_event_name</a></h3>
 <pre class="code"><code>const char *gu_event_name(int type)
 </code></pre>
 <p>Short name of an event type, for logs and tests.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/ev.cx#L98">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/ev.cx#L98">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gu_ev_none"><td><code>GU_EV_NONE</code></td><td>const</td><td><code>GU_EV_NONE = 0</code></td><td></td></tr>
@@ -176,7 +176,7 @@ Shift and Caps Lock say. Constants are enums so that importers see them.</p>
 <tr id="gu_event"><td><code>gu_event</code></td><td>type</td><td><code>typedef struct gu_event</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="guigui">gui.gui</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx"><code>pkgs/gui/gui.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx"><code>pkgs/gui/gui.cx</code></a></p>
 <p>Backend-neutral top-level window: open, events, 0xXXRRGGBB framebuffer blit, title, size hints, clipboard (X11 today; Win32/AppKit later)</p>
 <p>gui.gui: backend-neutral top-level window with a pixel framebuffer, input events and the
 clipboard. Today the only backend is X11 (gui.x11, wire protocol, Linux/BSD and macOS with an
@@ -197,78 +197,78 @@ Each window has its own connection; gu_fd gives its descriptor for a caller's po
 <pre class="code"><code>const char *gu_backend_name(void)
 </code></pre>
 <p>Name of the backend gu_open would use here: &quot;x11&quot; or &quot;none&quot;.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L33">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L33">source</a></p>
 <h3 id="gu_open"><a class="self" href="#gu_open">gu_open</a></h3>
 <pre class="code"><code>int gu_open(gu_window *w, const char *title, int width, int height)
 </code></pre>
 <p>Open and show a W x H window titled TITLE (UTF-8). -ENOSYS where no backend exists,
 otherwise the backend's -errno (X11: -EINVAL without DISPLAY, -ECONNREFUSED/-ENOENT no server).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L39">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L39">source</a></p>
 <h3 id="gu_close"><a class="self" href="#gu_close">gu_close</a></h3>
 <pre class="code"><code>void gu_close(gu_window *w)
 </code></pre>
 <p>Close the window and its connection.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L65">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L65">source</a></p>
 <h3 id="gu_fd"><a class="self" href="#gu_fd">gu_fd</a></h3>
 <pre class="code"><code>int gu_fd(const gu_window *w)
 </code></pre>
 <p>Descriptor to poll for input (readable means gu_next has something).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L76">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L76">source</a></p>
 <h3 id="gu_next"><a class="self" href="#gu_next">gu_next</a></h3>
 <pre class="code"><code>int gu_next(gu_window *w, gu_event *e, long ms)
 </code></pre>
 <p>Next event, waiting at most MS (-1 forever, 0 poll): 1 event, 0 none, -errno. RESIZE events
 also update w-&gt;w and w-&gt;h.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L83">source</a></p>
 <h3 id="gu_blit"><a class="self" href="#gu_blit">gu_blit</a></h3>
 <pre class="code"><code>int gu_blit(gu_window *w, const uint32_t *px, long stride, int x, int y, int bw, int bh)
 </code></pre>
 <p>Copy the BW x BH rectangle PX (0xXXRRGGBB, STRIDE pixels per row) to (X, Y) of the window.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L92">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L92">source</a></p>
 <h3 id="gu_flush"><a class="self" href="#gu_flush">gu_flush</a></h3>
 <pre class="code"><code>int gu_flush(gu_window *w)
 </code></pre>
 <p>Wait until the server has processed every request so far; -EIO if one failed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L98">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L98">source</a></p>
 <h3 id="gu_set_title"><a class="self" href="#gu_set_title">gu_set_title</a></h3>
 <pre class="code"><code>int gu_set_title(gu_window *w, const char *title)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L103">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L103">source</a></p>
 <h3 id="gu_resize"><a class="self" href="#gu_resize">gu_resize</a></h3>
 <pre class="code"><code>int gu_resize(gu_window *w, int width, int height)
 </code></pre>
 <p>Ask for a new client size; a RESIZE event reports what the window manager granted.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L109">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L109">source</a></p>
 <h3 id="gu_size_hints"><a class="self" href="#gu_size_hints">gu_size_hints</a></h3>
 <pre class="code"><code>int gu_size_hints(gu_window *w, int min_w, int min_h, int step_w, int step_h, int base_w, int base_h)
 </code></pre>
 <p>Minimum size and resize step (a terminal's cell size) with the base size added to steps.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L115">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L115">source</a></p>
 <h3 id="gu_clip_set"><a class="self" href="#gu_clip_set">gu_clip_set</a></h3>
 <pre class="code"><code>int gu_clip_set(gu_window *w, int primary, const char *text, long n)
 </code></pre>
 <p>Put UTF-8 TEXT[N] on the clipboard (PRIMARY: 1 for the selection buffer, 0 the clipboard).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L121">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L121">source</a></p>
 <h3 id="gu_clip_request"><a class="self" href="#gu_clip_request">gu_clip_request</a></h3>
 <pre class="code"><code>int gu_clip_request(gu_window *w, int primary)
 </code></pre>
 <p>Ask for the clipboard text; a GU_EV_CLIP_TEXT event follows, then gu_clip_text has it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L127">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L127">source</a></p>
 <h3 id="gu_clip_text"><a class="self" href="#gu_clip_text">gu_clip_text</a></h3>
 <pre class="code"><code>const char *gu_clip_text(const gu_window *w, long *n)
 </code></pre>
 <p>Text of the last GU_EV_CLIP_TEXT (NUL terminated, length in *N); valid until the next one.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L133">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L133">source</a></p>
 <h3 id="gu_bell"><a class="self" href="#gu_bell">gu_bell</a></h3>
 <pre class="code"><code>int gu_bell(gu_window *w)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/gui.cx#L138">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/gui.cx#L138">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gu_window"><td><code>gu_window</code></td><td>type</td><td><code>typedef struct gu_window</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="guix11">gui.x11</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx"><code>pkgs/gui/x11.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx"><code>pkgs/gui/x11.cx</code></a></p>
 <p>X11 client over the core wire protocol (no Xlib/xcb): MIT-MAGIC-COOKIE-1 auth, windows, ICCCM/EWMH hints, keysym mapping, PutImage blits, CLIPBOARD/PRIMARY selections, XTEST with keysym rebinding (any Unicode character)</p>
 <p>gui.x11: X11 client speaking the core wire protocol directly (no Xlib, no xcb).</p>
 <p>Scope: connect over the Unix socket (or TCP for host:N displays) with MIT-MAGIC-COOKIE-1 from
@@ -291,83 +291,83 @@ the next x11_sync. All requests are written immediately; there is no output buff
 </code></pre>
 <p>Parse a DISPLAY value: &quot;:N[.S]&quot;, &quot;unix:N&quot;, &quot;host:N[.S]&quot;, or an absolute socket path
 ending in &quot;:N[.S]&quot; (macOS launchd form). 0 or -EINVAL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L131">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L131">source</a></p>
 <h3 id="x11_auth_pick"><a class="self" href="#x11_auth_pick">x11_auth_pick</a></h3>
 <pre class="code"><code>int x11_auth_pick(const unsigned char *b, long n, int display, x11_auth_t *out)
 </code></pre>
 <p>Pick a MIT-MAGIC-COOKIE-1 entry for display number DISPLAY from Xauthority bytes B[N].
 Entries for another display number are skipped; an entry with an empty number matches any.
 1 found, 0 none, -EINVAL malformed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L173">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L173">source</a></p>
 <h3 id="x11_auth_load"><a class="self" href="#x11_auth_load">x11_auth_load</a></h3>
 <pre class="code"><code>int x11_auth_load(int display, x11_auth_t *out)
 </code></pre>
 <p>Read $XAUTHORITY or $HOME/.Xauthority and pick a cookie (x11_auth_pick). 1, 0 none, -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L205">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L205">source</a></p>
 <h3 id="x11_setup_request"><a class="self" href="#x11_setup_request">x11_setup_request</a></h3>
 <pre class="code"><code>long x11_setup_request(unsigned char *dst, long cap, const x11_auth_t *a)
 </code></pre>
 <p>Build the connection setup request (byte order 'l', protocol 11.0) into DST[CAP].
 Length or -ENOSPC.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L228">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L228">source</a></p>
 <h3 id="x11_setup_parse"><a class="self" href="#x11_setup_parse">x11_setup_parse</a></h3>
 <pre class="code"><code>int x11_setup_parse(x11_conn *c, const unsigned char *b, long n, int screen)
 </code></pre>
 <p>Parse a successful setup reply B[N] (the whole reply, 8-byte header included) into C for
 screen SCREEN. 0; -EPROTO malformed; -EOPNOTSUPP no usable 24/32-bit TrueColor visual.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L245">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L245">source</a></p>
 <h3 id="x11_keysym_pick"><a class="self" href="#x11_keysym_pick">x11_keysym_pick</a></h3>
 <pre class="code"><code>unsigned x11_keysym_pick(const unsigned *syms, int n, unsigned state)
 </code></pre>
 <p>Choose the keysym of a keycode's group-1 list SYMS[N] for X key state STATE (core protocol
 rules: Shift, Lock as caps lock on letters, Mod2 as Num Lock on the keypad).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L333">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L333">source</a></p>
 <h3 id="x11_keysym_cp"><a class="self" href="#x11_keysym_cp">x11_keysym_cp</a></h3>
 <pre class="code"><code>int x11_keysym_cp(unsigned ks)
 </code></pre>
 <p>Unicode code point a keysym types, 0 for none.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L346">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L346">source</a></p>
 <h3 id="x11_keysym_key"><a class="self" href="#x11_keysym_key">x11_keysym_key</a></h3>
 <pre class="code"><code>int x11_keysym_key(unsigned ks)
 </code></pre>
 <p>GU_KEY_* code of a keysym: a named key, else its code point (lower case for letters so that
 shortcuts compare one value), else GU_KEY_UNKNOWN; 0 for NoSymbol.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L365">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L365">source</a></p>
 <h3 id="x11_state_mods"><a class="self" href="#x11_state_mods">x11_state_mods</a></h3>
 <pre class="code"><code>int x11_state_mods(unsigned state)
 </code></pre>
 <p>gu_event mods of an X key/button state</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L401">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L401">source</a></p>
 <h3 id="x11_keysym"><a class="self" href="#x11_keysym">x11_keysym</a></h3>
 <pre class="code"><code>unsigned x11_keysym(const x11_conn *c, int keycode, unsigned state)
 </code></pre>
 <p>Keysym for KEYCODE under STATE from the connection's keyboard map; 0 if none.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L413">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L413">source</a></p>
 <h3 id="x11_new_id"><a class="self" href="#x11_new_id">x11_new_id</a></h3>
 <pre class="code"><code>unsigned x11_new_id(x11_conn *c)
 </code></pre>
 <p>Allocate an XID for a resource created by the caller.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L544">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L544">source</a></p>
 <h3 id="x11_intern"><a class="self" href="#x11_intern">x11_intern</a></h3>
 <pre class="code"><code>long x11_intern(x11_conn *c, const char *name, int only_if_exists)
 </code></pre>
 <p>Intern NAME; atom id &gt; 0 or -errno. ONLY_IF_EXISTS: 1 to not create it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L547">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L547">source</a></p>
 <h3 id="x11_atom_name"><a class="self" href="#x11_atom_name">x11_atom_name</a></h3>
 <pre class="code"><code>long x11_atom_name(x11_conn *c, unsigned atom, char *dst, long cap)
 </code></pre>
 <p>Name of atom ATOM into DST[CAP]; length or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L572">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L572">source</a></p>
 <h3 id="x11_close"><a class="self" href="#x11_close">x11_close</a></h3>
 <pre class="code"><code>void x11_close(x11_conn *c)
 </code></pre>
 <p>Free a connection object (closes the socket).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L635">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L635">source</a></p>
 <h3 id="x11_refusal"><a class="self" href="#x11_refusal">x11_refusal</a></h3>
 <pre class="code"><code>const char *x11_refusal(void)
 </code></pre>
 <p>The reason the server gave for the last refused connection (&quot;&quot; if none).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L646">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L646">source</a></p>
 <h3 id="x11_open"><a class="self" href="#x11_open">x11_open</a></h3>
 <pre class="code"><code>int x11_open(const char *display, x11_conn **out)
 </code></pre>
@@ -375,153 +375,153 @@ shortcuts compare one value), else GU_KEY_UNKNOWN; 0 for NoSymbol.</p>
 -EINVAL bad or missing DISPLAY, -ECONNREFUSED/-ENOENT no server, -EACCES refused (the
 server's reason: x11_refusal), -EOPNOTSUPP unsupported visual. Letters fold to lower case in
 GU_KEY_* codes only for ASCII and Latin-1.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L652">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L652">source</a></p>
 <h3 id="x11_fd"><a class="self" href="#x11_fd">x11_fd</a></h3>
 <pre class="code"><code>int x11_fd(const x11_conn *c)
 </code></pre>
 <p>Socket of the connection, for the caller's poll loop.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L710">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L710">source</a></p>
 <h3 id="x11_sync"><a class="self" href="#x11_sync">x11_sync</a></h3>
 <pre class="code"><code>int x11_sync(x11_conn *c)
 </code></pre>
 <p>Round trip (GetInputFocus). 0, or -EIO once for a protocol error raised by a request without
 a reply since the last sync; x11_last_error describes it until the next error.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L714">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L714">source</a></p>
 <h3 id="x11_last_error"><a class="self" href="#x11_last_error">x11_last_error</a></h3>
 <pre class="code"><code>int x11_last_error(x11_conn *c, int *major, unsigned *value)
 </code></pre>
 <p>The last protocol error: code (0 none), major opcode and bad value. Clears it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L732">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L732">source</a></p>
 <h3 id="x11_change_property"><a class="self" href="#x11_change_property">x11_change_property</a></h3>
 <pre class="code"><code>int x11_change_property(x11_conn *c, unsigned win, unsigned prop, unsigned type, int format, const void *data, long n)
 </code></pre>
 <p>Change property PROP of WIN to DATA (N units of FORMAT bits) with TYPE.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L761">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L761">source</a></p>
 <h3 id="x11_get_property"><a class="self" href="#x11_get_property">x11_get_property</a></h3>
 <pre class="code"><code>long x11_get_property(x11_conn *c, unsigned win, unsigned prop, int del, unsigned char *dst, long cap, unsigned *type, int *format)
 </code></pre>
 <p>Read property PROP of WIN (at most CAP bytes) into DST; *TYPE and *FORMAT receive the
 property's type and format. Length in bytes, 0 when absent (*TYPE 0), or -errno. DELETE: 1 to
 delete it after reading.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L787">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L787">source</a></p>
 <h3 id="x11_set_title"><a class="self" href="#x11_set_title">x11_set_title</a></h3>
 <pre class="code"><code>int x11_set_title(x11_conn *c, unsigned win, const char *title)
 </code></pre>
 <p>Set the window title (WM_NAME, _NET_WM_NAME, _NET_WM_ICON_NAME) to UTF-8 TITLE.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L813">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L813">source</a></p>
 <h3 id="x11_set_size_hints"><a class="self" href="#x11_set_size_hints">x11_set_size_hints</a></h3>
 <pre class="code"><code>int x11_set_size_hints(x11_conn *c, unsigned win, int min_w, int min_h, int inc_w, int inc_h, int base_w, int base_h)
 </code></pre>
 <p>WM_NORMAL_HINTS: minimum size, resize increments and base size (0 to leave one out).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L825">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L825">source</a></p>
 <h3 id="x11_set_class"><a class="self" href="#x11_set_class">x11_set_class</a></h3>
 <pre class="code"><code>int x11_set_class(x11_conn *c, unsigned win, const char *instance, const char *klass)
 </code></pre>
 <p>WM_CLASS = INSTANCE, CLASS.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L840">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L840">source</a></p>
 <h3 id="x11_create_window"><a class="self" href="#x11_create_window">x11_create_window</a></h3>
 <pre class="code"><code>long x11_create_window(x11_conn *c, int x, int y, int w, int h)
 </code></pre>
 <p>Create a top-level InputOutput window W x H at X,Y with a black background, all input events
 selected, WM_DELETE_WINDOW and _NET_WM_PING protocols and _NET_WM_PID. Window id or -errno.
 It is not mapped: call x11_map.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L854">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L854">source</a></p>
 <h3 id="x11_map"><a class="self" href="#x11_map">x11_map</a></h3>
 <pre class="code"><code>int x11_map(x11_conn *c, unsigned win)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L893">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L893">source</a></p>
 <h3 id="x11_unmap"><a class="self" href="#x11_unmap">x11_unmap</a></h3>
 <pre class="code"><code>int x11_unmap(x11_conn *c, unsigned win)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L894">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L894">source</a></p>
 <h3 id="x11_destroy_window"><a class="self" href="#x11_destroy_window">x11_destroy_window</a></h3>
 <pre class="code"><code>int x11_destroy_window(x11_conn *c, unsigned win)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L896">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L896">source</a></p>
 <h3 id="x11_resize"><a class="self" href="#x11_resize">x11_resize</a></h3>
 <pre class="code"><code>int x11_resize(x11_conn *c, unsigned win, int w, int h)
 </code></pre>
 <p>Resize WIN's client area to W x H.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L905">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L905">source</a></p>
 <h3 id="x11_focus"><a class="self" href="#x11_focus">x11_focus</a></h3>
 <pre class="code"><code>int x11_focus(x11_conn *c, unsigned win)
 </code></pre>
 <p>Give WIN the input focus (revert to parent).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L915">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L915">source</a></p>
 <h3 id="x11_bell"><a class="self" href="#x11_bell">x11_bell</a></h3>
 <pre class="code"><code>int x11_bell(x11_conn *c, int percent)
 </code></pre>
 <p>Ring the bell at PERCENT (-100..100).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L923">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L923">source</a></p>
 <h3 id="x11_create_gc"><a class="self" href="#x11_create_gc">x11_create_gc</a></h3>
 <pre class="code"><code>long x11_create_gc(x11_conn *c, unsigned win)
 </code></pre>
 <p>Create a graphics context for drawable WIN (graphics exposures off). GC id or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L931">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L931">source</a></p>
 <h3 id="x11_free_gc"><a class="self" href="#x11_free_gc">x11_free_gc</a></h3>
 <pre class="code"><code>int x11_free_gc(x11_conn *c, unsigned gc)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L942">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L942">source</a></p>
 <h3 id="x11_put_rows_max"><a class="self" href="#x11_put_rows_max">x11_put_rows_max</a></h3>
 <pre class="code"><code>int x11_put_rows_max(const x11_conn *c, int w)
 </code></pre>
 <p>Rows of width W that fit one PutImage request on C.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L945">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L945">source</a></p>
 <h3 id="x11_put_image"><a class="self" href="#x11_put_image">x11_put_image</a></h3>
 <pre class="code"><code>int x11_put_image(x11_conn *c, unsigned win, unsigned gc, int x, int y, int w, int h, const uint32_t *px, long stride)
 </code></pre>
 <p>Blit the W x H rectangle of PX (0xXXRRGGBB pixels, STRIDE pixels per row, first pixel of the
 rectangle at PX) to (X, Y) of WIN with GC, as PutImage ZPixmap strips.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L954">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L954">source</a></p>
 <h3 id="x11_get_image"><a class="self" href="#x11_get_image">x11_get_image</a></h3>
 <pre class="code"><code>int x11_get_image(x11_conn *c, unsigned win, int x, int y, int w, int h, uint32_t *dst)
 </code></pre>
 <p>Read back the W x H rectangle at (X, Y) of WIN into DST (0x00RRGGBB, W pixels per row);
 used by tests to verify blits. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L999">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L999">source</a></p>
 <h3 id="x11_clip_set"><a class="self" href="#x11_clip_set">x11_clip_set</a></h3>
 <pre class="code"><code>int x11_clip_set(x11_conn *c, unsigned win, int which, const char *text, long n)
 </code></pre>
 <p>Own selection WHICH from window WIN with UTF-8 TEXT[N].</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1032">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1032">source</a></p>
 <h3 id="x11_clip_request"><a class="self" href="#x11_clip_request">x11_clip_request</a></h3>
 <pre class="code"><code>int x11_clip_request(x11_conn *c, unsigned win, int which)
 </code></pre>
 <p>Ask for the text of selection WHICH, delivered to WIN; a GU_EV_CLIP_TEXT event follows from
 x11_next_event (empty text when there is none), then x11_clip_text has it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1060">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1060">source</a></p>
 <h3 id="x11_clip_text"><a class="self" href="#x11_clip_text">x11_clip_text</a></h3>
 <pre class="code"><code>const char *x11_clip_text(const x11_conn *c, long *n)
 </code></pre>
 <p>Text received by the last GU_EV_CLIP_TEXT (NUL terminated) and its length in *N.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1069">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1069">source</a></p>
 <h3 id="x11_translate"><a class="self" href="#x11_translate">x11_translate</a></h3>
 <pre class="code"><code>int x11_translate(x11_conn *c, const unsigned char *ev, gu_event *e)
 </code></pre>
 <p>Translate raw event EV; 1 when E is filled, 0 when the event is handled internally or not
 of interest.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1183">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1183">source</a></p>
 <h3 id="x11_next_event"><a class="self" href="#x11_next_event">x11_next_event</a></h3>
 <pre class="code"><code>int x11_next_event(x11_conn *c, gu_event *e, long ms)
 </code></pre>
 <p>Next translated event, waiting at most MS (-1 forever, 0 poll). 1 event, 0 none, -errno.
 An auto-repeat KeyRelease/KeyPress pair is reported as one KEY_DOWN with repeat=1.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1307">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1307">source</a></p>
 <h3 id="x11_send_event"><a class="self" href="#x11_send_event">x11_send_event</a></h3>
 <pre class="code"><code>int x11_send_event(x11_conn *c, unsigned dest, unsigned mask, const unsigned char *ev)
 </code></pre>
 <p>SendEvent: deliver the 32-byte event EV to window DEST (MASK 0: to its owner client).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1332">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1332">source</a></p>
 <h3 id="x11_send_delete"><a class="self" href="#x11_send_delete">x11_send_delete</a></h3>
 <pre class="code"><code>int x11_send_delete(x11_conn *c, unsigned win)
 </code></pre>
 <p>Ask window WIN (of any client) to close as a window manager would: a WM_PROTOCOLS
 ClientMessage carrying WM_DELETE_WINDOW.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1343">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1343">source</a></p>
 <h3 id="x11_query_extension"><a class="self" href="#x11_query_extension">x11_query_extension</a></h3>
 <pre class="code"><code>int x11_query_extension(x11_conn *c, const char *name)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1377">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1377">source</a></p>
 <h3 id="x11_damage_start"><a class="self" href="#x11_damage_start">x11_damage_start</a></h3>
 <pre class="code"><code>int x11_damage_start(x11_conn *c)
 </code></pre>
@@ -529,19 +529,19 @@ ClientMessage carrying WM_DELETE_WINDOW.</p>
 returns a GU_EV_DAMAGE event (x, y, w, h = bounding box of everything that changed since the previous one) after a change,
 and the server's damage region is reset each time one is read, so the next change raises the next event. A reader that scans
 the screen only after such an event needs no polling. 0, -EOPNOTSUPP when the server has no DAMAGE, or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1386">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1386">source</a></p>
 <h3 id="x11_fake_input"><a class="self" href="#x11_fake_input">x11_fake_input</a></h3>
 <pre class="code"><code>int x11_fake_input(x11_conn *c, int type, int detail, int x, int y)
 </code></pre>
 <p>Inject a core input event through XTEST: TYPE 2 KeyPress, 3 KeyRelease, 4 ButtonPress,
 5 ButtonRelease, 6 MotionNotify (absolute X, Y on the root); DETAIL keycode or button.
 -EOPNOTSUPP when the server has no XTEST.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1414">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1414">source</a></p>
 <h3 id="x11_keycode_of"><a class="self" href="#x11_keycode_of">x11_keycode_of</a></h3>
 <pre class="code"><code>int x11_keycode_of(const x11_conn *c, unsigned keysym)
 </code></pre>
 <p>A keycode that produces KEYSYM without modifiers (column 0), 0 if none.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1432">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1432">source</a></p>
 <h3 id="x11_set_keysym"><a class="self" href="#x11_set_keysym">x11_set_keysym</a></h3>
 <pre class="code"><code>int x11_set_keysym(x11_conn *c, int kc, unsigned keysym)
 </code></pre>
@@ -549,27 +549,27 @@ the screen only after such an event needs no polling. 0, -EOPNOTSUPP when the se
 keycode), on the server and in this connection's copy. With x11_fake_input this types
 characters the layout has no key for (any Unicode keysym 0x01000000 + code point). Every
 client gets MappingNotify and reloads; let it do so before pressing KC.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1444">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1444">source</a></p>
 <h3 id="x11_free_keycodes"><a class="self" href="#x11_free_keycodes">x11_free_keycodes</a></h3>
 <pre class="code"><code>int x11_free_keycodes(const x11_conn *c, int *out, int max)
 </code></pre>
 <p>Keycodes that have no keysym at all (free for x11_set_keysym), highest first, into OUT; count.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1457">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1457">source</a></p>
 <h3 id="x11_keycode_shifted"><a class="self" href="#x11_keycode_shifted">x11_keycode_shifted</a></h3>
 <pre class="code"><code>int x11_keycode_shifted(const x11_conn *c, unsigned keysym)
 </code></pre>
 <p>A keycode whose shifted column (1) is KEYSYM, 0 if none.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1471">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1471">source</a></p>
 <h3 id="x11_root"><a class="self" href="#x11_root">x11_root</a></h3>
 <pre class="code"><code>unsigned x11_root(const x11_conn *c)
 </code></pre>
 <p>The root window of the connection's screen (capture source, XTEST target).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1480">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1480">source</a></p>
 <h3 id="x11_screen_info"><a class="self" href="#x11_screen_info">x11_screen_info</a></h3>
 <pre class="code"><code>int x11_screen_info(const x11_conn *c, int *w, int *h, int *depth, const char **vendor)
 </code></pre>
 <p>Server facts for diagnostics: screen size, depth and vendor.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/gui/x11.cx#L1483">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/gui/x11.cx#L1483">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="x11_in_cap"><td><code>X11_IN_CAP</code></td><td>const</td><td><code>X11_IN_CAP = 1 &lt;&lt; 20</code></td><td>input buffer: one reply up to 1 MiB</td></tr>
@@ -589,7 +589,7 @@ client gets MappingNotify and reloads; let it do so before pressing KC.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/18c4f508a7704d1620b023b76f2587f0e7481604/docs/api">cx-pkgs docs/api</a> at <code>18c4f508a770</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

@@ -64,7 +64,7 @@
 </ul></nav>
 <article>
 <h1>font — <code>pkgs/font</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/README.md"><code>pkgs/font/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/README.md"><code>pkgs/font/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#fontcff"><code>font.cff</code></a></td><td><code>#pragma cx use font.cff</code></td><td>0.1.0</td><td>font.outline</td><td>-</td><td>CFF (OpenType CFF table) glyph outlines: Type 2 charstrings, subrs, CID-keyed fonts</td></tr>
 <tr><td><a href="#fontglyph"><code>font.glyph</code></a></td><td><code>#pragma cx use font.glyph</code></td><td>0.1.0</td><td>font.outline,font.sfnt,font.raster,textx.width,mem.heap,sys.fs,sys.mem</td><td>-</td><td>Terminal font set: primary face plus lazy fallbacks, cell metrics, wide glyphs, FIFO glyph cache</td></tr>
@@ -73,7 +73,7 @@
 <tr><td><a href="#fontsfnt"><code>font.sfnt</code></a></td><td><code>#pragma cx use font.sfnt</code></td><td>0.1.0</td><td>font.outline,font.cff</td><td>-</td><td>TrueType/OpenType files and collections: metrics, cmap, hmtx, glyf/CFF outlines, kern</td></tr>
 </tbody></table></div>
 <h2 id="fontcff">font.cff</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/cff.cx"><code>pkgs/font/cff.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/cff.cx"><code>pkgs/font/cff.cx</code></a></p>
 <p>CFF (OpenType CFF table) glyph outlines: Type 2 charstrings, subrs, CID-keyed fonts</p>
 <p>CFF (Compact Font Format 1, the OpenType 'CFF ' table) glyph outlines.</p>
 <p>Written from Adobe's CFF specification (#5176) and Type 2 charstring specification (#5177).
@@ -112,17 +112,17 @@ is read outside [d, d + n) and no call loops without bound. A cf_font holds no h
 <pre class="code"><code>int cf_open(cf_font *c, const unsigned char *d, long n)
 </code></pre>
 <p>Read the CFF table D of N bytes into C; 0 or a negative FO_* code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/cff.cx#L244">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/cff.cx#L244">source</a></p>
 <h3 id="cf_glyphs"><a class="self" href="#cf_glyphs">cf_glyphs</a></h3>
 <pre class="code"><code>int cf_glyphs(const cf_font *c)
 </code></pre>
 <p>Number of glyphs (the CharStrings INDEX count).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/cff.cx#L314">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/cff.cx#L314">source</a></p>
 <h3 id="cf_outline"><a class="self" href="#cf_outline">cf_outline</a></h3>
 <pre class="code"><code>int cf_outline(const cf_font *c, int gid, fo_outline *o)
 </code></pre>
 <p>Reset O and append glyph GID in font units, y up; 0 or a negative FO_* code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/cff.cx#L803">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/cff.cx#L803">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cf_dict_args"><td><code>CF_DICT_ARGS</code></td><td>const</td><td><code>CF_DICT_ARGS = 48</code></td><td></td></tr>
@@ -132,7 +132,7 @@ is read outside [d, d + n) and no call loops without bound. A cf_font holds no h
 <tr id="cf_cs"><td><code>cf_cs</code></td><td>type</td><td><code>typedef struct cf_cs</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="fontglyph">font.glyph</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx"><code>pkgs/font/glyph.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx"><code>pkgs/font/glyph.cx</code></a></p>
 <p>Terminal font set: primary face plus lazy fallbacks, cell metrics, wide glyphs, FIFO glyph cache</p>
 <p>font set with fallback and a glyph cache for a terminal cell grid.</p>
 <p>A set holds font sources in priority order: the first added is the primary face (its metrics
@@ -158,53 +158,53 @@ font.raster. Errors are the FO_* codes of font.outline. A set is single-threaded
 <pre class="code"><code>int fg_new(fg_set **out, long cap)
 </code></pre>
 <p>New empty set whose cache holds CAP glyphs; free it with fg_free.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L86">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L86">source</a></p>
 <h3 id="fg_clear"><a class="self" href="#fg_clear">fg_clear</a></h3>
 <pre class="code"><code>void fg_clear(fg_set *s)
 </code></pre>
 <p>Empty the glyph cache (sources stay).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L106">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L106">source</a></p>
 <h3 id="fg_free"><a class="self" href="#fg_free">fg_free</a></h3>
 <pre class="code"><code>void fg_free(fg_set *s)
 </code></pre>
 <p>Free the set, its cache and the files it opened.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L129">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L129">source</a></p>
 <h3 id="fg_add_file"><a class="self" href="#fg_add_file">fg_add_file</a></h3>
 <pre class="code"><code>int fg_add_file(fg_set *s, const char *path)
 </code></pre>
 <p>Add a font file (.ttf, .otf, .ttc, .otc). The primary (first) source is opened at once and its
 errors returned; a fallback is opened when first needed. Returns the source index.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L188">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L188">source</a></p>
 <h3 id="fg_add_memory"><a class="self" href="#fg_add_memory">fg_add_memory</a></h3>
 <pre class="code"><code>int fg_add_memory(fg_set *s, const unsigned char *d, long n)
 </code></pre>
 <p>Add font bytes owned by the caller (they must outlive the set). Returns the source index.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L208">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L208">source</a></p>
 <h3 id="fg_sources"><a class="self" href="#fg_sources">fg_sources</a></h3>
 <pre class="code"><code>int fg_sources(const fg_set *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L224">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L224">source</a></p>
 <h3 id="fg_source_state"><a class="self" href="#fg_source_state">fg_source_state</a></h3>
 <pre class="code"><code>int fg_source_state(const fg_set *s, int i)
 </code></pre>
 <p>1 opened, 0 not opened yet, -1 failed to open.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L227">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L227">source</a></p>
 <h3 id="fg_metrics_get"><a class="self" href="#fg_metrics_get">fg_metrics_get</a></h3>
 <pre class="code"><code>int fg_metrics_get(fg_set *s, int px, fg_metrics *m)
 </code></pre>
 <p>Cell metrics of the primary face at pixel height PX.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L244">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L244">source</a></p>
 <h3 id="fg_glyph"><a class="self" href="#fg_glyph">fg_glyph</a></h3>
 <pre class="code"><code>int fg_glyph(fg_set *s, unsigned long cp, int px, fg_glyph_t *g)
 </code></pre>
 <p>Glyph for CP at PX. 1 and *G filled when a source has it; 0 when none has (G holds the cell
 width only); FO_* on error.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L356">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L356">source</a></p>
 <h3 id="fg_stats"><a class="self" href="#fg_stats">fg_stats</a></h3>
 <pre class="code"><code>void fg_stats(const fg_set *s, long *hits, long *misses, long *evictions, long *entries)
 </code></pre>
 <p>Cache counters: hits, misses, evictions and resident entries.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/glyph.cx#L396">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/glyph.cx#L396">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="fg_metrics"><td><code>fg_metrics</code></td><td>type</td><td><code>typedef struct fg_metrics</code></td><td></td></tr>
@@ -214,7 +214,7 @@ width only); FO_* on error.</p>
 <tr id="fg_set"><td><code>fg_set</code></td><td>type</td><td><code>typedef struct fg_set</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="fontoutline">font.outline</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx"><code>pkgs/font/outline.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx"><code>pkgs/font/outline.cx</code></a></p>
 <p>Glyph outline buffer (move, line, quadratic, cubic, close) and the font package error codes</p>
 <p>glyph outline buffer shared by the font parsers and the rasterizer.</p>
 <p>A parser (font.sfnt for glyf, font.cff for CFF) appends contours in font units, y up:
@@ -229,44 +229,44 @@ are the negative values below.</p>
 <pre class="code"><code>void fo_reset(fo_outline *o)
 </code></pre>
 <p>Empty O for a new glyph.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L33">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L33">source</a></p>
 <h3 id="fo_close"><a class="self" href="#fo_close">fo_close</a></h3>
 <pre class="code"><code>int fo_close(fo_outline *o)
 </code></pre>
 <p>End the open contour (a no-op when none is open).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L71">source</a></p>
 <h3 id="fo_move"><a class="self" href="#fo_move">fo_move</a></h3>
 <pre class="code"><code>int fo_move(fo_outline *o, float x, float y)
 </code></pre>
 <p>Start a contour at (X, Y), closing an open one first.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L79">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L79">source</a></p>
 <h3 id="fo_line"><a class="self" href="#fo_line">fo_line</a></h3>
 <pre class="code"><code>int fo_line(fo_outline *o, float x, float y)
 </code></pre>
 <p>Straight segment from the current point to (X, Y).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L91">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L91">source</a></p>
 <h3 id="fo_quad"><a class="self" href="#fo_quad">fo_quad</a></h3>
 <pre class="code"><code>int fo_quad(fo_outline *o, float cx, float cy, float x, float y)
 </code></pre>
 <p>Quadratic segment through control point (CX, CY) to (X, Y).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L99">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L99">source</a></p>
 <h3 id="fo_cubic"><a class="self" href="#fo_cubic">fo_cubic</a></h3>
 <pre class="code"><code>int fo_cubic(fo_outline *o, float c1x, float c1y, float c2x, float c2y, float x, float y)
 </code></pre>
 <p>Cubic segment through control points (C1X, C1Y) and (C2X, C2Y) to (X, Y).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L107">source</a></p>
 <h3 id="fo_count"><a class="self" href="#fo_count">fo_count</a></h3>
 <pre class="code"><code>long fo_count(const fo_outline *o)
 </code></pre>
 <p>Segments (MOVE..CLOSE) in the outline; 0 for an empty glyph such as the space.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/outline.cx#L115">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/outline.cx#L115">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="fo_ebadf"><td><code>FO_EBADF</code></td><td>const</td><td><code>FO_EBADF = -9 };</code></td><td></td></tr>
 <tr id="fo_outline"><td><code>fo_outline</code></td><td>type</td><td><code>typedef struct fo_outline</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="fontraster">font.raster</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/raster.cx"><code>pkgs/font/raster.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/raster.cx"><code>pkgs/font/raster.cx</code></a></p>
 <p>Anti-aliased scanline rasterizer: outline to 8-bit coverage (exact area, nonzero winding)</p>
 <p>anti-aliased scanline rasterizer: outline to 8-bit coverage.</p>
 <p>fr_box gives the pixel box of an outline drawn at scale SX x SY (pixels per font unit) with its
@@ -288,18 +288,18 @@ is static, so fr_render is not reentrant). An empty outline gives a 0 x 0 box an
 <pre class="code"><code>int fr_box(const fo_outline *o, float sx, float sy, fr_rect *b)
 </code></pre>
 <p>Pixel box of O at scale SX x SY, origin on the pen position, y down.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/raster.cx#L37">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/raster.cx#L37">source</a></p>
 <h3 id="fr_render"><a class="self" href="#fr_render">fr_render</a></h3>
 <pre class="code"><code>int fr_render(const fo_outline *o, float sx, float sy, unsigned char *out, long cap, fr_rect *b)
 </code></pre>
 <p>Rasterize O at scale SX x SY into OUT (CAP bytes); *B receives the box (see fr_box).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/raster.cx#L156">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/raster.cx#L156">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="fr_rect"><td><code>fr_rect</code></td><td>type</td><td><code>typedef struct fr_rect</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="fontsfnt">font.sfnt</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx"><code>pkgs/font/sfnt.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx"><code>pkgs/font/sfnt.cx</code></a></p>
 <p>TrueType/OpenType files and collections: metrics, cmap, hmtx, glyf/CFF outlines, kern</p>
 <p>OpenType / TrueType font files: faces, metrics, cmap, outlines, kerning.</p>
 <p>sf_open reads one face of a font file held in memory: a plain sfnt ('true', 0x00010000 or
@@ -329,62 +329,62 @@ is full. Nothing is read outside the given bytes.</p>
 <pre class="code"><code>int sf_faces(const unsigned char *d, long n)
 </code></pre>
 <p>Faces in the file: the collection's count, 1 for a plain sfnt, FO_EINVAL otherwise.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L80">source</a></p>
 <h3 id="sf_open"><a class="self" href="#sf_open">sf_open</a></h3>
 <pre class="code"><code>int sf_open(sf_face *f, const unsigned char *d, long n, int index)
 </code></pre>
 <p>Read face INDEX of the font file D (N bytes) into F; 0 or a negative FO_* code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L100">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L100">source</a></p>
 <h3 id="sf_glyph"><a class="self" href="#sf_glyph">sf_glyph</a></h3>
 <pre class="code"><code>int sf_glyph(const sf_face *f, unsigned long cp)
 </code></pre>
 <p>Glyph id for code point CP, 0 when the face has none (or the id is out of range).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L256">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L256">source</a></p>
 <h3 id="sf_advance"><a class="self" href="#sf_advance">sf_advance</a></h3>
 <pre class="code"><code>int sf_advance(const sf_face *f, int gid, int *adv, int *lsb)
 </code></pre>
 <p>Advance width and left side bearing of glyph GID in font units.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L269">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L269">source</a></p>
 <h3 id="sf_upem"><a class="self" href="#sf_upem">sf_upem</a></h3>
 <pre class="code"><code>int sf_upem(const sf_face *f)
 </code></pre>
 <p>Units per em.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L284">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L284">source</a></p>
 <h3 id="sf_ascent"><a class="self" href="#sf_ascent">sf_ascent</a></h3>
 <pre class="code"><code>int sf_ascent(const sf_face *f)
 </code></pre>
 <p>Ascent in font units (see the header for the source table).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L286">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L286">source</a></p>
 <h3 id="sf_descent"><a class="self" href="#sf_descent">sf_descent</a></h3>
 <pre class="code"><code>int sf_descent(const sf_face *f)
 </code></pre>
 <p>Descent in font units, negative below the baseline.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L288">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L288">source</a></p>
 <h3 id="sf_line_gap"><a class="self" href="#sf_line_gap">sf_line_gap</a></h3>
 <pre class="code"><code>int sf_line_gap(const sf_face *f)
 </code></pre>
 <p>Line gap in font units.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L290">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L290">source</a></p>
 <h3 id="sf_glyph_count"><a class="self" href="#sf_glyph_count">sf_glyph_count</a></h3>
 <pre class="code"><code>int sf_glyph_count(const sf_face *f)
 </code></pre>
 <p>Number of glyphs in the face.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L292">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L292">source</a></p>
 <h3 id="sf_is_cff"><a class="self" href="#sf_is_cff">sf_is_cff</a></h3>
 <pre class="code"><code>int sf_is_cff(const sf_face *f)
 </code></pre>
 <p>1 when the outlines are CFF, 0 for TrueType glyf.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L294">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L294">source</a></p>
 <h3 id="sf_kern"><a class="self" href="#sf_kern">sf_kern</a></h3>
 <pre class="code"><code>int sf_kern(const sf_face *f, int left, int right)
 </code></pre>
 <p>Kerning between glyphs LEFT and RIGHT in font units (0 without a kern table).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L299">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L299">source</a></p>
 <h3 id="sf_outline"><a class="self" href="#sf_outline">sf_outline</a></h3>
 <pre class="code"><code>int sf_outline(const sf_face *f, int gid, fo_outline *o)
 </code></pre>
 <p>Reset O and append glyph GID in font units, y up. An empty glyph (space) leaves O empty.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/font/sfnt.cx#L564">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/font/sfnt.cx#L564">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sf_face"><td><code>sf_face</code></td><td>type</td><td><code>typedef struct sf_face</code></td><td></td></tr>
@@ -393,7 +393,7 @@ is full. Nothing is read outside the given bytes.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/18c4f508a7704d1620b023b76f2587f0e7481604/docs/api">cx-pkgs docs/api</a> at <code>18c4f508a770</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

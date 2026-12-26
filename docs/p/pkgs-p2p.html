@@ -104,6 +104,25 @@
 <li><a href="#dcutr_wait_sync">dcutr_wait_sync</a></li>
 <li><a href="#dcutr_initiate">dcutr_initiate</a></li>
 </ul></li>
+<li><a href="#p2pdgram">p2p.dgram</a><ul>
+<li><a href="#dg_set_random">dg_set_random</a></li>
+<li><a href="#dg_set_clock">dg_set_clock</a></li>
+<li><a href="#dg_kx_begin">dg_kx_begin</a></li>
+<li><a href="#dg_kx_end">dg_kx_end</a></li>
+<li><a href="#dg_seal">dg_seal</a></li>
+<li><a href="#dg_keepalive">dg_keepalive</a></li>
+<li><a href="#dg_open">dg_open</a></li>
+<li><a href="#dg_needs_rekey">dg_needs_rekey</a></li>
+<li><a href="#dg_wipe">dg_wipe</a></li>
+<li><a href="#dg_kx_stream">dg_kx_stream</a></li>
+<li><a href="#dg_kx_stream_gated">dg_kx_stream_gated</a></li>
+<li><a href="#dg_resp_init">dg_resp_init</a></li>
+<li><a href="#dg_resp_gate">dg_resp_gate</a></li>
+<li><a href="#dg_resp_allow_any">dg_resp_allow_any</a></li>
+<li><a href="#dg_resp_ready">dg_resp_ready</a></li>
+<li><a href="#dg_resp_session">dg_resp_session</a></li>
+<li><a href="#dg_kx_serve">dg_kx_serve</a></li>
+</ul></li>
 <li><a href="#p2pdisco">p2p.disco</a><ul>
 <li><a href="#disco_parse_boot">disco_parse_boot</a></li>
 <li><a href="#disco_bootstrap">disco_bootstrap</a></li>
@@ -234,6 +253,26 @@
 <li><a href="#ma_ip4_tcp">ma_ip4_tcp</a></li>
 <li><a href="#ma_append">ma_append</a></li>
 </ul></li>
+<li><a href="#p2pmember">p2p.member</a><ul>
+<li><a href="#mem_init">mem_init</a></li>
+<li><a href="#mem_issue">mem_issue</a></li>
+<li><a href="#mem_cert_check">mem_cert_check</a></li>
+<li><a href="#mem_set_cert">mem_set_cert</a></li>
+<li><a href="#mem_crl_issue">mem_crl_issue</a></li>
+<li><a href="#mem_crl_apply">mem_crl_apply</a></li>
+<li><a href="#mem_gate">mem_gate</a></li>
+<li><a href="#mem_is_admitted">mem_is_admitted</a></li>
+<li><a href="#mem_admit_cert">mem_admit_cert</a></li>
+<li><a href="#mem_admit_key">mem_admit_key</a></li>
+<li><a href="#mem_forget">mem_forget</a></li>
+<li><a href="#mem_forget_conn">mem_forget_conn</a></li>
+<li><a href="#mem_gate_fn">mem_gate_fn</a></li>
+<li><a href="#mem_admit">mem_admit</a></li>
+<li><a href="#mem_push_crl">mem_push_crl</a></li>
+<li><a href="#mem_serve">mem_serve</a></li>
+<li><a href="#mem_crl_save">mem_crl_save</a></li>
+<li><a href="#mem_crl_load">mem_crl_load</a></li>
+</ul></li>
 <li><a href="#p2pmf">p2p.mf</a><ul>
 <li><a href="#mf_uv_put">mf_uv_put</a></li>
 <li><a href="#mf_uv_get">mf_uv_get</a></li>
@@ -269,6 +308,7 @@
 <li><a href="#pnet_psk_parse">pnet_psk_parse</a></li>
 <li><a href="#pnet_psk_format">pnet_psk_format</a></li>
 <li><a href="#pnet_psk_new">pnet_psk_new</a></li>
+<li><a href="#pnet_set_random">pnet_set_random</a></li>
 <li><a href="#pnet_fingerprint">pnet_fingerprint</a></li>
 </ul></li>
 <li><a href="#p2prelay">p2p.relay</a><ul>
@@ -309,24 +349,26 @@
 <tr><td><a href="#p2pcbor"><code>p2p.cbor</code></a></td><td><code>#pragma cx use p2p.cbor</code></td><td>0.1.0</td><td>mem.bytes,p2p.mf</td><td><code>pkgs/p2p/check-cbor.cx</code></td><td>DAG-CBOR codec: strict validator, link walker, writer (RFC 8949, IPLD dag-cbor)</td></tr>
 <tr><td><a href="#p2pconnmgr"><code>p2p.connmgr</code></a></td><td><code>#pragma cx use p2p.connmgr</code></td><td>0.1.0</td><td>mem.bytes,p2p.host,sys.time</td><td><code>pkgs/p2p/check-connmgr.cx</code></td><td>connection manager: per-peer and total limits, idle close, protected peers, dial back-off</td></tr>
 <tr><td><a href="#p2pdcutr"><code>p2p.dcutr</code></a></td><td><code>#pragma cx use p2p.dcutr</code></td><td>0.1.0</td><td>mem.bytes,p2p.host,p2p.mf,p2p.pb,sys.time</td><td><code>pkgs/p2p/check-dcutr.cx</code></td><td>DCUtR hole punching signalling (/libp2p/dcutr CONNECT/SYNC, rtt) for relayed connections</td></tr>
+<tr><td><a href="#p2pdgram"><code>p2p.dgram</code></a></td><td><code>#pragma cx use p2p.dgram</code></td><td>0.2.0</td><td>crypto.chacha20poly1305,crypto.ct,crypto.hkdf,crypto.x25519,mem.bytes,p2p.host,p2p.mf,sys.syscall,sys.time</td><td>-</td><td>encrypted unreliable datagram channel (WireGuard-style): key exchange over a libp2p stream, AEAD frames, replay window, keepalive</td></tr>
 <tr><td><a href="#p2pdisco"><code>p2p.disco</code></a></td><td><code>#pragma cx use p2p.disco</code></td><td>0.1.0</td><td>mem.bytes,p2p.host,p2p.kad,p2p.maddr,p2p.mf,p2p.peerid,sys.time</td><td><code>pkgs/p2p/check-disco.cx</code></td><td>peer discovery glue: bootstrap list with peer-id check, advertise and look up a name through DHT providers, dial a peer from the table</td></tr>
 <tr><td><a href="#p2pgateway"><code>p2p.gateway</code></a></td><td><code>#pragma cx use p2p.gateway</code></td><td>0.2.0</td><td>mem.bytes,net.httpd,p2p.mf,p2p.unixfs,text.fmt,text.text</td><td><code>pkgs/p2p/check-gateway.cx</code></td><td>Read-only IPFS path gateway handler for net.httpd: files, ranges, directories, index.html</td></tr>
 <tr><td><a href="#p2pgsub"><code>p2p.gsub</code></a></td><td><code>#pragma cx use p2p.gsub</code></td><td>0.6.1</td><td>crypto.ed25519sign,mem.bytes,p2p.host,p2p.mf,p2p.pb,p2p.peerid,sys.syscall,sys.time</td><td><code>pkgs/p2p/check-gsub.cx</code></td><td>gossipsub v1.1 pub/sub over p2p.host: mesh, gossip, signed messages, validator hook</td></tr>
-<tr><td><a href="#p2phost"><code>p2p.host</code></a></td><td><code>#pragma cx use p2p.host</code></td><td>0.9.1</td><td>crypto.ed25519sign,mem.bytes,net.wsframe,p2p.lpnoise,p2p.mf,p2p.pb,p2p.peerid,sys.fs,sys.io,sys.net,sys.syscall,sys.time</td><td><code>pkgs/p2p/check-host.cx</code></td><td>libp2p host over TCP and WebSocket: multistream-select, noise, yamux, ping and identify, protocol handlers</td></tr>
+<tr><td><a href="#p2phost"><code>p2p.host</code></a></td><td><code>#pragma cx use p2p.host</code></td><td>0.9.2</td><td>crypto.ed25519sign,mem.bytes,net.wsframe,p2p.lpnoise,p2p.mf,p2p.pb,p2p.peerid,sys.fs,sys.io,sys.net,sys.syscall,sys.time</td><td><code>pkgs/p2p/check-host.cx</code></td><td>libp2p host over TCP and WebSocket: multistream-select, noise, yamux, ping and identify, protocol handlers</td></tr>
 <tr><td><a href="#p2pipns"><code>p2p.ipns</code></a></td><td><code>#pragma cx use p2p.ipns</code></td><td>0.1.0</td><td>crypto.ed25519sign,mem.bytes,p2p.pb,p2p.peerid,sys.time</td><td><code>pkgs/p2p/check-ipns.cx</code></td><td>IPNS records: create, validate and select signed Ed25519 records (DAG-CBOR data, signatureV2); validator and selector for /ipns/ keys</td></tr>
 <tr><td><a href="#p2pkad"><code>p2p.kad</code></a></td><td><code>#pragma cx use p2p.kad</code></td><td>0.5.0</td><td>crypto.sha256,mem.bytes,p2p.host,p2p.maddr,p2p.mf,p2p.pb</td><td><code>pkgs/p2p/check-kad.cx</code></td><td>Kademlia routing table, /ipfs/kad/1.0.0 FIND_NODE, PING, providers, values, iterative lookup</td></tr>
 <tr><td><a href="#p2plpnoise"><code>p2p.lpnoise</code></a></td><td><code>#pragma cx use p2p.lpnoise</code></td><td>0.1.1</td><td>crypto.chacha20poly1305,crypto.ed25519sign,crypto.sha256,crypto.x25519,mem.bytes,p2p.pb,p2p.peerid,sys.syscall</td><td><code>pkgs/p2p/check-lpnoise.cx</code></td><td>libp2p-noise secure channel: Noise_XX_25519_ChaChaPoly_SHA256 with signed static key</td></tr>
 <tr><td><a href="#p2pmaddr"><code>p2p.maddr</code></a></td><td><code>#pragma cx use p2p.maddr</code></td><td>0.1.1</td><td>p2p.mf,mem.bytes,sys.net</td><td><code>pkgs/p2p/check-maddr.cx</code></td><td>multiaddr text and binary codec (ip4 ip6 tcp udp dns p2p ws wss quic-v1 ...)</td></tr>
+<tr><td><a href="#p2pmember"><code>p2p.member</code></a></td><td><code>#pragma cx use p2p.member</code></td><td>0.3.0</td><td>crypto.ct,crypto.ed25519sign,crypto.sha256,mem.bytes,mem.heap,p2p.host,p2p.mf,sys.fs,sys.time</td><td>-</td><td>signed membership for a private network: certificates, revocation lists, admission protocol and gate</td></tr>
 <tr><td><a href="#p2pmf"><code>p2p.mf</code></a></td><td><code>#pragma cx use p2p.mf</code></td><td>0.2.0</td><td>crypto.sha256</td><td><code>pkgs/p2p/check-mf.cx</code></td><td>multiformats: unsigned-varint, base32/base58btc, multihash, CIDv0/v1</td></tr>
 <tr><td><a href="#p2ppb"><code>p2p.pb</code></a></td><td><code>#pragma cx use p2p.pb</code></td><td>0.2.0</td><td>p2p.mf</td><td>-</td><td>Protobuf wire subset (varint and length-delimited fields) for libp2p messages</td></tr>
 <tr><td><a href="#p2ppeerid"><code>p2p.peerid</code></a></td><td><code>#pragma cx use p2p.peerid</code></td><td>0.1.0</td><td>crypto.ed25519sign,p2p.mf,p2p.pb</td><td>-</td><td>libp2p Ed25519 identity: key protobuf, peer ID text, parse</td></tr>
-<tr><td><a href="#p2ppnet"><code>p2p.pnet</code></a></td><td><code>#pragma cx use p2p.pnet</code></td><td>0.1.0</td><td>crypto.b64,crypto.ct,crypto.shake128,crypto.xsalsa20,mem.bytes,p2p.host,sys.net,sys.syscall,sys.time</td><td><code>pkgs/p2p/check-pnet.cx</code></td><td>libp2p private networks, PSK v1: key file parse/format, XSalsa20 transport, pnet_dial / pnet_accept</td></tr>
+<tr><td><a href="#p2ppnet"><code>p2p.pnet</code></a></td><td><code>#pragma cx use p2p.pnet</code></td><td>0.2.0</td><td>crypto.b64,crypto.ct,crypto.shake128,crypto.xsalsa20,mem.bytes,p2p.host,sys.net,sys.syscall,sys.time</td><td><code>pkgs/p2p/check-pnet.cx</code></td><td>libp2p private networks, PSK v1: key file parse/format, XSalsa20 transport, pnet_dial / pnet_accept</td></tr>
 <tr><td><a href="#p2prelay"><code>p2p.relay</code></a></td><td><code>#pragma cx use p2p.relay</code></td><td>0.2.0</td><td>mem.bytes,p2p.host,p2p.mf,p2p.pb,p2p.peerid,sys.time</td><td><code>pkgs/p2p/check-relay.cx</code></td><td>Circuit relay v2: hop service, reservation and connect clients, stop handler</td></tr>
 <tr><td><a href="#p2punixfs"><code>p2p.unixfs</code></a></td><td><code>#pragma cx use p2p.unixfs</code></td><td>0.5.2</td><td>crypto.sha256,mem.bytes,p2p.mf,p2p.pb</td><td><code>pkgs/p2p/check-unixfs.cx</code></td><td>UnixFS files as DAG-PB: chunker, balanced DAG builder, verified reader (CIDs match go)</td></tr>
 <tr><td><a href="#p2pwss"><code>p2p.wss</code></a></td><td><code>#pragma cx use p2p.wss</code></td><td>0.1.0</td><td>mem.bytes,p2p.host,proxy.tlsclient,proxy.tlsserver,sys.net,sys.time</td><td><code>pkgs/p2p/check-wss.cx</code></td><td>libp2p over WebSocket over TLS 1.3 (/tls/ws): pinned or CA-verified client, credential-backed server</td></tr>
 </tbody></table></div>
 <h2 id="p2pautonat">p2p.autonat</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat.cx"><code>pkgs/p2p/autonat.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat.cx"><code>pkgs/p2p/autonat.cx</code></a></p>
 <p>AutoNAT v1 client and dial-back server (/libp2p/autonat/1.0.0)</p>
 <p>p2p.autonat -- AutoNAT v1 (/libp2p/autonat/1.0.0, libp2p/specs autonat): a node asks a peer to dial it back to learn whether it is
 publicly reachable. Server side refuses to dial anything but the IPv4 address it actually sees the request coming from, and only
@@ -337,17 +379,17 @@ Message { type=1 (DIAL=0, DIAL_RESPONSE=1), dial=2 { peer=1 { id=1, addrs=2 } },
 <h3 id="autonat_serve"><a class="self" href="#autonat_serve">autonat_serve</a></h3>
 <pre class="code"><code>int autonat_serve(lph_conn_t *c, int sid, void *vctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat.cx#L19">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat.cx#L19">source</a></p>
 <h3 id="autonat_check"><a class="self" href="#autonat_check">autonat_check</a></h3>
 <pre class="code"><code>int autonat_check(lph_conn_t *c, const unsigned char *id, int idlen, const unsigned char *addr, int alen, int *status)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat.cx#L89">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="autonat_ctx_t"><td><code>autonat_ctx_t</code></td><td>type</td><td><code>typedef struct { unsigned char seed[32]; int timeout_ms; } autonat_ctx_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pautonat2">p2p.autonat2</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat2.cx"><code>pkgs/p2p/autonat2.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat2.cx"><code>pkgs/p2p/autonat2.cx</code></a></p>
 <p>AutoNAT v2 client and server (/libp2p/autonat/2/dial-request, dial-back with nonce, dial data for foreign IPs)</p>
 <p>p2p.autonat2 -- AutoNAT v2 (libp2p/specs autonat/autonat-v2.md): a node asks a server to dial one of its candidate addresses and learns
 which ones are reachable. The server dials from a fresh connection and proves it with a nonce on /libp2p/autonat/2/dial-back; an
@@ -365,19 +407,19 @@ Message { dialRequest=1 { addrs=1 (repeated), nonce=2 (fixed64) }, dialResponse=
 <pre class="code"><code>int autonat2_rate_ok(autonat2_ctx_t *x, const unsigned char *pid)
 </code></pre>
 <p>does a request from this peer (its 32-byte public key) fit the limits now? Records it when it does; used by autonat2_serve for every request it would dial.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat2.cx#L52">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat2.cx#L52">source</a></p>
 <h3 id="autonat2_serve"><a class="self" href="#autonat2_serve">autonat2_serve</a></h3>
 <pre class="code"><code>int autonat2_serve(lph_conn_t *c, int sid, void *vctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat2.cx#L110">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat2.cx#L110">source</a></p>
 <h3 id="autonat2_dialback"><a class="self" href="#autonat2_dialback">autonat2_dialback</a></h3>
 <pre class="code"><code>int autonat2_dialback(lph_conn_t *c, int sid, void *vdb)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat2.cx#L177">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat2.cx#L177">source</a></p>
 <h3 id="autonat2_check"><a class="self" href="#autonat2_check">autonat2_check</a></h3>
 <pre class="code"><code>int autonat2_check(lph_conn_t *c, const unsigned char *addrs, const int *alens, int n, unsigned long long nonce, autonat2_res_t *res)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/autonat2.cx#L203">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/autonat2.cx#L203">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="an2_ds_unused"><td><code>AN2_DS_UNUSED</code></td><td>const</td><td><code>AN2_DS_UNUSED = 0</code></td><td>DialResponse.status and DialStatus values</td></tr>
@@ -386,7 +428,7 @@ Message { dialRequest=1 { addrs=1 (repeated), nonce=2 (fixed64) }, dialResponse=
 <tr id="autonat2_res_t"><td><code>autonat2_res_t</code></td><td>type</td><td><code>typedef struct { int status, addr_idx, dial_status; long data_sent; } autonat2_res_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pbitswap">p2p.bitswap</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx"><code>pkgs/p2p/bitswap.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx"><code>pkgs/p2p/bitswap.cx</code></a></p>
 <p>Bitswap 1.2.0 block exchange: serve wants, fetch and verify blocks, DAG reader adapter</p>
 <p>p2p.bitswap -- Bitswap 1.2.0 (/ipfs/bitswap/1.2.0, ipfs/specs BITSWAP.md): block exchange, both roles on one connection.</p>
 <p>  bs_init(&amp;b, get, gctx)        b serves blocks out of get(gctx, cid, cidlen, &amp;blk, &amp;len) (0 when present) and caches what it fetches
@@ -407,47 +449,47 @@ Every received block is hashed and matched against what was asked for; unsolicit
 <h3 id="bs_init"><a class="self" href="#bs_init">bs_init</a></h3>
 <pre class="code"><code>void bs_init(bs_t *b, ufs_get_fn get, void *gctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L43">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L43">source</a></p>
 <h3 id="bs_free"><a class="self" href="#bs_free">bs_free</a></h3>
 <pre class="code"><code>void bs_free(bs_t *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L44">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L44">source</a></p>
 <h3 id="bs_attach"><a class="self" href="#bs_attach">bs_attach</a></h3>
 <pre class="code"><code>int bs_attach(lph_conn_t *c, bs_t *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L274">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L274">source</a></p>
 <h3 id="bs_fetch"><a class="self" href="#bs_fetch">bs_fetch</a></h3>
 <pre class="code"><code>int bs_fetch(lph_conn_t *c, bs_t *b, const unsigned char *cid, int cl, const unsigned char **blk, long *len, long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L277">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L277">source</a></p>
 <h3 id="bs_cancel"><a class="self" href="#bs_cancel">bs_cancel</a></h3>
 <pre class="code"><code>int bs_cancel(lph_conn_t *c, bs_t *b, const unsigned char *cid, int cl)
 </code></pre>
 <p>Message { wantlist { entries { block, cancel = true } } } for one block; the local want is dropped so a late block is ignored</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L307">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L307">source</a></p>
 <h3 id="bs_wants"><a class="self" href="#bs_wants">bs_wants</a></h3>
 <pre class="code"><code>int bs_wants(const bs_t *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L318">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L318">source</a></p>
 <h3 id="bs_order"><a class="self" href="#bs_order">bs_order</a></h3>
 <pre class="code"><code>long bs_order(bs_t *b, const unsigned char *cid, int cl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L319">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L319">source</a></p>
 <h3 id="bs_flush"><a class="self" href="#bs_flush">bs_flush</a></h3>
 <pre class="code"><code>int bs_flush(lph_conn_t *c, bs_t *b)
 </code></pre>
 <p>answer the wants the peer left with us now that the store may hold more blocks, highest priority first; returns how many were answered</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L322">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L322">source</a></p>
 <h3 id="bs_fetch_many"><a class="self" href="#bs_fetch_many">bs_fetch_many</a></h3>
 <pre class="code"><code>int bs_fetch_many(lph_conn_t *c, bs_t *b, const unsigned char *cids, const int *cls, int n, const unsigned char **blks, long *lens, long ms)
 </code></pre>
 <p>one wantlist for n blocks (cids packed at 40-byte strides, lengths in cls): priorities fall from n to 1, so the peer serves the first first.
 blks/lens receive the verified blocks (valid until bs_free). 0 when all arrived, else -ENOENT (a DONT_HAVE) or -ETIMEDOUT; wants still open at the end are cancelled.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L338">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L338">source</a></p>
 <h3 id="bs_get"><a class="self" href="#bs_get">bs_get</a></h3>
 <pre class="code"><code>int bs_get(void *vctx, const unsigned char *cid, int cidlen, const unsigned char **blk, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/bitswap.cx#L379">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/bitswap.cx#L379">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="bs_ent_t"><td><code>bs_ent_t</code></td><td>type</td><td><code>typedef struct { unsigned char cid[40]; int cl; int state; unsigned char *data; long dn; long order; } bs_ent_t</code></td><td></td></tr>
@@ -457,7 +499,7 @@ blks/lens receive the verified blocks (valid until bs_free). 0 when all arrived,
 <tr id="bs_conn_t"><td><code>bs_conn_t</code></td><td>type</td><td><code>typedef struct { lph_conn_t *c; bs_t *b; long ms; } bs_conn_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pblockstore">p2p.blockstore</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx"><code>pkgs/p2p/blockstore.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx"><code>pkgs/p2p/blockstore.cx</code></a></p>
 <p>Content-addressed block store on pkgs/kv: batched puts, ring-buffered gets, persistent</p>
 <p>p2p.blockstore -- content-addressed block store on pkgs/kv (one file, copy-on-write B+ tree, crash safe).</p>
 <p>  bst_open(path, &amp;st)             create or open; -errno / kv error otherwise
@@ -470,87 +512,87 @@ blocks of its ancestors while reading children. The store does not hash: callers
 <h3 id="bst_open"><a class="self" href="#bst_open">bst_open</a></h3>
 <pre class="code"><code>int bst_open(const char *path, bst_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L17">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L17">source</a></p>
 <h3 id="bst_close"><a class="self" href="#bst_close">bst_close</a></h3>
 <pre class="code"><code>void bst_close(bst_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L24">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L24">source</a></p>
 <h3 id="bst_begin"><a class="self" href="#bst_begin">bst_begin</a></h3>
 <pre class="code"><code>int bst_begin(bst_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L32">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L32">source</a></p>
 <h3 id="bst_commit"><a class="self" href="#bst_commit">bst_commit</a></h3>
 <pre class="code"><code>int bst_commit(bst_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L33">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L33">source</a></p>
 <h3 id="bst_put"><a class="self" href="#bst_put">bst_put</a></h3>
 <pre class="code"><code>int bst_put(void *vst, const unsigned char *cid, int cl, const unsigned char *blk, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L35">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L35">source</a></p>
 <h3 id="bst_get"><a class="self" href="#bst_get">bst_get</a></h3>
 <pre class="code"><code>int bst_get(void *vst, const unsigned char *cid, int cl, const unsigned char **blk, long *n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L45">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L45">source</a></p>
 <h3 id="bst_has"><a class="self" href="#bst_has">bst_has</a></h3>
 <pre class="code"><code>int bst_has(bst_t *st, const unsigned char *cid, int cl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L64">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L64">source</a></p>
 <h3 id="bst_count"><a class="self" href="#bst_count">bst_count</a></h3>
 <pre class="code"><code>long bst_count(bst_t *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/blockstore.cx#L73">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/blockstore.cx#L73">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="bst_t"><td><code>bst_t</code></td><td>type</td><td><code>typedef struct { kv_db *db; kv_txn *w; unsigned char *ring[BST_RING]; long rlen[BST_RING]; int rpos; } bst_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pcar">p2p.car</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx"><code>pkgs/p2p/car.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx"><code>pkgs/p2p/car.cx</code></a></p>
 <p>CAR v1 reader/writer and DAG export/import (dag-pb, dag-cbor, raw), verified blocks</p>
 <h3 id="car_mem_read"><a class="self" href="#car_mem_read">car_mem_read</a></h3>
 <pre class="code"><code>long car_mem_read(void *ctx, void *buf, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L42">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L42">source</a></p>
 <h3 id="car_close"><a class="self" href="#car_close">car_close</a></h3>
 <pre class="code"><code>void car_close(car_r *r)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L87">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L87">source</a></p>
 <h3 id="car_open"><a class="self" href="#car_open">car_open</a></h3>
 <pre class="code"><code>int car_open(car_r *r, car_read_fn rd, void *ctx, int verify)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L89">source</a></p>
 <h3 id="car_root"><a class="self" href="#car_root">car_root</a></h3>
 <pre class="code"><code>int car_root(const car_r *r, int i, const unsigned char **cid, int *cl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L125">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L125">source</a></p>
 <h3 id="car_next"><a class="self" href="#car_next">car_next</a></h3>
 <pre class="code"><code>int car_next(car_r *r, const unsigned char **cid, int *cl, const unsigned char **data, long *dl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L159">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L159">source</a></p>
 <h3 id="car_import"><a class="self" href="#car_import">car_import</a></h3>
 <pre class="code"><code>int car_import(car_r *r, car_put_fn put, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L177">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L177">source</a></p>
 <h3 id="car_buf_write"><a class="self" href="#car_buf_write">car_buf_write</a></h3>
 <pre class="code"><code>int car_buf_write(void *ctx, const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L191">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L191">source</a></p>
 <h3 id="car_w_init"><a class="self" href="#car_w_init">car_w_init</a></h3>
 <pre class="code"><code>void car_w_init(car_w *w, car_write_fn wr, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L198">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L198">source</a></p>
 <h3 id="car_w_header"><a class="self" href="#car_w_header">car_w_header</a></h3>
 <pre class="code"><code>int car_w_header(car_w *w, const unsigned char *const *roots, const int *rootlen, int n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L207">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L207">source</a></p>
 <h3 id="car_w_block"><a class="self" href="#car_w_block">car_w_block</a></h3>
 <pre class="code"><code>int car_w_block(car_w *w, const unsigned char *cid, int cl, const unsigned char *data, long dl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L231">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L231">source</a></p>
 <h3 id="car_export"><a class="self" href="#car_export">car_export</a></h3>
 <pre class="code"><code>int car_export(car_w *w, const unsigned char *root, int rl, car_get_fn get, void *gctx, int verify)
 </code></pre>
 <p>writes the blocks only: the caller writes the header first (car_w_header with the same root)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/car.cx#L367">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/car.cx#L367">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="car_r"><td><code>car_r</code></td><td>type</td><td><code>typedef struct car_r</code></td><td></td></tr>
@@ -562,79 +604,79 @@ blocks of its ancestors while reading children. The store does not hash: callers
 <tr id="car_x"><td><code>car_x</code></td><td>type</td><td><code>typedef struct { car_w *w; car_get_fn get; void *gctx; int verify; car_seen seen; } car_x</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pcbor">p2p.cbor</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx"><code>pkgs/p2p/cbor.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx"><code>pkgs/p2p/cbor.cx</code></a></p>
 <p>DAG-CBOR codec: strict validator, link walker, writer (RFC 8949, IPLD dag-cbor)</p>
 <h3 id="cbor_key_less"><a class="self" href="#cbor_key_less">cbor_key_less</a></h3>
 <pre class="code"><code>int cbor_key_less(const unsigned char *a, long al, const unsigned char *b, long bl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L78">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L78">source</a></p>
 <h3 id="cbor_item"><a class="self" href="#cbor_item">cbor_item</a></h3>
 <pre class="code"><code>long cbor_item(const unsigned char *in, long n, cbor_item_t *it)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L87">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L87">source</a></p>
 <h3 id="cbor_skip"><a class="self" href="#cbor_skip">cbor_skip</a></h3>
 <pre class="code"><code>long cbor_skip(const unsigned char *in, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L168">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L168">source</a></p>
 <h3 id="cbor_walk"><a class="self" href="#cbor_walk">cbor_walk</a></h3>
 <pre class="code"><code>int cbor_walk(const unsigned char *in, long n, cbor_link_fn fn, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L170">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L170">source</a></p>
 <h3 id="cbor_map_get"><a class="self" href="#cbor_map_get">cbor_map_get</a></h3>
 <pre class="code"><code>int cbor_map_get(const unsigned char *in, long n, const char *key, const unsigned char **p, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L176">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L176">source</a></p>
 <h3 id="cbor_w_init"><a class="self" href="#cbor_w_init">cbor_w_init</a></h3>
 <pre class="code"><code>void cbor_w_init(cbor_w *w, unsigned char *buf, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L197">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L197">source</a></p>
 <h3 id="cbor_put_uint"><a class="self" href="#cbor_put_uint">cbor_put_uint</a></h3>
 <pre class="code"><code>void cbor_put_uint(cbor_w *w, unsigned long long v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L219">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L219">source</a></p>
 <h3 id="cbor_put_int"><a class="self" href="#cbor_put_int">cbor_put_int</a></h3>
 <pre class="code"><code>void cbor_put_int(cbor_w *w, long long v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L220">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L220">source</a></p>
 <h3 id="cbor_put_bytes"><a class="self" href="#cbor_put_bytes">cbor_put_bytes</a></h3>
 <pre class="code"><code>void cbor_put_bytes(cbor_w *w, const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L221">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L221">source</a></p>
 <h3 id="cbor_put_text"><a class="self" href="#cbor_put_text">cbor_put_text</a></h3>
 <pre class="code"><code>void cbor_put_text(cbor_w *w, const char *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L222">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L222">source</a></p>
 <h3 id="cbor_put_array"><a class="self" href="#cbor_put_array">cbor_put_array</a></h3>
 <pre class="code"><code>void cbor_put_array(cbor_w *w, long count)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L223">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L223">source</a></p>
 <h3 id="cbor_put_map"><a class="self" href="#cbor_put_map">cbor_put_map</a></h3>
 <pre class="code"><code>void cbor_put_map(cbor_w *w, long count)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L224">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L224">source</a></p>
 <h3 id="cbor_put_bool"><a class="self" href="#cbor_put_bool">cbor_put_bool</a></h3>
 <pre class="code"><code>void cbor_put_bool(cbor_w *w, int v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L225">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L225">source</a></p>
 <h3 id="cbor_put_null"><a class="self" href="#cbor_put_null">cbor_put_null</a></h3>
 <pre class="code"><code>void cbor_put_null(cbor_w *w)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L226">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L226">source</a></p>
 <h3 id="cbor_put_f64bits"><a class="self" href="#cbor_put_f64bits">cbor_put_f64bits</a></h3>
 <pre class="code"><code>void cbor_put_f64bits(cbor_w *w, unsigned long long bits)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L227">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L227">source</a></p>
 <h3 id="cbor_put_link"><a class="self" href="#cbor_put_link">cbor_put_link</a></h3>
 <pre class="code"><code>void cbor_put_link(cbor_w *w, const unsigned char *cid, long cl)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/cbor.cx#L235">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/cbor.cx#L235">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cbor_item_t"><td><code>cbor_item_t</code></td><td>type</td><td><code>typedef struct cbor_item_t</code></td><td></td></tr>
 <tr id="cbor_w"><td><code>cbor_w</code></td><td>type</td><td><code>typedef struct { unsigned char *b; long cap, n; int err; } cbor_w</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pconnmgr">p2p.connmgr</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx"><code>pkgs/p2p/connmgr.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx"><code>pkgs/p2p/connmgr.cx</code></a></p>
 <p>connection manager: per-peer and total limits, idle close, protected peers, dial back-off</p>
 <p>p2p.connmgr -- connection manager: limits, idle close and dial back-off for a set of libp2p connections.
   cm_init(cm, max_total, max_per_peer, idle_ms, close_fn)   close_fn(handle) closes one connection (cm_close_lph for lph_conn_t)
@@ -653,60 +695,60 @@ cm_find or kept only until cm_sweep / cm_add may have closed them).</p>
 <h3 id="cm_close_lph"><a class="self" href="#cm_close_lph">cm_close_lph</a></h3>
 <pre class="code"><code>void cm_close_lph(void *h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L35">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L35">source</a></p>
 <h3 id="cm_init"><a class="self" href="#cm_init">cm_init</a></h3>
 <pre class="code"><code>void cm_init(cm_t *cm, int max_total, int max_per_peer, long idle_ms, cm_close_fn close)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L37">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L37">source</a></p>
 <h3 id="cm_protect"><a class="self" href="#cm_protect">cm_protect</a></h3>
 <pre class="code"><code>int cm_protect(cm_t *cm, const unsigned char *peer, int on)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L45">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L45">source</a></p>
 <h3 id="cm_count"><a class="self" href="#cm_count">cm_count</a></h3>
 <pre class="code"><code>int cm_count(const cm_t *cm)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L65">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L65">source</a></p>
 <h3 id="cm_count_peer"><a class="self" href="#cm_count_peer">cm_count_peer</a></h3>
 <pre class="code"><code>int cm_count_peer(const cm_t *cm, const unsigned char *peer)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L71">source</a></p>
 <h3 id="cm_add"><a class="self" href="#cm_add">cm_add</a></h3>
 <pre class="code"><code>int cm_add(cm_t *cm, const unsigned char *peer, void *handle, long now)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L83">source</a></p>
 <h3 id="cm_add_conn"><a class="self" href="#cm_add_conn">cm_add_conn</a></h3>
 <pre class="code"><code>int cm_add_conn(cm_t *cm, lph_conn_t *c, long now)
 </code></pre>
 <p>Tracks an lph connection under its authenticated remote id.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L107">source</a></p>
 <h3 id="cm_touch"><a class="self" href="#cm_touch">cm_touch</a></h3>
 <pre class="code"><code>void cm_touch(cm_t *cm, void *handle, long now)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L113">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L113">source</a></p>
 <h3 id="cm_remove"><a class="self" href="#cm_remove">cm_remove</a></h3>
 <pre class="code"><code>void cm_remove(cm_t *cm, void *handle)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L118">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L118">source</a></p>
 <h3 id="cm_find"><a class="self" href="#cm_find">cm_find</a></h3>
 <pre class="code"><code>void *cm_find(const cm_t *cm, const unsigned char *peer)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L123">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L123">source</a></p>
 <h3 id="cm_sweep"><a class="self" href="#cm_sweep">cm_sweep</a></h3>
 <pre class="code"><code>int cm_sweep(cm_t *cm, long now)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L129">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L129">source</a></p>
 <h3 id="cm_dial_failed"><a class="self" href="#cm_dial_failed">cm_dial_failed</a></h3>
 <pre class="code"><code>void cm_dial_failed(cm_t *cm, const unsigned char *peer, long now)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L154">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L154">source</a></p>
 <h3 id="cm_dial_ok"><a class="self" href="#cm_dial_ok">cm_dial_ok</a></h3>
 <pre class="code"><code>void cm_dial_ok(cm_t *cm, const unsigned char *peer)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L164">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L164">source</a></p>
 <h3 id="cm_dial_wait"><a class="self" href="#cm_dial_wait">cm_dial_wait</a></h3>
 <pre class="code"><code>long cm_dial_wait(cm_t *cm, const unsigned char *peer, long now)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/connmgr.cx#L169">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/connmgr.cx#L169">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="cm_slot_t"><td><code>cm_slot_t</code></td><td>type</td><td><code>typedef struct { unsigned char peer[32]; void *h; long added_ms, last_ms; int used; } cm_slot_t</code></td><td></td></tr>
@@ -714,7 +756,7 @@ cm_find or kept only until cm_sweep / cm_add may have closed them).</p>
 <tr id="cm_t"><td><code>cm_t</code></td><td>type</td><td><code>typedef struct cm_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pdcutr">p2p.dcutr</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx"><code>pkgs/p2p/dcutr.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx"><code>pkgs/p2p/dcutr.cx</code></a></p>
 <p>DCUtR hole punching signalling (/libp2p/dcutr CONNECT/SYNC, rtt) for relayed connections</p>
 <p>p2p.dcutr -- direct connection upgrade through relay, protocol part (libp2p/specs relay/DCUtR.md, /libp2p/dcutr).
 Runs on a RELAYED connection. The peer that received the relayed connection initiates:
@@ -727,37 +769,115 @@ This module does the signalling and timing only; the dial itself (and the NAT be
 <h3 id="dcutr_add"><a class="self" href="#dcutr_add">dcutr_add</a></h3>
 <pre class="code"><code>int dcutr_add(dcutr_addrs_t *s, const unsigned char *addr, int len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx#L22">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx#L22">source</a></p>
 <h3 id="dcutr_enc"><a class="self" href="#dcutr_enc">dcutr_enc</a></h3>
 <pre class="code"><code>long dcutr_enc(int type, const dcutr_addrs_t *s, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx#L28">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx#L28">source</a></p>
 <h3 id="dcutr_serve"><a class="self" href="#dcutr_serve">dcutr_serve</a></h3>
 <pre class="code"><code>int dcutr_serve(lph_conn_t *c, int sid, void *vd)
 </code></pre>
 <p>responder handler: CONNECT -&gt; reply CONNECT; SYNC -&gt; state = SYNCED</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx#L47">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx#L47">source</a></p>
 <h3 id="dcutr_attach"><a class="self" href="#dcutr_attach">dcutr_attach</a></h3>
 <pre class="code"><code>int dcutr_attach(lph_conn_t *c, dcutr_t *d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx#L71">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx#L71">source</a></p>
 <h3 id="dcutr_wait_sync"><a class="self" href="#dcutr_wait_sync">dcutr_wait_sync</a></h3>
 <pre class="code"><code>int dcutr_wait_sync(lph_conn_t *c, dcutr_t *d, long ms)
 </code></pre>
 <p>responder: run the connection until SYNC arrives; 0 when synced, -ETIMEDOUT otherwise</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx#L77">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx#L77">source</a></p>
 <h3 id="dcutr_initiate"><a class="self" href="#dcutr_initiate">dcutr_initiate</a></h3>
 <pre class="code"><code>int dcutr_initiate(lph_conn_t *c, const dcutr_addrs_t *mine, dcutr_addrs_t *peer, long *rtt_ms)
 </code></pre>
 <p>initiator: 0 on success with the peer's addrs and the measured round trip in ms (caller waits rtt/2, then dials)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/dcutr.cx#L90">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dcutr.cx#L90">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="dcutr_addrs_t"><td><code>dcutr_addrs_t</code></td><td>type</td><td><code>typedef struct { unsigned char a[DCUTR_MAXA][DCUTR_ALEN]; int len[DCUTR_MAXA]; int n; } dcutr_addrs_t</code></td><td></td></tr>
 <tr id="dcutr_t"><td><code>dcutr_t</code></td><td>type</td><td><code>typedef struct { dcutr_addrs_t mine, peer; int state; int sid; } dcutr_t</code></td><td></td></tr>
 </tbody></table></div>
+<h2 id="p2pdgram">p2p.dgram</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx"><code>pkgs/p2p/dgram.cx</code></a></p>
+<p>encrypted unreliable datagram channel (WireGuard-style): key exchange over a libp2p stream, AEAD frames, replay window, keepalive</p>
+<h3 id="dg_set_random"><a class="self" href="#dg_set_random">dg_set_random</a></h3>
+<pre class="code"><code>void dg_set_random(int (*f)(void *, long))
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L43">source</a></p>
+<h3 id="dg_set_clock"><a class="self" href="#dg_set_clock">dg_set_clock</a></h3>
+<pre class="code"><code>void dg_set_clock(long (*f)(void))
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L44">source</a></p>
+<h3 id="dg_kx_begin"><a class="self" href="#dg_kx_begin">dg_kx_begin</a></h3>
+<pre class="code"><code>int dg_kx_begin(dg_kx_t *k)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L62">source</a></p>
+<h3 id="dg_kx_end"><a class="self" href="#dg_kx_end">dg_kx_end</a></h3>
+<pre class="code"><code>int dg_kx_end(dg_kx_t *k, const unsigned char peer_eph[32], int initiator, const unsigned char my_id[32], const unsigned char peer_id[32], dg_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L69">source</a></p>
+<h3 id="dg_seal"><a class="self" href="#dg_seal">dg_seal</a></h3>
+<pre class="code"><code>int dg_seal(dg_t *d, const void *in, long n, unsigned char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L91">source</a></p>
+<h3 id="dg_keepalive"><a class="self" href="#dg_keepalive">dg_keepalive</a></h3>
+<pre class="code"><code>int dg_keepalive(dg_t *d, unsigned char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L105">source</a></p>
+<h3 id="dg_open"><a class="self" href="#dg_open">dg_open</a></h3>
+<pre class="code"><code>int dg_open(dg_t *d, const unsigned char *f, long n, unsigned char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L139">source</a></p>
+<h3 id="dg_needs_rekey"><a class="self" href="#dg_needs_rekey">dg_needs_rekey</a></h3>
+<pre class="code"><code>int dg_needs_rekey(const dg_t *d, long now_ms)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L157">source</a></p>
+<h3 id="dg_wipe"><a class="self" href="#dg_wipe">dg_wipe</a></h3>
+<pre class="code"><code>void dg_wipe(dg_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L159">source</a></p>
+<h3 id="dg_kx_stream"><a class="self" href="#dg_kx_stream">dg_kx_stream</a></h3>
+<pre class="code"><code>int dg_kx_stream(lph_conn_t *c, const unsigned char my_id[32], dg_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L191">source</a></p>
+<h3 id="dg_kx_stream_gated"><a class="self" href="#dg_kx_stream_gated">dg_kx_stream_gated</a></h3>
+<pre class="code"><code>int dg_kx_stream_gated(lph_conn_t *c, const unsigned char my_id[32], dg_t *d, dg_gate_fn gate, void *gctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L192">source</a></p>
+<h3 id="dg_resp_init"><a class="self" href="#dg_resp_init">dg_resp_init</a></h3>
+<pre class="code"><code>void dg_resp_init(dg_resp_t *r, const unsigned char my_id[32])
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L199">source</a></p>
+<h3 id="dg_resp_gate"><a class="self" href="#dg_resp_gate">dg_resp_gate</a></h3>
+<pre class="code"><code>void dg_resp_gate(dg_resp_t *r, dg_gate_fn gate, void *gctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L200">source</a></p>
+<h3 id="dg_resp_allow_any"><a class="self" href="#dg_resp_allow_any">dg_resp_allow_any</a></h3>
+<pre class="code"><code>void dg_resp_allow_any(dg_resp_t *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L201">source</a></p>
+<h3 id="dg_resp_ready"><a class="self" href="#dg_resp_ready">dg_resp_ready</a></h3>
+<pre class="code"><code>int dg_resp_ready(const dg_resp_t *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L202">source</a></p>
+<h3 id="dg_resp_session"><a class="self" href="#dg_resp_session">dg_resp_session</a></h3>
+<pre class="code"><code>dg_t *dg_resp_session(dg_resp_t *r)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L203">source</a></p>
+<h3 id="dg_kx_serve"><a class="self" href="#dg_kx_serve">dg_kx_serve</a></h3>
+<pre class="code"><code>int dg_kx_serve(lph_conn_t *c, int sid, void *ctx)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/dgram.cx#L205">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="dg_t"><td><code>dg_t</code></td><td>type</td><td><code>typedef struct dg_t</code></td><td></td></tr>
+<tr id="dg_kx_t"><td><code>dg_kx_t</code></td><td>type</td><td><code>typedef struct { unsigned char priv[32], pub[32]; } dg_kx_t</code></td><td></td></tr>
+<tr id="dg_slot_t"><td><code>dg_slot_t</code></td><td>type</td><td><code>typedef struct { dg_t d; int ready, failed; } dg_slot_t</code></td><td></td></tr>
+<tr id="dg_resp_t"><td><code>dg_resp_t</code></td><td>type</td><td><code>typedef struct { dg_slot_t s; unsigned char my_id[32]; dg_gate_fn gate; void *gctx; int any; } dg_resp_t</code></td><td>responder: ctx = a dg_resp_t</td></tr>
+</tbody></table></div>
 <h2 id="p2pdisco">p2p.disco</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx"><code>pkgs/p2p/disco.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx"><code>pkgs/p2p/disco.cx</code></a></p>
 <p>peer discovery glue: bootstrap list with peer-id check, advertise and look up a name through DHT providers, dial a peer from the table</p>
 <p>p2p.disco -- finding peers without a fixed address: bootstrap into the DHT, advertise a name, look a name up, dial a peer from the table.
   disco_parse_boot(text, id38, addr8)        &quot;/ip4/A/tcp/P/p2p/&lt;peer id&gt;&quot; -&gt; the peer id bytes and the 8-byte /ip4/tcp address; 0 or -EINVAL
@@ -777,29 +897,29 @@ point, not a secret: anyone can advertise one, so the id found must be checked b
 <h3 id="disco_parse_boot"><a class="self" href="#disco_parse_boot">disco_parse_boot</a></h3>
 <pre class="code"><code>int disco_parse_boot(const char *text, unsigned char id[38], unsigned char addr[8])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx#L27">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx#L27">source</a></p>
 <h3 id="disco_bootstrap"><a class="self" href="#disco_bootstrap">disco_bootstrap</a></h3>
 <pre class="code"><code>int disco_bootstrap(kad_t *k, const unsigned char seed[32], const char *const *boots, int n, int ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx#L54">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx#L54">source</a></p>
 <h3 id="disco_key"><a class="self" href="#disco_key">disco_key</a></h3>
 <pre class="code"><code>int disco_key(const char *name, unsigned char key[34])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx#L69">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx#L69">source</a></p>
 <h3 id="disco_advertise"><a class="self" href="#disco_advertise">disco_advertise</a></h3>
 <pre class="code"><code>int disco_advertise(kad_t *k, const unsigned char seed[32], const char *name, const unsigned char *addr, int al, int ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx#L76">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx#L76">source</a></p>
 <h3 id="disco_providers"><a class="self" href="#disco_providers">disco_providers</a></h3>
 <pre class="code"><code>int disco_providers(kad_t *k, const unsigned char seed[32], const char *name, unsigned char *ids, int *lens, int max, int ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx#L91">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx#L91">source</a></p>
 <h3 id="disco_dial"><a class="self" href="#disco_dial">disco_dial</a></h3>
 <pre class="code"><code>lph_conn_t *disco_dial(kad_t *k, const unsigned char seed[32], const unsigned char *id, int idlen, int ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/disco.cx#L119">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/disco.cx#L119">source</a></p>
 <h2 id="p2pgateway">p2p.gateway</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gateway.cx"><code>pkgs/p2p/gateway.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gateway.cx"><code>pkgs/p2p/gateway.cx</code></a></p>
 <p>Read-only IPFS path gateway handler for net.httpd: files, ranges, directories, index.html</p>
 <p>p2p.gateway -- read-only IPFS path gateway handler for pkgs/net/httpd: GET/HEAD /ipfs/&lt;cid&gt;[/path].</p>
 <p>  gw_t g; gw_init(&amp;g, get, gctx);  hs_serve(srv, gw_handler, &amp;g)   (or hs_step in an inline server)
@@ -813,11 +933,11 @@ Big files (over gw_t.buf_max) stream chunked, block by block, so memory does not
 </code></pre>
 <p>buf_max: files up to this size are read into memory and sent with Content-Length (index.html bigger than it is not used as the directory page);
 larger files stream block by block (chunked, nothing is held), a Range reply is clipped to max_range bytes; max_file != 0 refuses bigger files with 413</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gateway.cx#L21">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gateway.cx#L21">source</a></p>
 <h3 id="gw_handler"><a class="self" href="#gw_handler">gw_handler</a></h3>
 <pre class="code"><code>int gw_handler(void *ud, void *req, void *res)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gateway.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gateway.cx#L89">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gw_t"><td><code>gw_t</code></td><td>type</td><td><code>typedef struct { ufs_get_fn get; void *gctx; unsigned long long max_file, buf_max, max_range; } gw_t</code></td><td></td></tr>
@@ -825,91 +945,91 @@ larger files stream block by block (chunked, nothing is held), a Range reply is 
 <tr id="gw_str_t"><td><code>gw_str_t</code></td><td>type</td><td><code>typedef struct { void *res; } gw_str_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pgsub">p2p.gsub</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx"><code>pkgs/p2p/gsub.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx"><code>pkgs/p2p/gsub.cx</code></a></p>
 <p>gossipsub v1.1 pub/sub over p2p.host: mesh, gossip, signed messages, validator hook</p>
 <h3 id="gs_new"><a class="self" href="#gs_new">gs_new</a></h3>
 <pre class="code"><code>gs_t *gs_new(const unsigned char seed[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L105">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L105">source</a></p>
 <h3 id="gs_add_peer"><a class="self" href="#gs_add_peer">gs_add_peer</a></h3>
 <pre class="code"><code>int gs_add_peer(gs_t *g, lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L416">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L416">source</a></p>
 <h3 id="gs_subscribe"><a class="self" href="#gs_subscribe">gs_subscribe</a></h3>
 <pre class="code"><code>int gs_subscribe(gs_t *g, const char *topic)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L475">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L475">source</a></p>
 <h3 id="gs_unsubscribe"><a class="self" href="#gs_unsubscribe">gs_unsubscribe</a></h3>
 <pre class="code"><code>int gs_unsubscribe(gs_t *g, const char *topic)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L485">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L485">source</a></p>
 <h3 id="gs_sign_message"><a class="self" href="#gs_sign_message">gs_sign_message</a></h3>
 <pre class="code"><code>long gs_sign_message(gs_t *g, const char *topic, const unsigned char *data, long n, unsigned char *out, long cap, unsigned char id46[46])
 </code></pre>
 <p>a signed Message for <code>topic</code>, as sent on the wire; id46 receives its message id (from || seqno). Length or -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L743">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L743">source</a></p>
 <h3 id="gs_verify_message"><a class="self" href="#gs_verify_message">gs_verify_message</a></h3>
 <pre class="code"><code>int gs_verify_message(const unsigned char *raw, long n)
 </code></pre>
 <p>StrictSign check of one wire Message: 0, or -EBADMSG (missing field, foreign key type, bad signature)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L761">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L761">source</a></p>
 <h3 id="gs_publish"><a class="self" href="#gs_publish">gs_publish</a></h3>
 <pre class="code"><code>int gs_publish(gs_t *g, const char *topic, const unsigned char *data, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L767">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L767">source</a></p>
 <h3 id="gs_next"><a class="self" href="#gs_next">gs_next</a></h3>
 <pre class="code"><code>int gs_next(gs_t *g, char *topic, int tcap, unsigned char from38[38], unsigned char *data, long dcap, long *dlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L795">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L795">source</a></p>
 <h3 id="gs_set_params"><a class="self" href="#gs_set_params">gs_set_params</a></h3>
 <pre class="code"><code>void gs_set_params(gs_t *g, int d, int dlo, int dhi, int dlazy, int flood, long hb_ms)
 </code></pre>
 <p>d, dlo, dhi, dlazy: mesh degree and its bounds, gossip fan-out; flood: publish to every subscriber (1) or to the mesh only (0); hb_ms: heartbeat period</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L810">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L810">source</a></p>
 <h3 id="gs_set_validator"><a class="self" href="#gs_set_validator">gs_set_validator</a></h3>
 <pre class="code"><code>void gs_set_validator(gs_t *g, gs_validate_fn fn, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L814">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L814">source</a></p>
 <h3 id="gs_peers"><a class="self" href="#gs_peers">gs_peers</a></h3>
 <pre class="code"><code>int gs_peers(const gs_t *g)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L816">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L816">source</a></p>
 <h3 id="gs_mesh_size"><a class="self" href="#gs_mesh_size">gs_mesh_size</a></h3>
 <pre class="code"><code>int gs_mesh_size(gs_t *g, const char *topic)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L817">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L817">source</a></p>
 <h3 id="gs_topic_peers"><a class="self" href="#gs_topic_peers">gs_topic_peers</a></h3>
 <pre class="code"><code>int gs_topic_peers(gs_t *g, const char *topic)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L818">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L818">source</a></p>
 <h3 id="gs_stat"><a class="self" href="#gs_stat">gs_stat</a></h3>
 <pre class="code"><code>long gs_stat(const gs_t *g, int which)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L819">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L819">source</a></p>
 <h3 id="gs_promises"><a class="self" href="#gs_promises">gs_promises</a></h3>
 <pre class="code"><code>int gs_promises(const gs_t *g)
 </code></pre>
 <p>Live IWANT promises (messages asked for that nobody has sent yet), and a way for checks to move the clock forward instead of sleeping: after
 gs_clock_skip(ms) every timer of every gs_t in this process (promises, seen cache, heartbeat) runs ms later than before. Never goes back.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L822">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L822">source</a></p>
 <h3 id="gs_clock_skip"><a class="self" href="#gs_clock_skip">gs_clock_skip</a></h3>
 <pre class="code"><code>void gs_clock_skip(long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L823">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L823">source</a></p>
 <h3 id="gs_score"><a class="self" href="#gs_score">gs_score</a></h3>
 <pre class="code"><code>double gs_score(const gs_t *g, int peer)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L824">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L824">source</a></p>
 <h3 id="gs_set_scoring"><a class="self" href="#gs_set_scoring">gs_set_scoring</a></h3>
 <pre class="code"><code>void gs_set_scoring(gs_t *g, int on)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L825">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L825">source</a></p>
 <h3 id="gs_set_topic_params"><a class="self" href="#gs_set_topic_params">gs_set_topic_params</a></h3>
 <pre class="code"><code>int gs_set_topic_params(gs_t *g, const char *topic, double weight, double fd_weight, double fd_cap, double inv_weight, double decay)
 </code></pre>
 <p>Score parameters of one topic: the topic's weight, the weight and cap of first deliveries, the weight of invalid messages (squared) and the decay per
 second of both counters (0 &lt; decay &lt;= 1). Defaults: 1, 1, 20, 4, 0.9. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L840">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L840">source</a></p>
 <h3 id="gs_set_mesh_params"><a class="self" href="#gs_set_mesh_params">gs_set_mesh_params</a></h3>
 <pre class="code"><code>int gs_set_mesh_params(gs_t *g, const char *topic, double weight, double threshold, double cap, long activation_ms, long window_ms, double failure_weight)
 </code></pre>
@@ -918,29 +1038,29 @@ as first deliveries and as copies that arrive within <code>window_ms</code> of t
 <code>activation_ms</code> in the mesh a peer below the threshold costs weight * (threshold - deliveries)^2 (times the topic's weight; weight &gt;= 0, it is subtracted).
 Leaving the mesh (pruned, unsubscribed, pruning us) in that state leaves <code>failure_weight</code> * the same square, subtracted until it decays.
 weight 0 (the default) turns both off. 0 or -errno.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L853">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L853">source</a></p>
 <h3 id="gs_topic_score"><a class="self" href="#gs_topic_score">gs_topic_score</a></h3>
 <pre class="code"><code>double gs_topic_score(const gs_t *g, int peer, const char *topic)
 </code></pre>
 <p>What one topic adds to a peer's score (the part that depends on the topic's parameters); 0 for an unknown peer or topic.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L862">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L862">source</a></p>
 <h3 id="gs_set_px_accept"><a class="self" href="#gs_set_px_accept">gs_set_px_accept</a></h3>
 <pre class="code"><code>void gs_set_px_accept(gs_t *g, double thr)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L869">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L869">source</a></p>
 <h3 id="gs_px_next"><a class="self" href="#gs_px_next">gs_px_next</a></h3>
 <pre class="code"><code>int gs_px_next(gs_t *g, unsigned char id[38], char *topic, int cap)
 </code></pre>
 <p>Hands out one peer id learned by peer exchange (38 bytes) and the topic name it was offered for; 1 if there was one, 0 if the queue is empty.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L871">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L871">source</a></p>
 <h3 id="gs_poll"><a class="self" href="#gs_poll">gs_poll</a></h3>
 <pre class="code"><code>int gs_poll(gs_t *g, long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L880">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L880">source</a></p>
 <h3 id="gs_free"><a class="self" href="#gs_free">gs_free</a></h3>
 <pre class="code"><code>void gs_free(gs_t *g)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/gsub.cx#L905">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/gsub.cx#L905">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="gs_d"><td><code>GS_D</code></td><td>const</td><td><code>GS_D = 6</code></td><td></td></tr>
@@ -958,7 +1078,7 @@ weight 0 (the default) turns both off. 0 or -errno.</p>
 <tr id="gs_ctl"><td><code>gs_ctl</code></td><td>type</td><td><code>typedef struct { unsigned char b[2048]; long n; } gs_ctl</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2phost">p2p.host</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx"><code>pkgs/p2p/host.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx"><code>pkgs/p2p/host.cx</code></a></p>
 <p>libp2p host over TCP and WebSocket: multistream-select, noise, yamux, ping and identify, protocol handlers</p>
 <p>p2p.host -- blocking libp2p connection over TCP: multistream-select 1.0 -&gt; /noise -&gt; multistream-select -&gt; /yamux/1.0.0,
 with built-in /ipfs/ping/1.0.0 and /ipfs/id/1.0.0 handlers. One thread per connection; every wait has a deadline.</p>
@@ -976,51 +1096,51 @@ Frames follow libp2p/specs (noise, yamux, multistream-select, ping, identify); l
 <h3 id="lph_err"><a class="self" href="#lph_err">lph_err</a></h3>
 <pre class="code"><code>int lph_err(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L619">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L640">source</a></p>
 <h3 id="lph_set_xport"><a class="self" href="#lph_set_xport">lph_set_xport</a></h3>
 <pre class="code"><code>void lph_set_xport(lph_conn_t *c, void *xp, long (*xsend)(void *, const void *, long, sy_deadline_t), long (*xrecv)(void *, void *, long, sy_deadline_t), int (*xpend)(void *), void (*xfree)(void *))
 </code></pre>
 <p>A transport wrapped around the socket before anything else is said (TLS for wss): open runs right after connect/accept and installs
 its read/write/pending/free functions with lph_set_xport; a negative return abandons the connection.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L623">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L644">source</a></p>
 <h3 id="lph_fd_of"><a class="self" href="#lph_fd_of">lph_fd_of</a></h3>
 <pre class="code"><code>int lph_fd_of(const lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L627">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L648">source</a></p>
 <h3 id="lph_dial"><a class="self" href="#lph_dial">lph_dial</a></h3>
 <pre class="code"><code>lph_conn_t *lph_dial(const char *ip, int port, const unsigned char seed[32], int timeout_ms)
 </code></pre>
 <p>/ip4/IP/tcp/PORT and /ip4/IP/tcp/PORT/ws</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L648">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L669">source</a></p>
 <h3 id="lph_dial_ws"><a class="self" href="#lph_dial_ws">lph_dial_ws</a></h3>
 <pre class="code"><code>lph_conn_t *lph_dial_ws(const char *ip, int port, const unsigned char seed[32], int timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L649">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L670">source</a></p>
 <h3 id="lph_dial_x"><a class="self" href="#lph_dial_x">lph_dial_x</a></h3>
 <pre class="code"><code>lph_conn_t *lph_dial_x(const char *ip, int port, const unsigned char seed[32], int timeout_ms, int ws, lph_xopen_fn xo, void *xctx)
 </code></pre>
 <p>WebSocket over a wrapped transport: /ip4/IP/tcp/PORT/tls/ws (p2p.wss supplies xo)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L651">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L672">source</a></p>
 <h3 id="lph_dial_from"><a class="self" href="#lph_dial_from">lph_dial_from</a></h3>
 <pre class="code"><code>lph_conn_t *lph_dial_from(const char *lip, int lport, const char *ip, int port, const unsigned char seed[32], int timeout_ms)
 </code></pre>
 <p>like lph_dial, leaving from LIP:LPORT (shared with other sockets bound with SO_REUSEPORT), so the NAT maps that port</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L654">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L675">source</a></p>
 <h3 id="lph_listen"><a class="self" href="#lph_listen">lph_listen</a></h3>
 <pre class="code"><code>int lph_listen(int port)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L668">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L689">source</a></p>
 <h3 id="lph_listen_on"><a class="self" href="#lph_listen_on">lph_listen_on</a></h3>
 <pre class="code"><code>int lph_listen_on(const char *ip, int port)
 </code></pre>
 <p>listen on a chosen local address (&quot;0.0.0.0&quot; for every interface); the fd or -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L670">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L691">source</a></p>
 <h3 id="lph_listen_shared"><a class="self" href="#lph_listen_shared">lph_listen_shared</a></h3>
 <pre class="code"><code>int lph_listen_shared(const char *ip, int port)
 </code></pre>
 <p>a listener whose port other sockets of this host may also bind (SO_REUSEPORT). Do not keep it listening on the port you punch from: an early SYN would be
 accepted as an ordinary connection instead of crossing as a simultaneous open.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L678">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L699">source</a></p>
 <h3 id="lph_punch"><a class="self" href="#lph_punch">lph_punch</a></h3>
 <pre class="code"><code>lph_conn_t *lph_punch(const char *lip, int lport, const char *ip, int port, const unsigned char seed[32], int timeout_ms, int initiator)
 </code></pre>
@@ -1029,155 +1149,155 @@ listener port towards the other's observed address, retrying until the NAT lets 
 makes one connection with both ends &quot;connecting&quot;, so the libp2p roles are fixed by the caller: the DCUtR initiator passes
 initiator=1 (noise initiator, yamux client), the other side 0. Pass initiator=2 to let the two ends settle the roles themselves
 with /libp2p/simultaneous-connect (the form go-libp2p uses), for peers that cannot agree on roles beforehand.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L689">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L710">source</a></p>
 <h3 id="lph_accept"><a class="self" href="#lph_accept">lph_accept</a></h3>
 <pre class="code"><code>lph_conn_t *lph_accept(int lfd, const unsigned char seed[32], int timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L731">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L752">source</a></p>
 <h3 id="lph_accept_ws"><a class="self" href="#lph_accept_ws">lph_accept_ws</a></h3>
 <pre class="code"><code>lph_conn_t *lph_accept_ws(int lfd, const unsigned char seed[32], int timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L732">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L753">source</a></p>
 <h3 id="lph_accept_x"><a class="self" href="#lph_accept_x">lph_accept_x</a></h3>
 <pre class="code"><code>lph_conn_t *lph_accept_x(int lfd, const unsigned char seed[32], int timeout_ms, int ws, lph_xopen_fn xo, void *xctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L733">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L754">source</a></p>
 <h3 id="lph_remote_id"><a class="self" href="#lph_remote_id">lph_remote_id</a></h3>
 <pre class="code"><code>int lph_remote_id(const lph_conn_t *c, unsigned char pub[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L735">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L756">source</a></p>
 <h3 id="lph_expect_peer"><a class="self" href="#lph_expect_peer">lph_expect_peer</a></h3>
 <pre class="code"><code>int lph_expect_peer(const lph_conn_t *c, const char *peer_text)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L737">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L758">source</a></p>
 <h3 id="lph_close"><a class="self" href="#lph_close">lph_close</a></h3>
 <pre class="code"><code>void lph_close(lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L744">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L765">source</a></p>
 <h3 id="lph_serve"><a class="self" href="#lph_serve">lph_serve</a></h3>
 <pre class="code"><code>int lph_serve(lph_conn_t *c, long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L754">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L775">source</a></p>
 <h3 id="lph_open"><a class="self" href="#lph_open">lph_open</a></h3>
 <pre class="code"><code>int lph_open(lph_conn_t *c, const char *proto)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L778">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L799">source</a></p>
 <h3 id="lph_write"><a class="self" href="#lph_write">lph_write</a></h3>
 <pre class="code"><code>int lph_write(lph_conn_t *c, int sid, const void *p, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L795">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L820">source</a></p>
 <h3 id="lph_read"><a class="self" href="#lph_read">lph_read</a></h3>
 <pre class="code"><code>long lph_read(lph_conn_t *c, int sid, void *buf, long cap, long min)
 </code></pre>
 <p>read up to cap bytes (at least min); returns count, 0 at remote FIN, -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L812">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L837">source</a></p>
 <h3 id="lph_fin"><a class="self" href="#lph_fin">lph_fin</a></h3>
 <pre class="code"><code>int lph_fin(lph_conn_t *c, int sid)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L825">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L850">source</a></p>
 <h3 id="lph_release"><a class="self" href="#lph_release">lph_release</a></h3>
 <pre class="code"><code>void lph_release(lph_conn_t *c, int sid)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L832">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L857">source</a></p>
 <h3 id="lph_ping"><a class="self" href="#lph_ping">lph_ping</a></h3>
 <pre class="code"><code>int lph_ping(lph_conn_t *c, long *rtt_us)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L834">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L859">source</a></p>
 <h3 id="lph_identify"><a class="self" href="#lph_identify">lph_identify</a></h3>
 <pre class="code"><code>int lph_identify(lph_conn_t *c, char *agent, int acap, char *protos, int pcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L883">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L908">source</a></p>
 <h3 id="lph_observed_addr"><a class="self" href="#lph_observed_addr">lph_observed_addr</a></h3>
 <pre class="code"><code>int lph_observed_addr(lph_conn_t *c, unsigned char *out, int cap)
 </code></pre>
 <p>the multiaddr (binary) the remote peer sees us at, from its identify reply; its length, 0 when it did not send one, or -errno.
 Dial the peer from the port you will punch from and this is the address your NAT mapped for it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L887">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L912">source</a></p>
 <h3 id="lph_set_listen"><a class="self" href="#lph_set_listen">lph_set_listen</a></h3>
 <pre class="code"><code>int lph_set_listen(lph_conn_t *c, const unsigned char *ma, int n)
 </code></pre>
 <p>addresses we announce in identify and identify-push (binary multiaddrs, up to 4 of at most 48 bytes)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L893">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L918">source</a></p>
 <h3 id="lph_identify_push"><a class="self" href="#lph_identify_push">lph_identify_push</a></h3>
 <pre class="code"><code>int lph_identify_push(lph_conn_t *c)
 </code></pre>
 <p>/ipfs/id/push/1.0.0: tell the peer our current protocols and listen addresses (call after lph_handle or lph_set_listen changes them)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L900">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L925">source</a></p>
 <h3 id="lph_pushed"><a class="self" href="#lph_pushed">lph_pushed</a></h3>
 <pre class="code"><code>int lph_pushed(lph_conn_t *c, char *agent, int acap, char *protos, int pcap)
 </code></pre>
 <p>what the peer last pushed: the number of pushes received so far; agent and comma separated protocols are copied out (either may be 0)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L914">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L939">source</a></p>
 <h3 id="lph_pushed_listen"><a class="self" href="#lph_pushed_listen">lph_pushed_listen</a></h3>
 <pre class="code"><code>int lph_pushed_listen(lph_conn_t *c, int i, unsigned char *out, int cap)
 </code></pre>
 <p>the i-th listen address the peer pushed: its length, or 0</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L920">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L945">source</a></p>
 <h3 id="lph_handle"><a class="self" href="#lph_handle">lph_handle</a></h3>
 <pre class="code"><code>int lph_handle(lph_conn_t *c, const char *name, lph_fn_t fn, void *ctx)
 </code></pre>
 <p>Register an inbound protocol. fn(c, sid, ctx) is called when data arrives on a stream that negotiated <code>name</code>; it consumes whole
 messages with lph_peek/lph_skip and replies with lph_write; it returns &gt;0 if it made progress (called again), 0 when it needs more.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L929">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L954">source</a></p>
 <h3 id="lph_peek"><a class="self" href="#lph_peek">lph_peek</a></h3>
 <pre class="code"><code>long lph_peek(lph_conn_t *c, int sid, const unsigned char **p)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L935">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L960">source</a></p>
 <h3 id="lph_skip"><a class="self" href="#lph_skip">lph_skip</a></h3>
 <pre class="code"><code>void lph_skip(lph_conn_t *c, int sid, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L942">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L967">source</a></p>
 <h3 id="lph_read_msg"><a class="self" href="#lph_read_msg">lph_read_msg</a></h3>
 <pre class="code"><code>long lph_read_msg(lph_conn_t *c, int sid, unsigned char *buf, long cap)
 </code></pre>
 <p>read one unsigned-varint length-prefixed message into buf; bytes, 0 at FIN before any byte, -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L948">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L973">source</a></p>
 <h3 id="lph_write_msg"><a class="self" href="#lph_write_msg">lph_write_msg</a></h3>
 <pre class="code"><code>int lph_write_msg(lph_conn_t *c, int sid, const unsigned char *p, long n)
 </code></pre>
 <p>write one unsigned-varint length-prefixed message</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L965">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L990">source</a></p>
 <h3 id="lph_peer_ip4"><a class="self" href="#lph_peer_ip4">lph_peer_ip4</a></h3>
 <pre class="code"><code>int lph_peer_ip4(const lph_conn_t *c, char *ip, int cap)
 </code></pre>
 <p>dotted IPv4 text of the remote end of the TCP connection (what the kernel saw, not what the peer claims)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L975">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1000">source</a></p>
 <h3 id="lph_dial_tunnel"><a class="self" href="#lph_dial_tunnel">lph_dial_tunnel</a></h3>
 <pre class="code"><code>lph_conn_t *lph_dial_tunnel(lph_conn_t *outer, int sid, const unsigned char seed[32], int timeout_ms)
 </code></pre>
 <p>initiator / responder of a libp2p connection carried on stream <code>sid</code> of <code>outer</code> (the circuit's end-to-end noise + yamux)</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1000">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1025">source</a></p>
 <h3 id="lph_accept_tunnel"><a class="self" href="#lph_accept_tunnel">lph_accept_tunnel</a></h3>
 <pre class="code"><code>lph_conn_t *lph_accept_tunnel(lph_conn_t *outer, int sid, const unsigned char seed[32], int timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1001">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1026">source</a></p>
 <h3 id="lph_fd"><a class="self" href="#lph_fd">lph_fd</a></h3>
 <pre class="code"><code>int lph_fd(const lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1004">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1029">source</a></p>
 <h3 id="lph_pending"><a class="self" href="#lph_pending">lph_pending</a></h3>
 <pre class="code"><code>int lph_pending(const lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1005">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1030">source</a></p>
 <h3 id="lph_goaway"><a class="self" href="#lph_goaway">lph_goaway</a></h3>
 <pre class="code"><code>int lph_goaway(const lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1006">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1031">source</a></p>
 <h3 id="lph_step"><a class="self" href="#lph_step">lph_step</a></h3>
 <pre class="code"><code>int lph_step(lph_conn_t *c, long ms)
 </code></pre>
 <p>process at most one frame, waiting up to ms; 0 ok, -ETIMEDOUT nothing arrived, other -errno on a dead connection</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1009">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1034">source</a></p>
 <h3 id="lph_stream_done"><a class="self" href="#lph_stream_done">lph_stream_done</a></h3>
 <pre class="code"><code>int lph_stream_done(lph_conn_t *c, int sid)
 </code></pre>
 <p>1 when the stream is gone or the remote half-closed and nothing is left to read</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1012">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1037">source</a></p>
 <h3 id="lph_wait_any"><a class="self" href="#lph_wait_any">lph_wait_any</a></h3>
 <pre class="code"><code>int lph_wait_any(lph_conn_t **cs, int n, long ms)
 </code></pre>
 <p>Wait up to ms until any of the n connections has something to process; returns the index of a ready one, -1 on timeout</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/host.cx#L1018">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/host.cx#L1043">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="lph_stream_t"><td><code>lph_stream_t</code></td><td>type</td><td><code>typedef struct lph_stream_t</code></td><td></td></tr>
@@ -1185,7 +1305,7 @@ messages with lph_peek/lph_skip and replies with lph_write; it returns &gt;0 if 
 <tr id="lph_conn_s"><td><code>lph_conn_s</code></td><td>type</td><td><code>struct lph_conn_s</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pipns">p2p.ipns</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx"><code>pkgs/p2p/ipns.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx"><code>pkgs/p2p/ipns.cx</code></a></p>
 <p>IPNS records: create, validate and select signed Ed25519 records (DAG-CBOR data, signatureV2); validator and selector for /ipns/ keys</p>
 <p>p2p.ipns -- IPNS records (IPNS spec): create, validate and choose between signed records, as the validator and selector of a Kademlia
 /ipns/ key. Record = protobuf IpnsEntry { signatureV2 = 8, data = 9 (+ pubKey = 7 for keys that are not inline in the peer id) }, data = DAG-CBOR map
@@ -1200,34 +1320,34 @@ Only records with an inline Ed25519 key are made here; validation accepts the le
 <h3 id="ipns_set_clock"><a class="self" href="#ipns_set_clock">ipns_set_clock</a></h3>
 <pre class="code"><code>void ipns_set_clock(long (*f)(void))
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx#L23">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx#L23">source</a></p>
 <h3 id="ipns_key"><a class="self" href="#ipns_key">ipns_key</a></h3>
 <pre class="code"><code>int ipns_key(const unsigned char pub[32], unsigned char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx#L26">source</a></p>
 <h3 id="ipns_create"><a class="self" href="#ipns_create">ipns_create</a></h3>
 <pre class="code"><code>int ipns_create(const unsigned char seed[32], const unsigned char *value, long vlen, unsigned long long seq, long eol_s, unsigned long long ttl_ns, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx#L159">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx#L159">source</a></p>
 <h3 id="ipns_info"><a class="self" href="#ipns_info">ipns_info</a></h3>
 <pre class="code"><code>long ipns_info(const unsigned char *rec, long rlen, unsigned long long *seq, long *eol_s, unsigned char *value, long vcap, unsigned long long *ttl_ns)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx#L199">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx#L199">source</a></p>
 <h3 id="ipns_validate"><a class="self" href="#ipns_validate">ipns_validate</a></h3>
 <pre class="code"><code>int ipns_validate(const unsigned char *key, int klen, const unsigned char *rec, int rlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx#L213">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx#L213">source</a></p>
 <h3 id="ipns_select"><a class="self" href="#ipns_select">ipns_select</a></h3>
 <pre class="code"><code>int ipns_select(const unsigned char *key, int klen, const unsigned char *old, int olen, const unsigned char *rec, int rlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/ipns.cx#L235">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/ipns.cx#L235">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ipns_data_t"><td><code>ipns_data_t</code></td><td>type</td><td><code>typedef struct { const unsigned char *value; long vlen; const unsigned char *validity; long validl; unsigned long long seq, ttl, vtype; int has_seq, has_vtype, has_value, has_validity; } ipns_data_t</code></td><td></td></tr>
 <tr id="ipns_pb_t"><td><code>ipns_pb_t</code></td><td>type</td><td><code>typedef struct { const unsigned char *sig, *data, *pub; long sl, dl, pl; int has_legacy; } ipns_pb_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pkad">p2p.kad</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx"><code>pkgs/p2p/kad.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx"><code>pkgs/p2p/kad.cx</code></a></p>
 <p>Kademlia routing table, /ipfs/kad/1.0.0 FIND_NODE, PING, providers, values, iterative lookup</p>
 <p>p2p.kad -- Kademlia DHT routing and the /ipfs/kad/1.0.0 wire protocol (libp2p/specs kad-dht), FIND_NODE and PING only.
 Keys are SHA-256 of the peer ID bytes; distance is XOR; k = 20; one bucket per common-prefix length.</p>
@@ -1240,79 +1360,79 @@ Messages: Message { type=1 (FIND_NODE=4, PING=5), key=2, closerPeers=8 { id=1, a
 <h3 id="kad_init"><a class="self" href="#kad_init">kad_init</a></h3>
 <pre class="code"><code>int kad_init(kad_t *k, const unsigned char *self, int slen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L36">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L36">source</a></p>
 <h3 id="kad_add"><a class="self" href="#kad_add">kad_add</a></h3>
 <pre class="code"><code>int kad_add(kad_t *k, const unsigned char *id, int idlen, const unsigned char *addr, int alen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L62">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L62">source</a></p>
 <h3 id="kad_count"><a class="self" href="#kad_count">kad_count</a></h3>
 <pre class="code"><code>int kad_count(const kad_t *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L83">source</a></p>
 <h3 id="kad_closest"><a class="self" href="#kad_closest">kad_closest</a></h3>
 <pre class="code"><code>int kad_closest(const kad_t *k, const unsigned char *target, int tlen, int *out, int max)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L89">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L89">source</a></p>
 <h3 id="kad_expire"><a class="self" href="#kad_expire">kad_expire</a></h3>
 <pre class="code"><code>int kad_expire(kad_t *k)
 </code></pre>
 <p>Drops expired providers and values; returns how many were removed. Lookups already ignore expired records, this frees the slots.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L155">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L155">source</a></p>
 <h3 id="kad_provide_local"><a class="self" href="#kad_provide_local">kad_provide_local</a></h3>
 <pre class="code"><code>int kad_provide_local(kad_t *k, const unsigned char *key, int klen, const unsigned char *pid, int plen, const unsigned char *addr, int alen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L163">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L163">source</a></p>
 <h3 id="kad_put_local"><a class="self" href="#kad_put_local">kad_put_local</a></h3>
 <pre class="code"><code>int kad_put_local(kad_t *k, const unsigned char *key, int klen, const unsigned char *val, int vlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L181">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L181">source</a></p>
 <h3 id="kad_provider_count"><a class="self" href="#kad_provider_count">kad_provider_count</a></h3>
 <pre class="code"><code>int kad_provider_count(const kad_t *k, const unsigned char *key, int klen)
 </code></pre>
 <p>Local views of the stores (live records only): providers known for KEY, and the value stored for KEY (its length, or -ENOENT).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L227">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L227">source</a></p>
 <h3 id="kad_value_local"><a class="self" href="#kad_value_local">kad_value_local</a></h3>
 <pre class="code"><code>long kad_value_local(const kad_t *k, const unsigned char *key, int klen, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L234">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L234">source</a></p>
 <h3 id="kad_serve"><a class="self" href="#kad_serve">kad_serve</a></h3>
 <pre class="code"><code>int kad_serve(lph_conn_t *c, int sid, void *ctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L242">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L242">source</a></p>
 <h3 id="kad_find_node"><a class="self" href="#kad_find_node">kad_find_node</a></h3>
 <pre class="code"><code>int kad_find_node(lph_conn_t *c, kad_t *k, const unsigned char *target, int tlen, unsigned char *ids, int *lens, int max)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L335">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L335">source</a></p>
 <h3 id="kad_ping"><a class="self" href="#kad_ping">kad_ping</a></h3>
 <pre class="code"><code>int kad_ping(lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L345">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L345">source</a></p>
 <h3 id="kad_add_provider"><a class="self" href="#kad_add_provider">kad_add_provider</a></h3>
 <pre class="code"><code>int kad_add_provider(lph_conn_t *c, const unsigned char *key, int klen, const unsigned char *id, int idl, const unsigned char *addr, int al)
 </code></pre>
 <p>ADD_PROVIDER: tell the peer that <code>self</code> (id, one address) provides <code>key</code></p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L353">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L353">source</a></p>
 <h3 id="kad_get_providers"><a class="self" href="#kad_get_providers">kad_get_providers</a></h3>
 <pre class="code"><code>int kad_get_providers(lph_conn_t *c, kad_t *k, const unsigned char *key, int klen, unsigned char *pids, int *plens, int max)
 </code></pre>
 <p>GET_PROVIDERS: provider ids into pids (KAD_ID bytes each) and lens, the providers' first addresses and the closer peers learned into k; returns providers found or -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L363">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L363">source</a></p>
 <h3 id="kad_put_value"><a class="self" href="#kad_put_value">kad_put_value</a></h3>
 <pre class="code"><code>int kad_put_value(lph_conn_t *c, const unsigned char *key, int klen, const unsigned char *val, int vlen)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L391">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L391">source</a></p>
 <h3 id="kad_get_value"><a class="self" href="#kad_get_value">kad_get_value</a></h3>
 <pre class="code"><code>long kad_get_value(lph_conn_t *c, kad_t *k, const unsigned char *key, int klen, unsigned char *out, long cap)
 </code></pre>
 <p>GET_VALUE: value into out (cap), returns its length, -ENOENT if the peer has none, -errno</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L401">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L401">source</a></p>
 <h3 id="kad_lookup"><a class="self" href="#kad_lookup">kad_lookup</a></h3>
 <pre class="code"><code>int kad_lookup(kad_t *k, const unsigned char seed[32], const unsigned char *target, int tlen, int max_queries, int timeout_ms)
 </code></pre>
 <p>Iterative lookup: query the closest known peers (nearest first, one at a time) until a round teaches nothing closer.
 Peers are dialed from their table address (/ip4/A/tcp/P) with the caller's identity seed. Returns the number of peers
 queried; the table holds what was learned.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L434">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L434">source</a></p>
 <h3 id="kad_lookup_par"><a class="self" href="#kad_lookup_par">kad_lookup_par</a></h3>
 <pre class="code"><code>int kad_lookup_par(kad_t *k, const unsigned char seed[32], const unsigned char *target, int tlen, int alpha, int max_queries, int dial_ms, int reply_ms)
 </code></pre>
@@ -1320,7 +1440,7 @@ queried; the table holds what was learned.</p>
 writes FIND_NODE on all of them first and only then collects the answers, so a slow peer costs one wait for the round, not one per peer.
 Stops when the K closest peers known have all been asked or max_queries answers were got. Returns the number of peers that answered;
 the table holds what was learned. Dead peers are skipped (dial_ms bounds each dial, reply_ms each answer).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/kad.cx#L464">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/kad.cx#L464">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="kad_entry_t"><td><code>kad_entry_t</code></td><td>type</td><td><code>typedef struct { unsigned char id[KAD_ID], key[32], addr[KAD_ADDR]; int idlen, alen, cpl, used; } kad_entry_t</code></td><td></td></tr>
@@ -1329,7 +1449,7 @@ the table holds what was learned. Dead peers are skipped (dial_ms bounds each di
 <tr id="kad_t"><td><code>kad_t</code></td><td>type</td><td><code>typedef struct kad_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2plpnoise">p2p.lpnoise</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx"><code>pkgs/p2p/lpnoise.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx"><code>pkgs/p2p/lpnoise.cx</code></a></p>
 <p>libp2p-noise secure channel: Noise_XX_25519_ChaChaPoly_SHA256 with signed static key</p>
 <p>p2p.lpnoise -- the libp2p-noise secure channel: Noise_XX_25519_ChaChaPoly_SHA256 with the signed static-key payload
 (libp2p/specs noise), from the Noise Protocol Framework rev. 34 and the libp2p spec only.</p>
@@ -1346,39 +1466,39 @@ Errors: -EBADMSG authentication, signature or format failure (the handshake is t
 <h3 id="lpn_hs_init"><a class="self" href="#lpn_hs_init">lpn_hs_init</a></h3>
 <pre class="code"><code>int lpn_hs_init(lpn_hs_t *h, int initiator, const unsigned char id_seed[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L92">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L92">source</a></p>
 <h3 id="lpn_hs_set_keys"><a class="self" href="#lpn_hs_set_keys">lpn_hs_set_keys</a></h3>
 <pre class="code"><code>int lpn_hs_set_keys(lpn_hs_t *h, const unsigned char s_priv[32], const unsigned char e_priv[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L107">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L107">source</a></p>
 <h3 id="lpn_hs_write"><a class="self" href="#lpn_hs_write">lpn_hs_write</a></h3>
 <pre class="code"><code>long lpn_hs_write(lpn_hs_t *h, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L145">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L145">source</a></p>
 <h3 id="lpn_hs_read"><a class="self" href="#lpn_hs_read">lpn_hs_read</a></h3>
 <pre class="code"><code>int lpn_hs_read(lpn_hs_t *h, const unsigned char *in, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L174">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L174">source</a></p>
 <h3 id="lpn_hs_done"><a class="self" href="#lpn_hs_done">lpn_hs_done</a></h3>
 <pre class="code"><code>int lpn_hs_done(const lpn_hs_t *h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L205">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L205">source</a></p>
 <h3 id="lpn_hs_remote_id"><a class="self" href="#lpn_hs_remote_id">lpn_hs_remote_id</a></h3>
 <pre class="code"><code>int lpn_hs_remote_id(const lpn_hs_t *h, unsigned char pub[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L207">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L207">source</a></p>
 <h3 id="lpn_hs_split"><a class="self" href="#lpn_hs_split">lpn_hs_split</a></h3>
 <pre class="code"><code>int lpn_hs_split(lpn_hs_t *h, lpn_t *t)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L213">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L213">source</a></p>
 <h3 id="lpn_seal"><a class="self" href="#lpn_seal">lpn_seal</a></h3>
 <pre class="code"><code>long lpn_seal(lpn_t *t, const unsigned char *in, long n, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L227">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L227">source</a></p>
 <h3 id="lpn_open"><a class="self" href="#lpn_open">lpn_open</a></h3>
 <pre class="code"><code>long lpn_open(lpn_t *t, const unsigned char *in, long n, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/lpnoise.cx#L236">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/lpnoise.cx#L236">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="lpn_cs_t"><td><code>lpn_cs_t</code></td><td>type</td><td><code>typedef struct { unsigned char k[32]; unsigned long long n; } lpn_cs_t</code></td><td></td></tr>
@@ -1386,7 +1506,7 @@ Errors: -EBADMSG authentication, signature or format failure (the handshake is t
 <tr id="lpn_hs_t"><td><code>lpn_hs_t</code></td><td>type</td><td><code>typedef struct lpn_hs_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pmaddr">p2p.maddr</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/maddr.cx"><code>pkgs/p2p/maddr.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/maddr.cx"><code>pkgs/p2p/maddr.cx</code></a></p>
 <p>multiaddr text and binary codec (ip4 ip6 tcp udp dns p2p ws wss quic-v1 ...)</p>
 <p>p2p.maddr -- multiaddr text &lt;-&gt; binary (multiformats multiaddr spec): ip4 ip6 tcp udp dns dns4 dns6 dnsaddr p2p and the flag
 protocols ws wss tls noise quic-v1 p2p-circuit. Unknown protocol names or codes are refused, never guessed.
@@ -1397,25 +1517,119 @@ protocols ws wss tls noise quic-v1 p2p-circuit. Unknown protocol names or codes 
 <h3 id="ma_parse"><a class="self" href="#ma_parse">ma_parse</a></h3>
 <pre class="code"><code>long ma_parse(const char *s, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/maddr.cx#L32">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/maddr.cx#L32">source</a></p>
 <h3 id="ma_fmt"><a class="self" href="#ma_fmt">ma_fmt</a></h3>
 <pre class="code"><code>long ma_fmt(const unsigned char *b, long n, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/maddr.cx#L82">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/maddr.cx#L82">source</a></p>
 <h3 id="ma_ip4_tcp"><a class="self" href="#ma_ip4_tcp">ma_ip4_tcp</a></h3>
 <pre class="code"><code>int ma_ip4_tcp(const unsigned char *b, long n, char *ip, int ipcap, int *port)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/maddr.cx#L130">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/maddr.cx#L130">source</a></p>
 <h3 id="ma_append"><a class="self" href="#ma_append">ma_append</a></h3>
 <pre class="code"><code>long ma_append(unsigned char *b, long n, const char *suffix, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/maddr.cx#L137">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/maddr.cx#L137">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ma_proto_t"><td><code>ma_proto_t</code></td><td>type</td><td><code>typedef struct { const char *name; int code; int kind; int size; int what; } ma_proto_t</code></td><td></td></tr>
 </tbody></table></div>
+<h2 id="p2pmember">p2p.member</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx"><code>pkgs/p2p/member.cx</code></a></p>
+<p>signed membership for a private network: certificates, revocation lists, admission protocol and gate</p>
+<h3 id="mem_init"><a class="self" href="#mem_init">mem_init</a></h3>
+<pre class="code"><code>void mem_init(mem_t *m, const unsigned char admin_pub[32])
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L83">source</a></p>
+<h3 id="mem_issue"><a class="self" href="#mem_issue">mem_issue</a></h3>
+<pre class="code"><code>int mem_issue(const unsigned char admin_seed[32], const unsigned char subject[32], unsigned long long serial, unsigned long long not_before, unsigned long long not_after, unsigned flags, unsigned char out[MEM_CERT])
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L106">source</a></p>
+<h3 id="mem_cert_check"><a class="self" href="#mem_cert_check">mem_cert_check</a></h3>
+<pre class="code"><code>int mem_cert_check(const mem_t *m, const unsigned char *cert, const unsigned char *subject, long now)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L126">source</a></p>
+<h3 id="mem_set_cert"><a class="self" href="#mem_set_cert">mem_set_cert</a></h3>
+<pre class="code"><code>int mem_set_cert(mem_t *m, const unsigned char cert[MEM_CERT])
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L143">source</a></p>
+<h3 id="mem_crl_issue"><a class="self" href="#mem_crl_issue">mem_crl_issue</a></h3>
+<pre class="code"><code>int mem_crl_issue(const unsigned char admin_seed[32], unsigned long long seq, unsigned long long issued, const unsigned char *pubs, const unsigned long long *serials, int n, unsigned char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L151">source</a></p>
+<h3 id="mem_crl_apply"><a class="self" href="#mem_crl_apply">mem_crl_apply</a></h3>
+<pre class="code"><code>int mem_crl_apply(mem_t *m, const unsigned char *b, long n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L180">source</a></p>
+<h3 id="mem_gate"><a class="self" href="#mem_gate">mem_gate</a></h3>
+<pre class="code"><code>int mem_gate(const mem_t *m, const lph_conn_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L231">source</a></p>
+<h3 id="mem_is_admitted"><a class="self" href="#mem_is_admitted">mem_is_admitted</a></h3>
+<pre class="code"><code>int mem_is_admitted(const mem_t *m, const unsigned char pub[32])
+</code></pre>
+<p>the admitted set, for callers that check a certificate themselves (a pinned peer) and for tests. <code>serial</code> is the certificate's.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L237">source</a></p>
+<h3 id="mem_admit_cert"><a class="self" href="#mem_admit_cert">mem_admit_cert</a></h3>
+<pre class="code"><code>int mem_admit_cert(mem_t *m, const unsigned char pub[32], unsigned long long serial, unsigned long long not_after)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L238">source</a></p>
+<h3 id="mem_admit_key"><a class="self" href="#mem_admit_key">mem_admit_key</a></h3>
+<pre class="code"><code>int mem_admit_key(mem_t *m, const unsigned char pub[32], unsigned long long not_after)
+</code></pre>
+<p>The same without a serial (serial 0: only a key revocation can refuse it).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L242">source</a></p>
+<h3 id="mem_forget"><a class="self" href="#mem_forget">mem_forget</a></h3>
+<pre class="code"><code>void mem_forget(mem_t *m, const unsigned char pub[32])
+</code></pre>
+<p>Call when a connection to that peer closes: the admitted set holds 64 keys, and an entry that nobody is connected with would
+otherwise keep its place until its certificate ends. The peer is admitted again by its next HELLO.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L245">source</a></p>
+<h3 id="mem_forget_conn"><a class="self" href="#mem_forget_conn">mem_forget_conn</a></h3>
+<pre class="code"><code>void mem_forget_conn(mem_t *m, const lph_conn_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L253">source</a></p>
+<h3 id="mem_gate_fn"><a class="self" href="#mem_gate_fn">mem_gate_fn</a></h3>
+<pre class="code"><code>int mem_gate_fn(const lph_conn_t *c, void *ctx)
+</code></pre>
+<p>the same as a callback for p2p.dgram's dg_resp_gate / dg_kx_stream_gated: ctx = the mem_t</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L255">source</a></p>
+<h3 id="mem_admit"><a class="self" href="#mem_admit">mem_admit</a></h3>
+<pre class="code"><code>int mem_admit(mem_t *m, lph_conn_t *c)
+</code></pre>
+<p>initiator. The remote is admitted only when the whole exchange succeeded, including its list when it holds a newer one. The stream is
+ended and released on every path (a connection holds 128).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L299">source</a></p>
+<h3 id="mem_push_crl"><a class="self" href="#mem_push_crl">mem_push_crl</a></h3>
+<pre class="code"><code>int mem_push_crl(mem_t *m, lph_conn_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L330">source</a></p>
+<h3 id="mem_serve"><a class="self" href="#mem_serve">mem_serve</a></h3>
+<pre class="code"><code>int mem_serve(lph_conn_t *c, int sid, void *ctx)
+</code></pre>
+<p>responder: whole messages arrive through peek/skip. A peer that shows a newer list is admitted only when that list arrives.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L339">source</a></p>
+<h3 id="mem_crl_save"><a class="self" href="#mem_crl_save">mem_crl_save</a></h3>
+<pre class="code"><code>int mem_crl_save(const mem_t *m, const char *path)
+</code></pre>
+<p>saves the held list: written to a fresh temporary name, synced and renamed (sy_write_atomic); an existing file that holds a NEWER valid list
+is left alone (-EEXIST), so a node that restarted with an old copy cannot push the file back.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L404">source</a></p>
+<h3 id="mem_crl_load"><a class="self" href="#mem_crl_load">mem_crl_load</a></h3>
+<pre class="code"><code>int mem_crl_load(mem_t *m, const char *path)
+</code></pre>
+<p>loads the list from the file: the file itself must be a valid list for this network (a damaged, truncated or empty file is an error even
+when we already hold a newer list), then it is applied; 0 also when we already hold the same or a newer one.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/member.cx#L418">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="mem_cert"><td><code>MEM_CERT</code></td><td>const</td><td><code>MEM_CERT = 141</code></td><td></td></tr>
+<tr id="mem_e_format"><td><code>MEM_E_FORMAT</code></td><td>const</td><td><code>MEM_E_FORMAT = -1001</code></td><td></td></tr>
+<tr id="mem_e_expired"><td><code>MEM_E_EXPIRED</code></td><td>const</td><td><code>MEM_E_EXPIRED = -1005</code></td><td></td></tr>
+<tr id="mem_t"><td><code>mem_t</code></td><td>type</td><td><code>typedef struct mem_t</code></td><td></td></tr>
+</tbody></table></div>
 <h2 id="p2pmf">p2p.mf</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx"><code>pkgs/p2p/mf.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx"><code>pkgs/p2p/mf.cx</code></a></p>
 <p>multiformats: unsigned-varint, base32/base58btc, multihash, CIDv0/v1</p>
 <p>p2p.mf -- multiformats codecs from the public specs: unsigned-varint, base16/base32/base58btc/base64url (multibase), multihash and CID.</p>
 <p>  mf_uv_put(v, out)            -&gt; bytes written (1..10)
@@ -1431,62 +1645,62 @@ All sizes are caps; every function bounds its writes.</p>
 <h3 id="mf_uv_put"><a class="self" href="#mf_uv_put">mf_uv_put</a></h3>
 <pre class="code"><code>int mf_uv_put(unsigned long long v, unsigned char *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L18">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L18">source</a></p>
 <h3 id="mf_uv_get"><a class="self" href="#mf_uv_get">mf_uv_get</a></h3>
 <pre class="code"><code>int mf_uv_get(const unsigned char *in, long n, unsigned long long *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L25">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L25">source</a></p>
 <h3 id="mf_b58_enc"><a class="self" href="#mf_b58_enc">mf_b58_enc</a></h3>
 <pre class="code"><code>long mf_b58_enc(const unsigned char *in, long n, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L42">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L42">source</a></p>
 <h3 id="mf_b58_dec"><a class="self" href="#mf_b58_dec">mf_b58_dec</a></h3>
 <pre class="code"><code>long mf_b58_dec(const char *s, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L59">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L59">source</a></p>
 <h3 id="mf_b32_enc"><a class="self" href="#mf_b32_enc">mf_b32_enc</a></h3>
 <pre class="code"><code>long mf_b32_enc(const unsigned char *in, long n, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L80">source</a></p>
 <h3 id="mf_b32_dec"><a class="self" href="#mf_b32_dec">mf_b32_dec</a></h3>
 <pre class="code"><code>long mf_b32_dec(const char *s, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L95">source</a></p>
 <h3 id="mf_hex"><a class="self" href="#mf_hex">mf_hex</a></h3>
 <pre class="code"><code>long mf_hex(const unsigned char *in, long n, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L113">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L113">source</a></p>
 <h3 id="mf_mh_sha256"><a class="self" href="#mf_mh_sha256">mf_mh_sha256</a></h3>
 <pre class="code"><code>int mf_mh_sha256(const void *data, long n, unsigned char out[34])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L121">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L121">source</a></p>
 <h3 id="mf_mh_identity"><a class="self" href="#mf_mh_identity">mf_mh_identity</a></h3>
 <pre class="code"><code>long mf_mh_identity(const void *data, long n, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L126">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L126">source</a></p>
 <h3 id="mf_mh_parse"><a class="self" href="#mf_mh_parse">mf_mh_parse</a></h3>
 <pre class="code"><code>long mf_mh_parse(const unsigned char *in, long n, unsigned long long *code, unsigned long long *dlen, const unsigned char **digest)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L134">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L134">source</a></p>
 <h3 id="mf_cid_bin_len"><a class="self" href="#mf_cid_bin_len">mf_cid_bin_len</a></h3>
 <pre class="code"><code>long mf_cid_bin_len(const unsigned char *in, long n)
 </code></pre>
 <p>length of the binary CID at the start of IN (CIDv0: a bare sha2-256 multihash; CIDv1: version 1, codec, multihash), or -EBADMSG</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L150">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L150">source</a></p>
 <h3 id="mf_cid_v0"><a class="self" href="#mf_cid_v0">mf_cid_v0</a></h3>
 <pre class="code"><code>long mf_cid_v0(const unsigned char mh[34], char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L164">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L164">source</a></p>
 <h3 id="mf_cid_v1"><a class="self" href="#mf_cid_v1">mf_cid_v1</a></h3>
 <pre class="code"><code>long mf_cid_v1(unsigned long long codec, const unsigned char *mh, long mhlen, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L169">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L169">source</a></p>
 <h3 id="mf_cid_parse"><a class="self" href="#mf_cid_parse">mf_cid_parse</a></h3>
 <pre class="code"><code>long mf_cid_parse(const char *s, int *ver, unsigned long long *codec, unsigned char *mh, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/mf.cx#L181">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/mf.cx#L181">source</a></p>
 <h2 id="p2ppb">p2p.pb</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pb.cx"><code>pkgs/p2p/pb.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pb.cx"><code>pkgs/p2p/pb.cx</code></a></p>
 <p>Protobuf wire subset (varint and length-delimited fields) for libp2p messages</p>
 <p>p2p.pb -- the protobuf wire subset libp2p needs: varint (wire 0), fixed64 (wire 1) and length-delimited (wire 2) fields, no groups.
   pb_put_varint(field, v, out, cap) / pb_put_bytes(field, data, n, out, cap) / pb_put_fixed64(field, v, out, cap) -&gt; bytes written or -ERANGE
@@ -1495,21 +1709,21 @@ All sizes are caps; every function bounds its writes.</p>
 <h3 id="pb_put_varint"><a class="self" href="#pb_put_varint">pb_put_varint</a></h3>
 <pre class="code"><code>int pb_put_varint(int field, unsigned long long v, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pb.cx#L8">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pb.cx#L8">source</a></p>
 <h3 id="pb_put_fixed64"><a class="self" href="#pb_put_fixed64">pb_put_fixed64</a></h3>
 <pre class="code"><code>int pb_put_fixed64(int field, unsigned long long v, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pb.cx#L17">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pb.cx#L17">source</a></p>
 <h3 id="pb_put_bytes"><a class="self" href="#pb_put_bytes">pb_put_bytes</a></h3>
 <pre class="code"><code>long pb_put_bytes(int field, const void *data, long len, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pb.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pb.cx#L26">source</a></p>
 <h3 id="pb_next"><a class="self" href="#pb_next">pb_next</a></h3>
 <pre class="code"><code>long pb_next(const unsigned char *in, long n, int *field, int *wire, unsigned long long *v, const unsigned char **ptr, long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pb.cx#L36">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pb.cx#L36">source</a></p>
 <h2 id="p2ppeerid">p2p.peerid</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/peerid.cx"><code>pkgs/p2p/peerid.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/peerid.cx"><code>pkgs/p2p/peerid.cx</code></a></p>
 <p>libp2p Ed25519 identity: key protobuf, peer ID text, parse</p>
 <p>p2p.peerid -- libp2p Ed25519 identity: PublicKey protobuf, peer ID (identity multihash of the key protobuf, base58btc text),
 signing and verification of the noise static-key payload.
@@ -1522,57 +1736,62 @@ Keys are 32-byte seeds (the private key is the seed; the libp2p private-key file
 <h3 id="pid_pub_pb"><a class="self" href="#pid_pub_pb">pid_pub_pb</a></h3>
 <pre class="code"><code>int pid_pub_pb(const unsigned char pub[32], unsigned char out[36])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/peerid.cx#L14">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/peerid.cx#L14">source</a></p>
 <h3 id="pid_id"><a class="self" href="#pid_id">pid_id</a></h3>
 <pre class="code"><code>int pid_id(const unsigned char pub[32], unsigned char out[38])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/peerid.cx#L20">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/peerid.cx#L20">source</a></p>
 <h3 id="pid_text"><a class="self" href="#pid_text">pid_text</a></h3>
 <pre class="code"><code>long pid_text(const unsigned char pub[32], char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/peerid.cx#L26">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/peerid.cx#L26">source</a></p>
 <h3 id="pid_from_pb"><a class="self" href="#pid_from_pb">pid_from_pb</a></h3>
 <pre class="code"><code>int pid_from_pb(const unsigned char *pb, long n, unsigned char pub[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/peerid.cx#L32">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/peerid.cx#L32">source</a></p>
 <h3 id="pid_text_to_pub"><a class="self" href="#pid_text_to_pub">pid_text_to_pub</a></h3>
 <pre class="code"><code>int pid_text_to_pub(const char *text, unsigned char pub[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/peerid.cx#L49">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/peerid.cx#L49">source</a></p>
 <h2 id="p2ppnet">p2p.pnet</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx"><code>pkgs/p2p/pnet.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx"><code>pkgs/p2p/pnet.cx</code></a></p>
 <p>libp2p private networks, PSK v1: key file parse/format, XSalsa20 transport, pnet_dial / pnet_accept</p>
 <h3 id="pnet_dial"><a class="self" href="#pnet_dial">pnet_dial</a></h3>
 <pre class="code"><code>lph_conn_t *pnet_dial(const char *ip, int port, const unsigned char seed[32], int timeout_ms, const unsigned char key[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx#L114">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L115">source</a></p>
 <h3 id="pnet_accept"><a class="self" href="#pnet_accept">pnet_accept</a></h3>
 <pre class="code"><code>lph_conn_t *pnet_accept(int lfd, const unsigned char seed[32], int timeout_ms, const unsigned char key[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx#L120">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L121">source</a></p>
 <h3 id="pnet_psk_parse"><a class="self" href="#pnet_psk_parse">pnet_psk_parse</a></h3>
 <pre class="code"><code>int pnet_psk_parse(const char *text, long n, unsigned char key[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx#L141">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L142">source</a></p>
 <h3 id="pnet_psk_format"><a class="self" href="#pnet_psk_format">pnet_psk_format</a></h3>
 <pre class="code"><code>int pnet_psk_format(const unsigned char key[32], int base64, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx#L163">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L164">source</a></p>
 <h3 id="pnet_psk_new"><a class="self" href="#pnet_psk_new">pnet_psk_new</a></h3>
-<pre class="code"><code>void pnet_psk_new(unsigned char key[32])
+<pre class="code"><code>int pnet_psk_new(unsigned char key[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx#L178">source</a></p>
+<p>a new random key: 0, or -EIO (and key zeroed) when the system's random generator fails</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L180">source</a></p>
+<h3 id="pnet_set_random"><a class="self" href="#pnet_set_random">pnet_set_random</a></h3>
+<pre class="code"><code>void pnet_set_random(int (*f)(void *, long))
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L184">source</a></p>
 <h3 id="pnet_fingerprint"><a class="self" href="#pnet_fingerprint">pnet_fingerprint</a></h3>
 <pre class="code"><code>void pnet_fingerprint(const unsigned char key[32], unsigned char out[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/pnet.cx#L180">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/pnet.cx#L186">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="pn_t"><td><code>pn_t</code></td><td>type</td><td><code>typedef struct pn_t</code></td><td></td></tr>
 <tr id="pn_ctx"><td><code>pn_ctx</code></td><td>type</td><td><code>typedef struct { const unsigned char *key; int timeout_ms; } pn_ctx</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2prelay">p2p.relay</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx"><code>pkgs/p2p/relay.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx"><code>pkgs/p2p/relay.cx</code></a></p>
 <p>Circuit relay v2: hop service, reservation and connect clients, stop handler</p>
 <p>p2p.relay -- circuit relay v2 (libp2p/specs relay/circuit-v2.md): hop (relay) side, reservation + connect clients, stop handler.</p>
 <p>Relay:   relay_init(&amp;r, ...); [relay_allow(&amp;r, peer_id38) per peer allowed to reserve]; relay_add(&amp;r, conn); relay_serve(&amp;r, ms)   -- serves RESERVE / CONNECT on /libp2p/circuit/relay/0.2.0/hop,
@@ -1586,37 +1805,37 @@ Messages (protobuf): HopMessage { type=1 (RESERVE 0, CONNECT 1, STATUS 2), peer=
 <h3 id="relay_init"><a class="self" href="#relay_init">relay_init</a></h3>
 <pre class="code"><code>void relay_init(relay_t *r, long limit_data, long limit_secs, long rsv_secs)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L81">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L81">source</a></p>
 <h3 id="relay_allow"><a class="self" href="#relay_allow">relay_allow</a></h3>
 <pre class="code"><code>int relay_allow(relay_t *r, const unsigned char *id38)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L85">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L85">source</a></p>
 <h3 id="relay_set_addr"><a class="self" href="#relay_set_addr">relay_set_addr</a></h3>
 <pre class="code"><code>void relay_set_addr(relay_t *r, const unsigned char *a, int n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L86">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L86">source</a></p>
 <h3 id="relay_add"><a class="self" href="#relay_add">relay_add</a></h3>
 <pre class="code"><code>int relay_add(relay_t *r, lph_conn_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L168">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L168">source</a></p>
 <h3 id="relay_serve"><a class="self" href="#relay_serve">relay_serve</a></h3>
 <pre class="code"><code>int relay_serve(relay_t *r, long ms)
 </code></pre>
 <p>run the relay for up to ms; returns 0 on idle timeout, a negative errno when every connection is gone</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L195">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L195">source</a></p>
 <h3 id="relay_reserve"><a class="self" href="#relay_reserve">relay_reserve</a></h3>
 <pre class="code"><code>int relay_reserve(lph_conn_t *c, relay_rsv_t *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L228">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L228">source</a></p>
 <h3 id="relay_connect"><a class="self" href="#relay_connect">relay_connect</a></h3>
 <pre class="code"><code>int relay_connect(lph_conn_t *c, const unsigned char *target_id, int *status)
 </code></pre>
 <p>returns the hop stream id on success (the circuit's byte stream), a negative errno otherwise; *status is the relay's status code</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L246">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L246">source</a></p>
 <h3 id="relay_stop_attach"><a class="self" href="#relay_stop_attach">relay_stop_attach</a></h3>
 <pre class="code"><code>int relay_stop_attach(lph_conn_t *c, relay_in_t *in)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/relay.cx#L282">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/relay.cx#L282">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="relay_connection_failed"><td><code>RELAY_CONNECTION_FAILED</code></td><td>const</td><td><code>RELAY_CONNECTION_FAILED = 203</code></td><td></td></tr>
@@ -1627,7 +1846,7 @@ Messages (protobuf): HopMessage { type=1 (RESERVE 0, CONNECT 1, STATUS 2), peer=
 <tr id="relay_msg_t"><td><code>relay_msg_t</code></td><td>type</td><td><code>typedef struct { int type, status; const unsigned char *peer; long peerlen; long expire, ldata, ldur; } relay_msg_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2punixfs">p2p.unixfs</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx"><code>pkgs/p2p/unixfs.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx"><code>pkgs/p2p/unixfs.cx</code></a></p>
 <p>UnixFS files as DAG-PB: chunker, balanced DAG builder, verified reader (CIDs match go)</p>
 <p>p2p.unixfs -- UnixFS files as DAG-PB (ipfs/specs unixfs.md, dag-pb) : chunker + balanced DAG builder and reader.</p>
 <p>  ufs_add_file(data, n, chunk, cidver, put, ctx, &amp;root)   split into chunk-size leaves, build the balanced tree (174 links per node),
@@ -1644,48 +1863,48 @@ Without raw leaves the leaves are dag-pb UnixFS File nodes, the layout go-ipfs u
 <h3 id="ufs_add_file_ex"><a class="self" href="#ufs_add_file_ex">ufs_add_file_ex</a></h3>
 <pre class="code"><code>int ufs_add_file_ex(const unsigned char *data, long n, long chunk, int cidver, int raw_leaves, ufs_put_fn put, void *ctx, ufs_node_t *root)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L43">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L43">source</a></p>
 <h3 id="ufs_add_file"><a class="self" href="#ufs_add_file">ufs_add_file</a></h3>
 <pre class="code"><code>int ufs_add_file(const unsigned char *data, long n, long chunk, int cidver, ufs_put_fn put, void *ctx, ufs_node_t *root)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L95">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L95">source</a></p>
 <h3 id="ufs_cid_text"><a class="self" href="#ufs_cid_text">ufs_cid_text</a></h3>
 <pre class="code"><code>long ufs_cid_text(const ufs_node_t *nd, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L99">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L99">source</a></p>
 <h3 id="ufs_read_file"><a class="self" href="#ufs_read_file">ufs_read_file</a></h3>
 <pre class="code"><code>long ufs_read_file(const unsigned char *cid, int cidlen, ufs_get_fn get, void *ctx, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L213">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L213">source</a></p>
 <h3 id="ufs_read_range"><a class="self" href="#ufs_read_range">ufs_read_range</a></h3>
 <pre class="code"><code>long ufs_read_range(const unsigned char *cid, int cidlen, ufs_get_fn get, void *ctx, unsigned long long offset, unsigned long long len, ufs_sink_fn sink, void *sctx)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L271">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L271">source</a></p>
 <h3 id="ufs_add_dir_ex"><a class="self" href="#ufs_add_dir_ex">ufs_add_dir_ex</a></h3>
 <pre class="code"><code>int ufs_add_dir_ex(ufs_dirent_t *e, int n, int cidver, long hamt_threshold, ufs_put_fn put, void *ctx, ufs_node_t *root)
 </code></pre>
 <p>directory with a size rule: when the links (name + CID bytes) add up to more than hamt_threshold bytes (0 = 256 KiB, boxo's default)
 the directory becomes a HAMT shard tree with fanout 256, otherwise a flat node (at most 4000 entries). Entries may come in any order.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L507">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L507">source</a></p>
 <h3 id="ufs_add_dir"><a class="self" href="#ufs_add_dir">ufs_add_dir</a></h3>
 <pre class="code"><code>int ufs_add_dir(ufs_dirent_t *e, int n, int cidver, ufs_put_fn put, void *ctx, ufs_node_t *root)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L524">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L524">source</a></p>
 <h3 id="ufs_ls"><a class="self" href="#ufs_ls">ufs_ls</a></h3>
 <pre class="code"><code>int ufs_ls(const unsigned char *cid, int cidlen, ufs_get_fn get, void *ctx, ufs_dirent_t *out, int max)
 </code></pre>
 <p>list a directory (flat or HAMT-sharded); returns the entry count (at most max), -ENOTDIR for a file</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L529">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L529">source</a></p>
 <h3 id="ufs_resolve"><a class="self" href="#ufs_resolve">ufs_resolve</a></h3>
 <pre class="code"><code>int ufs_resolve(const unsigned char *cid, int cidlen, const char *path, ufs_get_fn get, void *ctx, ufs_node_t *out)
 </code></pre>
 <p>follow &quot;a/b/c&quot; from a directory CID; an empty path resolves to the root itself</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L564">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L564">source</a></p>
 <h3 id="ufs_stat"><a class="self" href="#ufs_stat">ufs_stat</a></h3>
 <pre class="code"><code>int ufs_stat(const unsigned char *cid, int cidlen, ufs_get_fn get, void *ctx, int *type, unsigned long long *size)
 </code></pre>
 <p>type (UFS_FILE or UFS_DIR) and byte size of the node a CID names; size is the file length, 0 for a directory</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/unixfs.cx#L585">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/unixfs.cx#L585">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ufs_node_t"><td><code>ufs_node_t</code></td><td>type</td><td><code>typedef struct { unsigned char cid[40]; int cidlen; unsigned long long size, tsize; } ufs_node_t</code></td><td></td></tr>
@@ -1694,16 +1913,16 @@ the directory becomes a HAMT shard tree with fanout 256, otherwise a flat node (
 <tr id="ufs_hw_t"><td><code>ufs_hw_t</code></td><td>type</td><td><code>typedef struct { ufs_dirent_t *e; unsigned char *h; int cidver, fan, bits, pad; ufs_put_fn put; void *ctx; } ufs_hw_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="p2pwss">p2p.wss</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/wss.cx"><code>pkgs/p2p/wss.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/wss.cx"><code>pkgs/p2p/wss.cx</code></a></p>
 <p>libp2p over WebSocket over TLS 1.3 (/tls/ws): pinned or CA-verified client, credential-backed server</p>
 <h3 id="wss_dial"><a class="self" href="#wss_dial">wss_dial</a></h3>
 <pre class="code"><code>lph_conn_t *wss_dial(const char *ip, int port, const char *sni, const char *pin_hex, const unsigned char seed[32], int timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/wss.cx#L117">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/wss.cx#L117">source</a></p>
 <h3 id="wss_accept"><a class="self" href="#wss_accept">wss_accept</a></h3>
 <pre class="code"><code>lph_conn_t *wss_accept(int lfd, const px_tls_cred *cred, const unsigned char seed[32], int timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/p2p/wss.cx#L194">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/p2p/wss.cx#L194">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="wss_cli_t"><td><code>wss_cli_t</code></td><td>type</td><td><code>typedef struct wss_cli_t</code></td><td></td></tr>
@@ -1714,7 +1933,7 @@ the directory becomes a HAMT shard tree with fanout 256, otherwise a flat node (
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/18c4f508a7704d1620b023b76f2587f0e7481604/docs/api">cx-pkgs docs/api</a> at <code>18c4f508a770</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

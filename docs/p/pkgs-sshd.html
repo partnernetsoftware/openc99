@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/sshd · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package sshd.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/sshd</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#sshdsftp">sshd.sftp</a><ul>
+<li><a href="#sftp_new">sftp_new</a></li>
+<li><a href="#sftp_free">sftp_free</a></li>
+<li><a href="#sftp_want">sftp_want</a></li>
+<li><a href="#sftp_feed">sftp_feed</a></li>
+<li><a href="#sftp_run">sftp_run</a></li>
+<li><a href="#sftp_take">sftp_take</a></li>
+<li><a href="#sftp_pending">sftp_pending</a></li>
+<li><a href="#sftp_bad">sftp_bad</a></li>
+</ul></li>
+<li><a href="#sshdsshd">sshd.sshd</a><ul>
+<li><a href="#sshd_cfg_init">sshd_cfg_init</a></li>
+<li><a href="#sshd_load_authkeys">sshd_load_authkeys</a></li>
+<li><a href="#sshd_port">sshd_port</a></li>
+<li><a href="#sshd_open">sshd_open</a></li>
+<li><a href="#sshd_hostkey_fp">sshd_hostkey_fp</a></li>
+<li><a href="#sshd_step">sshd_step</a></li>
+<li><a href="#sshd_logins">sshd_logins</a></li>
+<li><a href="#sshd_sessions_started">sshd_sessions_started</a></li>
+<li><a href="#sshd_children_killed">sshd_children_killed</a></li>
+<li><a href="#sshd_live_sessions">sshd_live_sessions</a></li>
+<li><a href="#sshd_close">sshd_close</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>sshd — <code>pkgs/sshd</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/README.md"><code>pkgs/sshd/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#sshdsftp"><code>sshd.sftp</code></a></td><td><code>#pragma cx use sshd.sftp</code></td><td>-</td><td>-</td><td><code>pkgs/sshd/check-sftp.cx</code></td><td>sftp -- SFTP version 3 server over a byte stream (sans-IO, pure cx).</td></tr>
+<tr><td><a href="#sshdsshd"><code>sshd.sshd</code></a></td><td><code>#pragma cx use sshd.sshd</code></td><td>-</td><td>-</td><td><code>pkgs/sshd/check-sshd.cx</code></td><td>sshd -- SSH server engine for logins: exec, shell, pty, signals (pure cx, one thread).</td></tr>
+</tbody></table></div>
+<h2 id="sshdsftp">sshd.sftp</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx"><code>pkgs/sshd/sftp.cx</code></a></p>
+<p>sftp -- SFTP version 3 server over a byte stream (sans-IO, pure cx).</p>
+<p>The protocol OpenSSH's sftp and scp speak (draft-ietf-secsh-filexfer-02, with the OpenSSH
+extensions posix-rename@openssh.com, fsync@openssh.com and hardlink@openssh.com). The caller
+feeds the bytes of an SSH channel to sftp_feed and sends what sftp_take returns. The server
+has the files of the account it runs as: there is no chroot, as with a shell. Paths are
+relative to the directory given to sftp_init; on Windows the client's &quot;/C:/dir&quot; form and &quot;C:/dir&quot;
+are both taken, and REALPATH answers in the &quot;/C:/dir&quot; form.</p>
+<p>Served: INIT, OPEN, CLOSE, READ, WRITE, LSTAT, FSTAT, SETSTAT, FSETSTAT (size, mode, times),
+OPENDIR, READDIR, REMOVE, MKDIR, RMDIR, REALPATH, STAT, RENAME, READLINK, SYMLINK and the three
+extensions. Anything else is answered SSH_FX_OP_UNSUPPORTED.</p>
+<h3 id="sftp_new"><a class="self" href="#sftp_new">sftp_new</a></h3>
+<pre class="code"><code>sftp_t *sftp_new(const char *dir)
+</code></pre>
+<p>Start a server whose relative paths mean DIR (an absolute path; &quot;&quot; = the process's directory).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L632">source</a></p>
+<h3 id="sftp_free"><a class="self" href="#sftp_free">sftp_free</a></h3>
+<pre class="code"><code>void sftp_free(sftp_t *f)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L646">source</a></p>
+<h3 id="sftp_want"><a class="self" href="#sftp_want">sftp_want</a></h3>
+<pre class="code"><code>long sftp_want(const sftp_t *f)
+</code></pre>
+<p>Room for more input: 0 while the answers wait to be taken.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L656">source</a></p>
+<h3 id="sftp_feed"><a class="self" href="#sftp_feed">sftp_feed</a></h3>
+<pre class="code"><code>long sftp_feed(sftp_t *f, const unsigned char *data, long n)
+</code></pre>
+<p>Take bytes the client sent; returns how many were consumed (fewer than N when the output is
+full: take the answers with sftp_take, then offer the rest again). A bad stream (sftp_bad)
+consumes nothing more.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L681">source</a></p>
+<h3 id="sftp_run"><a class="self" href="#sftp_run">sftp_run</a></h3>
+<pre class="code"><code>void sftp_run(sftp_t *f)
+</code></pre>
+<p>Run queued packets after the output was drained.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L697">source</a></p>
+<h3 id="sftp_take"><a class="self" href="#sftp_take">sftp_take</a></h3>
+<pre class="code"><code>long sftp_take(sftp_t *f, unsigned char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L699">source</a></p>
+<h3 id="sftp_pending"><a class="self" href="#sftp_pending">sftp_pending</a></h3>
+<pre class="code"><code>long sftp_pending(const sftp_t *f)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L709">source</a></p>
+<h3 id="sftp_bad"><a class="self" href="#sftp_bad">sftp_bad</a></h3>
+<pre class="code"><code>int sftp_bad(const sftp_t *f)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sftp.cx#L710">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="sftp_max_pkt"><td><code>SFTP_MAX_PKT</code></td><td>const</td><td><code>SFTP_MAX_PKT = 262144</code></td><td>largest packet taken (OpenSSH's own limit)</td></tr>
+<tr id="sftp_out_cap"><td><code>SFTP_OUT_CAP</code></td><td>const</td><td><code>SFTP_OUT_CAP = 393216</code></td><td></td></tr>
+<tr id="sftp_handles"><td><code>SFTP_HANDLES</code></td><td>const</td><td><code>SFTP_HANDLES = 64</code></td><td></td></tr>
+<tr id="sftp_read_max"><td><code>SFTP_READ_MAX</code></td><td>const</td><td><code>SFTP_READ_MAX = 65536</code></td><td></td></tr>
+<tr id="sftp_init"><td><code>SFTP_INIT</code></td><td>const</td><td><code>SFTP_INIT = 1</code></td><td></td></tr>
+<tr id="sftp_lstat"><td><code>SFTP_LSTAT</code></td><td>const</td><td><code>SFTP_LSTAT = 7</code></td><td></td></tr>
+<tr id="sftp_readdir"><td><code>SFTP_READDIR</code></td><td>const</td><td><code>SFTP_READDIR = 12</code></td><td></td></tr>
+<tr id="sftp_stat"><td><code>SFTP_STAT</code></td><td>const</td><td><code>SFTP_STAT = 17</code></td><td></td></tr>
+<tr id="sftp_status"><td><code>SFTP_STATUS</code></td><td>const</td><td><code>SFTP_STATUS = 101</code></td><td></td></tr>
+<tr id="sftp_extended"><td><code>SFTP_EXTENDED</code></td><td>const</td><td><code>SFTP_EXTENDED = 200</code></td><td></td></tr>
+<tr id="sftp_fx_ok"><td><code>SFTP_FX_OK</code></td><td>const</td><td><code>SFTP_FX_OK = 0</code></td><td></td></tr>
+<tr id="sftp_fx_failure"><td><code>SFTP_FX_FAILURE</code></td><td>const</td><td><code>SFTP_FX_FAILURE = 4</code></td><td></td></tr>
+<tr id="sftp_handle_t"><td><code>sftp_handle_t</code></td><td>type</td><td><code>typedef struct sftp_handle_t</code></td><td></td></tr>
+<tr id="sftp_t"><td><code>sftp_t</code></td><td>type</td><td><code>typedef struct sftp_t</code></td><td></td></tr>
+<tr id="sf_rd_t"><td><code>sf_rd_t</code></td><td>type</td><td><code>typedef struct { const unsigned char *p; long n, pos; int bad; } sf_rd_t</code></td><td></td></tr>
+<tr id="sf_attr_t"><td><code>sf_attr_t</code></td><td>type</td><td><code>typedef struct { unsigned flags; uint64_t size; unsigned uid, gid, perm, atime, mtime; } sf_attr_t</code></td><td></td></tr>
+<tr id="sf_wr_t"><td><code>sf_wr_t</code></td><td>type</td><td><code>typedef struct { sftp_t *f; long start; } sf_wr_t</code></td><td></td></tr>
+</tbody></table></div>
+<h2 id="sshdsshd">sshd.sshd</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx"><code>pkgs/sshd/sshd.cx</code></a></p>
+<p>sshd -- SSH server engine for logins: exec, shell, pty, signals (pure cx, one thread).</p>
+<p>Built on proxy.ssh in session mode (cfg.allow_session), the sans-IO SSHv2 state machine px uses
+as a tunnel-only server. This module adds what a login needs and keeps px untouched:
+  - public-key login only (Ed25519 keys from an authorized_keys file, re-read for every
+    connection); no password, no keyboard-interactive, no host-based, no &quot;none&quot;;
+  - one login name (the account the server runs as); the server never changes identity, so it
+    is a per-user server, not a multi-user service;
+  - &quot;exec&quot; and &quot;shell&quot; run the configured shell under the server's account, with pipes or, after
+    &quot;pty-req&quot;, in a pseudo terminal (POSIX pty, Windows ConPTY) with window-change;
+  - stdout and stderr stay separate (extended data type 1) without a terminal; exit codes and
+    signals are reported as exit-status / exit-signal;
+  - not served, refused with a failure reply: env, x11-req, auth-agent-req, subsystem (sftp is
+    in sshd_sftp), port forwarding of any kind (no direct-tcpip / tcpip-forward).</p>
+<p>The loop is sshd_step(): poll the sockets, move bytes, pump every session once. Children's pipes
+are polled on a short tick (5 ms while a session runs), the same on every target.</p>
+<h3 id="sshd_cfg_init"><a class="self" href="#sshd_cfg_init">sshd_cfg_init</a></h3>
+<pre class="code"><code>void sshd_cfg_init(sshd_cfg_t *c)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L128">source</a></p>
+<h3 id="sshd_load_authkeys"><a class="self" href="#sshd_load_authkeys">sshd_load_authkeys</a></h3>
+<pre class="code"><code>int sshd_load_authkeys(const char *path, unsigned char *keys, int cap)
+</code></pre>
+<p>Parse an authorized_keys file: one &quot;ssh-ed25519 KEY [comment]&quot; per line; blank lines and # comments
+skipped; a line with options or another key type is skipped (not an error). Returns the number of
+keys put into KEYS (32 bytes each, at most CAP), or -errno when the file cannot be read.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L154">source</a></p>
+<h3 id="sshd_port"><a class="self" href="#sshd_port">sshd_port</a></h3>
+<pre class="code"><code>int sshd_port(const sshd_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L179">source</a></p>
+<h3 id="sshd_open"><a class="self" href="#sshd_open">sshd_open</a></h3>
+<pre class="code"><code>int sshd_open(sshd_t *d, const sshd_cfg_t *cfg)
+</code></pre>
+<p>Open the listener and the host key. 0, or -errno / a PX_SSH_ERR code.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L182">source</a></p>
+<h3 id="sshd_hostkey_fp"><a class="self" href="#sshd_hostkey_fp">sshd_hostkey_fp</a></h3>
+<pre class="code"><code>const char *sshd_hostkey_fp(const sshd_t *d)
+</code></pre>
+<p>SHA-256 fingerprint of the host key, as ssh prints it (&quot;SHA256:...&quot; after this hex form is
+converted by the caller); 64 hex characters.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L211">source</a></p>
+<h3 id="sshd_step"><a class="self" href="#sshd_step">sshd_step</a></h3>
+<pre class="code"><code>int sshd_step(sshd_t *d, long ms)
+</code></pre>
+<p>One round: poll for up to MS milliseconds, then serve every connection. Returns the number of
+live connections.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L782">source</a></p>
+<h3 id="sshd_logins"><a class="self" href="#sshd_logins">sshd_logins</a></h3>
+<pre class="code"><code>int sshd_logins(const sshd_t *d)
+</code></pre>
+<p>Number of connections that completed a login since sshd_open.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L835">source</a></p>
+<h3 id="sshd_sessions_started"><a class="self" href="#sshd_sessions_started">sshd_sessions_started</a></h3>
+<pre class="code"><code>int sshd_sessions_started(const sshd_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L836">source</a></p>
+<h3 id="sshd_children_killed"><a class="self" href="#sshd_children_killed">sshd_children_killed</a></h3>
+<pre class="code"><code>int sshd_children_killed(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L837">source</a></p>
+<h3 id="sshd_live_sessions"><a class="self" href="#sshd_live_sessions">sshd_live_sessions</a></h3>
+<pre class="code"><code>int sshd_live_sessions(const sshd_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L838">source</a></p>
+<h3 id="sshd_close"><a class="self" href="#sshd_close">sshd_close</a></h3>
+<pre class="code"><code>void sshd_close(sshd_t *d)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/sshd/sshd.cx#L845">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="sshd_max_conns"><td><code>SSHD_MAX_CONNS</code></td><td>const</td><td><code>SSHD_MAX_CONNS = 32</code></td><td></td></tr>
+<tr id="sshd_max_pending"><td><code>SSHD_MAX_PENDING</code></td><td>const</td><td><code>SSHD_MAX_PENDING = 6</code></td><td>connections that have not logged in yet; the oldest is dropped for a new one</td></tr>
+<tr id="sshd_max_pending_per_addr"><td><code>SSHD_MAX_PENDING_PER_ADDR</code></td><td>const</td><td><code>SSHD_MAX_PENDING_PER_ADDR = 4</code></td><td>of them, one address holds at most this many</td></tr>
+<tr id="sshd_max_sess"><td><code>SSHD_MAX_SESS</code></td><td>const</td><td><code>SSHD_MAX_SESS = 8</code></td><td></td></tr>
+<tr id="sshd_max_keys"><td><code>SSHD_MAX_KEYS</code></td><td>const</td><td><code>SSHD_MAX_KEYS = 64</code></td><td></td></tr>
+<tr id="sshd_buf"><td><code>SSHD_BUF</code></td><td>const</td><td><code>SSHD_BUF = 16384</code></td><td></td></tr>
+<tr id="sshd_stdin_chunk"><td><code>SSHD_STDIN_CHUNK</code></td><td>const</td><td><code>SSHD_STDIN_CHUNK = 4096</code></td><td>a write to a child's stdin pipe may block on Windows when the pipe is full: keep it small</td></tr>
+<tr id="sshd_grace_ms"><td><code>SSHD_GRACE_MS</code></td><td>const</td><td><code>SSHD_GRACE_MS = 30000</code></td><td>time to authenticate</td></tr>
+<tr id="sshd_drain_ms"><td><code>SSHD_DRAIN_MS</code></td><td>const</td><td><code>SSHD_DRAIN_MS = 500</code></td><td>after the child exits: quiet time before its output is cut</td></tr>
+<tr id="sshd_cfg_t"><td><code>sshd_cfg_t</code></td><td>type</td><td><code>typedef struct sshd_cfg_t</code></td><td></td></tr>
+<tr id="sshd_sess_t"><td><code>sshd_sess_t</code></td><td>type</td><td><code>typedef struct sshd_sess_t</code></td><td></td></tr>
+<tr id="sshd_conn_t"><td><code>sshd_conn_t</code></td><td>type</td><td><code>typedef struct sshd_conn_t</code></td><td></td></tr>
+<tr id="sshd_t"><td><code>sshd_t</code></td><td>type</td><td><code>typedef struct sshd_t</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/18c4f508a7704d1620b023b76f2587f0e7481604/docs/api">cx-pkgs docs/api</a> at <code>18c4f508a770</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>

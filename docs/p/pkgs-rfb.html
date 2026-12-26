@@ -55,7 +55,7 @@
 </ul></nav>
 <article>
 <h1>rfb — <code>pkgs/rfb</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/README.md"><code>pkgs/rfb/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/README.md"><code>pkgs/rfb/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#rfbclient"><code>rfb.client</code></a></td><td><code>#pragma cx use rfb.client</code></td><td>0.1.0</td><td>rfb.vncauth,mem.heap</td><td><code>pkgs/rfb/check-client.cx</code></td><td>RFB/VNC client: 3.3/3.7/3.8 handshake, None and VNC auth, Raw updates, DesktopSize/ExtendedDesktopSize, keys, pointer, clipboard (cxemu macOS screens)</td></tr>
 <tr><td><a href="#rfbkeymap"><code>rfb.keymap</code></a></td><td><code>#pragma cx use rfb.keymap</code></td><td>0.1.0</td><td>-</td><td>-</td><td>X11 keysyms to Linux evdev key codes (US layout) with shift flags, for virtio-input sinks</td></tr>
@@ -64,47 +64,47 @@
 <tr><td><a href="#rfbweb"><code>rfb.web</code></a></td><td><code>#pragma cx use rfb.web</code></td><td>0.1.1</td><td>-</td><td>-</td><td>Browser RFB viewer page (RFC 6143 client over WebSocket: Hextile/RRE/CopyRect/Raw, DesktopSize, VNC auth, keyboard/pointer/clipboard)</td></tr>
 </tbody></table></div>
 <h2 id="rfbclient">rfb.client</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx"><code>pkgs/rfb/client.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx"><code>pkgs/rfb/client.cx</code></a></p>
 <p>RFB/VNC client: 3.3/3.7/3.8 handshake, None and VNC auth, Raw updates, DesktopSize/ExtendedDesktopSize, keys, pointer, clipboard (cxemu macOS screens)</p>
 <h3 id="rfc_open"><a class="self" href="#rfc_open">rfc_open</a></h3>
 <pre class="code"><code>int rfc_open(rfc_client *c, int port, const char *password, long ms, char *err, int cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L124">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L124">source</a></p>
 <h3 id="rfc_update"><a class="self" href="#rfc_update">rfc_update</a></h3>
 <pre class="code"><code>int rfc_update(rfc_client *c, int incremental, long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L333">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L333">source</a></p>
 <h3 id="rfc_pointer"><a class="self" href="#rfc_pointer">rfc_pointer</a></h3>
 <pre class="code"><code>int rfc_pointer(rfc_client *c, int x, int y, int buttons)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L358">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L358">source</a></p>
 <h3 id="rfc_key"><a class="self" href="#rfc_key">rfc_key</a></h3>
 <pre class="code"><code>int rfc_key(rfc_client *c, unsigned keysym, int down)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L372">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L372">source</a></p>
 <h3 id="rfc_send_cut"><a class="self" href="#rfc_send_cut">rfc_send_cut</a></h3>
 <pre class="code"><code>int rfc_send_cut(rfc_client *c, const char *text, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L382">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L382">source</a></p>
 <h3 id="rfc_cut"><a class="self" href="#rfc_cut">rfc_cut</a></h3>
 <pre class="code"><code>long rfc_cut(rfc_client *c, char *dst, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L392">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L392">source</a></p>
 <h3 id="rfc_close"><a class="self" href="#rfc_close">rfc_close</a></h3>
 <pre class="code"><code>void rfc_close(rfc_client *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/client.cx#L401">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/client.cx#L401">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="rfc_client"><td><code>rfc_client</code></td><td>type</td><td><code>typedef struct rfc_client</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="rfbkeymap">rfb.keymap</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/keymap.cx"><code>pkgs/rfb/keymap.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/keymap.cx"><code>pkgs/rfb/keymap.cx</code></a></p>
 <p>X11 keysyms to Linux evdev key codes (US layout) with shift flags, for virtio-input sinks</p>
 <h3 id="rfbk_evdev"><a class="self" href="#rfbk_evdev">rfbk_evdev</a></h3>
 <pre class="code"><code>int rfbk_evdev(unsigned keysym, int *shift)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/keymap.cx#L51">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/keymap.cx#L51">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="rfbk_esc"><td><code>RFBK_ESC</code></td><td>const</td><td><code>RFBK_ESC = 1</code></td><td></td></tr>
@@ -117,52 +117,52 @@
 <tr id="rfbk_rightmeta"><td><code>RFBK_RIGHTMETA</code></td><td>const</td><td><code>RFBK_RIGHTMETA = 126</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="rfbrfb">rfb.rfb</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx"><code>pkgs/rfb/rfb.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx"><code>pkgs/rfb/rfb.cx</code></a></p>
 <p>RFB/VNC server for a live screen: frame-source + input-sink interface, dirty tiles, Raw/RRE/Hextile, DesktopSize, VNC auth, browser viewer over WebSocket; no third-party code</p>
 <h3 id="rfb_damage"><a class="self" href="#rfb_damage">rfb_damage</a></h3>
 <pre class="code"><code>void rfb_damage(rfb_server *s, int x, int y, int w, int h)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L398">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L398">source</a></p>
 <h3 id="rfb_open"><a class="self" href="#rfb_open">rfb_open</a></h3>
 <pre class="code"><code>int rfb_open(rfb_server **out, const rfb_opts *o, const rfb_ops *ops)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1300">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1300">source</a></p>
 <h3 id="rfb_port"><a class="self" href="#rfb_port">rfb_port</a></h3>
 <pre class="code"><code>int rfb_port(const rfb_server *s, int web)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1329">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1329">source</a></p>
 <h3 id="rfb_set_view_only"><a class="self" href="#rfb_set_view_only">rfb_set_view_only</a></h3>
 <pre class="code"><code>void rfb_set_view_only(rfb_server *s, int on)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1335">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1335">source</a></p>
 <h3 id="rfb_set_interval"><a class="self" href="#rfb_set_interval">rfb_set_interval</a></h3>
 <pre class="code"><code>void rfb_set_interval(rfb_server *s, int ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1337">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1337">source</a></p>
 <h3 id="rfb_clients"><a class="self" href="#rfb_clients">rfb_clients</a></h3>
 <pre class="code"><code>int rfb_clients(const rfb_server *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1345">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1345">source</a></p>
 <h3 id="rfb_stats"><a class="self" href="#rfb_stats">rfb_stats</a></h3>
 <pre class="code"><code>void rfb_stats(const rfb_server *s, rfb_stat *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1352">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1352">source</a></p>
 <h3 id="rfb_bell"><a class="self" href="#rfb_bell">rfb_bell</a></h3>
 <pre class="code"><code>int rfb_bell(rfb_server *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1356">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1356">source</a></p>
 <h3 id="rfb_cut_text"><a class="self" href="#rfb_cut_text">rfb_cut_text</a></h3>
 <pre class="code"><code>int rfb_cut_text(rfb_server *s, const char *text, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1367">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1367">source</a></p>
 <h3 id="rfb_step"><a class="self" href="#rfb_step">rfb_step</a></h3>
 <pre class="code"><code>int rfb_step(rfb_server *s, long timeout_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1383">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1383">source</a></p>
 <h3 id="rfb_close"><a class="self" href="#rfb_close">rfb_close</a></h3>
 <pre class="code"><code>void rfb_close(rfb_server *s)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/rfb.cx#L1449">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/rfb.cx#L1449">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="rfb_tile"><td><code>RFB_TILE</code></td><td>const</td><td><code>RFB_TILE = 16</code></td><td></td></tr>
@@ -191,7 +191,7 @@
 <tr id="rfb_rect"><td><code>rfb_rect</code></td><td>type</td><td><code>typedef struct rfb_rect { int x, y, w, h; } rfb_rect</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="rfbvncauth">rfb.vncauth</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/vncauth.cx"><code>pkgs/rfb/vncauth.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/vncauth.cx"><code>pkgs/rfb/vncauth.cx</code></a></p>
 <p>DES (FIPS 46-3) and RFB VNC Authentication challenge/response; loopback or LAN only; no third-party code</p>
 <p>rfb/vncauth -- DES block cipher and RFB &quot;VNC Authentication&quot; (pure cx, no heap).</p>
 <p>What it implements:
@@ -217,38 +217,38 @@ caller (rfb.rfb).</p>
 <h3 id="rfbva_des_key"><a class="self" href="#rfbva_des_key">rfbva_des_key</a></h3>
 <pre class="code"><code>void rfbva_des_key(rfbva_ks *ks, const unsigned char key[8])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/vncauth.cx#L140">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/vncauth.cx#L140">source</a></p>
 <h3 id="rfbva_des_block"><a class="self" href="#rfbva_des_block">rfbva_des_block</a></h3>
 <pre class="code"><code>void rfbva_des_block(const rfbva_ks *ks, const unsigned char in[8], unsigned char out[8], int decrypt)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/vncauth.cx#L165">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/vncauth.cx#L165">source</a></p>
 <h3 id="rfbva_challenge"><a class="self" href="#rfbva_challenge">rfbva_challenge</a></h3>
 <pre class="code"><code>int rfbva_challenge(unsigned char ch[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/vncauth.cx#L180">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/vncauth.cx#L180">source</a></p>
 <h3 id="rfbva_response"><a class="self" href="#rfbva_response">rfbva_response</a></h3>
 <pre class="code"><code>void rfbva_response(const char *password, const unsigned char ch[16], unsigned char out[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/vncauth.cx#L195">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/vncauth.cx#L195">source</a></p>
 <h3 id="rfbva_check"><a class="self" href="#rfbva_check">rfbva_check</a></h3>
 <pre class="code"><code>int rfbva_check(const char *password, const unsigned char ch[16], const unsigned char resp[16])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/vncauth.cx#L214">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/vncauth.cx#L214">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="rfbva_ks"><td><code>rfbva_ks</code></td><td>type</td><td><code>typedef struct rfbva_ks</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="rfbweb">rfb.web</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/web.cx"><code>pkgs/rfb/web.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/web.cx"><code>pkgs/rfb/web.cx</code></a></p>
 <p>Browser RFB viewer page (RFC 6143 client over WebSocket: Hextile/RRE/CopyRect/Raw, DesktopSize, VNC auth, keyboard/pointer/clipboard)</p>
 <h3 id="rfbw_page"><a class="self" href="#rfbw_page">rfbw_page</a></h3>
 <pre class="code"><code>const char *rfbw_page(long *len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/pkgs/rfb/web.cx#L1001">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/rfb/web.cx#L1001">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/ae3e6b822201eba19c0a1d464d6efb62f3aed4d5/docs/api">cx-pkgs docs/api</a> at <code>ae3e6b822201</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/18c4f508a7704d1620b023b76f2587f0e7481604/docs/api">cx-pkgs docs/api</a> at <code>18c4f508a770</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

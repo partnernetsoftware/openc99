@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/proof · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package proof.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/proof</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#proofcfront">proof.cfront</a><ul>
+<li><a href="#cf_error">cf_error</a></li>
+<li><a href="#cf_function">cf_function</a></li>
+<li><a href="#cf_list">cf_list</a></li>
+</ul></li>
+<li><a href="#proofkernel">proof.kernel</a><ul>
+<li><a href="#pk_new">pk_new</a></li>
+<li><a href="#pk_free">pk_free</a></li>
+<li><a href="#pk_error">pk_error</a></li>
+<li><a href="#pk_accepted">pk_accepted</a></li>
+<li><a href="#pk_run">pk_run</a></li>
+<li><a href="#pk_axioms_of">pk_axioms_of</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>proof — <code>pkgs/proof</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/README.md"><code>pkgs/proof/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#proofcfront"><code>proof.cfront</code></a></td><td><code>#pragma cx use proof.cfront</code></td><td>0.1.0</td><td>mem.heap</td><td>-</td><td>Reads one function of a small C subset (integers, if-return, + - comparisons) from a .cx/.c file and writes it as a proof.kernel definition</td></tr>
+<tr><td><a href="#proofkernel"><code>proof.kernel</code></a></td><td><code>#pragma cx use proof.kernel</code></td><td>0.1.0</td><td>mem.heap,text.text</td><td>-</td><td>Calculus-of-Constructions proof kernel: checks proof terms, refuses false ones (Track FR F2)</td></tr>
+</tbody></table></div>
+<h2 id="proofcfront">proof.cfront</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/cfront.cx"><code>pkgs/proof/cfront.cx</code></a></p>
+<p>Reads one function of a small C subset (integers, if-return, + - comparisons) from a .cx/.c file and writes it as a proof.kernel definition</p>
+<p>proof.cfront: reads one function of a .cx or .c file and writes it as a definition in the language of
+proof.kernel, so a contract can be stated and proved about the code that is really in the file
+instead of a copy typed by hand.</p>
+<p>Accepted subset: a function of integer parameters (int, long, short, char, unsigned, signed, size_t)
+that returns an integer, whose body is a list of
+    T x = e;      x = e;      if (e) return e;      if (e) { return e; }      return e;
+and ends in a return. Expressions: identifiers, integer literals, ( ), unary !, binary
++ - * / &lt; &gt; &lt;= &gt;= == != &amp;&amp; || . Anything else is refused with a reason (pointers, loops, calls,
+%, shifts, casts, unary minus, assignment operators, a body that can fall off its end).</p>
+<p>The meaning given to the text (this is what is trusted besides the kernel):
+  - every integer is a natural number; + and - are the kernel's add and truncated sub; comparisons
+    and ! &amp;&amp; || give 0 or 1 (nonzero is true); &amp;&amp; and || do not short-circuit (the code is pure);
+  - the literal that is the largest value of a type (0x7fffffffffffffffL, 0xffffffff, ...) is the
+    parameter MAX, so one proof covers every width; other literals must be at most 2000;
+  - the result is (def NAME (-&gt; Nat ... Nat) (lam (MAX Nat) (v_a Nat) ... BODY)): MAX first, then
+    the parameters in order, each C name x written v_x.
+What it does not do: check that the code stays inside the range of its types (that is the
+contract's job: a precondition and a theorem), and it does not know the compiler.</p>
+<p>cf_function returns the length of the text written to OUT, or -1 with cf_error() set.</p>
+<h3 id="cf_error"><a class="self" href="#cf_error">cf_error</a></h3>
+<pre class="code"><code>const char *cf_error(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/cfront.cx#L59">source</a></p>
+<h3 id="cf_function"><a class="self" href="#cf_function">cf_function</a></h3>
+<pre class="code"><code>long cf_function(const char *src, long n, const char *name, char *out, long cap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/cfront.cx#L621">source</a></p>
+<h3 id="cf_list"><a class="self" href="#cf_list">cf_list</a></h3>
+<pre class="code"><code>long cf_list(const char *src, long n, char *out, long cap)
+</code></pre>
+<p>the names of the functions that have a body at file level, one per line, in OUT; returns the count,
+or -1 when the text does not tokenize. Used to find which functions of a file fit the subset.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/cfront.cx#L689">source</a></p>
+<h2 id="proofkernel">proof.kernel</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx"><code>pkgs/proof/kernel.cx</code></a></p>
+<p>Calculus-of-Constructions proof kernel: checks proof terms, refuses false ones (Track FR F2)</p>
+<p>proof.kernel: a small proof kernel for the Calculus of Constructions with a universe hierarchy.</p>
+<p>Trusted: only this file. It reads a text of declarations, checks every term against the typing
+rules below and accepts nothing it cannot check. There are no tactics, no search and no
+elaboration: a proof is a complete term, produced by a person or a program, and checked here.</p>
+<p>Theory (full description: pkgs/proof/README.md)
+  sorts      Prop, Type 0, Type 1, ...   Prop : Type 0, Type i : Type (i+1)   (level: Prop = 0, Type i = i+1)
+  terms      sort | variable | constant | (pi (x A) B) | (lam (x A) b) | (f a)
+  typing     the rules of the Calculus of Constructions: Pi is in Prop when its codomain is
+             (impredicative Prop), else in the larger of the two sorts; Prop &lt;= Type 0 &lt;= Type 1
+  equality   beta and delta (unfolding of def) only; no eta, no proof irrelevance
+  decls      (axiom N T) (def N T V) (theorem N T V); T must be a type and V must have type T
+  not here   inductive types, universe polymorphism, recursion: the terms are strongly
+             normalising, so conversion terminates; a step budget makes it fail closed anyway</p>
+<p>Every function returns a node id or a count, or -1 with pk_error() set. A failure inside a
+declaration ends pk_run at that declaration; what was accepted before stays accepted.
+Ownership: pk_new returns a handle that pk_free releases; the node arena, the constants and the
+messages live in it. Names and messages are copied; the source text is only read during pk_run.</p>
+<h3 id="pk_new"><a class="self" href="#pk_new">pk_new</a></h3>
+<pre class="code"><code>pk_t *pk_new(long fuel, long max_nodes)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx#L81">source</a></p>
+<h3 id="pk_free"><a class="self" href="#pk_free">pk_free</a></h3>
+<pre class="code"><code>void pk_free(pk_t *k)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx#L101">source</a></p>
+<h3 id="pk_error"><a class="self" href="#pk_error">pk_error</a></h3>
+<pre class="code"><code>const char *pk_error(const pk_t *k)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx#L107">source</a></p>
+<h3 id="pk_accepted"><a class="self" href="#pk_accepted">pk_accepted</a></h3>
+<pre class="code"><code>long pk_accepted(const pk_t *k)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx#L108">source</a></p>
+<h3 id="pk_run"><a class="self" href="#pk_run">pk_run</a></h3>
+<pre class="code"><code>int pk_run(pk_t *k, const char *src, long len)
+</code></pre>
+<p>Check every declaration of SRC (LEN bytes). 0 when all are accepted; else -1 with pk_error().</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx#L671">source</a></p>
+<h3 id="pk_axioms_of"><a class="self" href="#pk_axioms_of">pk_axioms_of</a></h3>
+<pre class="code"><code>int pk_axioms_of(const pk_t *k, const char *name, char *out, long cap)
+</code></pre>
+<p>The axioms the declaration NAME depends on, comma separated, into OUT (CAP bytes):
+the length, or -1 when NAME is unknown or OUT is too small.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/18c4f508a7704d1620b023b76f2587f0e7481604/pkgs/proof/kernel.cx#L703">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="pk_node"><td><code>pk_node</code></td><td>type</td><td><code>typedef struct { int kind; int a; int b; } pk_node</code></td><td></td></tr>
+<tr id="pk_const"><td><code>pk_const</code></td><td>type</td><td><code>typedef struct { char name[PK_NAME]; int kind; int type; int value; unsigned long ax; int prim; } pk_const</code></td><td></td></tr>
+<tr id="pk_t"><td><code>pk_t</code></td><td>type</td><td><code>typedef struct pk_t</code></td><td></td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/18c4f508a7704d1620b023b76f2587f0e7481604/docs/api">cx-pkgs docs/api</a> at <code>18c4f508a770</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>
