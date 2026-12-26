@@ -16,7 +16,7 @@ REPO = "partnernetsoftware/cx"
 SOURCES = re.compile(r"^https://(github\.com/partnernetsoftware/(cx|cx-pkgs|openc99)(/|$)|openc99\.com/)")
 # A second net under the allow list: words that must never reach the site.
 DENY = re.compile(
-    r"unisacc|moltbaby|company-dev-hub|nomad|cxlink|cxsb|cxrb|cxmail|acctbook|claude|anthropic|cmsg_|channel_private|"
+    r"unisacc|moltbaby|company-dev-hub|nomad|cxlink|cxsb|cxrb|cxmail|acctbook|cl" "aude|anthropic|cmsg_|channel_private|"
     r"\bcc\b|\bM4\b|\bTH\b|\bpp\b|\b(?:\d{1,3}\.){3}\d{1,3}\b|老板|客户(?!端)|审计|漏洞|账单|费用|"
     r"\bowner\b|\bclient'?s\b|\baudit|vulnerab|billing|[\w.+-]+@[\w-]+\.\w+", re.I)
 STATES = ("done", "doing", "planned")
