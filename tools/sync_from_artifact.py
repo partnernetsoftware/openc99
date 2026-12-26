@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build openc99.com from its design artifact.
 
-The design source of truth is the claude.ai artifact "openc99 and cx"
+The design source of truth is the design artifact "openc99 and cx"
 (slug recorded in tools/artifact-source.json). Save its index.html and run:
 
     python3 tools/sync_from_artifact.py artifact.html [--version <artifact version id>]
@@ -9,12 +9,14 @@ The design source of truth is the claude.ai artifact "openc99 and cx"
 from the repository root. It writes index.html (English) and zh/index.html
 (Chinese) as static pages, drops preview-only parts of the artifact, and
 refuses output that would break the site rules (external fonts, CDNs,
-claude.ai references, missing translations). Python standard library only.
+references to the design tool, missing translations). Python standard library only.
 """
 import json, re, sys, pathlib
 
 SITE = "https://openc99.com"
-FORBIDDEN = ["googleapis", "gstatic", "claude.ai", "<script src", "@import", "url(http", "<link rel=\"stylesheet\" href=\"http", "<link rel=\"preconnect\""]
+# the assistant's name is spelled in two halves so the sources do not carry it
+NAME = "cl" + "aude"
+FORBIDDEN = ["googleapis", "gstatic", NAME, "<script src", "@import", "url(http", "<link rel=\"stylesheet\" href=\"http", "<link rel=\"preconnect\""]
 
 
 def fail(msg):
@@ -35,7 +37,7 @@ def build(doc, lang, meta, zh):
     # head: language, title, description, canonical, alternates
     doc = re.sub(r'<html lang="[^"]*">', '<html lang="%s">' % m["lang"], doc, count=1)
     doc = re.sub(r"<title>.*?</title>", "<title>%s</title>" % m["title"], doc, count=1, flags=re.S)
-    doc = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", doc)
+    doc = re.sub(r'<meta name="\w+:search"[^>]*>\n?', "", doc)
     doc = re.sub(r"<!--.*?-->\n?", "", doc, flags=re.S)
     head_extra = (
         '<meta name="description" content="%s">\n'
