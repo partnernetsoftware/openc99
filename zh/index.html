@@ -221,7 +221,7 @@ hello from cx</pre>
       <tr><td>借用与别名检查</td><td><span class="st wip">部分实现</span></td><td>在 <code>#pragma cx safe</code> 模块中，用所有权标记类型声明的指针在编译时检查：移动后使用、借用冲突，以及所有者被移动或离开作用域后仍使用借用（<code>CXM-E294</code> 至 <code>CXM-E297</code>）。</td></tr>
     </tbody>
   </table></div>
-  <p class="note cross">数组越界两行用 cx 0.5.158 核对：x86_64 上，Linux 程序直接运行，Windows 和 macOS 程序在 Linux 上模拟运行；arm64 上，编译时拒绝用 cx 0.5.158 核对，运行时中止用 cx 0.5.156 在 Linux 实机上核对。其余各行用 cx 0.5.137 核对（运行时检查在 Linux x86_64 上验证）。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>和各版本的已知问题。</p>
+  <p class="note cross">数组越界两行用 cx 0.5.158 核对：x86_64 上，Linux 程序直接运行，Windows 和 macOS 程序在 Linux 上模拟运行；arm64 上，用 cx 0.5.158 在 arm64 实机上运行核对：macOS 直接运行，Linux 和 Windows 在虚拟机里运行。cx run --check 不支持 Windows 目标。其余各行用 cx 0.5.137 核对（运行时检查在 Linux x86_64 上验证）。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>和各版本的已知问题。</p>
 
   <h2 class="h2b" id="rust">cx 与 Rust 对照</h2>
   <p class="sub">Rust 在编译时为安全代码证明内存安全。cx 从 C 出发，在保持单文件的同时逐步加入检查。下表是两者目前的状况。</p>
