@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/lean · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package lean.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/lean</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#leankernel">lean.kernel</a><ul>
+<li><a href="#lk_close">lk_close</a></li>
+<li><a href="#lk_test_tight">lk_test_tight</a></li>
+<li><a href="#lk_open">lk_open</a></li>
+<li><a href="#lk_line">lk_line</a></li>
+<li><a href="#lk_limits">lk_limits</a></li>
+<li><a href="#lk_stack_limit">lk_stack_limit</a></li>
+<li><a href="#lk_error">lk_error</a></li>
+<li><a href="#lk_count">lk_count</a></li>
+<li><a href="#lk_kind">lk_kind</a></li>
+<li><a href="#lk_axioms">lk_axioms</a></li>
+<li><a href="#lk_error_types">lk_error_types</a></li>
+<li><a href="#lk_x_name">lk_x_name</a></li>
+<li><a href="#lk_x_dotted">lk_x_dotted</a></li>
+<li><a href="#lk_x_lzero">lk_x_lzero</a></li>
+<li><a href="#lk_x_lsucc">lk_x_lsucc</a></li>
+<li><a href="#lk_x_lmax">lk_x_lmax</a></li>
+<li><a href="#lk_x_limax">lk_x_limax</a></li>
+<li><a href="#lk_x_lparam">lk_x_lparam</a></li>
+<li><a href="#lk_x_bvar">lk_x_bvar</a></li>
+<li><a href="#lk_x_sort">lk_x_sort</a></li>
+<li><a href="#lk_x_const">lk_x_const</a></li>
+<li><a href="#lk_x_app">lk_x_app</a></li>
+<li><a href="#lk_x_lam">lk_x_lam</a></li>
+<li><a href="#lk_x_pi">lk_x_pi</a></li>
+<li><a href="#lk_x_let">lk_x_let</a></li>
+<li><a href="#lk_x_proj">lk_x_proj</a></li>
+<li><a href="#lk_x_nat">lk_x_nat</a></li>
+<li><a href="#lk_x_nat_u64">lk_x_nat_u64</a></li>
+<li><a href="#lk_x_declare">lk_x_declare</a></li>
+<li><a href="#lk_x_save">lk_x_save</a></li>
+<li><a href="#lk_x_restore">lk_x_restore</a></li>
+<li><a href="#lk_x_forget">lk_x_forget</a></li>
+<li><a href="#lk_statement">lk_statement</a></li>
+<li><a href="#lk_axioms_of">lk_axioms_of</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>lean — <code>pkgs/lean</code></h1>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/README.md"><code>pkgs/lean/README.md</code></a></p>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#leankernel"><code>lean.kernel</code></a></td><td><code>#pragma cx use lean.kernel</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Checks the proof terms of a Lean 4 export (dependent type theory kernel: universes, inductive types, quotients, literals)</td></tr>
+</tbody></table></div>
+<h2 id="leankernel">lean.kernel</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx"><code>pkgs/lean/kernel.cx</code></a></p>
+<p>Checks the proof terms of a Lean 4 export (dependent type theory kernel: universes, inductive types, quotients, literals)</p>
+<p>lean.kernel: a checker for the proof terms that Lean 4 exports.</p>
+<p>Input: the newline-delimited JSON export of a Lean 4 environment (format 3.x, the one written by
+<code>leanexport</code>): names, universe levels, expressions, then declarations. This module type-checks
+every declaration against the rules of Lean's type theory and accepts nothing it cannot check.
+Nothing of Lean runs here and nothing in the file is believed: a theorem counts only when its
+proof term has the stated type.</p>
+<p>Theory, as implemented (full description and what is still taken on trust: pkgs/lean/README.md)
+  terms     bound variable | sort | constant with levels | application | lambda | pi | let |
+            projection | natural-number literal | string literal
+  levels    0 | succ | max | imax | parameter; Sort (imax u v) for pi (impredicative Prop)
+  equality  beta, delta (lazy, by definition height), zeta, iota (recursors, with K for
+            subsingleton families in Prop), projection of a constructor, quotient lift/ind, eta
+            for functions, eta for structures, proof irrelevance, unit-like types, literals
+  decls     axiom | definition | theorem | opaque | quotient package | inductive group
+  inductive checked from the types and constructors: universes, strict positivity, the
+            elimination universe; the recursor types and rules are built here and compared with
+            the ones in the file. Nested groups (an inductive type used as an argument of
+            another inside its own definition) are not rebuilt yet: see lk_nested_trusted().</p>
+<p>One checker per process: the state is static. lk_open() starts it, lk_line() takes one line of
+the export, lk_close() releases everything. After the first refusal every later line is
+refused too and lk_error() says why. A program can also build terms and declare them without
+an export: the lk_x_ functions at the end. Every table grows on demand; the step budget makes a
+hostile input stop instead of running forever.</p>
+<h3 id="lk_close"><a class="self" href="#lk_close">lk_close</a></h3>
+<pre class="code"><code>void lk_close(void)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3034">source</a></p>
+<h3 id="lk_test_tight"><a class="self" href="#lk_test_tight">lk_test_tight</a></h3>
+<pre class="code"><code>void lk_test_tight(int on)
+</code></pre>
+<p>For checks of the checker itself: with on != 0 every table grows by one element into a new
+block, so a run under a checked heap finds any pointer kept across a growth. Slow. Call
+before lk_open.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3064">source</a></p>
+<h3 id="lk_open"><a class="self" href="#lk_open">lk_open</a></h3>
+<pre class="code"><code>int lk_open(long max_steps, int strict)
+</code></pre>
+<p>Start a checker. max_steps: budget of one declaration (0 = 2,000,000,000). strict != 0: an
+arithmetic function is computed on numbers only after it was checked (see the README).
+Returns 0, or -1.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3069">source</a></p>
+<h3 id="lk_line"><a class="self" href="#lk_line">lk_line</a></h3>
+<pre class="code"><code>int lk_line(const char *p, long n)
+</code></pre>
+<p>Check one line of the export (without its newline). Returns 0 when the line is accepted, -1
+when it is refused; after a refusal every later line is refused as well.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3100">source</a></p>
+<h3 id="lk_limits"><a class="self" href="#lk_limits">lk_limits</a></h3>
+<pre class="code"><code>void lk_limits(long max_steps, long max_terms)
+</code></pre>
+<p>Lower the budgets: steps of one declaration and terms alive at once (0 keeps the present one).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3148">source</a></p>
+<h3 id="lk_stack_limit"><a class="self" href="#lk_stack_limit">lk_stack_limit</a></h3>
+<pre class="code"><code>void lk_stack_limit(long bytes)
+</code></pre>
+<p>How far the checker may go down the stack while it works on one line, in bytes. The default,
+640 KB, fits a 1 MB stack. Give more only on a thread that really has it: beyond the real
+stack the process dies instead of refusing.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3156">source</a></p>
+<h3 id="lk_error"><a class="self" href="#lk_error">lk_error</a></h3>
+<pre class="code"><code>const char *lk_error(void)
+</code></pre>
+<p>Why the checker refused; &quot;&quot; while it has not.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3159">source</a></p>
+<h3 id="lk_count"><a class="self" href="#lk_count">lk_count</a></h3>
+<pre class="code"><code>long lk_count(int what)
+</code></pre>
+<p>Counters: LK_C_* (0 declarations accepted, 1 theorems, 2 definitions, 3 axioms, 4 inductive
+groups, 5 nested groups whose recursors were taken from the file, 6 lines read, 7 the largest
+number of terms alive, 8 reduction steps, 9 opaque constants).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3164">source</a></p>
+<h3 id="lk_kind"><a class="self" href="#lk_kind">lk_kind</a></h3>
+<pre class="code"><code>int lk_kind(const char *dotted)
+</code></pre>
+<p>The kind of the accepted constant with this dotted name (1 axiom, 2 definition, 3 theorem,
+4 opaque, 5 quotient, 6 inductive type, 7 constructor, 8 recursor), 0 when there is none.
+Only names made of text parts are found.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3179">source</a></p>
+<h3 id="lk_axioms"><a class="self" href="#lk_axioms">lk_axioms</a></h3>
+<pre class="code"><code>long lk_axioms(char *out, long cap)
+</code></pre>
+<p>One axiom per line. A name that Lean's library uses for a standard axiom is followed by a
+warning when its statement here is another one. Returns how many there are, also when the
+buffer was too small for all the lines.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3223">source</a></p>
+<h3 id="lk_error_types"><a class="self" href="#lk_error_types">lk_error_types</a></h3>
+<pre class="code"><code>int lk_error_types(char *expected, char *actual, long cap)
+</code></pre>
+<p>After a refusal over two types that should have been equal (a proof that does not prove its
+statement, an argument of the wrong type): the type that was expected and the one that was
+found, as text, each cut to cap - 1 bytes. Returns 1, or 0 when the refusal was of another kind.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3345">source</a></p>
+<h3 id="lk_x_name"><a class="self" href="#lk_x_name">lk_x_name</a></h3>
+<pre class="code"><code>int lk_x_name(int pre, const char *part)
+</code></pre>
+<p>names: a text part under a prefix (0 = no prefix), or a whole dotted name</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3362">source</a></p>
+<h3 id="lk_x_dotted"><a class="self" href="#lk_x_dotted">lk_x_dotted</a></h3>
+<pre class="code"><code>int lk_x_dotted(const char *dotted)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3369">source</a></p>
+<h3 id="lk_x_lzero"><a class="self" href="#lk_x_lzero">lk_x_lzero</a></h3>
+<pre class="code"><code>int lk_x_lzero(void)
+</code></pre>
+<p>universe levels</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3382">source</a></p>
+<h3 id="lk_x_lsucc"><a class="self" href="#lk_x_lsucc">lk_x_lsucc</a></h3>
+<pre class="code"><code>int lk_x_lsucc(int l)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3383">source</a></p>
+<h3 id="lk_x_lmax"><a class="self" href="#lk_x_lmax">lk_x_lmax</a></h3>
+<pre class="code"><code>int lk_x_lmax(int a, int b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3388">source</a></p>
+<h3 id="lk_x_limax"><a class="self" href="#lk_x_limax">lk_x_limax</a></h3>
+<pre class="code"><code>int lk_x_limax(int a, int b)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3393">source</a></p>
+<h3 id="lk_x_lparam"><a class="self" href="#lk_x_lparam">lk_x_lparam</a></h3>
+<pre class="code"><code>int lk_x_lparam(int name)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3398">source</a></p>
+<h3 id="lk_x_bvar"><a class="self" href="#lk_x_bvar">lk_x_bvar</a></h3>
+<pre class="code"><code>int lk_x_bvar(long i)
+</code></pre>
+<p>terms. Bound variables count binders from the innermost one, starting at 0.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3404">source</a></p>
+<h3 id="lk_x_sort"><a class="self" href="#lk_x_sort">lk_x_sort</a></h3>
+<pre class="code"><code>int lk_x_sort(int level)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3409">source</a></p>
+<h3 id="lk_x_const"><a class="self" href="#lk_x_const">lk_x_const</a></h3>
+<pre class="code"><code>int lk_x_const(int name, const int *levels, int n)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3414">source</a></p>
+<h3 id="lk_x_app"><a class="self" href="#lk_x_app">lk_x_app</a></h3>
+<pre class="code"><code>int lk_x_app(int f, int a)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3424">source</a></p>
+<h3 id="lk_x_lam"><a class="self" href="#lk_x_lam">lk_x_lam</a></h3>
+<pre class="code"><code>int lk_x_lam(int type, int body)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3429">source</a></p>
+<h3 id="lk_x_pi"><a class="self" href="#lk_x_pi">lk_x_pi</a></h3>
+<pre class="code"><code>int lk_x_pi(int type, int body)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3434">source</a></p>
+<h3 id="lk_x_let"><a class="self" href="#lk_x_let">lk_x_let</a></h3>
+<pre class="code"><code>int lk_x_let(int type, int value, int body)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3439">source</a></p>
+<h3 id="lk_x_proj"><a class="self" href="#lk_x_proj">lk_x_proj</a></h3>
+<pre class="code"><code>int lk_x_proj(int structure, long field, int e)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3444">source</a></p>
+<h3 id="lk_x_nat"><a class="self" href="#lk_x_nat">lk_x_nat</a></h3>
+<pre class="code"><code>int lk_x_nat(const char *digits)
+</code></pre>
+<p>a natural-number literal of any size, from its decimal digits, or from a machine word</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3452">source</a></p>
+<h3 id="lk_x_nat_u64"><a class="self" href="#lk_x_nat_u64">lk_x_nat_u64</a></h3>
+<pre class="code"><code>int lk_x_nat_u64(unsigned long long v)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3461">source</a></p>
+<h3 id="lk_x_declare"><a class="self" href="#lk_x_declare">lk_x_declare</a></h3>
+<pre class="code"><code>int lk_x_declare(int kind, int name, const int *lparams, int nlp, int type, int value, int how)
+</code></pre>
+<p>Declare by name. kind: 1 axiom (value = 0), 2 definition, 3 theorem, 4 opaque. lparams: the
+nlp universe parameters (names). how, for a definition: 0 an ordinary one, 1 an abbreviation
+(unfolded first), 2 never unfolded while comparing unless needed; it only steers the order of
+unfolding and cannot make a wrong term pass. A name can be declared once: a second time is
+refused. Returns 0, or -1 with lk_error() (and lk_error_types() when two types disagreed).</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3539">source</a></p>
+<h3 id="lk_x_save"><a class="self" href="#lk_x_save">lk_x_save</a></h3>
+<pre class="code"><code>int lk_x_save(void)
+</code></pre>
+<p>Remember the present state. Returns a number from 1 (at most 32 saves are kept, one inside
+the other), or 0 after a refusal or when there is no room.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3584">source</a></p>
+<h3 id="lk_x_restore"><a class="self" href="#lk_x_restore">lk_x_restore</a></h3>
+<pre class="code"><code>int lk_x_restore(int save)
+</code></pre>
+<p>Put back the state of that save: every declaration, term and number made since is gone (the
+numbers that stood for those terms must not be used again), and a refusal that came through
+this interface is cleared. The save stays and can be used again; later saves are dropped.
+Returns 0, or -1: no such save, or the refusal is one that stays.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3599">source</a></p>
+<h3 id="lk_x_forget"><a class="self" href="#lk_x_forget">lk_x_forget</a></h3>
+<pre class="code"><code>void lk_x_forget(int save)
+</code></pre>
+<p>Forget that save and the later ones; the state stays as it is.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3618">source</a></p>
+<h3 id="lk_statement"><a class="self" href="#lk_statement">lk_statement</a></h3>
+<pre class="code"><code>long lk_statement(int name, char *out, long cap)
+</code></pre>
+<p>The kind and statement of a declared name as text, cut to cap - 1 bytes:
+&quot;theorem Name.{u} : type&quot;. Returns the length, or -1 when the name is not declared.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3622">source</a></p>
+<h3 id="lk_axioms_of"><a class="self" href="#lk_axioms_of">lk_axioms_of</a></h3>
+<pre class="code"><code>long lk_axioms_of(int name, char *out, long cap)
+</code></pre>
+<p>The axioms one declaration rests on: its statement and its proof or value, and so on through
+everything those mention (for an inductive type its constructors too). A number literal counts
+as a use of Nat, and a function on the naturals that is computed on numbers because the file
+proved its specification counts as a use of those proofs. With strict = 0 a function that was
+computed on numbers without a check of its definition is listed too, as
+&quot;Nat.land (computed, taken on trust)&quot;, and counted. One name per line into out, cut to cap;
+returns how many, or -1 when the name is not declared.</p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lean/kernel.cx#L3645">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="lk_let"><td><code>LK_LET</code></td><td>const</td><td><code>LK_LET = 8</code></td><td></td></tr>
+<tr id="lk_k_ctor"><td><code>LK_K_CTOR</code></td><td>const</td><td><code>LK_K_CTOR = 7</code></td><td></td></tr>
+<tr id="lk_ex"><td><code>lk_ex</code></td><td>type</td><td><code>typedef struct lk_ex</code></td><td></td></tr>
+<tr id="lk_lv"><td><code>lk_lv</code></td><td>type</td><td><code>typedef struct { int tag, a, b; unsigned int hash; int next; int hasparam; int depth; } lk_lv</code></td><td></td></tr>
+<tr id="number"><td><code>number</code></td><td>type</td><td><code>typedef struct { int pre, kind, v; unsigned int hash; int next; int depth; } lk_nm; /* kind 1 = text, 2 = number</code></td><td></td></tr>
+<tr id="lk_span"><td><code>lk_span</code></td><td>type</td><td><code>typedef struct { long off; int len; unsigned int hash; int next; } lk_span</code></td><td></td></tr>
+<tr id="lk_ci"><td><code>lk_ci</code></td><td>type</td><td><code>typedef struct lk_ci</code></td><td></td></tr>
+<tr id="lk_it"><td><code>lk_it</code></td><td>type</td><td><code>typedef struct { int name, lp, type, np, ni, ctors, nested, isrec, rl, key, jn; } lk_it</code></td><td></td></tr>
+<tr id="lk_ic"><td><code>lk_ic</code></td><td>type</td><td><code>typedef struct { int name, lp, type, ind, cidx, np, nf, ti, ftype, real; } lk_ic</code></td><td></td></tr>
+<tr id="lk_ir"><td><code>lk_ir</code></td><td>type</td><td><code>typedef struct { int name, lp, type, np, ni, nm, nmin, k, rules; } lk_ir</code></td><td></td></tr>
+<tr id="lk_jn"><td><code>lk_jn</code></td><td>type</td><td><code>typedef struct { int type, first, next; long key, klen, s, slen, num; } lk_jn</code></td><td></td></tr>
+<tr id="lk_c_lines"><td><code>LK_C_LINES</code></td><td>const</td><td><code>LK_C_LINES = 6</code></td><td></td></tr>
+<tr id="lk_snap"><td><code>lk_snap</code></td><td>type</td><td><code>typedef struct lk_snap</code></td><td>saved states, innermost last</td></tr>
+</tbody></table></div>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/47274560fc2eb2907d2d85c038f8ba86825d43ca/docs/api">cx-pkgs docs/api</a> at <code>47274560fc2e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>
