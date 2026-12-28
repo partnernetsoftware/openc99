@@ -1,9 +1,4 @@
-/* Link feedback and native cross-page transitions. No layout is reserved for either. */
-@media (prefers-reduced-motion:no-preference){
-  @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:linkfx-old .14s ease-out both}
-  ::view-transition-new(root){animation:linkfx-new .22s ease-out both}
-}
+/* Link feedback. No layout is reserved and native navigation is never delayed. */
 .linkfx-bar,.linkfx-pulse{
   --linkfx:var(--accent,#1f4fd8);
   position:fixed;z-index:2147483647;pointer-events:none
@@ -39,10 +34,7 @@
 @keyframes linkfx-pulse{
   from{transform:scale(.35);opacity:.9}to{transform:scale(8);opacity:0}
 }
-@keyframes linkfx-old{to{opacity:0}}
-@keyframes linkfx-new{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  ::view-transition-old(root),::view-transition-new(root){animation:none}
   .linkfx-bar{animation:none;width:72%;opacity:.65}
   .linkfx-bar::after,.linkfx-pulse{display:none}
 }
