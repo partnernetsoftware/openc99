@@ -54,7 +54,7 @@ footer a{color:var(--muted)}
 .shot{margin:14px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--code-bg)}
 .shot figcaption{padding:6px 10px;font:400 10px var(--display);color:var(--code-dim);border-bottom:1px solid var(--line)}
 .shot pre.code{border:0;border-radius:0;padding:12px;max-height:160px;font-size:11px;line-height:1.55}
-.feature .shot pre.code{max-height:210px;font-size:12px}
+.feature .shot pre.code{max-height:240px;font-size:12px}
 #cxdis .shot pre.code{tab-size:4;white-space:pre;overflow-wrap:normal}
 #cx-ctr .shot pre.code{max-height:none}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}
@@ -63,6 +63,8 @@ footer a{color:var(--muted)}
 .meta dt{color:var(--muted)}
 .meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .try{display:block;margin:12px 0 0;padding:9px 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font:400 11px/1.55 var(--display);white-space:pre-wrap;overflow-wrap:anywhere}
+.command-label{margin:12px 0 0;font:500 11px var(--display);color:var(--muted)}
+.command-label+.try{margin-top:6px}
 .source{display:inline-block;margin-top:auto;padding-top:14px;font:500 12px var(--display)}
 @media (min-width:600px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:700px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:18px}}

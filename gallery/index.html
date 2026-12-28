@@ -27,42 +27,85 @@
   <p class="eyebrow">cx-pkgs · public applications</p>
   <h1>Gallery</h1>
   <p class="lead">Public programs with real output from released cx 0.5.158. Each card states documented systems, a command, its state and a public source.</p>
-  <p class="hint">Run commands from the cx-pkgs root with cx.com placed there. Each capture comes from the command sequence printed on its card; excerpts are labelled. Terminal text and the browser image are captures, not illustrations.</p>
+  <p class="hint">Run commands from the cx-pkgs root with cx.com placed there. Each capture comes from the command sequence printed on its card; excerpts are labelled. Terminal text comes from real runs and is not an illustration.</p>
   <div class="cta"><a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.158">Get cx 0.5.158</a><a class="btn" href="/map/#room-apps">Applications on the map</a></div>
 </div></div>
 <section class="block"><div class="wrap">
-  <h2>Everyday programs</h2><p class="sub">A shell, common commands, a static-file server and file encryption.</p>
+  <h2>Everyday programs</h2><p class="sub">A shell, common commands, a static-file server, file encryption, a makefile builder and a virtual machine monitor.</p>
   <div class="gallery-grid featured-grid">
     <article class="card feature" id="cxbox"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxbox</h3></div><span class="st ok">usable</span></div>
-      <p class="desc">Provides ordinary commands for scripts in one multi-call program.</p>
-      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">1
-2
-3
+      <p class="desc">seq supplies eight numbers, tac reverses the stream, and head keeps six lines from that reversed stream.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">8
+7
+6
+5
 4
-5</pre></figure>
+3</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; offline checks are documented</dd></div></dl>
-      <code class="try">sh cx.com --via-tape apps/cxbox/cxbox.cx -- seq 5</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxbox/README.md">Public source</a></article>
+      <code class="try">sh cx.com --via-tape apps/cxbox/cxbox.cx -- seq 1 8 | sh cx.com --via-tape apps/cxbox/cxbox.cx -- tac | sh cx.com --via-tape apps/cxbox/cxbox.cx -- head -n 6</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxbox/README.md">Public source</a></article>
     <article class="card feature" id="cxsh"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxsh</h3></div><span class="st ok">usable</span></div>
-      <p class="desc">Runs POSIX shell commands, scripts, pipelines and built-in utilities.</p>
-      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">hello</pre></figure>
-      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows; native macOS x86_64 passes cover ten cxsh suites, including jobs and PTY</dd></div><div><dt>State</dt><dd>Usable; documented scope and known limits</dd></div></dl>
-      <code class="try">sh cx.com --via-tape apps/cxsh/cxsh.cx -- -c 'echo hello'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-darwin/fixtures/native-pass-osx-x64.txt">Public test results</a></article>
+      <p class="desc">A function formats each value, a pipeline feeds values from the positional-parameter list through that function, and the script prints the list length.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">color=red
+color=green
+color=blue
+color=gold
+color=white
+count=5</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; documented scope and known limits</dd></div></dl>
+      <code class="try">printf '%s\n' 'show() { printf "color=%s\n" "$1"; }' 'set -- red green blue gold white' 'for color; do printf "%s\n" "$color"; done | while IFS= read -r color; do show "$color"; done' 'printf "count=%s\n" "$#"' &gt; gallery-colors.cxsh &amp;&amp; sh cx.com --via-tape apps/cxsh/cxsh.cx -- gallery-colors.cxsh</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsh/README.md">Public source</a></article>
     <article class="card feature" id="cxserve"><div class="card-head"><div><p class="kicker">Network</p><h3>cxserve</h3></div><span class="st ok">usable</span></div>
-      <p class="desc">Serves static files and directory listings over HTTP/1.1, with optional TLS 1.3.</p>
-      <figure class="shot"><figcaption>Actual browser capture · cx 0.5.158</figcaption><img src="/gallery/cxserve.png" width="960" height="720" alt="Bilingual static HTML page served by cxserve, with a heading and three paragraphs"></figure>
+      <p class="desc">The server reads index.html from the named directory and answers the loopback GET with the content type and length. curl -w prints the response metadata, curl -o saves the body, and cat prints the saved five-line body.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">status=200
+content_type=text/html; charset=utf-8
+size=93
+&lt;h1&gt;cxserve&lt;/h1&gt;
+&lt;p&gt;static file&lt;/p&gt;
+&lt;p&gt;HTTP/1.1&lt;/p&gt;
+&lt;p&gt;GET request&lt;/p&gt;
+&lt;p&gt;served locally&lt;/p&gt;</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64</dd></div><div><dt>State</dt><dd>Usable on the documented target</dd></div></dl>
-      <code class="try">printf '%s\n' '&lt;!doctype html&gt;&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;&lt;title&gt;cxserve static page&lt;/title&gt;&lt;style&gt;body{max-width:800px;margin:20px auto;padding:0 24px;font:36px/1.35 system-ui;color:#14201c}h1{font-size:48px;line-height:1.15;margin:0 0 20px}p{border-top:1px solid #aab5b0;padding:12px 0;margin:0}&lt;/style&gt;&lt;h1&gt;Served by cxserve / 由 cxserve 提供&lt;/h1&gt;&lt;p&gt;This static HTML file was returned over HTTP/1.1.&lt;br&gt;此静态 HTML 文件通过 HTTP/1.1 返回。&lt;/p&gt;&lt;p&gt;The server reads files from the directory named on the command line.&lt;br&gt;服务器从命令行指定的目录读取文件。&lt;/p&gt;&lt;p&gt;Directory listings are available when no index.html is present.&lt;br&gt;没有 index.html 时可显示目录列表。&lt;/p&gt;' &gt; gallery-index.html &amp;&amp; sh cx.com --via-tape apps/cxserve/cxserve.cx -- . -l :42001</code><p class="hint">While that command is running, paste <a href="http://localhost:42001/gallery-index.html"><code>http://localhost:42001/gallery-index.html</code></a> into a browser address bar. Press Ctrl-C to stop the server.</p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L28">Public app list</a></article>
+      <code class="try">mkdir -p gallery-www &amp;&amp; printf '%s\n' '&lt;h1&gt;cxserve&lt;/h1&gt;' '&lt;p&gt;static file&lt;/p&gt;' '&lt;p&gt;HTTP/1.1&lt;/p&gt;' '&lt;p&gt;GET request&lt;/p&gt;' '&lt;p&gt;served locally&lt;/p&gt;' &gt; gallery-www/index.html &amp;&amp; sh cx.com build --via-tape apps/cxserve/cxserve.cx -o gallery-cxserve-bin &amp;&amp; (./gallery-cxserve-bin gallery-www -l :42013 &gt;gallery-cxserve.out 2&gt;gallery-cxserve.log &amp; server=$!; sleep 1; curl -fsS -o gallery-response.html -w 'status=%{http_code}\ncontent_type=%{content_type}\nsize=%{size_download}\n' http://localhost:42013/ &amp;&amp; cat gallery-response.html; result=$?; kill -INT "$server"; wait "$server"; exit "$result")</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L28">Public app list</a></article>
     <article class="card feature" id="cxvault"><div class="card-head"><div><p class="kicker">Data and encryption</p><h3>cxvault</h3></div><span class="st ok">usable</span></div>
-      <p class="desc">Encrypts and decrypts files in the age v1 format with recipients or passphrases.</p>
-      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">gallery round trip</pre></figure>
-      <dl class="meta"><div><dt>Systems</dt><dd>Linux and macOS · x86_64 and arm64; Windows checks have known breaks</dd></div><div><dt>State</dt><dd>Usable with the documented recipient and passphrase options</dd></div></dl>
-      <code class="try">printf 'gallery round trip\n' &gt; gallery-plain.txt &amp;&amp; printf 'gallery passphrase\n' &gt; gallery-pass.txt &amp;&amp; sh cx.com --via-tape apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a -o gallery-plain.age gallery-plain.txt 3&lt;gallery-pass.txt &amp;&amp; sh cx.com --via-tape apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 -o gallery-roundtrip.txt gallery-plain.age 3&lt;gallery-pass.txt &amp;&amp; cat gallery-roundtrip.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">Public source</a></article>
+      <p class="desc">Passphrase encryption writes an armored age v1 file, and decryption with the passphrase on descriptor 3 recovers the six input lines.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">alpha
+beta
+gamma
+delta
+epsilon
+omega</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux and macOS · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable with the documented recipient and passphrase options</dd></div></dl>
+      <code class="try">printf '%s\n' 'alpha' 'beta' 'gamma' 'delta' 'epsilon' 'omega' &gt; gallery-plain.txt &amp;&amp; printf 'gallery passphrase\n' &gt; gallery-pass.txt &amp;&amp; sh cx.com --via-tape apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a -o gallery-plain.age gallery-plain.txt 3&lt;gallery-pass.txt &amp;&amp; sh cx.com --via-tape apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 -o gallery-roundtrip.txt gallery-plain.age 3&lt;gallery-pass.txt &amp;&amp; cat gallery-roundtrip.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">Public source</a></article>
+    <article class="card feature" id="cxbuild"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxbuild</h3></div><span class="st ok">usable</span></div>
+      <p class="desc">Dependency rules prepare two inputs, automatic variables name the target and prerequisites, and the report recipe writes the last line.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">prepare=one
+prepare=two
+target=report
+inputs=one two
+built by cxbuild</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl>
+      <p class="command-label">1 · Write Makefile (<code>\t</code> creates each recipe tab)</p>
+      <code class="try">printf '%b\n' '.PHONY: all report one two' 'all: report' 'report: one two' '\t@printf "target=%s\\n" "$@"' '\t@printf "inputs=%s\\n" "$^"' '\t@printf "built by cxbuild\\n" &gt; "$@"' 'one:' '\t@printf "prepare=%s\\n" "$@"' '\t@printf "one\\n" &gt; "$@"' 'two:' '\t@printf "prepare=%s\\n" "$@"' '\t@printf "two\\n" &gt; "$@"' &gt; Makefile</code>
+      <p class="command-label">2 · Build and print report</p>
+      <code class="try">sh cx.com --via-tape apps/cxbuild/cxbuild.cx -- -f Makefile &amp;&amp; cat report</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
+    <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">Virtual machines</p><h3>cxemu</h3></div><span class="st wip">experimental</span></div>
+      <p class="desc">The self-test starts a real-mode guest that writes OK to COM1 and resets, and mkinitrd packages a static guest init with device and directory entries.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
+gallery-init.cpio: 204248 bytes
+dev
+dev/console
+dev/null
+proc
+sys
+tmp
+bin
+init</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl>
+      <code class="try">sh cx.com build --via-tape apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; sh cx.com build --via-tape apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
   </div>
 </div></section>
 <section class="block"><div class="wrap">
   <h2>More public programs</h2><p class="sub">The remaining public entries in apps/README.md, in the same order as that list.</p>
   <div class="gallery-grid more-grid">
-    <article class="card" id="cxbuild"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxbuild</h3></div><span class="st ok">usable</span></div><p class="desc">Builds targets from makefiles with POSIX make and a GNU compatibility layer.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">built by cxbuild</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">printf 'hello:\n\t@printf "built by cxbuild\\n"\n' &gt; Makefile &amp;&amp; sh cx.com --via-tape apps/cxbuild/cxbuild.cx -- -f Makefile</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
     <article class="card" id="cxawk"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxawk</h3></div><span class="st ok">usable</span></div><p class="desc">Processes records and fields with POSIX awk programs.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">hello</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64; Windows excludes shell commands</dd></div></dl><code class="try">sh cx.com --via-tape apps/cxawk/cxawk.cx -- 'BEGIN { print "hello" }'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
     <article class="card" id="cxsed"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxsed</h3></div><span class="st ok">usable</span></div><p class="desc">Edits text streams with POSIX sed scripts.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">line: one
 line: two</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">printf 'one\ntwo\n' | sh cx.com --via-tape apps/cxsed/cxsed.cx -- 's/^/line: /'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsed/README.md">Public source</a></article>
@@ -84,7 +127,6 @@ plum</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windo
        2:	c3                   	ret</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">printf '\220\220\303' &gt; raw-x86.bin &amp;&amp; sh cx.com --via-tape apps/cxdis/cxdis.cx -- --raw -a x86_64 raw-x86.bin</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxdis/README.md">Public source</a></article>
     <article class="card" id="cxas"><div class="card-head"><div><p class="kicker">Developer</p><h3>cxas</h3></div><span class="st ok">usable</span></div><p class="desc">Assembles x86_64 and arm64 instruction lines into listings or raw bytes.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">       0:	90	nop
        1:	c3	ret</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">printf 'nop\nret\n' &gt; simple-x86.asm &amp;&amp; sh cx.com --via-tape apps/cxas/cxas.cx -- -a x86_64 simple-x86.asm</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxas/README.md">Public source</a></article>
-    <article class="card" id="cxemu"><div class="card-head"><div><p class="kicker">Virtual machines</p><h3>cxemu</h3></div><span class="st wip">experimental</span></div><p class="desc">Boots virtual machines, provides devices and offers a software-CPU self-test.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows; CPU and machine paths vary</dd></div></dl><code class="try">sh cx.com --via-tape apps/cxemu/cxemu.cx -- selftest --accel soft</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
     <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">Containers</p><h3>cx-ctr</h3></div><span class="st wip">experimental</span></div><p class="desc">Pulls OCI images and runs them as Linux containers.</p><figure class="shot"><figcaption>Actual complete usage output · cx 0.5.158</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
        cx-ctr [--root DIR] images | ps | rootfs REF | rm ID... | logs ID | stop ID
        cx-ctr [--root DIR] exec [-e K=V]... [-w DIR] [--privileged] ID CMD [ARG...]
@@ -108,7 +150,7 @@ insert into t0 values(NULL,0,6);</pre></figure><dl class="meta"><div><dt>Systems
 
 enum { hand_w_MAXPAGES = 0 };</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">sh cx.com --via-tape apps/wasm2cx/wasm2cx.cx -- pkgs/lang/wasm/fixtures/hand.bin -o hand.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/wasm2cx/README.md">Public source</a></article>
     <article class="card" id="ujs"><div class="card-head"><div><p class="kicker">Language tools</p><h3>ujs</h3></div><span class="st wip">experimental</span></div><p class="desc">Compiles the documented UJS subset to WebAssembly and checks or runs the resulting module.</p><figure class="shot"><figcaption>Actual stdout; build warnings on stderr omitted · cx 0.5.158</figcaption><pre class="code">ujs.com 0.0.7</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux and macOS · x86_64 and arm64; Windows x86_64</dd></div></dl><code class="try">sh cx.com build --via-tape -DUJS_HOST apps/ujs/product/ujs_main.cx apps/ujs/product/host1_vm.cx apps/ujs/seed/stage0/compiler_min.cx -o ujs-host &amp;&amp; ./ujs-host --version</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L81">Public app list</a></article>
-    <article class="card" id="cxbun"><div class="card-head"><div><p class="kicker">Language tools</p><h3>cxbun</h3></div><span class="st wip">experimental</span></div><p class="desc">Provides selected Bun-compatible parsers, path, glob, semver, diff and CSS utilities without a JavaScript engine.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">true</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64; some Windows filesystem cases are unconfirmed</dd></div></dl><code class="try">sh cx.com --via-tape apps/cxbun/cxbun.cx -- semver satisfies 1.2.3 '^1.0.0'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L82">Public app list</a></article>
+    <article class="card" id="cxbun"><div class="card-head"><div><p class="kicker">Language tools</p><h3>cxbun</h3></div><span class="st wip">experimental</span></div><p class="desc">Provides selected Bun-compatible parsers, path, glob, semver, diff and CSS utilities without a JavaScript engine.</p><figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">true</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">sh cx.com --via-tape apps/cxbun/cxbun.cx -- semver satisfies 1.2.3 '^1.0.0'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L82">Public app list</a></article>
   </div>
 </div></section>
 </main>
