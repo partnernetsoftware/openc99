@@ -21,7 +21,7 @@
     const url = new URL(raw, location.href);
     if (url.protocol !== "http:" && url.protocol !== "https:") return;
     if (url.origin === location.origin && url.pathname === location.pathname &&
-        url.search === location.search && (url.hash || raw.startsWith("#"))) return;
+        url.search === location.search) return;
     reset();
     const bar = document.createElement("i");
     bar.className = "linkfx-bar";
