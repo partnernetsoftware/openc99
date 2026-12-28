@@ -19,6 +19,9 @@
 <p class="crumbs"><a href="../">API docs</a> / pkgs/lang</p>
 <div class="pkg-grid">
 <nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#langadttocx">lang.adt.tocx</a><ul>
+<li><a href="#ad_translate">ad_translate</a></li>
+</ul></li>
 <li><a href="#langwasmtocx">lang.wasm.tocx</a><ul>
 <li><a href="#wx_translate">wx_translate</a></li>
 </ul></li>
@@ -26,15 +29,28 @@
 <article>
 <h1>lang — <code>pkgs/lang</code></h1>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#langadttocx"><code>lang.adt.tocx</code></a></td><td><code>#pragma cx use lang.adt.tocx</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Sum types, interning and exhaustive match for cx: a front end that reads cx source with <code>type T = A | B(...)</code> and <code>match</code> and writes plain .cx</td></tr>
 <tr><td><a href="#langwasmtocx"><code>lang.wasm.tocx</code></a></td><td><code>#pragma cx use lang.wasm.tocx</code></td><td>0.1.0</td><td>-</td><td>-</td><td>WebAssembly 1.0 binary to .cx source translator (prototype): MVP instructions, sign extension, saturating conversions, bulk memory copy/fill; bounds-checked memory, switch-dispatched indirect calls, C...</td></tr>
 </tbody></table></div>
+<h2 id="langadttocx">lang.adt.tocx</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/lang/adt/tocx.cx"><code>pkgs/lang/adt/tocx.cx</code></a></p>
+<p>Sum types, interning and exhaustive match for cx: a front end that reads cx source with <code>type T = A | B(...)</code> and <code>match</code> and writes plain .cx</p>
+<h3 id="ad_translate"><a class="self" href="#ad_translate">ad_translate</a></h3>
+<pre class="code"><code>long ad_translate(const char *src, long n, const char *file, char **out, long *outlen, char *err, long errcap)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/lang/adt/tocx.cx#L738">source</a></p>
+<h3 id="constantsandtypes">Constants and types</h3>
+<div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
+<tr id="ad_ctor"><td><code>ad_ctor</code></td><td>type</td><td><code>typedef struct ad_ctor</code></td><td></td></tr>
+<tr id="ad_type"><td><code>ad_type</code></td><td>type</td><td><code>typedef struct ad_type</code></td><td></td></tr>
+</tbody></table></div>
 <h2 id="langwasmtocx">lang.wasm.tocx</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lang/wasm/tocx.cx"><code>pkgs/lang/wasm/tocx.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/lang/wasm/tocx.cx"><code>pkgs/lang/wasm/tocx.cx</code></a></p>
 <p>WebAssembly 1.0 binary to .cx source translator (prototype): MVP instructions, sign extension, saturating conversions, bulk memory copy/fill; bounds-checked memory, switch-dispatched indirect calls, CXL-wasm refusal codes</p>
 <h3 id="wx_translate"><a class="self" href="#wx_translate">wx_translate</a></h3>
 <pre class="code"><code>long wx_translate(const unsigned char *in, long n, const wx_opts *o, char **out, long *outlen, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/47274560fc2eb2907d2d85c038f8ba86825d43ca/pkgs/lang/wasm/tocx.cx#L1970">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/lang/wasm/tocx.cx#L1970">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="wx_maxp"><td><code>WX_MAXP</code></td><td>const</td><td><code>WX_MAXP = 23</code></td><td></td></tr>
@@ -59,7 +75,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/47274560fc2eb2907d2d85c038f8ba86825d43ca/docs/api">cx-pkgs docs/api</a> at <code>47274560fc2e</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/99b848a6c55cb31257c96282937ded177928eb44/docs/api">cx-pkgs docs/api</a> at <code>99b848a6c55c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

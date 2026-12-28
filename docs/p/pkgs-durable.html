@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pkgs/durable · cx API</title>
+<meta name="description" content="API reference for the cx pkgs package durable.">
+<link rel="stylesheet" href="../docs.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/linkfx.css">
+<script src="/assets/linkfx.js" defer></script>
+</head>
+<body class="pkg">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections"><form class="hsearch" action="../" role="search"><input name="q" type="search" placeholder="Search the API  /" aria-label="Search the API"></form><a href="../" aria-current="page">API docs</a><a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a><a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></nav>
+</div></header>
+<main class="wrap docs-pkg">
+<p class="crumbs"><a href="../">API docs</a> / pkgs/durable</p>
+<div class="pkg-grid">
+<nav class="toc" aria-label="Modules and functions"><ul>
+<li><a href="#durabledurable">durable.durable</a><ul>
+<li><a href="#dur_sync_fd">dur_sync_fd</a></li>
+<li><a href="#dur_sync_dir">dur_sync_dir</a></li>
+<li><a href="#dur_write">dur_write</a></li>
+</ul></li>
+</ul></nav>
+<article>
+<h1>durable — <code>pkgs/durable</code></h1>
+<div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
+<tr><td><a href="#durabledurable"><code>durable.durable</code></a></td><td><code>#pragma cx use durable.durable</code></td><td>0.1.0</td><td>sys.fs,sys.io,sys.time</td><td><code>pkgs/durable/check-durable.cx</code></td><td>Write a file so that it survives a power cut: temporary file, full sync, rename, directory sync</td></tr>
+</tbody></table></div>
+<h2 id="durabledurable">durable.durable</h2>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/durable/durable.cx"><code>pkgs/durable/durable.cx</code></a></p>
+<p>Write a file so that it survives a power cut: temporary file, full sync, rename, directory sync</p>
+<p>durable.durable: save state that must survive a power cut (prefix dur_).</p>
+<p>  dur_write(path, buf, n, mode)  replace PATH with N bytes: a new file beside it, synced, renamed over
+       it, the directory synced. After 0 the new content is on the disk; after a power cut PATH holds the old
+       content or the new, never part of one. 0, or -errno with the temporary file removed (when only the
+       directory sync failed, PATH already holds the new content but it may not survive).
+  dur_sync_fd(fd)     the file's data on the disk (macOS: F_FULLFSYNC, fsync leaves it in the drive's cache;
+                      Windows: FlushFileBuffers). 0 or -errno.
+  dur_sync_dir(path)  the directory entry of PATH (a new name, a rename). 0 or -errno. A directory that does
+       not open for reading and a file system that answers EINVAL cannot be synced and count as done; Windows
+       has no such call (the rename there is followed by a flush of the renamed file).</p>
+<h3 id="dur_sync_fd"><a class="self" href="#dur_sync_fd">dur_sync_fd</a></h3>
+<pre class="code"><code>int dur_sync_fd(int fd)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/durable/durable.cx#L62">source</a></p>
+<h3 id="dur_sync_dir"><a class="self" href="#dur_sync_dir">dur_sync_dir</a></h3>
+<pre class="code"><code>int dur_sync_dir(const char *path)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/durable/durable.cx#L64">source</a></p>
+<h3 id="dur_write"><a class="self" href="#dur_write">dur_write</a></h3>
+<pre class="code"><code>int dur_write(const char *path, const void *buf, int64_t n, int mode)
+</code></pre>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/99b848a6c55cb31257c96282937ded177928eb44/pkgs/durable/durable.cx#L66">source</a></p>
+</article>
+</div>
+</main>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/99b848a6c55cb31257c96282937ded177928eb44/docs/api">cx-pkgs docs/api</a> at <code>99b848a6c55c</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<script>
+/* mark the current symbol in the sidebar; / focuses the header search */
+(function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
+function mark(){var on=toc.querySelector('a.on');if(on)on.classList.remove('on');
+var a=location.hash&&toc.querySelector('a[href="'+location.hash.replace(/"/g,'')+'"]');
+if(a){a.classList.add('on');var r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();
+if(r.top<t.top||r.bottom>t.bottom)toc.scrollTop+=r.top-t.top-t.height/3;}}
+addEventListener('hashchange',mark);mark();
+addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});})();
+</script>
+</body>
+</html>
