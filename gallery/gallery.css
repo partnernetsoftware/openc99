@@ -57,7 +57,7 @@ footer a{color:var(--muted)}
 .feature .shot pre.code{max-height:210px;font-size:12px}
 #cxdis .shot pre.code{tab-size:4;white-space:pre;overflow-wrap:normal}
 #cx-ctr .shot pre.code{max-height:none}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;background:#fff}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}
 .meta{margin:14px 0 0;font-size:12px}
 .meta div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:8px;margin-top:5px}
 .meta dt{color:var(--muted)}
