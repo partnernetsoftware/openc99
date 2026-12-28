@@ -255,6 +255,8 @@ def page(lang, rooms, rel, home_doc):
 <link rel="alternate" hreflang="en" href="%(site)s/map/">
 <link rel="alternate" hreflang="zh" href="%(site)s/zh/map/">
 %(icon)s
+<link rel="stylesheet" href="/assets/linkfx.css">
+<script src="/assets/linkfx.js" defer></script>
 %(style)s
 <style>
 %(mapcss)s
