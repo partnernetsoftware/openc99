@@ -2,10 +2,14 @@
 (() => {
   "use strict";
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
+  let timer;
   const reset = () => {
+    clearTimeout(timer);
     document.querySelectorAll(".linkfx-bar,.linkfx-pulse").forEach(n => n.remove());
   };
   addEventListener("pageshow", reset);
+  addEventListener("pagehide", reset);
+  document.addEventListener("visibilitychange", reset);
   document.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
         event.metaKey || event.shiftKey || event.altKey) return;
@@ -24,6 +28,7 @@
     bar.setAttribute("aria-hidden", "true");
     bar.addEventListener("animationend", () => bar.remove(), {once:true});
     document.body.append(bar);
+    timer = setTimeout(reset, 1800);
     if (reduced.matches) return;
     const rect = a.getBoundingClientRect();
     const pulse = document.createElement("i");
