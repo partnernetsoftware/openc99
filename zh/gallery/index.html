@@ -27,7 +27,7 @@
   <p class="eyebrow">cx-pkgs · 公开程序</p>
   <h1>展厅</h1>
   <p class="lead">这里列出 cx-pkgs 公开程序在已发布的 cx 0.5.158 上的真实输出。每张卡片都写明文档记录的运行系统、命令、状态和公开来源。</p>
-  <p class="hint">命令需在 cx-pkgs 根目录运行，并把 cx.com 放在该目录。每张卡片的捕获都来自该卡列出的命令序列；节选会注明。终端文字和网页图片均来自真实运行，不是示意图。</p>
+  <p class="hint">命令需在 cx-pkgs 根目录运行，并把 cx.com 放在该目录。每张卡片的捕获都来自该卡列出的命令序列；节选会注明。终端文字均来自真实运行，不是示意图。</p>
   <div class="cta"><a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.158">获取 cx 0.5.158</a><a class="btn" href="/zh/map/#room-apps">项目地图中的应用</a></div>
 </div></div>
 <section class="block"><div class="wrap">
@@ -54,7 +54,7 @@ count=5</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；公开文档列出了范围和限制</dd></div></dl>
       <code class="try">printf '%s\n' 'show() { printf "color=%s\n" "$1"; }' 'set -- red green blue gold white' 'for color; do printf "%s\n" "$color"; done | while IFS= read -r color; do show "$color"; done' 'printf "count=%s\n" "$#"' &gt; gallery-colors.cxsh &amp;&amp; sh cx.com --via-tape apps/cxsh/cxsh.cx -- gallery-colors.cxsh</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsh/README.md">公开来源</a></article>
     <article class="card feature" id="cxserve"><div class="card-head"><div><p class="kicker">网络</p><h3>cxserve</h3></div><span class="st ok">可用</span></div>
-      <p class="desc">服务器从指定目录读取 index.html，应答本机回环 GET 并给出内容类型和长度，curl 打印响应元数据和五行正文。</p>
+      <p class="desc">服务器从指定目录读取 index.html，应答本机回环 GET 并给出内容类型和长度。curl 的 -w 打印响应元数据，-o 保存响应正文，随后 cat 打印保存的五行正文。</p>
       <figure class="shot"><figcaption>真实输出 · cx 0.5.158</figcaption><pre class="code">status=200
 content_type=text/html; charset=utf-8
 size=93
@@ -83,7 +83,10 @@ target=report
 inputs=one two
 built by cxbuild</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div></dl>
-      <code class="try">printf '%s\n' '.PHONY: all report one two' 'all: report' 'report: one two' '	@printf "target=%s\n" "$@"' '	@printf "inputs=%s\n" "$^"' '	@printf "built by cxbuild\n" &gt; "$@"' 'one:' '	@printf "prepare=%s\n" "$@"' '	@printf "one\n" &gt; "$@"' 'two:' '	@printf "prepare=%s\n" "$@"' '	@printf "two\n" &gt; "$@"' &gt; Makefile &amp;&amp; sh cx.com --via-tape apps/cxbuild/cxbuild.cx -- -f Makefile &amp;&amp; cat report</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">公开应用列表</a></article>
+      <p class="command-label">1 · 写入 Makefile（<code>\t</code> 生成配方行开头的制表符）</p>
+      <code class="try">printf '%b\n' '.PHONY: all report one two' 'all: report' 'report: one two' '\t@printf "target=%s\\n" "$@"' '\t@printf "inputs=%s\\n" "$^"' '\t@printf "built by cxbuild\\n" &gt; "$@"' 'one:' '\t@printf "prepare=%s\\n" "$@"' '\t@printf "one\\n" &gt; "$@"' 'two:' '\t@printf "prepare=%s\\n" "$@"' '\t@printf "two\\n" &gt; "$@"' &gt; Makefile</code>
+      <p class="command-label">2 · 构建并打印报告</p>
+      <code class="try">sh cx.com --via-tape apps/cxbuild/cxbuild.cx -- -f Makefile &amp;&amp; cat report</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">公开应用列表</a></article>
     <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">虚拟机</p><h3>cxemu</h3></div><span class="st wip">实验</span></div>
       <p class="desc">自检启动一个实模式虚拟机，向来宾 COM1 写入 OK 后复位；mkinitrd 把静态来宾 init 与设备、目录条目打包。</p>
       <figure class="shot"><figcaption>真实输出 · cx 0.5.158</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK

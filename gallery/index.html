@@ -27,7 +27,7 @@
   <p class="eyebrow">cx-pkgs · public applications</p>
   <h1>Gallery</h1>
   <p class="lead">Public programs with real output from released cx 0.5.158. Each card states documented systems, a command, its state and a public source.</p>
-  <p class="hint">Run commands from the cx-pkgs root with cx.com placed there. Each capture comes from the command sequence printed on its card; excerpts are labelled. Terminal text and the browser image are captures, not illustrations.</p>
+  <p class="hint">Run commands from the cx-pkgs root with cx.com placed there. Each capture comes from the command sequence printed on its card; excerpts are labelled. Terminal text comes from real runs and is not an illustration.</p>
   <div class="cta"><a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.158">Get cx 0.5.158</a><a class="btn" href="/map/#room-apps">Applications on the map</a></div>
 </div></div>
 <section class="block"><div class="wrap">
@@ -54,7 +54,7 @@ count=5</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; documented scope and known limits</dd></div></dl>
       <code class="try">printf '%s\n' 'show() { printf "color=%s\n" "$1"; }' 'set -- red green blue gold white' 'for color; do printf "%s\n" "$color"; done | while IFS= read -r color; do show "$color"; done' 'printf "count=%s\n" "$#"' &gt; gallery-colors.cxsh &amp;&amp; sh cx.com --via-tape apps/cxsh/cxsh.cx -- gallery-colors.cxsh</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsh/README.md">Public source</a></article>
     <article class="card feature" id="cxserve"><div class="card-head"><div><p class="kicker">Network</p><h3>cxserve</h3></div><span class="st ok">usable</span></div>
-      <p class="desc">The server reads index.html from the named directory, answers the loopback GET with the content type and length, and curl prints the response metadata and five-line body.</p>
+      <p class="desc">The server reads index.html from the named directory and answers the loopback GET with the content type and length. curl -w prints the response metadata, curl -o saves the body, and cat prints the saved five-line body.</p>
       <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">status=200
 content_type=text/html; charset=utf-8
 size=93
@@ -83,7 +83,10 @@ target=report
 inputs=one two
 built by cxbuild</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl>
-      <code class="try">printf '%s\n' '.PHONY: all report one two' 'all: report' 'report: one two' '	@printf "target=%s\n" "$@"' '	@printf "inputs=%s\n" "$^"' '	@printf "built by cxbuild\n" &gt; "$@"' 'one:' '	@printf "prepare=%s\n" "$@"' '	@printf "one\n" &gt; "$@"' 'two:' '	@printf "prepare=%s\n" "$@"' '	@printf "two\n" &gt; "$@"' &gt; Makefile &amp;&amp; sh cx.com --via-tape apps/cxbuild/cxbuild.cx -- -f Makefile &amp;&amp; cat report</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
+      <p class="command-label">1 · Write Makefile (<code>\t</code> creates each recipe tab)</p>
+      <code class="try">printf '%b\n' '.PHONY: all report one two' 'all: report' 'report: one two' '\t@printf "target=%s\\n" "$@"' '\t@printf "inputs=%s\\n" "$^"' '\t@printf "built by cxbuild\\n" &gt; "$@"' 'one:' '\t@printf "prepare=%s\\n" "$@"' '\t@printf "one\\n" &gt; "$@"' 'two:' '\t@printf "prepare=%s\\n" "$@"' '\t@printf "two\\n" &gt; "$@"' &gt; Makefile</code>
+      <p class="command-label">2 · Build and print report</p>
+      <code class="try">sh cx.com --via-tape apps/cxbuild/cxbuild.cx -- -f Makefile &amp;&amp; cat report</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
     <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">Virtual machines</p><h3>cxemu</h3></div><span class="st wip">experimental</span></div>
       <p class="desc">The self-test starts a real-mode guest that writes OK to COM1 and resets, and mkinitrd packages a static guest init with device and directory entries.</p>
       <figure class="shot"><figcaption>Actual output · cx 0.5.158</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
