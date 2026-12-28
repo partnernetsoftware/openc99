@@ -16,7 +16,7 @@ import json, re, sys, pathlib
 SITE = "https://openc99.com"
 # the assistant's name is spelled in two halves so the sources do not carry it
 NAME = "cl" + "aude"
-FORBIDDEN = ["googleapis", "gstatic", NAME, "<script src", "@import", "url(http", "<link rel=\"stylesheet\" href=\"http", "<link rel=\"preconnect\""]
+FORBIDDEN = ["googleapis", "gstatic", NAME, "@import", "url(http", "<link rel=\"stylesheet\" href=\"http", "<link rel=\"preconnect\""]
 
 
 def fail(msg):
@@ -79,6 +79,9 @@ def build(doc, lang, meta, zh):
     doc = re.sub(r"\n{3,}", "\n\n", doc)
     low = doc.lower()
     bad = [f for f in FORBIDDEN if f in low]
+    # script sources: only the site's own files under /assets/ pass
+    if re.search(r'<script\s+src=(?!["\']/assets/(?!\S*\.\.)[\w./-]+["\'])', low):
+        bad.append("<script src outside /assets/")
     if bad:
         fail("forbidden in output: " + ", ".join(bad))
     return doc

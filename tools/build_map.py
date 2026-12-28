@@ -214,6 +214,12 @@ def page(lang, rooms, rel, home_doc):
     header, n = re.subn(r'(<div class="lang"[^>]*>).*?(</div>)', lambda m: m.group(1) + "\n      " + switch + "\n    " + m.group(2), header, flags=re.S)
     if n != 1:
         fail("language switch not found in the home page")
+    gallery_href = "/gallery/" if lang == "en" else "/zh/gallery/"
+    gallery_text = "Gallery" if lang == "en" else "展厅"
+    if 'href="%s"' % gallery_href not in header:
+        marker = '<span><a href="%s"' % t["path"]
+        gallery = '<span><a href="%s">%s</a></span>' % (gallery_href, gallery_text)
+        header = header.replace(marker, gallery + "\n    " + marker, 1)
     names = {i["key"]: i[lang][0] for r in rooms for i in r["items"]}
     link = lambda src: '<a class="src" href="%s">%s</a>' % (e(src), t["source"])
 
@@ -241,9 +247,13 @@ def page(lang, rooms, rel, home_doc):
         facts = "".join('<li>%s %s</li>' % (e(f[lang]), link(f["src"])) for f in r["facts"])
         slots = "".join('<div class="slot %s%s"><h3>%s</h3>%s</div>' % (s, "" if cells[s] else " empty", t[s], "".join(cells[s]))
                         for s in STATES)
+        extra = ""
+        if r["key"] == "apps":
+            label = "See the public application gallery" if lang == "en" else "查看公开程序展厅"
+            extra = '<div class="facts-about"><a href="%s">%s</a></div>' % (gallery_href, label)
         body.append('<section class="rm" id="room-%s"><div class="rh"><i>%02d</i><div><h2>%s</h2><p>%s</p></div></div>\n'
-                    '<details class="facts-about"><summary>%s</summary><ul>%s</ul></details>\n<div class="slots">%s</div></section>'
-                    % (e(r["key"]), n + 1, e(r[lang][0]), e(r[lang][1]), t["about"], facts, slots))
+                    '<details class="facts-about"><summary>%s</summary><ul>%s</ul></details>\n%s<div class="slots">%s</div></section>'
+                    % (e(r["key"]), n + 1, e(r[lang][0]), e(r[lang][1]), t["about"], facts, extra, slots))
     return """<!DOCTYPE html>
 <html lang="%(lang)s">
 <head>
