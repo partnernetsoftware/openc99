@@ -5069,24 +5069,26 @@ fn	w3_env_mode	vm.win32	pkgs	pkgs/vm	void w3_env_mode(int clean)	CLEAN 1: no hos
 fn	w3_env_put	vm.win32	pkgs	pkgs/vm	int w3_env_put(const char *assign)				pkgs/vm/win32.cx:415
 fn	w3_is_pe	vm.win32	pkgs	pkgs/vm	int w3_is_pe(const char *path)				pkgs/vm/win32.cx:657
 fn	W3_PAD	vm.win32	pkgs	pkgs/vm	W3_PAD(0) W3_PAD(1) W3_PAD(2) W3_PAD(3) W3_PAD(4) W3_PAD(5) W3_PAD(6) W3_PAD(7) W3_PAD(8) W3_PAD(9) W3_PAD(10) W3_PAD(11) W3_PAD(12) W3_PAD(13) W3_PAD(14) W3_PAD(15) W3_PAD(16) W3_PAD(17) W3_PAD(18) W3_PAD(19) W3_PAD(20) W3_PAD(21) W3_PAD(22) W3_PAD(23) W3_PAD(24) W3_PAD(25) W3_PAD(26) W3_PAD(27) W3_PAD(28) W3_PAD(29) W3_PAD(30) W3_PAD(31) W3_PAD(100) W3_PAD(101) W3_PAD(102) W3_PAD(103) W3_PAD(104) W3_PAD(105) W3_PAD(106) W3_PAD(107) W3_PAD(108) W3_PAD(109) W3_PAD(110) W3_PAD(111) W3_PAD(112) W3_PAD(113) W3_PAD(114) W3_PAD(115) W3_PAD(116) W3_PAD(117) W3_PAD(118) W3_PAD(119) W3_PAD(120) W3_PAD(121) W3_PAD(122) W3_PAD(123) W3_PAD(32) W3_PAD(33) W3_PAD(34) W3_PAD(35) W3_PAD(36) #undef W3_PAD static void w3_sleep_ms(U ms)				pkgs/vm/win32.cx:681
-fn	w3_thr_main	vm.win32	pkgs	pkgs/vm	void w3_thr_main(struct w3_thr *t)				pkgs/vm/win32.cx:3942
-fn	w3_ctrl_sig	vm.win32	pkgs	pkgs/vm	void w3_ctrl_sig(int sig, void *info, void *uc)	Children put in a host group of their own only so that their job can be ended (AssignProcessToJobObject).			pkgs/vm/win32.cx:5564
-fn	w3_susp_sig	vm.win32	pkgs	pkgs/vm	void w3_susp_sig(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5781
-fn	w3_fault	vm.win32	pkgs	pkgs/vm	void w3_fault(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5893
-fn	w3_cmd_sig	vm.win32	pkgs	pkgs/vm	void w3_cmd_sig(int sig)				pkgs/vm/win32.cx:7819
-type	w3_cd	vm.win32	pkgs	pkgs/vm	struct w3_cd				pkgs/vm/win32.cx:8987
-type	w3_win	vm.win32	pkgs	pkgs/vm	struct w3_win				pkgs/vm/win32.cx:9989
-fn	w3_desktop	vm.win32	pkgs	pkgs/vm	void w3_desktop(const char *file, int w, int h, long input_fd)				pkgs/vm/win32.cx:10027
-fn	w3_desktop_join	vm.win32	pkgs	pkgs/vm	void w3_desktop_join(const char *file)	Attach to the desktop that another process made with w3_desktop (FILE as given there).			pkgs/vm/win32.cx:10047
-type	w3_face	vm.win32	pkgs	pkgs/vm	struct w3_face				pkgs/vm/win32.cx:10325
-fn	w3_fault_user	vm.win32	pkgs	pkgs/vm	void w3_fault_user(unsigned char *rec, unsigned char *cx, long sig)	A fault in the program's code arrives here on the thread's own stack (see w3_fault).			pkgs/vm/win32.cx:17957
-type	w3_sch	vm.win32	pkgs	pkgs/vm	struct w3_sch				pkgs/vm/win32.cx:20376
-type	w3_wh	vm.win32	pkgs	pkgs/vm	struct w3_wh				pkgs/vm/win32.cx:20744
-fn	w3_strict	vm.win32	pkgs	pkgs/vm	void w3_strict(int on)				pkgs/vm/win32.cx:23546
-fn	w3_dispatch	vm.win32	pkgs	pkgs/vm	U w3_dispatch(U idx, U *a)				pkgs/vm/win32.cx:23555
-fn	w3_probe	vm.win32	pkgs	pkgs/vm	int w3_probe(void)				pkgs/vm/win32.cx:23772
-fn	w3_run	vm.win32	pkgs	pkgs/vm	int w3_run(int argc, char **argv, char **envp)				pkgs/vm/win32.cx:24161
-fn	w3_imports	vm.win32	pkgs	pkgs/vm	int w3_imports(const char *path, int out)	List the imports of PATH on FD: "ok DLL!Name" or "missing DLL!Name".			pkgs/vm/win32.cx:24483
+fn	__attribute__	vm.win32	pkgs	pkgs/vm	__attribute__((no_split_stack)) static struct w3_stk *w3_stk_find(unsigned long at)				pkgs/vm/win32.cx:3933
+fn	__attribute__	vm.win32	pkgs	pkgs/vm	__attribute__((no_split_stack)) static long w3_stk_noalt(void *lo, void *hi)				pkgs/vm/win32.cx:3942
+fn	w3_thr_main	vm.win32	pkgs	pkgs/vm	void w3_thr_main(struct w3_thr *t)				pkgs/vm/win32.cx:3997
+fn	w3_ctrl_sig	vm.win32	pkgs	pkgs/vm	void w3_ctrl_sig(int sig, void *info, void *uc)	Children put in a host group of their own only so that their job can be ended (AssignProcessToJobObject).			pkgs/vm/win32.cx:5622
+fn	w3_susp_sig	vm.win32	pkgs	pkgs/vm	void w3_susp_sig(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5839
+fn	w3_fault	vm.win32	pkgs	pkgs/vm	void w3_fault(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5951
+fn	w3_cmd_sig	vm.win32	pkgs	pkgs/vm	void w3_cmd_sig(int sig)				pkgs/vm/win32.cx:7881
+type	w3_cd	vm.win32	pkgs	pkgs/vm	struct w3_cd				pkgs/vm/win32.cx:9049
+type	w3_win	vm.win32	pkgs	pkgs/vm	struct w3_win				pkgs/vm/win32.cx:10051
+fn	w3_desktop	vm.win32	pkgs	pkgs/vm	void w3_desktop(const char *file, int w, int h, long input_fd)				pkgs/vm/win32.cx:10089
+fn	w3_desktop_join	vm.win32	pkgs	pkgs/vm	void w3_desktop_join(const char *file)	Attach to the desktop that another process made with w3_desktop (FILE as given there).			pkgs/vm/win32.cx:10109
+type	w3_face	vm.win32	pkgs	pkgs/vm	struct w3_face				pkgs/vm/win32.cx:10387
+fn	w3_fault_user	vm.win32	pkgs	pkgs/vm	void w3_fault_user(unsigned char *rec, unsigned char *cx, long sig)	A fault in the program's code arrives here on the thread's own stack (see w3_fault).			pkgs/vm/win32.cx:18019
+type	w3_sch	vm.win32	pkgs	pkgs/vm	struct w3_sch				pkgs/vm/win32.cx:20438
+type	w3_wh	vm.win32	pkgs	pkgs/vm	struct w3_wh				pkgs/vm/win32.cx:20806
+fn	w3_strict	vm.win32	pkgs	pkgs/vm	void w3_strict(int on)				pkgs/vm/win32.cx:23608
+fn	w3_dispatch	vm.win32	pkgs	pkgs/vm	U w3_dispatch(U idx, U *a)				pkgs/vm/win32.cx:23617
+fn	w3_probe	vm.win32	pkgs	pkgs/vm	int w3_probe(void)				pkgs/vm/win32.cx:23834
+fn	w3_run	vm.win32	pkgs	pkgs/vm	int w3_run(int argc, char **argv, char **envp)				pkgs/vm/win32.cx:24223
+fn	w3_imports	vm.win32	pkgs	pkgs/vm	int w3_imports(const char *path, int out)	List the imports of PATH on FD: "ok DLL!Name" or "missing DLL!Name".			pkgs/vm/win32.cx:24546
 module	vm.x86	vm.x86	pkgs	pkgs/vm	#pragma cx use vm.x86	Software x86_64 CPU: interpreter, paging with soft TLB, long mode, IDT/IST, SYSCALL, SSE2 subset, FXSAVE (cxemu fallback without KVM/WHP/HVF)			pkgs/vm/x86.cx
 const	XC_RUN_BUDGET	vm.x86	pkgs	pkgs/vm	XC_RUN_BUDGET = 0	the instruction budget ran out			pkgs/vm/x86.cx:33
 const	XC_RUN_HLT	vm.x86	pkgs	pkgs/vm	XC_RUN_HLT = 1	HLT with interrupts enabled: wait for an interrupt			pkgs/vm/x86.cx:34
@@ -5206,20 +5208,20 @@ fn	xn_stat_l2d	vm.xnu	pkgs	pkgs/vm	void xn_stat_l2d(const unsigned char *l, unsi
 fn	xn_dents_l2d	vm.xnu	pkgs	pkgs/vm	long xn_dents_l2d(const unsigned char *in, long n, unsigned char *out, long cap, long *used)	Linux dirent64 records -> Darwin struct direntry (getdirentries64).			pkgs/vm/xnu.cx:269
 fn	__attribute__	vm.xnu	pkgs	pkgs/vm	__attribute__((section(".text"))) static const unsigned char xn_restorer[] =	rt_sigreturn trampoline inside the loader image (allowed by the dispatch range)			pkgs/vm/xnu.cx:373
 fn	xn_is_macho	vm.xnu	pkgs	pkgs/vm	int xn_is_macho(const char *path)				pkgs/vm/xnu.cx:418
-fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1113
-fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1179
-fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1198
-fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(close, 6) XI1(read, 3) XI1(write, 4) XI1(open, 5) XI1(dup, 41) XI1(dup2, 90) XI1(kill, 37) XI1(socket, 97) XI1(bind, 104) XI1(connect, 98) XI1(accept, 30) XI1(listen, 106) XI1(getpeername, 31) XI1(getsockname, 32) XI1(getsockopt, 118) XI1(setsockopt, 105) XI1(recvmsg, 27) XI1(shutdown, 134) XI1(fchown, 123) XI1(lseek, 199) XI1(fsync, 95) XI1(ftruncate, 201) XI1(chdir, 12) XI1(chmod, 15) XI1(access, 33) XI1(mkdir, 136) XI1(rmdir, 137) XI1(unlink, 10) XI1(symlink, 57) XI1(readlink, 58) XI1(utimes, 138) XI1(getuid, 24) XI1(geteuid, 25) XI1(getgid, 47) XI1(getegid, 43) XI1(getppid, 39) XI1(poll, 230) XI1(munmap, 73) XI1(mprotect, 74) XI1(mmap, 197) XI1(stat_i64, 338) XI1(lstat_i64, 340) XI1(fstat_i64, 339) XI1(fstatat_i64, 470) XI1(statfs_i64, 345) XI1(sendto, 133) XI1(recvfrom, 29) XI1(execve, 59) static long xi_recv(long s, long b, long n, long fl, long e, long f)				pkgs/vm/xnu.cx:1482
-type	XiDir	vm.xnu	pkgs	pkgs/vm	typedef struct { int used, fd; long pos, at, len; char buf[4096]; } XiDir	directory streams for programs that import them (the Tape back end does); the records are getdirentries64's, which are Darwin's struct dirent			pkgs/vm/xnu.cx:1659
-fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:1937
-fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:1939
-fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:2137
-fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:2151
-fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:2157
-fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:2167
-fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:2180
-fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:2182
-fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:2186
+fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1120
+fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1186
+fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1205
+fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(close, 6) XI1(read, 3) XI1(write, 4) XI1(open, 5) XI1(dup, 41) XI1(dup2, 90) XI1(kill, 37) XI1(socket, 97) XI1(bind, 104) XI1(connect, 98) XI1(accept, 30) XI1(listen, 106) XI1(getpeername, 31) XI1(getsockname, 32) XI1(getsockopt, 118) XI1(setsockopt, 105) XI1(recvmsg, 27) XI1(shutdown, 134) XI1(fchown, 123) XI1(lseek, 199) XI1(fsync, 95) XI1(ftruncate, 201) XI1(chdir, 12) XI1(chmod, 15) XI1(access, 33) XI1(mkdir, 136) XI1(rmdir, 137) XI1(unlink, 10) XI1(symlink, 57) XI1(readlink, 58) XI1(utimes, 138) XI1(getuid, 24) XI1(geteuid, 25) XI1(getgid, 47) XI1(getegid, 43) XI1(getppid, 39) XI1(poll, 230) XI1(munmap, 73) XI1(mprotect, 74) XI1(mmap, 197) XI1(stat_i64, 338) XI1(lstat_i64, 340) XI1(fstat_i64, 339) XI1(fstatat_i64, 470) XI1(statfs_i64, 345) XI1(sendto, 133) XI1(recvfrom, 29) XI1(execve, 59) static long xi_recv(long s, long b, long n, long fl, long e, long f)				pkgs/vm/xnu.cx:1489
+type	XiDir	vm.xnu	pkgs	pkgs/vm	typedef struct { int used, fd; long pos, at, len; char buf[4096]; } XiDir	directory streams for programs that import them (the Tape back end does); the records are getdirentries64's, which are Darwin's struct dirent			pkgs/vm/xnu.cx:1673
+fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:1952
+fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:1954
+fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:2152
+fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:2166
+fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:2172
+fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:2182
+fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:2195
+fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:2197
+fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:2201
 module	vm.xnuemu	vm.xnuemu	pkgs	pkgs/vm	#pragma cx use vm.xnuemu				pkgs/vm/xnuemu.cx
 fn	xne_install	vm.xnuemu	pkgs	pkgs/vm	int xne_install(void)				pkgs/vm/xnuemu.cx:228
 module	vt.parse	vt.parse	pkgs	pkgs/vt	#pragma cx use vt.parse	DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation			pkgs/vt/parse.cx
