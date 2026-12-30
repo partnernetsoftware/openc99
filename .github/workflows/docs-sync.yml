@@ -58,12 +58,16 @@ jobs:
             .cx-src "$(git -C .cx-src rev-parse HEAD)"
       - name: Add share tags to the generated pages
         run: python3 tools/share_tags.py
+      - name: Add the shared header and footer to the generated pages
+        run: python3 tools/site_chrome.py
       - name: Check published cx commands
         run: python3 tools/check_cx_commands.py
       - name: Check gallery share pages
         run: python3 tools/build_gallery_pages.py --check
       - name: Check share tags on every page
         run: python3 tools/share_tags.py --check
+      - name: Check the shared header and footer on every page
+        run: python3 tools/site_chrome.py --check
       - name: Commit when the docs changed
         run: |
           set -euo pipefail

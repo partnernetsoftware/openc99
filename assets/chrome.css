@@ -1,0 +1,23 @@
+/* The header and footer of every page of openc99.com. tools/site_chrome.py writes the markup; this file is the one place that styles it. Linked last in every page. */
+header.top{border-bottom:1px solid var(--line);background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+header.top .brand{font:700 18px var(--display);display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+header.top .brand .mark{width:26px;height:26px;flex:none}
+header.top .brand sup{font-size:9px;font-weight:400;margin-left:1px;vertical-align:top;position:relative;top:-2px}
+header.top .brand small{font:400 12px var(--display);color:var(--muted)}
+header.top .brand[aria-current="page"] .word{border-bottom:2px solid var(--accent)}
+header.top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:14px}
+header.top nav a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:1px}
+header.top nav a:hover{color:var(--ink)}
+header.top nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+header.top nav span{display:inline}
+header.top .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+header.top .lang a,header.top .lang span{font:500 12px var(--display);color:var(--muted);padding:5px 10px;text-decoration:none;border:0}
+header.top .lang [aria-current]{background:var(--ink);color:var(--bg)}
+header.top .hsearch input{font:400 13px var(--display);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;width:220px}
+@media (max-width:820px){header.top .hsearch input{width:150px}}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px;margin-top:40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+/* one width for the header and footer on every page, whatever the page content uses */
+html body header.top .wrap:not(#x),html body footer .wrap:not(#x){max-width:1080px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}

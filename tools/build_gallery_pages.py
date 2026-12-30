@@ -13,6 +13,8 @@ import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_chrome  # noqa: E402
 SITE = "https://openc99.com"
 LANGS = {
     "en": ("", "en_US", "Share", "Back to the gallery"),
@@ -220,6 +222,8 @@ def main():
         check_images()
         stale = []
         for path, content in files.items():
+            if path.suffix == ".html":
+                content = site_chrome.normalize(content, path.relative_to(ROOT).as_posix())
             expected = content.encode("utf-8")
             if path.is_file() and path.read_bytes() == expected:
                 continue

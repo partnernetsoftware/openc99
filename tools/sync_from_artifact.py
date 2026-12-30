@@ -101,6 +101,7 @@ def main(argv):
     # the generators do not write share tags; add them to the pages just written
     import subprocess
     subprocess.run([sys.executable, str(root / "tools" / "share_tags.py")], check=True)
+    subprocess.run([sys.executable, str(root / "tools" / "site_chrome.py")], check=True)
     if "--version" in argv:
         src = root / "tools" / "artifact-source.json"
         info = json.loads(src.read_text(encoding="utf-8"))

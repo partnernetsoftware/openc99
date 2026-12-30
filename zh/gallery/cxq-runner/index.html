@@ -33,13 +33,22 @@
 <link rel="stylesheet" href="/gallery/gallery.css">
 <link rel="stylesheet" href="/assets/linkfx.css">
 <script src="/assets/linkfx.js" defer></script>
+<link rel="stylesheet" href="/assets/chrome.css">
 </head>
 <body class="gallery"><div hidden aria-hidden="true" style="display:none"><img src="https://openc99.com/assets/share-square.png" width="500" height="500" alt="" loading="lazy"></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="/zh/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
-  <nav aria-label="章节">
-    <a href="/zh/#how">原理</a><a href="/zh/#modules">模块</a><a href="/zh/#safety">安全</a><a href="/zh/#targets">目标平台</a><a href="/zh/#install">安装</a><a href="/zh/#trust">可信度</a>
-    <span><a href="/zh/docs/">API 文档</a></span><span><a href="/zh/blog/">博客</a></span><span><a href="/zh/gallery/">展厅</a></span><span><a href="/zh/map/">项目地图</a></span>
+  <nav aria-label="Sections">
+    <a href="/zh/#how">原理</a>
+    <a href="/zh/#modules">模块</a>
+    <a href="/zh/#safety">安全</a>
+    <a href="/zh/#targets">目标平台</a>
+    <a href="/zh/#install">安装</a>
+    <a href="/zh/#trust">可信度</a>
+    <span><a href="/zh/docs/">API 文档</a></span>
+    <span><a href="/zh/blog/">博客</a></span>
+    <span><a href="/zh/gallery/" aria-current="page">展厅</a></span>
+    <span><a href="/zh/map/">项目地图</a></span>
     <div class="lang" role="group" aria-label="语言"><a href="/gallery/cxq-runner/" hreflang="en" lang="en">EN</a><span aria-current="page">中文</span></div>
   </nav>
 </div></header>
@@ -47,6 +56,9 @@
   <p class="gallery-back"><a href="/zh/gallery/#cxq-runner">返回展厅</a></p>
   <article class="card" id="cxq-runner"><div class="card-head"><div><p class="kicker">持续集成</p><h1>cxq-runner</h1></div><span class="st wip">实验</span></div><p class="desc">在 cxemu 虚拟机中准备一次性的 GitHub Actions 运行器。</p><figure class="shot"><figcaption>真实最后一行输出 · cx 0.5.160</figcaption><pre class="code">targets: 7 ok</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS 宿主</dd></div></dl><code class="try">cx apps/cxq-runner/cxq-runner.cx -- targets --targets apps/cxq-runner/targets.tsv</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
 </main>
-<footer><div class="wrap"><span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span><span><a href="https://github.com/partnernetsoftware/openc99">网站源代码</a> · MIT OR Apache-2.0</span></div></footer>
+<footer><div class="wrap">
+  <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>
+  <span><a href="https://github.com/partnernetsoftware/openc99">网站源代码</a> · MIT OR Apache-2.0 · <a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a> · <a href="https://github.com/partnernetsoftware/cx/releases/latest">获取 cx.com</a></span>
+</div></footer>
 </body>
 </html>
