@@ -54,8 +54,13 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cxas">返回展厅</a></p>
-  <article class="card" id="cxas"><div class="card-head"><div><p class="kicker">开发工具</p><h1>cxas</h1></div><span class="st ok">可用</span></div><p class="desc">把 x86_64 和 arm64 指令行汇编成列表或原始字节。</p><figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">       0:	90	nop
-       1:	c3	ret</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div></dl><code class="try">printf 'nop\nret\n' &gt; simple-x86.asm &amp;&amp; cx apps/cxas/cxas.cx -- -a x86_64 simple-x86.asm</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxas/README.md">公开来源</a></article>
+  <article class="card" id="cxas"><div class="card-head"><div><p class="kicker">开发工具</p><h1>cxas</h1></div><span class="st ok">可用</span></div>
+      <p class="desc">把 x86_64 和 arm64 指令行汇编成列表或原始字节。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">       0:	90	nop
+       1:	c3	ret</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>不支持标签、伪指令或节；不支持的指令形式会报错。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
+      <code class="try">printf 'nop\nret\n' &gt; simple-x86.asm &amp;&amp; cx apps/cxas/cxas.cx -- -a x86_64 simple-x86.asm</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxas/README.md">公开来源</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

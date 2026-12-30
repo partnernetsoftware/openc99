@@ -54,7 +54,12 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cx-darwin">返回展厅</a></p>
-  <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">兼容运行</p><h1>cx-darwin</h1></div><span class="st wip">实验</span></div><p class="desc">在 Linux 上运行 cx 构建的 macOS 命令行程序，不需要 macOS 虚拟机。</p><figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">hello from a cross-target build</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64；osx/arm64 也可通过 x86_64 上的软件 CPU 运行</dd></div></dl><code class="try">printf 'int puts(const char *); int main(void) { puts("hello from a cross-target build"); return 0; }\n' &gt; hello.c &amp;&amp; cx build -b osx/x86_64 hello.c -o hello-mac &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- hello-mac</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
+  <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">兼容运行</p><h1>cx-darwin</h1></div><span class="st wip">实验</span></div>
+      <p class="desc">在 Linux 上运行 cx 构建的 macOS 命令行程序，不需要 macOS 虚拟机。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">hello from a cross-target build</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64；osx/arm64 也可通过 x86_64 上的软件 CPU 运行</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>没有 dyld、框架或 GUI；仅支持少数 libSystem 导入。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
+      <code class="try">printf 'int puts(const char*);int main(){puts("hello from a cross-target build");}' &gt; h.c &amp;&amp; cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

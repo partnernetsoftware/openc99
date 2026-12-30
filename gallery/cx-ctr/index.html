@@ -54,11 +54,13 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/gallery/#cx-ctr">Back to the gallery</a></p>
-  <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">Containers</p><h1>cx-ctr</h1></div><span class="st wip">experimental</span></div><p class="desc">Pulls OCI images and runs them as Linux containers.</p><figure class="shot"><figcaption>Actual complete usage output · cx 0.5.160</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
-       cx-ctr [--root DIR] images | ps | rootfs REF | rm ID... | logs ID | stop ID
-       cx-ctr [--root DIR] exec [-e K=V]... [-w DIR] [--privileged] ID CMD [ARG...]
-       cx-ctr [--root DIR] run [--rm] [-d] [--name N] [--hostname H] [-e K=V]... [-w DIR] [--entrypoint P]
-              [--net host|none] [-p [HP:]CP]... [--memory N[k|m|g]] [--pids N] [--cpus F] [-v H:C[:ro]]... [-u UID[:GID]] [--privileged] [--no-overlay] REF [CMD [ARG...]]</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Pull/store: six targets; containers: Linux</dd></div></dl><code class="try">cx apps/cx-ctr/cx-ctr.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L50">Public app list</a></article>
+  <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">Containers</p><h1>cx-ctr</h1></div><span class="st wip">experimental</span></div>
+      <p class="desc">Pulls OCI images and runs them as Linux containers.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
+       cx-ctr [--root DIR] run [--rm] [-d] [--name N] [--hostname H] [-e K=V]... [-w DIR] [--entrypoint P]</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Pull/store: six targets; containers: Linux</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No image build or push; zstd layers refused; cgroup limits need a writable hierarchy.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cx-ctr/cx-ctr.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L50">Public app list</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>

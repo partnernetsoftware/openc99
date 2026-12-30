@@ -54,10 +54,15 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/gallery/#cxdiff">Back to the gallery</a></p>
-  <article class="card" id="cxdiff"><div class="card-head"><div><p class="kicker">Command line</p><h1>cxdiff</h1></div><span class="st ok">usable</span></div><p class="desc">Shows changes between two files or directory trees.</p><figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">2c2
+  <article class="card" id="cxdiff"><div class="card-head"><div><p class="kicker">Command line</p><h1>cxdiff</h1></div><span class="st ok">usable</span></div>
+      <p class="desc">Shows changes between two files or directory trees.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">2c2
 &lt; beta
 ---
-&gt; gamma</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">printf 'alpha\nbeta\n' &gt; old.txt &amp;&amp; printf 'alpha\ngamma\n' &gt; new.txt &amp;&amp; cx apps/cxdiff/cxdiff.cx -- old.txt new.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+&gt; gamma</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>At most 1 GiB and 16,777,216 lines per file; changes may not be minimal after the search budget.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf 'alpha\nbeta\n' &gt; old.txt &amp;&amp; printf 'alpha\ngamma\n' &gt; new.txt &amp;&amp; cx apps/cxdiff/cxdiff.cx -- old.txt new.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>
