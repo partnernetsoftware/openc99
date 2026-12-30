@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openc99 · 项目地图</title>
-<meta name="description" content="cx 和 cx-pkgs 已发布了什么、正在做什么、各部分在哪里。">
+<meta name="description" content="cx 与 cx-pkgs 的模块、状态和依赖关系。">
 <link rel="canonical" href="https://openc99.com/zh/map/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/map/">
 <link rel="alternate" hreflang="zh" href="https://openc99.com/zh/map/">
@@ -113,24 +113,32 @@ table.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transpar
 .h2b{margin-top:44px}
 </style>
 <style>
-.mh{padding:44px 0 8px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600}.mh p,.hint{color:var(--muted);max-width:70ch}
-.hint{font-size:14px}
-.pal{position:relative;padding-bottom:40px}
-.ln{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.ln path{fill:none;stroke:var(--muted);stroke-width:1;opacity:.35}.ln path.hot{stroke:var(--accent);stroke-width:2;opacity:1}
+.wrap{max-width:none;padding-inline:clamp(16px,3vw,64px)}
+.mh{padding:16px 0 4px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.15}
+.mh p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.mh .hint{margin:2px 0 6px;max-width:75ch;font-size:14px}
+.pal{position:relative;isolation:isolate;padding-bottom:40px}
+.ln{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ln path{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;opacity:.68}
+@media (max-width:899px){.ln path:not(.hot){stroke-width:1.4;opacity:.4}}
+.pal.sel .ln path:not(.hot){opacity:.14}
+.ln path.hot{stroke-width:3.2;opacity:1}
 .thead{display:none}
 .rm{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:16px;scroll-margin-top:8px}
+.rh,.facts-about{position:relative;z-index:2;background:var(--surface);border-radius:inherit}
 .rh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 .rh i{font:500 13px var(--display);font-style:normal;border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--muted)}
-.rh h2{font-size:18px;font-weight:600}.rh p{margin:0;font-size:13px;color:var(--muted)}
+.rh h2{font-size:18px;font-weight:600}.rh p{margin:0;max-width:70ch;font-size:13px;color:var(--muted)}
 .facts-about{padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}
 summary{cursor:pointer;font:500 12px var(--display);color:var(--muted)}
-.facts-about ul{margin:8px 0;padding-left:18px}
+.facts-about ul{margin:8px 0;max-width:70ch;padding-left:18px}
 .slot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:8px 12px;border-top:1px dashed var(--line)}
 .slot:first-child{border-top:0}.slot.empty{display:none}
 .slot h3{grid-row:1/span 40;font-size:11px;color:var(--muted);margin:14px 0 0}
 .slot>.nd,.slot>details{grid-column:2}
-.nd{position:relative;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;background:var(--surface);padding:8px 10px;margin:4px 0;--c:var(--ok);scroll-margin-top:40px}
+.slot h3,.slot summary{position:relative;z-index:2;background:var(--surface)}
+.slot summary{width:fit-content}
+.nd{position:relative;z-index:2;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;background:var(--surface);padding:8px 10px;margin:4px 0;--c:var(--ok);scroll-margin-top:40px}
 .nd.doing{--c:#a15c00}.nd.planned{--c:var(--muted);border-style:dashed}
 @media (prefers-color-scheme:dark){.nd.doing{--c:#e3a44a}}
 .nd[id]{cursor:pointer}
@@ -138,13 +146,18 @@ summary{cursor:pointer;font:500 12px var(--display);color:var(--muted)}
 .nd span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
 .nd em{display:block;font-size:12px;font-style:normal;color:var(--muted)}.nd em a{margin-right:8px}
 .nd small{display:block;font:400 11px var(--display);color:var(--muted)}
-.pal.sel .nd{opacity:.3}.pal.sel .nd.hot,.nd:target{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.pal.sel .nd:not(.hot):not(:target)>*{opacity:.3}.pal.sel .nd.hot,.nd:target{box-shadow:0 0 0 2px var(--accent)}
 nav a[aria-current=page]{color:var(--ink)}
 @media (min-width:900px){
 .thead,.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .thead{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;font:500 12px var(--display);color:var(--muted)}.thead span{padding:0 14px}
 .slot,.slot:first-child,.slot.empty{display:block;border-top:0;border-left:1px dashed var(--line)}.slot:first-child{border-left:0}
 .slot h3{display:none}
+}
+@media (min-width:1320px){
+.slot,.slot:first-child,.slot.empty{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 24px;align-items:start;align-content:start}
+.slot>.nd,.slot>details{grid-column:auto}
+.slot>details{grid-column:1/-1}
 }
 </style>
 </head>
@@ -171,10 +184,10 @@ nav a[aria-current=page]{color:var(--ink)}
 <main>
 <div class="mh"><div class="wrap">
 <h1>项目地图</h1>
-<p>把 cx 和 cx-pkgs 排成房间：做完了什么、现在在做什么、下一步是什么，以及各部分怎样互相依赖。每张卡片都链接到公开来源。</p>
+<p>cx 与 cx-pkgs 的模块、状态和依赖关系。</p>
+<p class="hint">最新版本 v0.5.160（2026-12-30）· <a href="https://github.com/partnernetsoftware/cx/releases">全部版本</a>。点选卡片查看上下游依赖。</p>
 </div></div>
 <div class="wrap">
-<p class="hint">最新版本：v0.5.159 (2026-12-29)。房间位置固定；点一张卡片，亮起它依赖什么、谁依赖它。“下一步”只列公开文档写明的内容，不给日期。 <a href="https://github.com/partnernetsoftware/cx/releases">全部版本</a></p>
 <div class="pal"><div class="thead"><span>完成</span><span>现在</span><span>下一步</span></div>
 <svg class="ln" aria-hidden="true"></svg>
 <section class="rm" id="room-compiler"><div class="rh"><i>01</i><div><h2>编译器</h2><p>cx.com：单文件 C99 编译器和它的工具</p></div></div>
@@ -207,8 +220,11 @@ function draw(){
     var hot=sel&&sel[x[0]]&&sel[x[1]],r=A.getBoundingClientRect(),q=B.getBoundingClientRect();
     if(!hot&&A.closest(".rm")!==B.closest(".rm"))return;
     var y1=r.top+r.height/2-o.top,y2=q.top+q.height/2-o.top,d;
-    if(q.left>r.right-4){var x1=r.right-o.left,x2=q.left-o.left,m=(x1+x2)/2;d="M"+x1+" "+y1+"C"+m+" "+y1+" "+m+" "+y2+" "+x2+" "+y2}
-    else{var a=r.right-o.left,b=q.right-o.left,c=Math.min(o.width,Math.max(a,b)+10);d="M"+a+" "+y1+"C"+c+" "+y1+" "+c+" "+y2+" "+b+" "+y2}
+    if(r.left>=q.right+4){
+      var swap=r;r=q;q=swap;var y=y1;y1=y2;y2=y;
+    }
+    if(q.left>=r.right+4){var x1=r.right-o.left,x2=q.left-o.left,m=(x1+x2)/2;d="M"+x1+" "+y1+"C"+m+" "+y1+" "+m+" "+y2+" "+x2+" "+y2}
+    else{var a=r.right-o.left,b=q.right-o.left,c=Math.min(o.width,Math.max(a,b)+14);d="M"+a+" "+y1+"C"+c+" "+y1+" "+c+" "+y2+" "+b+" "+y2}
     h+='<path class="'+(hot?"hot":"")+'" d="'+d+'"/>';
   });
   svg.innerHTML=h;
@@ -226,6 +242,7 @@ pal.addEventListener("click",function(ev){
   var n=ev.target.closest(".nd[id]");select(n&&!n.classList.contains("hot")?n.id:null);
 });
 pal.addEventListener("toggle",draw,true);
+window.addEventListener("resize",draw);
 if(window.ResizeObserver)new ResizeObserver(draw).observe(pal);else draw();
 })();
 </script>

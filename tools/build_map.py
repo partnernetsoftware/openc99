@@ -24,15 +24,13 @@ STATES = ("done", "doing", "planned")
 IDS = {"cxsshd": "sshd", "tape-default": "tape-ir", "cxsh-win": "cxsh", "longterm": "project"}
 L = {
     "en": dict(lang="en", path="/map/", title="openc99 · project map", h1="Project map",
-               desc="What cx and cx-pkgs have released, what is being worked on, and where each part lives.",
-               lead="cx and cx-pkgs as rooms: what is done, what is in work now and what is next, and how the parts depend on each other. Every card links to its public source.",
+               desc="Modules, status and dependencies of cx and cx-pkgs.",
                done="Done", doing="Now", planned="Next", releases="Releases", needs="Needs:", about="About this room", changed="Last change", released="Released", older="Earlier releases", source="Source", latest="Latest releases",
-               all="All releases", updated="Latest release: ", foot=". Rooms keep their place. Tap a card to light up what it depends on and what depends on it. Next lists only what public documents say, without dates."),
+               all="All releases", release="Latest release %s (%s)", separator=" · ", hint_tail=". Select a card to trace its dependencies."),
     "zh": dict(lang="zh", path="/zh/map/", title="openc99 · 项目地图", h1="项目地图",
-               desc="cx 和 cx-pkgs 已发布了什么、正在做什么、各部分在哪里。",
-               lead="把 cx 和 cx-pkgs 排成房间：做完了什么、现在在做什么、下一步是什么，以及各部分怎样互相依赖。每张卡片都链接到公开来源。",
+               desc="cx 与 cx-pkgs 的模块、状态和依赖关系。",
                done="完成", doing="现在", planned="下一步", releases="版本", needs="依赖：", about="这个房间", changed="最近改动", released="发布于", older="更早的版本", source="来源", latest="最近发布",
-               all="全部版本", updated="最新版本：", foot="。房间位置固定；点一张卡片，亮起它依赖什么、谁依赖它。“下一步”只列公开文档写明的内容，不给日期。"),
+               all="全部版本", release="最新版本 %s（%s）", separator="· ", hint_tail="。点选卡片查看上下游依赖。"),
 }
 
 
@@ -113,27 +111,33 @@ def load(tree, released):
     return rooms
 
 
-# The map has no look of its own: style, header and footer are taken from the home
-# page of the same language, so a change of the site's design carries over on the
-# next build. Only the grid below is added, in the site's variables.
-MAP_CSS = """.mh{padding:44px 0 8px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600}.mh p,.hint{color:var(--muted);max-width:70ch}
-.hint{font-size:14px}
-.pal{position:relative;padding-bottom:40px}
-.ln{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.ln path{fill:none;stroke:var(--muted);stroke-width:1;opacity:.35}.ln path.hot{stroke:var(--accent);stroke-width:2;opacity:1}
+# The map inherits the home page's style, header and footer and adds its own layout.
+MAP_CSS = """.wrap{max-width:none;padding-inline:clamp(16px,3vw,64px)}
+.mh{padding:16px 0 4px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.15}
+.mh p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.mh .hint{margin:2px 0 6px;max-width:75ch;font-size:14px}
+.pal{position:relative;isolation:isolate;padding-bottom:40px}
+.ln{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ln path{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;opacity:.68}
+@media (max-width:899px){.ln path:not(.hot){stroke-width:1.4;opacity:.4}}
+.pal.sel .ln path:not(.hot){opacity:.14}
+.ln path.hot{stroke-width:3.2;opacity:1}
 .thead{display:none}
 .rm{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:16px;scroll-margin-top:8px}
+.rh,.facts-about{position:relative;z-index:2;background:var(--surface);border-radius:inherit}
 .rh{display:flex;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 .rh i{font:500 13px var(--display);font-style:normal;border:1px solid var(--line);border-radius:6px;padding:4px 8px;color:var(--muted)}
-.rh h2{font-size:18px;font-weight:600}.rh p{margin:0;font-size:13px;color:var(--muted)}
+.rh h2{font-size:18px;font-weight:600}.rh p{margin:0;max-width:70ch;font-size:13px;color:var(--muted)}
 .facts-about{padding:8px 16px;border-bottom:1px solid var(--line);font-size:14px}
 summary{cursor:pointer;font:500 12px var(--display);color:var(--muted)}
-.facts-about ul{margin:8px 0;padding-left:18px}
+.facts-about ul{margin:8px 0;max-width:70ch;padding-left:18px}
 .slot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;padding:8px 12px;border-top:1px dashed var(--line)}
 .slot:first-child{border-top:0}.slot.empty{display:none}
 .slot h3{grid-row:1/span 40;font-size:11px;color:var(--muted);margin:14px 0 0}
 .slot>.nd,.slot>details{grid-column:2}
-.nd{position:relative;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;background:var(--surface);padding:8px 10px;margin:4px 0;--c:var(--ok);scroll-margin-top:40px}
+.slot h3,.slot summary{position:relative;z-index:2;background:var(--surface)}
+.slot summary{width:fit-content}
+.nd{position:relative;z-index:2;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:6px;background:var(--surface);padding:8px 10px;margin:4px 0;--c:var(--ok);scroll-margin-top:40px}
 .nd.doing{--c:#a15c00}.nd.planned{--c:var(--muted);border-style:dashed}
 @media (prefers-color-scheme:dark){.nd.doing{--c:#e3a44a}}
 .nd[id]{cursor:pointer}
@@ -141,13 +145,18 @@ summary{cursor:pointer;font:500 12px var(--display);color:var(--muted)}
 .nd span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
 .nd em{display:block;font-size:12px;font-style:normal;color:var(--muted)}.nd em a{margin-right:8px}
 .nd small{display:block;font:400 11px var(--display);color:var(--muted)}
-.pal.sel .nd{opacity:.3}.pal.sel .nd.hot,.nd:target{opacity:1;box-shadow:0 0 0 2px var(--accent)}
+.pal.sel .nd:not(.hot):not(:target)>*{opacity:.3}.pal.sel .nd.hot,.nd:target{box-shadow:0 0 0 2px var(--accent)}
 nav a[aria-current=page]{color:var(--ink)}
 @media (min-width:900px){
 .thead,.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .thead{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 0;font:500 12px var(--display);color:var(--muted)}.thead span{padding:0 14px}
 .slot,.slot:first-child,.slot.empty{display:block;border-top:0;border-left:1px dashed var(--line)}.slot:first-child{border-left:0}
 .slot h3{display:none}
+}
+@media (min-width:1320px){
+.slot,.slot:first-child,.slot.empty{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 24px;align-items:start;align-content:start}
+.slot>.nd,.slot>details{grid-column:auto}
+.slot>details{grid-column:1/-1}
 }"""
 # Without script every dependency is still a written link; the script only adds lines.
 SCRIPT = """(function(){
@@ -160,8 +169,11 @@ function draw(){
     var hot=sel&&sel[x[0]]&&sel[x[1]],r=A.getBoundingClientRect(),q=B.getBoundingClientRect();
     if(!hot&&A.closest(".rm")!==B.closest(".rm"))return;
     var y1=r.top+r.height/2-o.top,y2=q.top+q.height/2-o.top,d;
-    if(q.left>r.right-4){var x1=r.right-o.left,x2=q.left-o.left,m=(x1+x2)/2;d="M"+x1+" "+y1+"C"+m+" "+y1+" "+m+" "+y2+" "+x2+" "+y2}
-    else{var a=r.right-o.left,b=q.right-o.left,c=Math.min(o.width,Math.max(a,b)+10);d="M"+a+" "+y1+"C"+c+" "+y1+" "+c+" "+y2+" "+b+" "+y2}
+    if(r.left>=q.right+4){
+      var swap=r;r=q;q=swap;var y=y1;y1=y2;y2=y;
+    }
+    if(q.left>=r.right+4){var x1=r.right-o.left,x2=q.left-o.left,m=(x1+x2)/2;d="M"+x1+" "+y1+"C"+m+" "+y1+" "+m+" "+y2+" "+x2+" "+y2}
+    else{var a=r.right-o.left,b=q.right-o.left,c=Math.min(o.width,Math.max(a,b)+14);d="M"+a+" "+y1+"C"+c+" "+y1+" "+c+" "+y2+" "+b+" "+y2}
     h+='<path class="'+(hot?"hot":"")+'" d="'+d+'"/>';
   });
   svg.innerHTML=h;
@@ -179,6 +191,7 @@ pal.addEventListener("click",function(ev){
   var n=ev.target.closest(".nd[id]");select(n&&!n.classList.contains("hot")?n.id:null);
 });
 pal.addEventListener("toggle",draw,true);
+window.addEventListener("resize",draw);
 if(window.ResizeObserver)new ResizeObserver(draw).observe(pal);else draw();
 })();"""
 
@@ -277,10 +290,10 @@ def page(lang, rooms, rel, home_doc):
 <main>
 <div class="mh"><div class="wrap">
 <h1>%(h1)s</h1>
-<p>%(lead)s</p>
+<p>%(desc)s</p>
+<p class="hint">%(newest)s%(separator)s<a href="https://github.com/%(repo)s/releases">%(all)s</a>%(hint_tail)s</p>
 </div></div>
 <div class="wrap">
-<p class="hint">%(updated)s%(newest)s%(foot)s <a href="https://github.com/%(repo)s/releases">%(all)s</a></p>
 <div class="pal"><div class="thead"><span>%(done)s</span><span>%(doing)s</span><span>%(planned)s</span></div>
 <svg class="ln" aria-hidden="true"></svg>
 %(body)s
@@ -293,7 +306,7 @@ def page(lang, rooms, rel, home_doc):
 </body>
 </html>
 """ % dict(t, site=SITE, icon=icon, style=style, mapcss=MAP_CSS, header=header, footer=footer,
-           script=SCRIPT, repo=REPO, body="\n".join(body), newest="%s (%s)" % rel[0])
+           script=SCRIPT, repo=REPO, body="\n".join(body), newest=e(t["release"] % rel[0]))
 
 
 def main(argv):
