@@ -98,8 +98,8 @@ def header(doc, rel):
     en = '<span aria-current="page">EN</span>' if lang == "en" else '<a href="%s" hreflang="en" lang="en">EN</a>' % other
     zh = '<span aria-current="page">中文</span>' if lang == "zh" else '<a href="%s" hreflang="zh" lang="zh">中文</a>' % other
     label = "语言" if lang == "zh" else "Language"
-    out.append('    <div class="lang" role="group" aria-label="%s">%s%s</div>' % (label, en, zh))
     out.append("  </nav>")
+    out.append('  <div class="lang" role="group" aria-label="%s">%s%s</div>' % (label, en, zh))
     out.append("</div></header>")
     return "\n".join(out)
 
