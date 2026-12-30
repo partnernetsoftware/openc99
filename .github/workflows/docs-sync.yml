@@ -56,6 +56,8 @@ jobs:
           cd ..
           timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)" \
             .cx-src "$(git -C .cx-src rev-parse HEAD)"
+      - name: Check published cx commands
+        run: python3 tools/check_cx_commands.py
       - name: Commit when the docs changed
         run: |
           set -euo pipefail
