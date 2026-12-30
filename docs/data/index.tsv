@@ -1253,31 +1253,31 @@ fn	hc_hdr_get	http.httpc	pkgs	pkgs/http	int hc_hdr_get(const char *raw_hdrs, lon
 type	HcBuf	http.httpc	pkgs	pkgs/http	typedef struct HcBuf				pkgs/http/httpc.cx:218
 type	HcParsedHdr	http.httpc	pkgs	pkgs/http	typedef struct HcParsedHdr				pkgs/http/httpc.cx:387
 type	HcSlot	http.httpc	pkgs	pkgs/http	typedef struct HcSlot	Pool hand-off for one exchange.			pkgs/http/httpc.cx:401
-fn	hc_stream_ex	http.httpc	pkgs	pkgs/http	int hc_stream_ex(const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1088
-fn	hc_stream_until	http.httpc	pkgs	pkgs/http	int hc_stream_until(const HcReq *req, const HcStreamOptions *options, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Plain HTTP only: one numeric target and no resolver.			pkgs/http/httpc.cx:1097
-fn	hc_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_stream_trusted(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Borrow a published CA snapshot only for this HTTPS call.			pkgs/http/httpc.cx:1109
-fn	hc_stream_trusted_until	http.httpc	pkgs	pkgs/http	int hc_stream_trusted_until(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Absolute HTTPS stream with one numeric target and a borrowed CA snapshot.			pkgs/http/httpc.cx:1122
-fn	hc_stream	http.httpc	pkgs	pkgs/http	int hc_stream(const HcReq *req, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1133
-type	HcDoCtx	http.httpc	pkgs	pkgs/http	typedef struct HcDoCtx				pkgs/http/httpc.cx:1141
-fn	hc_do	http.httpc	pkgs	pkgs/http	int hc_do(const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1162
-const	HC_POOL_PER_ORIGIN_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_PER_ORIGIN_DEF = 4				pkgs/http/httpc.cx:1211
-const	HC_POOL_TOTAL_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_TOTAL_DEF = 16				pkgs/http/httpc.cx:1212
-const	HC_POOL_IDLE_DEF_MS	http.httpc	pkgs	pkgs/http	HC_POOL_IDLE_DEF_MS = 30000				pkgs/http/httpc.cx:1213
-const	HC_POOL_REQ_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_REQ_DEF = 100				pkgs/http/httpc.cx:1214
-const	HC_POOL_PINS_MAX	http.httpc	pkgs	pkgs/http	HC_POOL_PINS_MAX = 64				pkgs/http/httpc.cx:1215
-const	HC_POOL_KEY	http.httpc	pkgs	pkgs/http	HC_POOL_KEY = 8 + HC_URL_HOST_CAP + 8 + 64 + 2 * 32 + 8				pkgs/http/httpc.cx:1216
-type	HcPoolOpts	http.httpc	pkgs	pkgs/http	typedef struct HcPoolOpts				pkgs/http/httpc.cx:1226
-type	HcPoolStats	http.httpc	pkgs	pkgs/http	typedef struct { long dials, reuses, retries, closed_unclean, evicted_idle, evicted_cap; } HcPoolStats				pkgs/http/httpc.cx:1228
-type	HcPoolConn	http.httpc	pkgs	pkgs/http	typedef struct HcPoolConn				pkgs/http/httpc.cx:1239
-type	HcPool	http.httpc	pkgs	pkgs/http	struct HcPool				pkgs/http/httpc.cx:1241
-type	HcPool	http.httpc	pkgs	pkgs/http	typedef struct HcPool HcPool				pkgs/http/httpc.cx:1247
-fn	hc_pool_new	http.httpc	pkgs	pkgs/http	int hc_pool_new(const HcPoolOpts *opts, HcPool **out)				pkgs/http/httpc.cx:1274
-fn	hc_pool_free	http.httpc	pkgs	pkgs/http	void hc_pool_free(HcPool *p)	In a forked child the descriptors are closed without writing: the TLS state belongs to the parent.			pkgs/http/httpc.cx:1309
-fn	hc_pool_stats	http.httpc	pkgs	pkgs/http	void hc_pool_stats(const HcPool *p, HcPoolStats *out)				pkgs/http/httpc.cx:1318
-type	HcpH2Fields	http.httpc	pkgs	pkgs/http	typedef struct { char *mem; const char **names, **values; int n; } HcpH2Fields	Request fields as HTTP/2 names and values.			pkgs/http/httpc.cx:1504
-fn	hc_pool_stream	http.httpc	pkgs	pkgs/http	int hc_pool_stream(HcPool *p, const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1756
-fn	hc_pool_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_pool_stream_trusted(HcPool *p, const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1761
-fn	hc_pool_do	http.httpc	pkgs	pkgs/http	int hc_pool_do(HcPool *p, const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1771
+fn	hc_stream_ex	http.httpc	pkgs	pkgs/http	int hc_stream_ex(const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1094
+fn	hc_stream_until	http.httpc	pkgs	pkgs/http	int hc_stream_until(const HcReq *req, const HcStreamOptions *options, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Plain HTTP only: one numeric target and no resolver.			pkgs/http/httpc.cx:1103
+fn	hc_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_stream_trusted(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Borrow a published CA snapshot only for this HTTPS call.			pkgs/http/httpc.cx:1115
+fn	hc_stream_trusted_until	http.httpc	pkgs	pkgs/http	int hc_stream_trusted_until(const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, sy_deadline_t total, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)	Absolute HTTPS stream with one numeric target and a borrowed CA snapshot.			pkgs/http/httpc.cx:1128
+fn	hc_stream	http.httpc	pkgs	pkgs/http	int hc_stream(const HcReq *req, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1139
+type	HcDoCtx	http.httpc	pkgs	pkgs/http	typedef struct HcDoCtx				pkgs/http/httpc.cx:1147
+fn	hc_do	http.httpc	pkgs	pkgs/http	int hc_do(const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1168
+const	HC_POOL_PER_ORIGIN_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_PER_ORIGIN_DEF = 4				pkgs/http/httpc.cx:1217
+const	HC_POOL_TOTAL_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_TOTAL_DEF = 16				pkgs/http/httpc.cx:1218
+const	HC_POOL_IDLE_DEF_MS	http.httpc	pkgs	pkgs/http	HC_POOL_IDLE_DEF_MS = 30000				pkgs/http/httpc.cx:1219
+const	HC_POOL_REQ_DEF	http.httpc	pkgs	pkgs/http	HC_POOL_REQ_DEF = 100				pkgs/http/httpc.cx:1220
+const	HC_POOL_PINS_MAX	http.httpc	pkgs	pkgs/http	HC_POOL_PINS_MAX = 64				pkgs/http/httpc.cx:1221
+const	HC_POOL_KEY	http.httpc	pkgs	pkgs/http	HC_POOL_KEY = 8 + HC_URL_HOST_CAP + 8 + 64 + 2 * 32 + 8				pkgs/http/httpc.cx:1222
+type	HcPoolOpts	http.httpc	pkgs	pkgs/http	typedef struct HcPoolOpts				pkgs/http/httpc.cx:1232
+type	HcPoolStats	http.httpc	pkgs	pkgs/http	typedef struct { long dials, reuses, retries, closed_unclean, evicted_idle, evicted_cap; } HcPoolStats				pkgs/http/httpc.cx:1234
+type	HcPoolConn	http.httpc	pkgs	pkgs/http	typedef struct HcPoolConn				pkgs/http/httpc.cx:1245
+type	HcPool	http.httpc	pkgs	pkgs/http	struct HcPool				pkgs/http/httpc.cx:1247
+type	HcPool	http.httpc	pkgs	pkgs/http	typedef struct HcPool HcPool				pkgs/http/httpc.cx:1253
+fn	hc_pool_new	http.httpc	pkgs	pkgs/http	int hc_pool_new(const HcPoolOpts *opts, HcPool **out)				pkgs/http/httpc.cx:1280
+fn	hc_pool_free	http.httpc	pkgs	pkgs/http	void hc_pool_free(HcPool *p)	In a forked child the descriptors are closed without writing: the TLS state belongs to the parent.			pkgs/http/httpc.cx:1315
+fn	hc_pool_stats	http.httpc	pkgs	pkgs/http	void hc_pool_stats(const HcPool *p, HcPoolStats *out)				pkgs/http/httpc.cx:1324
+type	HcpH2Fields	http.httpc	pkgs	pkgs/http	typedef struct { char *mem; const char **names, **values; int n; } HcpH2Fields	Request fields as HTTP/2 names and values.			pkgs/http/httpc.cx:1510
+fn	hc_pool_stream	http.httpc	pkgs	pkgs/http	int hc_pool_stream(HcPool *p, const HcReq *req, const HcStreamOptions *options, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1762
+fn	hc_pool_stream_trusted	http.httpc	pkgs	pkgs/http	int hc_pool_stream_trusted(HcPool *p, const HcReq *req, const HcStreamOptions *options, const HcTrustSnapshot *snapshot, HcHdrCb on_hdr, HcDataCb on_data, void *ud, char *err, long errcap)				pkgs/http/httpc.cx:1767
+fn	hc_pool_do	http.httpc	pkgs	pkgs/http	int hc_pool_do(HcPool *p, const HcReq *req, HcResp *resp, char *err, long errcap)				pkgs/http/httpc.cx:1777
 module	http.httperr	http.httperr	pkgs	pkgs/http	#pragma cx use http.httperr	Unified HTTP/TLS error codes and strerror			pkgs/http/httperr.cx
 const	HC_OK	http.httperr	pkgs	pkgs/http	HC_OK = 0				pkgs/http/httperr.cx:8
 const	HC_EINVAL	http.httperr	pkgs	pkgs/http	HC_EINVAL = -1				pkgs/http/httperr.cx:9
@@ -2605,38 +2605,40 @@ fn	px_stream_close_due	proxy.chain	pkgs	pkgs/proxy	int px_stream_close_due(px_up
 fn	px_stream_queue_close	proxy.chain	pkgs	pkgs/proxy	int px_stream_queue_close(px_up_stream_t *st)				pkgs/proxy/chain.cx:833
 fn	px_stream_queue_close_rest	proxy.chain	pkgs	pkgs/proxy	int px_stream_queue_close_rest(px_up_stream_t *st)	Both directions have ended: the layers that queue_close left open below a windowed one.			pkgs/proxy/chain.cx:840
 fn	px_stream_ssh_close_chan	proxy.chain	pkgs	pkgs/proxy	int px_stream_ssh_close_chan(px_up_stream_t *st)	An SSH layer's channel is closed from this side (CHANNEL_CLOSE, once; nothing when the peer's close was already answered).			pkgs/proxy/chain.cx:851
-fn	px_stream_pump_decode	proxy.chain	pkgs	pkgs/proxy	int px_stream_pump_decode(px_up_stream_t *st)	Pump decoding from wire_rx through layers[0..nlayers-1].			pkgs/proxy/chain.cx:867
-fn	px_stream_take_app	proxy.chain	pkgs	pkgs/proxy	long px_stream_take_app(px_up_stream_t *st, unsigned char *out, long cap)	Pull decoded application plaintext from the innermost layer into OUT[0..CAP).			pkgs/proxy/chain.cx:1108
-fn	px_stream_app_avail	proxy.chain	pkgs	pkgs/proxy	long px_stream_app_avail(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1122
-fn	px_stream_has_buffered_rx	proxy.chain	pkgs	pkgs/proxy	int px_stream_has_buffered_rx(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1127
-fn	px_stream_has_window	proxy.chain	pkgs	pkgs/proxy	int px_stream_has_window(const px_up_stream_t *st)	Whether what is sent on ST waits for the peer's leave to send more: a layer with a send window (a mux, HTTP/2 or gRPC stream, an SSH channel, KCP).			pkgs/proxy/chain.cx:1162
-fn	px_stream_tx_blocked	proxy.chain	pkgs	pkgs/proxy	int px_stream_tx_blocked(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1172
-fn	px_stream_debug	proxy.chain	pkgs	pkgs/proxy	long px_stream_debug(const px_up_stream_t *st, char *buf, unsigned long cap)	One line of what ST holds in each of its buffers, for px's before-sleep check (PX_IDLE_CHECK).			pkgs/proxy/chain.cx:1202
-fn	px_stream_kcp_wait_snd	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_wait_snd(const px_up_stream_t *st)	Segments that a KCP transport has not yet had acknowledged (0 for any other stream).			pkgs/proxy/chain.cx:1231
-fn	px_stream_kcp_send_end	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_send_end(px_up_stream_t *st)	Ends the upload of a KCP transport: its end mark goes out behind what was sent (0), or the send queue is full and this is asked again (-EAGAIN).			pkgs/proxy/chain.cx:1239
-fn	px_stream_kcp_only_end_waits	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_only_end_waits(const px_up_stream_t *st)	1 when the end mark of a KCP transport is all that still waits for its acknowledgement (px_kcp_only_end_waits).			pkgs/proxy/chain.cx:1249
-fn	px_stream_kcp_peer_ended	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_peer_ended(const px_up_stream_t *st)	1 when the peer of a KCP transport has ended its direction and all of it has been read.			pkgs/proxy/chain.cx:1255
-fn	px_stream_wire_tx_ready	proxy.chain	pkgs	pkgs/proxy	long px_stream_wire_tx_ready(const px_up_stream_t *st)	The part of it that a writable socket can take now.			pkgs/proxy/chain.cx:1265
-fn	px_stream_wire_tx_len	proxy.chain	pkgs	pkgs/proxy	long px_stream_wire_tx_len(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1269
-fn	px_stream_wire_rx_space	proxy.chain	pkgs	pkgs/proxy	long px_stream_wire_rx_space(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1273
-fn	px_chain_dial_stream_ex	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_stream_ex(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, int nodelay, int keepalive, log_logger_t *logger, const px_tls_test_hooks_t *hooks, long clock_offset_sec, int *fd_out, px_up_stream_t **stream_out, char *err_buf, long err_cap)				pkgs/proxy/chain.cx:2230
-fn	px_chain_dial_can_wait	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_can_wait(const px_chain_t *c)	1 when the handshakes of every hop of C can run in steps.			pkgs/proxy/chain.cx:2274
-fn	px_chain_dial_can_connect	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_can_connect(const px_chain_t *c)	1 when the connect to the first hop of C can be waited for (every chain whose first hop is reached over TCP; KCP starts on UDP and has no connect).			pkgs/proxy/chain.cx:2297
-fn	px_chain_dial_start	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_start(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, long clock_offset_sec, px_chain_dial_t **out)				pkgs/proxy/chain.cx:2318
-fn	px_chain_dial_start_direct	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_start_direct(const sy_addr_t *addrs, int n, long timeout_ms, int nodelay, int keepalive, px_chain_dial_t **out)	The same without a chain: connect to the first of ADDRS[0..N) that answers (N <= 8), each with TIMEOUT_MS of its own.			pkgs/proxy/chain.cx:2356
-fn	px_chain_dial_addr	proxy.chain	pkgs	pkgs/proxy	const sy_addr_t *px_chain_dial_addr(const px_chain_dial_t *d)	The address the descriptor is connecting or connected to.			pkgs/proxy/chain.cx:2378
-fn	px_chain_dial_fd	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_fd(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2382
-fn	px_chain_dial_gen	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_gen(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2383
-fn	px_chain_dial_deadline_ms	proxy.chain	pkgs	pkgs/proxy	long px_chain_dial_deadline_ms(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2384
-fn	px_chain_dial_events	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_events(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2386
-fn	px_chain_dial_step	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_step(px_chain_dial_t *d, long now_ms)				pkgs/proxy/chain.cx:2399
-fn	px_chain_dial_take_fd	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_take_fd(px_chain_dial_t *d)	The connected descriptor, non-blocking, once px_chain_dial_step returned 1; it is the caller's from then on.			pkgs/proxy/chain.cx:2450
-fn	px_chain_dial_take_stream	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_take_stream(px_chain_dial_t *d, log_logger_t *logger, const px_tls_test_hooks_t *hooks, int *fd_out, px_up_stream_t **stream_out, char *err_buf, long err_cap)	What the dial has made, once px_chain_dial_step returned 1: the descriptor in *FD_OUT and, for a chain with layers, its stream in *STREAM_OUT (else 0).			pkgs/proxy/chain.cx:2463
-fn	px_chain_dial_free	proxy.chain	pkgs	pkgs/proxy	void px_chain_dial_free(px_chain_dial_t *d)				pkgs/proxy/chain.cx:2476
-fn	px_chain_dial_udp_stream	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_udp_stream(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, log_logger_t *logger, const px_tls_test_hooks_t *hooks, long clock_offset_sec, int *fd_out, px_up_stream_t **stream_out)	Dial chain C whose last hop is trojan or vless with the UDP command toward DST (the first datagram's target).			pkgs/proxy/chain.cx:2484
-fn	px_chain_dial_stream	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_stream(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, int nodelay, int keepalive, log_logger_t *logger, const px_tls_test_hooks_t *hooks, int *fd_out, px_up_stream_t **stream_out, char *err_buf, long err_cap)				pkgs/proxy/chain.cx:2491
-fn	px_chain_bind_socks5	proxy.chain	pkgs	pkgs/proxy	int px_chain_bind_socks5(const px_chain_t *c, const char *bind_host, int bind_port, long timeout_ms, log_logger_t *logger, const px_tls_test_hooks_t *hooks, int *fd_out, px_up_stream_t **stream_out, px_s5_addr_t *bnd_out, char *err_buf, long err_cap)	Request an RFC 1928 SOCKS5 BIND listener on the last hop of chain C.			pkgs/proxy/chain.cx:2503
-fn	px_chain_dial	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, int nodelay, int keepalive)	Legacy pure-TCP chain dialer (kept for P1 callers & unit tests).			pkgs/proxy/chain.cx:2581
+fn	px_stream_has_frame_eof	proxy.chain	pkgs	pkgs/proxy	int px_stream_has_frame_eof(const px_up_stream_t *st)	1 when ST has a layer with its own stream-level EOF (mux, HTTP/2, gRPC, SSH): a TCP FIN on the underlying connection without that stream EOF means the stream was cut.			pkgs/proxy/chain.cx:878
+fn	px_stream_peer_gone	proxy.chain	pkgs	pkgs/proxy	void px_stream_peer_gone(px_up_stream_t *st)	The underlying transport ended and every whole frame has been fed: any mux/H2 stream that had not received FIN/END_STREAM was cut and reads -ECONNRESET after its buffered bytes.			pkgs/proxy/chain.cx:884
+fn	px_stream_pump_decode	proxy.chain	pkgs	pkgs/proxy	int px_stream_pump_decode(px_up_stream_t *st)	Pump decoding from wire_rx through layers[0..nlayers-1].			pkgs/proxy/chain.cx:897
+fn	px_stream_take_app	proxy.chain	pkgs	pkgs/proxy	long px_stream_take_app(px_up_stream_t *st, unsigned char *out, long cap)	Pull decoded application plaintext from the innermost layer into OUT[0..CAP).			pkgs/proxy/chain.cx:1147
+fn	px_stream_app_avail	proxy.chain	pkgs	pkgs/proxy	long px_stream_app_avail(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1161
+fn	px_stream_has_buffered_rx	proxy.chain	pkgs	pkgs/proxy	int px_stream_has_buffered_rx(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1166
+fn	px_stream_has_window	proxy.chain	pkgs	pkgs/proxy	int px_stream_has_window(const px_up_stream_t *st)	Whether what is sent on ST waits for the peer's leave to send more: a layer with a send window (a mux, HTTP/2 or gRPC stream, an SSH channel, KCP).			pkgs/proxy/chain.cx:1201
+fn	px_stream_tx_blocked	proxy.chain	pkgs	pkgs/proxy	int px_stream_tx_blocked(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1211
+fn	px_stream_debug	proxy.chain	pkgs	pkgs/proxy	long px_stream_debug(const px_up_stream_t *st, char *buf, unsigned long cap)	One line of what ST holds in each of its buffers, for px's before-sleep check (PX_IDLE_CHECK).			pkgs/proxy/chain.cx:1241
+fn	px_stream_kcp_wait_snd	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_wait_snd(const px_up_stream_t *st)	Segments that a KCP transport has not yet had acknowledged (0 for any other stream).			pkgs/proxy/chain.cx:1270
+fn	px_stream_kcp_send_end	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_send_end(px_up_stream_t *st)	Ends the upload of a KCP transport: its end mark goes out behind what was sent (0), or the send queue is full and this is asked again (-EAGAIN).			pkgs/proxy/chain.cx:1278
+fn	px_stream_kcp_only_end_waits	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_only_end_waits(const px_up_stream_t *st)	1 when the end mark of a KCP transport is all that still waits for its acknowledgement (px_kcp_only_end_waits).			pkgs/proxy/chain.cx:1288
+fn	px_stream_kcp_peer_ended	proxy.chain	pkgs	pkgs/proxy	int px_stream_kcp_peer_ended(const px_up_stream_t *st)	1 when the peer of a KCP transport has ended its direction and all of it has been read.			pkgs/proxy/chain.cx:1294
+fn	px_stream_wire_tx_ready	proxy.chain	pkgs	pkgs/proxy	long px_stream_wire_tx_ready(const px_up_stream_t *st)	The part of it that a writable socket can take now.			pkgs/proxy/chain.cx:1304
+fn	px_stream_wire_tx_len	proxy.chain	pkgs	pkgs/proxy	long px_stream_wire_tx_len(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1308
+fn	px_stream_wire_rx_space	proxy.chain	pkgs	pkgs/proxy	long px_stream_wire_rx_space(const px_up_stream_t *st)				pkgs/proxy/chain.cx:1312
+fn	px_chain_dial_stream_ex	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_stream_ex(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, int nodelay, int keepalive, log_logger_t *logger, const px_tls_test_hooks_t *hooks, long clock_offset_sec, int *fd_out, px_up_stream_t **stream_out, char *err_buf, long err_cap)				pkgs/proxy/chain.cx:2269
+fn	px_chain_dial_can_wait	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_can_wait(const px_chain_t *c)	1 when the handshakes of every hop of C can run in steps.			pkgs/proxy/chain.cx:2313
+fn	px_chain_dial_can_connect	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_can_connect(const px_chain_t *c)	1 when the connect to the first hop of C can be waited for (every chain whose first hop is reached over TCP; KCP starts on UDP and has no connect).			pkgs/proxy/chain.cx:2336
+fn	px_chain_dial_start	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_start(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, long clock_offset_sec, px_chain_dial_t **out)				pkgs/proxy/chain.cx:2357
+fn	px_chain_dial_start_direct	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_start_direct(const sy_addr_t *addrs, int n, long timeout_ms, int nodelay, int keepalive, px_chain_dial_t **out)	The same without a chain: connect to the first of ADDRS[0..N) that answers (N <= 8), each with TIMEOUT_MS of its own.			pkgs/proxy/chain.cx:2395
+fn	px_chain_dial_addr	proxy.chain	pkgs	pkgs/proxy	const sy_addr_t *px_chain_dial_addr(const px_chain_dial_t *d)	The address the descriptor is connecting or connected to.			pkgs/proxy/chain.cx:2417
+fn	px_chain_dial_fd	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_fd(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2421
+fn	px_chain_dial_gen	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_gen(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2422
+fn	px_chain_dial_deadline_ms	proxy.chain	pkgs	pkgs/proxy	long px_chain_dial_deadline_ms(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2423
+fn	px_chain_dial_events	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_events(const px_chain_dial_t *d)				pkgs/proxy/chain.cx:2425
+fn	px_chain_dial_step	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_step(px_chain_dial_t *d, long now_ms)				pkgs/proxy/chain.cx:2438
+fn	px_chain_dial_take_fd	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_take_fd(px_chain_dial_t *d)	The connected descriptor, non-blocking, once px_chain_dial_step returned 1; it is the caller's from then on.			pkgs/proxy/chain.cx:2489
+fn	px_chain_dial_take_stream	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_take_stream(px_chain_dial_t *d, log_logger_t *logger, const px_tls_test_hooks_t *hooks, int *fd_out, px_up_stream_t **stream_out, char *err_buf, long err_cap)	What the dial has made, once px_chain_dial_step returned 1: the descriptor in *FD_OUT and, for a chain with layers, its stream in *STREAM_OUT (else 0).			pkgs/proxy/chain.cx:2502
+fn	px_chain_dial_free	proxy.chain	pkgs	pkgs/proxy	void px_chain_dial_free(px_chain_dial_t *d)				pkgs/proxy/chain.cx:2515
+fn	px_chain_dial_udp_stream	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_udp_stream(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, log_logger_t *logger, const px_tls_test_hooks_t *hooks, long clock_offset_sec, int *fd_out, px_up_stream_t **stream_out)	Dial chain C whose last hop is trojan or vless with the UDP command toward DST (the first datagram's target).			pkgs/proxy/chain.cx:2523
+fn	px_chain_dial_stream	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial_stream(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, int nodelay, int keepalive, log_logger_t *logger, const px_tls_test_hooks_t *hooks, int *fd_out, px_up_stream_t **stream_out, char *err_buf, long err_cap)				pkgs/proxy/chain.cx:2530
+fn	px_chain_bind_socks5	proxy.chain	pkgs	pkgs/proxy	int px_chain_bind_socks5(const px_chain_t *c, const char *bind_host, int bind_port, long timeout_ms, log_logger_t *logger, const px_tls_test_hooks_t *hooks, int *fd_out, px_up_stream_t **stream_out, px_s5_addr_t *bnd_out, char *err_buf, long err_cap)	Request an RFC 1928 SOCKS5 BIND listener on the last hop of chain C.			pkgs/proxy/chain.cx:2542
+fn	px_chain_dial	proxy.chain	pkgs	pkgs/proxy	int px_chain_dial(const px_chain_t *c, const char *dst_host, int dst_port, long timeout_ms, int nodelay, int keepalive)	Legacy pure-TCP chain dialer (kept for P1 callers & unit tests).			pkgs/proxy/chain.cx:2620
 module	proxy.config	proxy.config	pkgs	pkgs/proxy	#pragma cx use proxy.config	Named-section TOML and CLI proxy service configuration loader (P1-P4c)			pkgs/proxy/config.cx
 const	PX_CFG_MAX_SERVICES	proxy.config	pkgs	pkgs/proxy	PX_CFG_MAX_SERVICES = 8				pkgs/proxy/config.cx:70
 const	PX_RTCP_MAX_POOL	proxy.config	pkgs	pkgs/proxy	PX_RTCP_MAX_POOL = 4				pkgs/proxy/config.cx:71
@@ -3013,17 +3015,17 @@ fn	px_mux_open_stream	proxy.mux	pkgs	pkgs/proxy	long px_mux_open_stream(px_mux_t
 fn	px_mux_accept_stream	proxy.mux	pkgs	pkgs/proxy	unsigned px_mux_accept_stream(px_mux_t *m)	Return next peer-initiated stream ID awaiting acceptance, or 0 if none.			pkgs/proxy/mux.cx:432
 fn	px_mux_stream_win_closed	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_win_closed(px_mux_t *m, unsigned sid)	1 while stream SID has no send window left (yamux, smux v2): a write takes nothing until the peer's window update has been read.			pkgs/proxy/mux.cx:447
 fn	px_mux_stream_write	proxy.mux	pkgs	pkgs/proxy	long px_mux_stream_write(px_mux_t *m, unsigned sid, const unsigned char *data, long len, long now_ms)				pkgs/proxy/mux.cx:454
-fn	px_mux_peer_gone	proxy.mux	pkgs	pkgs/proxy	void px_mux_peer_gone(px_mux_t *m)	The peer ended the connection (end of the transport).			pkgs/proxy/mux.cx:500
-fn	px_mux_stream_read	proxy.mux	pkgs	pkgs/proxy	long px_mux_stream_read(px_mux_t *m, unsigned sid, unsigned char *out, long cap)				pkgs/proxy/mux.cx:510
-fn	px_mux_stream_has_rx	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_has_rx(const px_mux_t *m, unsigned sid)				pkgs/proxy/mux.cx:567
-fn	px_mux_stream_rx_avail	proxy.mux	pkgs	pkgs/proxy	long px_mux_stream_rx_avail(const px_mux_t *m, unsigned sid)	Bytes of the stream that wait to be read (its end and a reset do not count).			pkgs/proxy/mux.cx:579
-fn	px_mux_stream_close_wr	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_close_wr(px_mux_t *m, unsigned sid, long now_ms)				pkgs/proxy/mux.cx:588
-fn	px_mux_stream_reset	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_reset(px_mux_t *m, unsigned sid)				pkgs/proxy/mux.cx:614
-fn	px_mux_stream_free	proxy.mux	pkgs	pkgs/proxy	void px_mux_stream_free(px_mux_t *m, unsigned sid)				pkgs/proxy/mux.cx:630
-fn	px_mux_feed	proxy.mux	pkgs	pkgs/proxy	int px_mux_feed(px_mux_t *m, const unsigned char *wire, long len, long now_ms)	Feed raw wire bytes from the underlying carrier into the mux engine.			pkgs/proxy/mux.cx:854
-fn	px_mux_tx_avail	proxy.mux	pkgs	pkgs/proxy	long px_mux_tx_avail(const px_mux_t *m)				pkgs/proxy/mux.cx:949
-fn	px_mux_take_tx	proxy.mux	pkgs	pkgs/proxy	long px_mux_take_tx(px_mux_t *m, unsigned char *out, long cap)				pkgs/proxy/mux.cx:953
-fn	px_mux_tick	proxy.mux	pkgs	pkgs/proxy	int px_mux_tick(px_mux_t *m, long now_ms)	Reap streams on which nothing has moved for too long: a stream whose open was not answered after half_open_ms, a half-closed stream (HALF_LOC / HALF_REM) after half_closed_ms.			pkgs/proxy/mux.cx:976
+fn	px_mux_peer_gone	proxy.mux	pkgs	pkgs/proxy	void px_mux_peer_gone(px_mux_t *m)	The peer ended the connection (end of the transport).			pkgs/proxy/mux.cx:502
+fn	px_mux_stream_read	proxy.mux	pkgs	pkgs/proxy	long px_mux_stream_read(px_mux_t *m, unsigned sid, unsigned char *out, long cap)				pkgs/proxy/mux.cx:512
+fn	px_mux_stream_has_rx	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_has_rx(const px_mux_t *m, unsigned sid)				pkgs/proxy/mux.cx:569
+fn	px_mux_stream_rx_avail	proxy.mux	pkgs	pkgs/proxy	long px_mux_stream_rx_avail(const px_mux_t *m, unsigned sid)	Bytes of the stream that wait to be read (its end and a reset do not count).			pkgs/proxy/mux.cx:581
+fn	px_mux_stream_close_wr	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_close_wr(px_mux_t *m, unsigned sid, long now_ms)				pkgs/proxy/mux.cx:590
+fn	px_mux_stream_reset	proxy.mux	pkgs	pkgs/proxy	int px_mux_stream_reset(px_mux_t *m, unsigned sid)				pkgs/proxy/mux.cx:616
+fn	px_mux_stream_free	proxy.mux	pkgs	pkgs/proxy	void px_mux_stream_free(px_mux_t *m, unsigned sid)				pkgs/proxy/mux.cx:632
+fn	px_mux_feed	proxy.mux	pkgs	pkgs/proxy	int px_mux_feed(px_mux_t *m, const unsigned char *wire, long len, long now_ms)	Feed raw wire bytes from the underlying carrier into the mux engine.			pkgs/proxy/mux.cx:856
+fn	px_mux_tx_avail	proxy.mux	pkgs	pkgs/proxy	long px_mux_tx_avail(const px_mux_t *m)				pkgs/proxy/mux.cx:951
+fn	px_mux_take_tx	proxy.mux	pkgs	pkgs/proxy	long px_mux_take_tx(px_mux_t *m, unsigned char *out, long cap)				pkgs/proxy/mux.cx:955
+fn	px_mux_tick	proxy.mux	pkgs	pkgs/proxy	int px_mux_tick(px_mux_t *m, long now_ms)	Reap streams on which nothing has moved for too long: a stream whose open was not answered after half_open_ms, a half-closed stream (HALF_LOC / HALF_REM) after half_closed_ms.			pkgs/proxy/mux.cx:978
 module	proxy.pemkey	proxy.pemkey	pkgs	pkgs/proxy	#pragma cx use proxy.pemkey	PEM/DER certificate chain and unencrypted PKCS#8/SEC1 key loader plus runtime test X.509 builder			pkgs/proxy/pemkey.cx
 const	PX_KEY_NONE	proxy.pemkey	pkgs	pkgs/proxy	PX_KEY_NONE = 0				pkgs/proxy/pemkey.cx:24
 const	PX_KEY_P256	proxy.pemkey	pkgs	pkgs/proxy	PX_KEY_P256 = 1				pkgs/proxy/pemkey.cx:25
@@ -3162,85 +3164,98 @@ const	PX_SRV_HOP_LINGER_MS	proxy.server	pkgs	pkgs/proxy	PX_SRV_HOP_LINGER_MS = 3
 const	PX_SRV_KCP_LINGER	proxy.server	pkgs	pkgs/proxy	PX_SRV_KCP_LINGER = 16	ended KCP sessions remembered (pxs_kcp_linger_put)			pkgs/proxy/server.cx:73
 const	PX_SRV_KCP_LINGER_MS	proxy.server	pkgs	pkgs/proxy	PX_SRV_KCP_LINGER_MS = 10000	for this long			pkgs/proxy/server.cx:74
 const	PX_SRV_KCP_END_MS	proxy.server	pkgs	pkgs/proxy	PX_SRV_KCP_END_MS = 3000	both sides ended: the wait for the last acknowledgement			pkgs/proxy/server.cx:75
-const	PXS_WAIT_HDR_ROOM	proxy.server	pkgs	pkgs/proxy	PXS_WAIT_HDR_ROOM = 2048	see pxs_c2u_space			pkgs/proxy/server.cx:76
-const	PXS_GRPC_RX_CAP	proxy.server	pkgs	pkgs/proxy	PXS_GRPC_RX_CAP = 32768 + 5				pkgs/proxy/server.cx:79
-const	PX_SRV_HDR_CAP	proxy.server	pkgs	pkgs/proxy	PX_SRV_HDR_CAP = 16896				pkgs/proxy/server.cx:80
-const	PX_TAG_TCP_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_TCP_LISTEN = 1				pkgs/proxy/server.cx:84
-const	PX_TAG_UDP_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_UDP_LISTEN = 2				pkgs/proxy/server.cx:85
-const	PX_TAG_CONN_CLI	proxy.server	pkgs	pkgs/proxy	PX_TAG_CONN_CLI = 3				pkgs/proxy/server.cx:86
-const	PX_TAG_CONN_UP	proxy.server	pkgs	pkgs/proxy	PX_TAG_CONN_UP = 4				pkgs/proxy/server.cx:87
-const	PX_TAG_UDP_UP	proxy.server	pkgs	pkgs/proxy	PX_TAG_UDP_UP = 5				pkgs/proxy/server.cx:88
-const	PX_TAG_S5_UDP	proxy.server	pkgs	pkgs/proxy	PX_TAG_S5_UDP = 6				pkgs/proxy/server.cx:89
-const	PX_TAG_S5_BIND	proxy.server	pkgs	pkgs/proxy	PX_TAG_S5_BIND = 7				pkgs/proxy/server.cx:90
-const	PX_TAG_DNS_UDP	proxy.server	pkgs	pkgs/proxy	PX_TAG_DNS_UDP = 8				pkgs/proxy/server.cx:91
-const	PX_TAG_DNS_TCP	proxy.server	pkgs	pkgs/proxy	PX_TAG_DNS_TCP = 9				pkgs/proxy/server.cx:92
-const	PX_TAG_API_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_API_LISTEN = 10				pkgs/proxy/server.cx:93
-const	PX_TAG_METRICS_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_METRICS_LISTEN = 11				pkgs/proxy/server.cx:94
-const	PX_TAG_SSH_FWD	proxy.server	pkgs	pkgs/proxy	PX_TAG_SSH_FWD = 12				pkgs/proxy/server.cx:95
-const	PX_ST_FREE	proxy.server	pkgs	pkgs/proxy	PX_ST_FREE = 0				pkgs/proxy/server.cx:99
-const	PX_ST_PP_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_PP_HDR				pkgs/proxy/server.cx:100
-const	PX_ST_TLS_HS	proxy.server	pkgs	pkgs/proxy	PX_ST_TLS_HS				pkgs/proxy/server.cx:101
-const	PX_ST_WS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_WS_HDR				pkgs/proxy/server.cx:102
-const	PX_ST_SNIFF	proxy.server	pkgs	pkgs/proxy	PX_ST_SNIFF				pkgs/proxy/server.cx:103
-const	PX_ST_S5_GREET	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_GREET				pkgs/proxy/server.cx:104
-const	PX_ST_S5_AUTH	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_AUTH				pkgs/proxy/server.cx:105
-const	PX_ST_S5_REQ	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_REQ				pkgs/proxy/server.cx:106
-const	PX_ST_S5_BIND_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_BIND_WAIT				pkgs/proxy/server.cx:107
-const	PX_ST_S4_REQ	proxy.server	pkgs	pkgs/proxy	PX_ST_S4_REQ				pkgs/proxy/server.cx:108
-const	PX_ST_SNI_HELLO	proxy.server	pkgs	pkgs/proxy	PX_ST_SNI_HELLO				pkgs/proxy/server.cx:109
-const	PX_ST_HTTP_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_HTTP_HDR				pkgs/proxy/server.cx:110
-const	PX_ST_SS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_SS_HDR				pkgs/proxy/server.cx:111
-const	PX_ST_TROJAN_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_TROJAN_HDR				pkgs/proxy/server.cx:112
-const	PX_ST_VLESS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_VLESS_HDR				pkgs/proxy/server.cx:113
-const	PX_ST_VMESS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_VMESS_HDR				pkgs/proxy/server.cx:114
-const	PX_ST_UDPS	proxy.server	pkgs	pkgs/proxy	PX_ST_UDPS				pkgs/proxy/server.cx:115
-const	PX_ST_DNS_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_DNS_WAIT				pkgs/proxy/server.cx:116
-const	PX_ST_RTCP_BIND_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_RTCP_BIND_WAIT				pkgs/proxy/server.cx:117
-const	PX_ST_MUX_CARRIER	proxy.server	pkgs	pkgs/proxy	PX_ST_MUX_CARRIER				pkgs/proxy/server.cx:118
-const	PX_ST_H2_CARRIER	proxy.server	pkgs	pkgs/proxy	PX_ST_H2_CARRIER				pkgs/proxy/server.cx:119
-const	PX_ST_SSH_CARRIER	proxy.server	pkgs	pkgs/proxy	PX_ST_SSH_CARRIER				pkgs/proxy/server.cx:120
-const	PX_ST_RELAY	proxy.server	pkgs	pkgs/proxy	PX_ST_RELAY				pkgs/proxy/server.cx:121
-const	PX_ST_S5_UDP_CTRL	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_UDP_CTRL				pkgs/proxy/server.cx:122
-const	PX_ST_API_HTTP	proxy.server	pkgs	pkgs/proxy	PX_ST_API_HTTP				pkgs/proxy/server.cx:123
-const	PX_ST_METRICS_HTTP	proxy.server	pkgs	pkgs/proxy	PX_ST_METRICS_HTTP				pkgs/proxy/server.cx:124
-const	PX_ST_DRAIN_CLOSE	proxy.server	pkgs	pkgs/proxy	PX_ST_DRAIN_CLOSE				pkgs/proxy/server.cx:125
-const	PX_ST_CHAIN_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_CHAIN_WAIT	the upstream chain is being dialed (c->up_dial); see pxs_chain_wait_step			pkgs/proxy/server.cx:126
-const	PX_DP_NONE	proxy.server	pkgs	pkgs/proxy	PX_DP_NONE = 0				pkgs/proxy/server.cx:130
-const	PX_DP_S5	proxy.server	pkgs	pkgs/proxy	PX_DP_S5 = 1				pkgs/proxy/server.cx:131
-const	PX_DP_S4	proxy.server	pkgs	pkgs/proxy	PX_DP_S4 = 2				pkgs/proxy/server.cx:132
-const	PX_DP_HTTP_CONN	proxy.server	pkgs	pkgs/proxy	PX_DP_HTTP_CONN = 3				pkgs/proxy/server.cx:133
-const	PX_DP_HTTP_PLAIN	proxy.server	pkgs	pkgs/proxy	PX_DP_HTTP_PLAIN = 4				pkgs/proxy/server.cx:134
-const	PX_DP_SNI	proxy.server	pkgs	pkgs/proxy	PX_DP_SNI = 5				pkgs/proxy/server.cx:135
-const	PX_DP_TCP_FWD	proxy.server	pkgs	pkgs/proxy	PX_DP_TCP_FWD = 6				pkgs/proxy/server.cx:136
-const	PX_DP_H2_CONNECT	proxy.server	pkgs	pkgs/proxy	PX_DP_H2_CONNECT = 7				pkgs/proxy/server.cx:137
-const	PX_DP_SS	proxy.server	pkgs	pkgs/proxy	PX_DP_SS = 8				pkgs/proxy/server.cx:138
-const	PX_DP_SSH_DIRECT	proxy.server	pkgs	pkgs/proxy	PX_DP_SSH_DIRECT = 9				pkgs/proxy/server.cx:139
-const	PX_DP_TROJAN	proxy.server	pkgs	pkgs/proxy	PX_DP_TROJAN = 10				pkgs/proxy/server.cx:140
-const	PX_DP_VLESS	proxy.server	pkgs	pkgs/proxy	PX_DP_VLESS = 11				pkgs/proxy/server.cx:141
-const	PX_DP_VMESS	proxy.server	pkgs	pkgs/proxy	PX_DP_VMESS = 12				pkgs/proxy/server.cx:142
-const	PX_UDPS_MAX_ENT	proxy.server	pkgs	pkgs/proxy	PX_UDPS_MAX_ENT = 32				pkgs/proxy/server.cx:146
-type	px_udps_ent_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_udps_ent_t				pkgs/proxy/server.cx:162
-type	px_udps_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_udps_t				pkgs/proxy/server.cx:175
-type	px_buf_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_buf_t				pkgs/proxy/server.cx:181
-type	px_vmess_srv_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_vmess_srv_t	VMess server session.			pkgs/proxy/server.cx:194
-type	px_conn_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_conn_t				pkgs/proxy/server.cx:260
-type	px_svc_rt_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_svc_rt_t				pkgs/proxy/server.cx:292
-type	px_srv_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_srv_t				pkgs/proxy/server.cx:353
-fn	px_srv_new	proxy.server	pkgs	pkgs/proxy	px_srv_t *px_srv_new(const px_cfg_t *cfg, log_logger_t *logger)				pkgs/proxy/server.cx:431
-fn	px_srv_close	proxy.server	pkgs	pkgs/proxy	void px_srv_close(px_srv_t *s)				pkgs/proxy/server.cx:774
-fn	px_srv_free	proxy.server	pkgs	pkgs/proxy	void px_srv_free(px_srv_t *s)				pkgs/proxy/server.cx:867
-fn	px_srv_stop	proxy.server	pkgs	pkgs/proxy	void px_srv_stop(px_srv_t *s)				pkgs/proxy/server.cx:898
-fn	px_srv_set_tls_hooks	proxy.server	pkgs	pkgs/proxy	void px_srv_set_tls_hooks(px_srv_t *s, const px_tls_test_hooks_t *hooks)				pkgs/proxy/server.cx:902
-fn	px_srv_set_test_start_err	proxy.server	pkgs	pkgs/proxy	void px_srv_set_test_start_err(px_srv_t *s, int svc, int err)	Test seam: make px_srv_start fail service SVC (0-based) with ERR, as an L0 call would.			pkgs/proxy/server.cx:907
-fn	px_srv_unsupported	proxy.server	pkgs	pkgs/proxy	const char *px_srv_unsupported(const px_srv_t *s)	After px_srv_start returned -ENOSYS: the feature this platform lacks, e.g.			pkgs/proxy/server.cx:913
-fn	px_srv_set_clock_offset	proxy.server	pkgs	pkgs/proxy	void px_srv_set_clock_offset(px_srv_t *s, long offset_sec)				pkgs/proxy/server.cx:917
-fn	px_srv_bound_port	proxy.server	pkgs	pkgs/proxy	int px_srv_bound_port(const px_srv_t *s, int svc_idx)				pkgs/proxy/server.cx:925
-fn	px_srv_api_port	proxy.server	pkgs	pkgs/proxy	int px_srv_api_port(const px_srv_t *s)				pkgs/proxy/server.cx:930
-fn	px_srv_metrics_port	proxy.server	pkgs	pkgs/proxy	int px_srv_metrics_port(const px_srv_t *s)				pkgs/proxy/server.cx:934
-fn	px_srv_rtcp_bound_port	proxy.server	pkgs	pkgs/proxy	int px_srv_rtcp_bound_port(const px_srv_t *s, int svc_idx, int slot)				pkgs/proxy/server.cx:938
-fn	px_srv_start	proxy.server	pkgs	pkgs/proxy	int px_srv_start(px_srv_t *s)	Start every listener, or none: on failure everything is closed again.			pkgs/proxy/server.cx:1424
-fn	px_srv_step	proxy.server	pkgs	pkgs/proxy	int px_srv_step(px_srv_t *s, long timeout_ms)				pkgs/proxy/server.cx:6662
-fn	px_srv_run	proxy.server	pkgs	pkgs/proxy	int px_srv_run(px_srv_t *s)				pkgs/proxy/server.cx:6952
+const	PX_ABORT_PARK_CAP	proxy.server	pkgs	pkgs/proxy	PX_ABORT_PARK_CAP = 32				pkgs/proxy/server.cx:79
+const	PX_ABORT_PARK_MAX_MS	proxy.server	pkgs	pkgs/proxy	PX_ABORT_PARK_MAX_MS = 250				pkgs/proxy/server.cx:82
+const	PX_ABORT_PARK_TICK_MS	proxy.server	pkgs	pkgs/proxy	PX_ABORT_PARK_TICK_MS = 2				pkgs/proxy/server.cx:84
+const	PXS_WAIT_HDR_ROOM	proxy.server	pkgs	pkgs/proxy	PXS_WAIT_HDR_ROOM = 2048	see pxs_c2u_space			pkgs/proxy/server.cx:85
+const	PXS_GRPC_RX_CAP	proxy.server	pkgs	pkgs/proxy	PXS_GRPC_RX_CAP = 32768 + 5				pkgs/proxy/server.cx:88
+const	PX_SRV_HDR_CAP	proxy.server	pkgs	pkgs/proxy	PX_SRV_HDR_CAP = 16896				pkgs/proxy/server.cx:89
+const	PX_TAG_TCP_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_TCP_LISTEN = 1				pkgs/proxy/server.cx:93
+const	PX_TAG_UDP_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_UDP_LISTEN = 2				pkgs/proxy/server.cx:94
+const	PX_TAG_CONN_CLI	proxy.server	pkgs	pkgs/proxy	PX_TAG_CONN_CLI = 3				pkgs/proxy/server.cx:95
+const	PX_TAG_CONN_UP	proxy.server	pkgs	pkgs/proxy	PX_TAG_CONN_UP = 4				pkgs/proxy/server.cx:96
+const	PX_TAG_UDP_UP	proxy.server	pkgs	pkgs/proxy	PX_TAG_UDP_UP = 5				pkgs/proxy/server.cx:97
+const	PX_TAG_S5_UDP	proxy.server	pkgs	pkgs/proxy	PX_TAG_S5_UDP = 6				pkgs/proxy/server.cx:98
+const	PX_TAG_S5_BIND	proxy.server	pkgs	pkgs/proxy	PX_TAG_S5_BIND = 7				pkgs/proxy/server.cx:99
+const	PX_TAG_DNS_UDP	proxy.server	pkgs	pkgs/proxy	PX_TAG_DNS_UDP = 8				pkgs/proxy/server.cx:100
+const	PX_TAG_DNS_TCP	proxy.server	pkgs	pkgs/proxy	PX_TAG_DNS_TCP = 9				pkgs/proxy/server.cx:101
+const	PX_TAG_API_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_API_LISTEN = 10				pkgs/proxy/server.cx:102
+const	PX_TAG_METRICS_LISTEN	proxy.server	pkgs	pkgs/proxy	PX_TAG_METRICS_LISTEN = 11				pkgs/proxy/server.cx:103
+const	PX_TAG_SSH_FWD	proxy.server	pkgs	pkgs/proxy	PX_TAG_SSH_FWD = 12				pkgs/proxy/server.cx:104
+const	PX_ST_FREE	proxy.server	pkgs	pkgs/proxy	PX_ST_FREE = 0				pkgs/proxy/server.cx:108
+const	PX_ST_PP_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_PP_HDR				pkgs/proxy/server.cx:109
+const	PX_ST_TLS_HS	proxy.server	pkgs	pkgs/proxy	PX_ST_TLS_HS				pkgs/proxy/server.cx:110
+const	PX_ST_WS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_WS_HDR				pkgs/proxy/server.cx:111
+const	PX_ST_SNIFF	proxy.server	pkgs	pkgs/proxy	PX_ST_SNIFF				pkgs/proxy/server.cx:112
+const	PX_ST_S5_GREET	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_GREET				pkgs/proxy/server.cx:113
+const	PX_ST_S5_AUTH	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_AUTH				pkgs/proxy/server.cx:114
+const	PX_ST_S5_REQ	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_REQ				pkgs/proxy/server.cx:115
+const	PX_ST_S5_BIND_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_BIND_WAIT				pkgs/proxy/server.cx:116
+const	PX_ST_S4_REQ	proxy.server	pkgs	pkgs/proxy	PX_ST_S4_REQ				pkgs/proxy/server.cx:117
+const	PX_ST_SNI_HELLO	proxy.server	pkgs	pkgs/proxy	PX_ST_SNI_HELLO				pkgs/proxy/server.cx:118
+const	PX_ST_HTTP_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_HTTP_HDR				pkgs/proxy/server.cx:119
+const	PX_ST_SS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_SS_HDR				pkgs/proxy/server.cx:120
+const	PX_ST_TROJAN_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_TROJAN_HDR				pkgs/proxy/server.cx:121
+const	PX_ST_VLESS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_VLESS_HDR				pkgs/proxy/server.cx:122
+const	PX_ST_VMESS_HDR	proxy.server	pkgs	pkgs/proxy	PX_ST_VMESS_HDR				pkgs/proxy/server.cx:123
+const	PX_ST_UDPS	proxy.server	pkgs	pkgs/proxy	PX_ST_UDPS				pkgs/proxy/server.cx:124
+const	PX_ST_DNS_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_DNS_WAIT				pkgs/proxy/server.cx:125
+const	PX_ST_RTCP_BIND_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_RTCP_BIND_WAIT				pkgs/proxy/server.cx:126
+const	PX_ST_MUX_CARRIER	proxy.server	pkgs	pkgs/proxy	PX_ST_MUX_CARRIER				pkgs/proxy/server.cx:127
+const	PX_ST_H2_CARRIER	proxy.server	pkgs	pkgs/proxy	PX_ST_H2_CARRIER				pkgs/proxy/server.cx:128
+const	PX_ST_SSH_CARRIER	proxy.server	pkgs	pkgs/proxy	PX_ST_SSH_CARRIER				pkgs/proxy/server.cx:129
+const	PX_ST_RELAY	proxy.server	pkgs	pkgs/proxy	PX_ST_RELAY				pkgs/proxy/server.cx:130
+const	PX_ST_S5_UDP_CTRL	proxy.server	pkgs	pkgs/proxy	PX_ST_S5_UDP_CTRL				pkgs/proxy/server.cx:131
+const	PX_ST_API_HTTP	proxy.server	pkgs	pkgs/proxy	PX_ST_API_HTTP				pkgs/proxy/server.cx:132
+const	PX_ST_METRICS_HTTP	proxy.server	pkgs	pkgs/proxy	PX_ST_METRICS_HTTP				pkgs/proxy/server.cx:133
+const	PX_ST_DRAIN_CLOSE	proxy.server	pkgs	pkgs/proxy	PX_ST_DRAIN_CLOSE				pkgs/proxy/server.cx:134
+const	PX_ST_CHAIN_WAIT	proxy.server	pkgs	pkgs/proxy	PX_ST_CHAIN_WAIT	the upstream chain is being dialed (c->up_dial); see pxs_chain_wait_step			pkgs/proxy/server.cx:135
+const	PX_DP_NONE	proxy.server	pkgs	pkgs/proxy	PX_DP_NONE = 0				pkgs/proxy/server.cx:139
+const	PX_DP_S5	proxy.server	pkgs	pkgs/proxy	PX_DP_S5 = 1				pkgs/proxy/server.cx:140
+const	PX_DP_S4	proxy.server	pkgs	pkgs/proxy	PX_DP_S4 = 2				pkgs/proxy/server.cx:141
+const	PX_DP_HTTP_CONN	proxy.server	pkgs	pkgs/proxy	PX_DP_HTTP_CONN = 3				pkgs/proxy/server.cx:142
+const	PX_DP_HTTP_PLAIN	proxy.server	pkgs	pkgs/proxy	PX_DP_HTTP_PLAIN = 4				pkgs/proxy/server.cx:143
+const	PX_DP_SNI	proxy.server	pkgs	pkgs/proxy	PX_DP_SNI = 5				pkgs/proxy/server.cx:144
+const	PX_DP_TCP_FWD	proxy.server	pkgs	pkgs/proxy	PX_DP_TCP_FWD = 6				pkgs/proxy/server.cx:145
+const	PX_DP_H2_CONNECT	proxy.server	pkgs	pkgs/proxy	PX_DP_H2_CONNECT = 7				pkgs/proxy/server.cx:146
+const	PX_DP_SS	proxy.server	pkgs	pkgs/proxy	PX_DP_SS = 8				pkgs/proxy/server.cx:147
+const	PX_DP_SSH_DIRECT	proxy.server	pkgs	pkgs/proxy	PX_DP_SSH_DIRECT = 9				pkgs/proxy/server.cx:148
+const	PX_DP_TROJAN	proxy.server	pkgs	pkgs/proxy	PX_DP_TROJAN = 10				pkgs/proxy/server.cx:149
+const	PX_DP_VLESS	proxy.server	pkgs	pkgs/proxy	PX_DP_VLESS = 11				pkgs/proxy/server.cx:150
+const	PX_DP_VMESS	proxy.server	pkgs	pkgs/proxy	PX_DP_VMESS = 12				pkgs/proxy/server.cx:151
+const	PX_UDPS_MAX_ENT	proxy.server	pkgs	pkgs/proxy	PX_UDPS_MAX_ENT = 32				pkgs/proxy/server.cx:155
+type	px_udps_ent_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_udps_ent_t				pkgs/proxy/server.cx:171
+type	px_udps_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_udps_t				pkgs/proxy/server.cx:184
+type	px_buf_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_buf_t				pkgs/proxy/server.cx:190
+type	px_vmess_srv_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_vmess_srv_t	VMess server session.			pkgs/proxy/server.cx:203
+type	px_conn_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_conn_t				pkgs/proxy/server.cx:270
+type	px_svc_rt_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_svc_rt_t				pkgs/proxy/server.cx:302
+type	px_abort_park_ent_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_abort_park_ent_t				pkgs/proxy/server.cx:312
+type	px_abort_park_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_abort_park_t				pkgs/proxy/server.cx:328
+type	px_srv_t	proxy.server	pkgs	pkgs/proxy	typedef struct px_srv_t				pkgs/proxy/server.cx:391
+fn	px_abort_park_init	proxy.server	pkgs	pkgs/proxy	void px_abort_park_init(px_abort_park_t *p)				pkgs/proxy/server.cx:421
+fn	px_abort_park_set_ops	proxy.server	pkgs	pkgs/proxy	void px_abort_park_set_ops(px_abort_park_t *p, px_abort_unacked_fn unacked_fn, px_abort_close_fn close_fn, void *ctx)				pkgs/proxy/server.cx:443
+fn	px_abort_park_set_clock	proxy.server	pkgs	pkgs/proxy	void px_abort_park_set_clock(px_abort_park_t *p, px_abort_now_fn now_fn)				pkgs/proxy/server.cx:450
+fn	px_abort_park_add	proxy.server	pkgs	pkgs/proxy	int px_abort_park_add(px_abort_park_t *p, int fd, long now_ms)	Park an aborting socket when unacknowledged send bytes are > 0 (macOS SO_NWRITE).			pkgs/proxy/server.cx:485
+fn	px_abort_park_add_now	proxy.server	pkgs	pkgs/proxy	int px_abort_park_add_now(px_abort_park_t *p, int fd)	Like px_abort_park_add, reading the clock lazily (only after SO_NWRITE > 0).			pkgs/proxy/server.cx:491
+fn	px_abort_park_tick	proxy.server	pkgs	pkgs/proxy	int px_abort_park_tick(px_abort_park_t *p, long now_ms)	Re-check all parked sockets; abort-close any whose unacked reached 0, errored, hit deadline, or when the clock cannot be read (now_ms < 0: fail closed and abort all parked entries).			pkgs/proxy/server.cx:498
+fn	px_abort_park_wait_ms	proxy.server	pkgs	pkgs/proxy	long px_abort_park_wait_ms(const px_abort_park_t *p, long now_ms)	Recommended poll timeout (ms) while sockets are parked, or -1 when the list is empty.			pkgs/proxy/server.cx:535
+fn	px_abort_park_flush	proxy.server	pkgs	pkgs/proxy	void px_abort_park_flush(px_abort_park_t *p)	Abort-close all parked sockets immediately (used on server close/free/exit).			pkgs/proxy/server.cx:549
+fn	px_srv_new	proxy.server	pkgs	pkgs/proxy	px_srv_t *px_srv_new(const px_cfg_t *cfg, log_logger_t *logger)				pkgs/proxy/server.cx:632
+fn	px_srv_close	proxy.server	pkgs	pkgs/proxy	void px_srv_close(px_srv_t *s)				pkgs/proxy/server.cx:999
+fn	px_srv_free	proxy.server	pkgs	pkgs/proxy	void px_srv_free(px_srv_t *s)				pkgs/proxy/server.cx:1095
+fn	px_srv_stop	proxy.server	pkgs	pkgs/proxy	void px_srv_stop(px_srv_t *s)				pkgs/proxy/server.cx:1126
+fn	px_srv_set_tls_hooks	proxy.server	pkgs	pkgs/proxy	void px_srv_set_tls_hooks(px_srv_t *s, const px_tls_test_hooks_t *hooks)				pkgs/proxy/server.cx:1130
+fn	px_srv_set_test_start_err	proxy.server	pkgs	pkgs/proxy	void px_srv_set_test_start_err(px_srv_t *s, int svc, int err)	Test seam: make px_srv_start fail service SVC (0-based) with ERR, as an L0 call would.			pkgs/proxy/server.cx:1135
+fn	px_srv_unsupported	proxy.server	pkgs	pkgs/proxy	const char *px_srv_unsupported(const px_srv_t *s)	After px_srv_start returned -ENOSYS: the feature this platform lacks, e.g.			pkgs/proxy/server.cx:1141
+fn	px_srv_set_clock_offset	proxy.server	pkgs	pkgs/proxy	void px_srv_set_clock_offset(px_srv_t *s, long offset_sec)				pkgs/proxy/server.cx:1145
+fn	px_srv_bound_port	proxy.server	pkgs	pkgs/proxy	int px_srv_bound_port(const px_srv_t *s, int svc_idx)				pkgs/proxy/server.cx:1153
+fn	px_srv_api_port	proxy.server	pkgs	pkgs/proxy	int px_srv_api_port(const px_srv_t *s)				pkgs/proxy/server.cx:1158
+fn	px_srv_metrics_port	proxy.server	pkgs	pkgs/proxy	int px_srv_metrics_port(const px_srv_t *s)				pkgs/proxy/server.cx:1162
+fn	px_srv_rtcp_bound_port	proxy.server	pkgs	pkgs/proxy	int px_srv_rtcp_bound_port(const px_srv_t *s, int svc_idx, int slot)				pkgs/proxy/server.cx:1166
+fn	px_srv_start	proxy.server	pkgs	pkgs/proxy	int px_srv_start(px_srv_t *s)	Start every listener, or none: on failure everything is closed again.			pkgs/proxy/server.cx:1652
+fn	px_srv_step	proxy.server	pkgs	pkgs/proxy	int px_srv_step(px_srv_t *s, long timeout_ms)				pkgs/proxy/server.cx:6977
+fn	px_srv_run	proxy.server	pkgs	pkgs/proxy	int px_srv_run(px_srv_t *s)				pkgs/proxy/server.cx:7279
 module	proxy.sni	proxy.sni	pkgs	pkgs/proxy	#pragma cx use proxy.sni	RFC 6066/8446 TLS ClientHello SNI extractor for zero-MITM passthrough			pkgs/proxy/sni.cx
 const	PX_SNI_MAX_RECORD	proxy.sni	pkgs	pkgs/proxy	PX_SNI_MAX_RECORD = 16384				pkgs/proxy/sni.cx:16
 const	PX_SNI_MAX_HOST	proxy.sni	pkgs	pkgs/proxy	PX_SNI_MAX_HOST = 255				pkgs/proxy/sni.cx:17
@@ -3712,41 +3727,43 @@ const	RFBK_INSERT	rfb.keymap	pkgs	pkgs/rfb	RFBK_INSERT = 110				pkgs/rfb/keymap.
 const	RFBK_RIGHTMETA	rfb.keymap	pkgs	pkgs/rfb	RFBK_RIGHTMETA = 126				pkgs/rfb/keymap.cx:23
 fn	rfbk_evdev	rfb.keymap	pkgs	pkgs/rfb	int rfbk_evdev(unsigned keysym, int *shift)				pkgs/rfb/keymap.cx:51
 module	rfb.rfb	rfb.rfb	pkgs	pkgs/rfb	#pragma cx use rfb.rfb	RFB/VNC server for a live screen: frame-source + input-sink interface, dirty tiles, Raw/RRE/Hextile, DesktopSize, VNC auth, browser viewer over WebSocket; no third-party code			pkgs/rfb/rfb.cx
-const	RFB_TILE	rfb.rfb	pkgs	pkgs/rfb	RFB_TILE = 16				pkgs/rfb/rfb.cx:72
-const	RFB_MAXCL	rfb.rfb	pkgs	pkgs/rfb	RFB_MAXCL = 32				pkgs/rfb/rfb.cx:73
-const	RFB_ENC_RAW	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_RAW = 0				pkgs/rfb/rfb.cx:74
-const	RFB_ENC_DESKTOPSIZE	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_DESKTOPSIZE = -223				pkgs/rfb/rfb.cx:75
-const	RFB_ENC_CXLOSSY	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_CXLOSSY = 0x43580001	private pseudo-encoding: send every rectangle of 256 pixels or more as JPEG (needs Tight listed)			pkgs/rfb/rfb.cx:76
-const	RFB_ENC_CXPROG	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_CXPROG = 0x43590000	private pseudo-encoding family, low 16 bits = KB per update: progressive pictures.			pkgs/rfb/rfb.cx:77
-const	RFB_ENC_CXSEQ	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_CXSEQ = 0x435A0001	private pseudo-encoding: numbered keys.			pkgs/rfb/rfb.cx:81
-const	RFB_PROG_BW	rfb.rfb	pkgs	pkgs/rfb	RFB_PROG_BW = 128	block that is sharpened at a time			pkgs/rfb/rfb.cx:87
-const	RFB_IN_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_IN_CAP = 1 << 20	one client message (ClientCutText) at most			pkgs/rfb/rfb.cx:88
-const	RFB_HTTP_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_HTTP_CAP = 8192				pkgs/rfb/rfb.cx:89
-const	RFB_SEND_CHUNK	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK = 256 * 1024				pkgs/rfb/rfb.cx:90
-const	RFB_SEND_CHUNK_BLOCKING	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK_BLOCKING = 8192	a blocking socket takes this much once poll says writable			pkgs/rfb/rfb.cx:91
-const	RFB_MAX_DIM	rfb.rfb	pkgs	pkgs/rfb	RFB_MAX_DIM = 16384				pkgs/rfb/rfb.cx:92
-const	RFB_ST_HTTP	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_HTTP = 1				pkgs/rfb/rfb.cx:94
-const	RFB_ST_DRAIN	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DRAIN	send what is queued, then close			pkgs/rfb/rfb.cx:95
-const	RFB_ST_DEAD	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DEAD				pkgs/rfb/rfb.cx:96
-type	rfb_frame	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_frame				pkgs/rfb/rfb.cx:104
-type	rfb_ops	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_ops				pkgs/rfb/rfb.cx:112
-type	rfb_opts	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_opts				pkgs/rfb/rfb.cx:123
-type	rfb_stat	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_stat				pkgs/rfb/rfb.cx:128
-type	rfb_cl	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_cl				pkgs/rfb/rfb.cx:150
-type	rfb_server	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_server				pkgs/rfb/rfb.cx:170
-fn	rfb_damage	rfb.rfb	pkgs	pkgs/rfb	void rfb_damage(rfb_server *s, int x, int y, int w, int h)				pkgs/rfb/rfb.cx:398
-type	rfb_sub	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_sub { unsigned short x, y, w, h; unsigned v; } rfb_sub				pkgs/rfb/rfb.cx:456
-type	rfb_rect	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_rect { int x, y, w, h; } rfb_rect				pkgs/rfb/rfb.cx:651
-fn	rfb_open	rfb.rfb	pkgs	pkgs/rfb	int rfb_open(rfb_server **out, const rfb_opts *o, const rfb_ops *ops)				pkgs/rfb/rfb.cx:1300
-fn	rfb_port	rfb.rfb	pkgs	pkgs/rfb	int rfb_port(const rfb_server *s, int web)				pkgs/rfb/rfb.cx:1329
-fn	rfb_set_view_only	rfb.rfb	pkgs	pkgs/rfb	void rfb_set_view_only(rfb_server *s, int on)				pkgs/rfb/rfb.cx:1335
-fn	rfb_set_interval	rfb.rfb	pkgs	pkgs/rfb	void rfb_set_interval(rfb_server *s, int ms)				pkgs/rfb/rfb.cx:1337
-fn	rfb_clients	rfb.rfb	pkgs	pkgs/rfb	int rfb_clients(const rfb_server *s)				pkgs/rfb/rfb.cx:1345
-fn	rfb_stats	rfb.rfb	pkgs	pkgs/rfb	void rfb_stats(const rfb_server *s, rfb_stat *st)				pkgs/rfb/rfb.cx:1352
-fn	rfb_bell	rfb.rfb	pkgs	pkgs/rfb	int rfb_bell(rfb_server *s)				pkgs/rfb/rfb.cx:1356
-fn	rfb_cut_text	rfb.rfb	pkgs	pkgs/rfb	int rfb_cut_text(rfb_server *s, const char *text, long n)				pkgs/rfb/rfb.cx:1367
-fn	rfb_step	rfb.rfb	pkgs	pkgs/rfb	int rfb_step(rfb_server *s, long timeout_ms)				pkgs/rfb/rfb.cx:1383
-fn	rfb_close	rfb.rfb	pkgs	pkgs/rfb	void rfb_close(rfb_server *s)				pkgs/rfb/rfb.cx:1449
+const	RFB_TILE	rfb.rfb	pkgs	pkgs/rfb	RFB_TILE = 16				pkgs/rfb/rfb.cx:78
+const	RFB_MAXCL	rfb.rfb	pkgs	pkgs/rfb	RFB_MAXCL = 32				pkgs/rfb/rfb.cx:79
+const	RFB_ENC_RAW	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_RAW = 0				pkgs/rfb/rfb.cx:80
+const	RFB_ENC_DESKTOPSIZE	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_DESKTOPSIZE = -223				pkgs/rfb/rfb.cx:81
+const	RFB_ENC_CXLOSSY	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_CXLOSSY = 0x43580001	private pseudo-encoding: send every rectangle of 256 pixels or more as JPEG (needs Tight listed)			pkgs/rfb/rfb.cx:82
+const	RFB_ENC_CXPROG	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_CXPROG = 0x43590000	private pseudo-encoding family, low 16 bits = KB per update: progressive pictures.			pkgs/rfb/rfb.cx:83
+const	RFB_ENC_CXSEQ	rfb.rfb	pkgs	pkgs/rfb	RFB_ENC_CXSEQ = 0x435A0001	private pseudo-encoding: numbered keys.			pkgs/rfb/rfb.cx:87
+const	RFB_PROG_BW	rfb.rfb	pkgs	pkgs/rfb	RFB_PROG_BW = 128	block that is sharpened at a time			pkgs/rfb/rfb.cx:93
+const	RFB_IN_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_IN_CAP = 1 << 20	one client message (ClientCutText) at most			pkgs/rfb/rfb.cx:94
+const	RFB_HTTP_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_HTTP_CAP = 8192				pkgs/rfb/rfb.cx:95
+const	RFB_AUTH_FREE	rfb.rfb	pkgs	pkgs/rfb	RFB_AUTH_FREE = 5				pkgs/rfb/rfb.cx:96
+const	RFB_CTL_CAP	rfb.rfb	pkgs	pkgs/rfb	RFB_CTL_CAP = 4 << 20	acks, pongs, bell, clipboard queued since the output was last empty			pkgs/rfb/rfb.cx:97
+const	RFB_SEND_CHUNK	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK = 256 * 1024				pkgs/rfb/rfb.cx:98
+const	RFB_SEND_CHUNK_BLOCKING	rfb.rfb	pkgs	pkgs/rfb	RFB_SEND_CHUNK_BLOCKING = 8192	a blocking socket takes this much once poll says writable			pkgs/rfb/rfb.cx:99
+const	RFB_MAX_DIM	rfb.rfb	pkgs	pkgs/rfb	RFB_MAX_DIM = 16384				pkgs/rfb/rfb.cx:100
+const	RFB_ST_HTTP	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_HTTP = 1				pkgs/rfb/rfb.cx:102
+const	RFB_ST_DRAIN	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DRAIN	send what is queued, then close			pkgs/rfb/rfb.cx:103
+const	RFB_ST_DEAD	rfb.rfb	pkgs	pkgs/rfb	RFB_ST_DEAD				pkgs/rfb/rfb.cx:104
+type	rfb_frame	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_frame				pkgs/rfb/rfb.cx:112
+type	rfb_ops	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_ops				pkgs/rfb/rfb.cx:120
+type	rfb_opts	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_opts				pkgs/rfb/rfb.cx:131
+type	rfb_stat	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_stat				pkgs/rfb/rfb.cx:136
+type	rfb_cl	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_cl				pkgs/rfb/rfb.cx:159
+type	rfb_server	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_server				pkgs/rfb/rfb.cx:182
+fn	rfb_damage	rfb.rfb	pkgs	pkgs/rfb	void rfb_damage(rfb_server *s, int x, int y, int w, int h)				pkgs/rfb/rfb.cx:427
+type	rfb_sub	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_sub { unsigned short x, y, w, h; unsigned v; } rfb_sub				pkgs/rfb/rfb.cx:485
+type	rfb_rect	rfb.rfb	pkgs	pkgs/rfb	typedef struct rfb_rect { int x, y, w, h; } rfb_rect				pkgs/rfb/rfb.cx:680
+fn	rfb_open	rfb.rfb	pkgs	pkgs/rfb	int rfb_open(rfb_server **out, const rfb_opts *o, const rfb_ops *ops)				pkgs/rfb/rfb.cx:1370
+fn	rfb_port	rfb.rfb	pkgs	pkgs/rfb	int rfb_port(const rfb_server *s, int web)				pkgs/rfb/rfb.cx:1401
+fn	rfb_set_view_only	rfb.rfb	pkgs	pkgs/rfb	void rfb_set_view_only(rfb_server *s, int on)				pkgs/rfb/rfb.cx:1407
+fn	rfb_set_interval	rfb.rfb	pkgs	pkgs/rfb	void rfb_set_interval(rfb_server *s, int ms)				pkgs/rfb/rfb.cx:1409
+fn	rfb_clients	rfb.rfb	pkgs	pkgs/rfb	int rfb_clients(const rfb_server *s)				pkgs/rfb/rfb.cx:1417
+fn	rfb_stats	rfb.rfb	pkgs	pkgs/rfb	void rfb_stats(const rfb_server *s, rfb_stat *st)				pkgs/rfb/rfb.cx:1424
+fn	rfb_bell	rfb.rfb	pkgs	pkgs/rfb	int rfb_bell(rfb_server *s)				pkgs/rfb/rfb.cx:1428
+fn	rfb_cut_text	rfb.rfb	pkgs	pkgs/rfb	int rfb_cut_text(rfb_server *s, const char *text, long n)				pkgs/rfb/rfb.cx:1440
+fn	rfb_step	rfb.rfb	pkgs	pkgs/rfb	int rfb_step(rfb_server *s, long timeout_ms)				pkgs/rfb/rfb.cx:1457
+fn	rfb_close	rfb.rfb	pkgs	pkgs/rfb	void rfb_close(rfb_server *s)				pkgs/rfb/rfb.cx:1523
 module	rfb.vncauth	rfb.vncauth	pkgs	pkgs/rfb	#pragma cx use rfb.vncauth	DES (FIPS 46-3) and RFB VNC Authentication challenge/response; loopback or LAN only; no third-party code			pkgs/rfb/vncauth.cx
 type	rfbva_ks	rfb.vncauth	pkgs	pkgs/rfb	typedef struct rfbva_ks				pkgs/rfb/vncauth.cx:32
 fn	rfbva_des_key	rfb.vncauth	pkgs	pkgs/rfb	void rfbva_des_key(rfbva_ks *ks, const unsigned char key[8])				pkgs/rfb/vncauth.cx:140
@@ -3766,41 +3783,41 @@ fn	scn_find_fold	scan.bytes	pkgs	pkgs/scan	long scn_find_fold(const void *s, lon
 module	sec.redact	sec.redact	pkgs	pkgs/sec	#pragma cx use sec.redact	Log and credential redaction (URL query/token/secret)			pkgs/sec/redact.cx
 type	RdRule	sec.redact	pkgs	pkgs/sec	typedef struct RdRule	Replacement rule, in application order.			pkgs/sec/redact.cx:51
 fn	rd_apply	sec.redact	pkgs	pkgs/sec	long rd_apply(const char *in, char *out, long cap, int *which_failed)	Apply every rule to IN, writing into OUT.			pkgs/sec/redact.cx:73
-module	sqlite.amalg	sqlite.amalg	pkgs	pkgs/sqlite	#pragma cx use sqlite.amalg	SQLite statically compiled from the vendored amalgamation (pkgs/sqlite/amalg/sqlite-cx.c, built with the program, --via-tape, cx >= 0.5.157); the sq_* API of sqlite.db; SQLite's own locks, per transac...			pkgs/sqlite/amalg.cx
-const	SQ_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_READONLY = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:31
-const	SQ_INT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_INT = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:32
-const	SQ_E_NOLIB	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOLIB = -1	kept for API parity with sqlite.db; never returned here			pkgs/sqlite/amalg.cx:33
-const	SQ_E_OPEN	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OPEN = -2	cannot open (missing file, permission, not a database)			pkgs/sqlite/amalg.cx:34
-const	SQ_E_SQL	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_SQL = -3	SQL text rejected (syntax, unknown table or column)			pkgs/sqlite/amalg.cx:35
-const	SQ_E_CONSTRAINT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_CONSTRAINT = -4	UNIQUE / NOT NULL / CHECK / FK violated			pkgs/sqlite/amalg.cx:36
-const	SQ_E_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_READONLY = -5	write on a read-only connection			pkgs/sqlite/amalg.cx:37
-const	SQ_E_BUSY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_BUSY = -6	another connection holds the lock this statement needs			pkgs/sqlite/amalg.cx:38
-const	SQ_E_ARG	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_ARG = -7	bad argument: null handle, bind index out of range, misuse			pkgs/sqlite/amalg.cx:39
-const	SQ_E_NOMEM	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOMEM = -8	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:40
-const	SQ_E_OTHER	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OTHER = -9	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:41
-type	sq_db	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_db { void *h; int last; } sq_db				pkgs/sqlite/amalg.cx:44
-type	sq_stmt	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_stmt { sq_db *db; void *h; } sq_stmt				pkgs/sqlite/amalg.cx:45
-fn	sq_libversion	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_libversion(void)				pkgs/sqlite/amalg.cx:71
-fn	sq_open	sqlite.amalg	pkgs	pkgs/sqlite	int sq_open(const char *path, int flags, sq_db **out)				pkgs/sqlite/amalg.cx:76
-fn	sq_close	sqlite.amalg	pkgs	pkgs/sqlite	int sq_close(sq_db *db)				pkgs/sqlite/amalg.cx:99
-fn	sq_busy_timeout	sqlite.amalg	pkgs	pkgs/sqlite	int sq_busy_timeout(sq_db *db, int ms)	How long a statement waits for a lock, in milliseconds, before it returns SQ_E_BUSY.			pkgs/sqlite/amalg.cx:109
-fn	sq_errcode	sqlite.amalg	pkgs	pkgs/sqlite	int sq_errcode(sq_db *db)				pkgs/sqlite/amalg.cx:115
-fn	sq_errmsg	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_errmsg(sq_db *db)				pkgs/sqlite/amalg.cx:116
-fn	sq_prepare	sqlite.amalg	pkgs	pkgs/sqlite	int sq_prepare(sq_db *db, const char *sql, sq_stmt **out)				pkgs/sqlite/amalg.cx:123
-fn	sq_finalize	sqlite.amalg	pkgs	pkgs/sqlite	int sq_finalize(sq_stmt *st)				pkgs/sqlite/amalg.cx:140
-fn	sq_bind_text	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_text(sq_stmt *st, int idx, const char *s, long n)	index is 1-based, as in SQL '?' order			pkgs/sqlite/amalg.cx:149
-fn	sq_bind_i64	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_i64(sq_stmt *st, int idx, long v)				pkgs/sqlite/amalg.cx:156
-fn	sq_bind_null	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_null(sq_stmt *st, int idx)				pkgs/sqlite/amalg.cx:161
-fn	sq_step	sqlite.amalg	pkgs	pkgs/sqlite	int sq_step(sq_stmt *st)	1: a row is ready; 0: done; negative: SQ_E_*			pkgs/sqlite/amalg.cx:168
-fn	sq_reset	sqlite.amalg	pkgs	pkgs/sqlite	int sq_reset(sq_stmt *st)	rewind and drop bindings so the statement can be bound and run again			pkgs/sqlite/amalg.cx:179
-fn	sq_run	sqlite.amalg	pkgs	pkgs/sqlite	long sq_run(sq_stmt *st)	stmt.run: step to completion, reset; rows changed (>= 0) or SQ_E_*			pkgs/sqlite/amalg.cx:189
-fn	sq_last_rowid	sqlite.amalg	pkgs	pkgs/sqlite	long sq_last_rowid(sq_db *db)				pkgs/sqlite/amalg.cx:200
-fn	sq_col_count	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_count(sq_stmt *st)				pkgs/sqlite/amalg.cx:204
-fn	sq_col_type	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_type(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:208
-fn	sq_col_i64	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_i64(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:212
-fn	sq_col_text	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_text(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:216
-fn	sq_col_len	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_len(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:220
-fn	sq_col_name	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_name(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:224
+module	sqlite.amalg	sqlite.amalg	pkgs	pkgs/sqlite	#pragma cx use sqlite.amalg	SQLite statically compiled from the vendored amalgamation (pkgs/sqlite/amalg/sqlite-cx.c, built with the program, cx >= 0.5.160); the sq_* API of sqlite.db; SQLite's own locks, per transaction and sha...			pkgs/sqlite/amalg.cx
+const	SQ_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_READONLY = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:30
+const	SQ_INT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_INT = 1	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:31
+const	SQ_E_NOLIB	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOLIB = -1	kept for API parity with sqlite.db; never returned here			pkgs/sqlite/amalg.cx:32
+const	SQ_E_OPEN	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OPEN = -2	cannot open (missing file, permission, not a database)			pkgs/sqlite/amalg.cx:33
+const	SQ_E_SQL	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_SQL = -3	SQL text rejected (syntax, unknown table or column)			pkgs/sqlite/amalg.cx:34
+const	SQ_E_CONSTRAINT	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_CONSTRAINT = -4	UNIQUE / NOT NULL / CHECK / FK violated			pkgs/sqlite/amalg.cx:35
+const	SQ_E_READONLY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_READONLY = -5	write on a read-only connection			pkgs/sqlite/amalg.cx:36
+const	SQ_E_BUSY	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_BUSY = -6	another connection holds the lock this statement needs			pkgs/sqlite/amalg.cx:37
+const	SQ_E_ARG	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_ARG = -7	bad argument: null handle, bind index out of range, misuse			pkgs/sqlite/amalg.cx:38
+const	SQ_E_NOMEM	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_NOMEM = -8	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:39
+const	SQ_E_OTHER	sqlite.amalg	pkgs	pkgs/sqlite	SQ_E_OTHER = -9	sqlite.amalg: the sq_* API of sqlite.db over a statically compiled SQLite, no library to install.			pkgs/sqlite/amalg.cx:40
+type	sq_db	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_db { void *h; int last; } sq_db				pkgs/sqlite/amalg.cx:43
+type	sq_stmt	sqlite.amalg	pkgs	pkgs/sqlite	typedef struct sq_stmt { sq_db *db; void *h; } sq_stmt				pkgs/sqlite/amalg.cx:44
+fn	sq_libversion	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_libversion(void)				pkgs/sqlite/amalg.cx:70
+fn	sq_open	sqlite.amalg	pkgs	pkgs/sqlite	int sq_open(const char *path, int flags, sq_db **out)				pkgs/sqlite/amalg.cx:75
+fn	sq_close	sqlite.amalg	pkgs	pkgs/sqlite	int sq_close(sq_db *db)				pkgs/sqlite/amalg.cx:98
+fn	sq_busy_timeout	sqlite.amalg	pkgs	pkgs/sqlite	int sq_busy_timeout(sq_db *db, int ms)	How long a statement waits for a lock, in milliseconds, before it returns SQ_E_BUSY.			pkgs/sqlite/amalg.cx:108
+fn	sq_errcode	sqlite.amalg	pkgs	pkgs/sqlite	int sq_errcode(sq_db *db)				pkgs/sqlite/amalg.cx:114
+fn	sq_errmsg	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_errmsg(sq_db *db)				pkgs/sqlite/amalg.cx:115
+fn	sq_prepare	sqlite.amalg	pkgs	pkgs/sqlite	int sq_prepare(sq_db *db, const char *sql, sq_stmt **out)				pkgs/sqlite/amalg.cx:122
+fn	sq_finalize	sqlite.amalg	pkgs	pkgs/sqlite	int sq_finalize(sq_stmt *st)				pkgs/sqlite/amalg.cx:139
+fn	sq_bind_text	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_text(sq_stmt *st, int idx, const char *s, long n)	index is 1-based, as in SQL '?' order			pkgs/sqlite/amalg.cx:148
+fn	sq_bind_i64	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_i64(sq_stmt *st, int idx, long v)				pkgs/sqlite/amalg.cx:155
+fn	sq_bind_null	sqlite.amalg	pkgs	pkgs/sqlite	int sq_bind_null(sq_stmt *st, int idx)				pkgs/sqlite/amalg.cx:160
+fn	sq_step	sqlite.amalg	pkgs	pkgs/sqlite	int sq_step(sq_stmt *st)	1: a row is ready; 0: done; negative: SQ_E_*			pkgs/sqlite/amalg.cx:167
+fn	sq_reset	sqlite.amalg	pkgs	pkgs/sqlite	int sq_reset(sq_stmt *st)	rewind and drop bindings so the statement can be bound and run again			pkgs/sqlite/amalg.cx:178
+fn	sq_run	sqlite.amalg	pkgs	pkgs/sqlite	long sq_run(sq_stmt *st)	stmt.run: step to completion, reset; rows changed (>= 0) or SQ_E_*			pkgs/sqlite/amalg.cx:188
+fn	sq_last_rowid	sqlite.amalg	pkgs	pkgs/sqlite	long sq_last_rowid(sq_db *db)				pkgs/sqlite/amalg.cx:199
+fn	sq_col_count	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_count(sq_stmt *st)				pkgs/sqlite/amalg.cx:203
+fn	sq_col_type	sqlite.amalg	pkgs	pkgs/sqlite	int sq_col_type(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:207
+fn	sq_col_i64	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_i64(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:211
+fn	sq_col_text	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_text(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:215
+fn	sq_col_len	sqlite.amalg	pkgs	pkgs/sqlite	long sq_col_len(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:219
+fn	sq_col_name	sqlite.amalg	pkgs	pkgs/sqlite	const char *sq_col_name(sq_stmt *st, int c)				pkgs/sqlite/amalg.cx:223
 module	sqlite.db	sqlite.db	pkgs	pkgs/sqlite	#pragma cx use sqlite.db	SQLite3 wrapper loading the system's library at run time (sys.ffi): winsqlite3.dll on Windows, libsqlite3 on macOS; a static Linux image cannot dlopen and gets SQ_E_NOLIB (use sqlite.amalg there)			pkgs/sqlite/db.cx
 const	SQ_READONLY	sqlite.db	pkgs	pkgs/sqlite	SQ_READONLY = 1	ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).			pkgs/sqlite/db.cx:11
 const	SQ_INT	sqlite.db	pkgs	pkgs/sqlite	SQ_INT = 1	ext.sqlite: libsqlite3 through sys.ffi, an extension package (outside the compile closure).			pkgs/sqlite/db.cx:12
@@ -4379,68 +4396,68 @@ const	VMH_EC_SYSREG	vm.hvf	pkgs	pkgs/vm	VMH_EC_SYSREG = 0x18	ESR_ELx.EC values t
 const	VMH_EC_IABT_LOW	vm.hvf	pkgs	pkgs/vm	VMH_EC_IABT_LOW = 0x20	ESR_ELx.EC values the run loop meets			pkgs/vm/hvf.cx:78
 const	VMH_EC_DABT_LOW	vm.hvf	pkgs	pkgs/vm	VMH_EC_DABT_LOW = 0x24	ESR_ELx.EC values the run loop meets			pkgs/vm/hvf.cx:79
 const	VMH_EC_BRK64	vm.hvf	pkgs	pkgs/vm	VMH_EC_BRK64 = 0x3c	ESR_ELx.EC values the run loop meets			pkgs/vm/hvf.cx:80
-type	vmh_api	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_api				pkgs/vm/hvf.cx:169
-type	vmh_vm	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_vm				pkgs/vm/hvf.cx:178
-type	vmh_vcpu	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_vcpu				pkgs/vm/hvf.cx:185
-fn	vmh_supported	vm.hvf	pkgs	pkgs/vm	int vmh_supported(void)	1 when this build runs on macOS arm64 (the only Hypervisor.framework target here), else 0.			pkgs/vm/hvf.cx:188
-fn	vmh_open	vm.hvf	pkgs	pkgs/vm	int vmh_open(vmh_vm *vm)	Create the process's VM (Hypervisor.framework allows one per process) into VM.			pkgs/vm/hvf.cx:302
-fn	vmh_mem_alloc	vm.hvf	pkgs	pkgs/vm	int vmh_mem_alloc(long n, unsigned char **p)	N bytes of anonymous private RAM, rounded up to 16 KiB (the Apple silicon page), into *P.			pkgs/vm/hvf.cx:315
-fn	vmh_mem_free	vm.hvf	pkgs	pkgs/vm	int vmh_mem_free(void *p, long n)	Release memory from vmh_mem_alloc (N as passed there).			pkgs/vm/hvf.cx:330
-fn	vmh_map	vm.hvf	pkgs	pkgs/vm	int vmh_map(vmh_vm *vm, void *host, uint64_t gpa, uint64_t n, int prot)	Map N bytes of host memory HOST at guest-physical GPA with PROT (VMH_MEM_*).			pkgs/vm/hvf.cx:339
-fn	vmh_unmap	vm.hvf	pkgs	pkgs/vm	int vmh_unmap(vmh_vm *vm, uint64_t gpa, uint64_t n)				pkgs/vm/hvf.cx:345
-fn	vmh_protect	vm.hvf	pkgs	pkgs/vm	int vmh_protect(vmh_vm *vm, uint64_t gpa, uint64_t n, int prot)	Change the guest access rights of a mapped range (e.g.			pkgs/vm/hvf.cx:351
-fn	vmh_gic_sizes	vm.hvf	pkgs	pkgs/vm	int vmh_gic_sizes(vmh_vm *vm, uint64_t *dist, uint64_t *redist_region, uint64_t *redist_one)	Region sizes the in-kernel GICv3 needs: distributor, whole redistributor region, one vCPU's redistributor.			pkgs/vm/hvf.cx:358
-fn	vmh_gic_want_msi	vm.hvf	pkgs	pkgs/vm	void vmh_gic_want_msi(uint64_t gpa, uint32_t intid, uint32_t n)				pkgs/vm/hvf.cx:380
-fn	vmh_gic_send_msi	vm.hvf	pkgs	pkgs/vm	int vmh_gic_send_msi(vmh_vm *vm, uint64_t addr, uint32_t intid)	A device's message: INTID written to the frame's doorbell at ADDR.			pkgs/vm/hvf.cx:387
-fn	vmh_gic_create	vm.hvf	pkgs	pkgs/vm	int vmh_gic_create(vmh_vm *vm, uint64_t dist_gpa, uint64_t redist_gpa)	Create the in-kernel GICv3 with its distributor at DIST_GPA and redistributors at REDIST_GPA.			pkgs/vm/hvf.cx:394
-fn	vmh_gic_spi	vm.hvf	pkgs	pkgs/vm	int vmh_gic_spi(vmh_vm *vm, uint32_t intid, int level)	Drive shared peripheral interrupt INTID (32..) of the in-kernel GIC to LEVEL.			pkgs/vm/hvf.cx:419
-fn	vmh_vcpu_create	vm.hvf	pkgs	pkgs/vm	int vmh_vcpu_create(vmh_vm *vm, vmh_vcpu *c)	Create a vCPU of VM into C.			pkgs/vm/hvf.cx:426
-fn	vmh_run	vm.hvf	pkgs	pkgs/vm	int vmh_run(vmh_vcpu *c)				pkgs/vm/hvf.cx:439
-fn	vmh_get_reg	vm.hvf	pkgs	pkgs/vm	int vmh_get_reg(vmh_vcpu *c, int reg, uint64_t *v)				pkgs/vm/hvf.cx:444
-fn	vmh_set_reg	vm.hvf	pkgs	pkgs/vm	int vmh_set_reg(vmh_vcpu *c, int reg, uint64_t v)				pkgs/vm/hvf.cx:449
-fn	vmh_get_sys_reg	vm.hvf	pkgs	pkgs/vm	int vmh_get_sys_reg(vmh_vcpu *c, uint16_t reg, uint64_t *v)				pkgs/vm/hvf.cx:454
-fn	vmh_set_sys_reg	vm.hvf	pkgs	pkgs/vm	int vmh_set_sys_reg(vmh_vcpu *c, uint16_t reg, uint64_t v)				pkgs/vm/hvf.cx:459
-fn	vmh_irq	vm.hvf	pkgs	pkgs/vm	int vmh_irq(vmh_vcpu *c, int fiq, int pending)	Assert (PENDING 1) or clear the vCPU's IRQ (FIQ 0) or FIQ (FIQ 1) line.			pkgs/vm/hvf.cx:466
-fn	vmh_vtimer_mask	vm.hvf	pkgs	pkgs/vm	int vmh_vtimer_mask(vmh_vcpu *c, int masked)	After a VMH_EXIT_VTIMER the framework masks the virtual timer; unmask once it is handled.			pkgs/vm/hvf.cx:472
-fn	vmh_gic_get_dist	vm.hvf	pkgs	pkgs/vm	int vmh_gic_get_dist(uint32_t reg, uint64_t *v)	Read-only diagnostics (the guest must not be running on another thread for a stable read): a distributor register by its architectural offset, a redistributor register (offset from the redistributor f...			pkgs/vm/hvf.cx:482
-fn	vmh_gic_get_redist	vm.hvf	pkgs	pkgs/vm	int vmh_gic_get_redist(vmh_vcpu *c, uint32_t reg, uint64_t *v)				pkgs/vm/hvf.cx:486
-fn	vmh_gic_get_icc	vm.hvf	pkgs	pkgs/vm	int vmh_gic_get_icc(vmh_vcpu *c, uint32_t reg, uint64_t *v)				pkgs/vm/hvf.cx:491
-fn	vmh_vtimer_masked	vm.hvf	pkgs	pkgs/vm	int vmh_vtimer_masked(vmh_vcpu *c, int *masked)				pkgs/vm/hvf.cx:496
-fn	vmh_irq_pending	vm.hvf	pkgs	pkgs/vm	int vmh_irq_pending(vmh_vcpu *c, int fiq, int *pending)				pkgs/vm/hvf.cx:505
-fn	vmh_kick	vm.hvf	pkgs	pkgs/vm	int vmh_kick(vmh_vcpu **cs, int n)	Force the N vCPUs in CS out of vmh_run (they exit with VMH_EXIT_CANCELED).			pkgs/vm/hvf.cx:516
-fn	vmh_vcount	vm.hvf	pkgs	pkgs/vm	int vmh_vcount(vmh_vcpu *c, uint64_t *now)	The guest's virtual counter now (CNTVCT_EL0 = mach_absolute_time() - vtimer offset).			pkgs/vm/hvf.cx:528
-fn	vmh_mutex_init	vm.hvf	pkgs	pkgs/vm	int vmh_mutex_init(uint64_t *m)	Host threads and a mutex, for a machine with several vCPUs (each runs on its own thread).			pkgs/vm/hvf.cx:542
-fn	vmh_mutex_lock	vm.hvf	pkgs	pkgs/vm	void vmh_mutex_lock(uint64_t *m)				pkgs/vm/hvf.cx:546
-fn	vmh_mutex_unlock	vm.hvf	pkgs	pkgs/vm	void vmh_mutex_unlock(uint64_t *m)				pkgs/vm/hvf.cx:547
-fn	vmh_thread_start	vm.hvf	pkgs	pkgs/vm	int vmh_thread_start(void **t, void *fn, void *arg)				pkgs/vm/hvf.cx:548
-fn	vmh_thread_join	vm.hvf	pkgs	pkgs/vm	void vmh_thread_join(void *t)				pkgs/vm/hvf.cx:552
-fn	vmh_gic_set_icc	vm.hvf	pkgs	pkgs/vm	int vmh_gic_set_icc(vmh_vcpu *c, uint32_t reg, uint64_t v)	A CPU interface register of the in-kernel GIC (REG: op0<<14|op1<<11|CRn<<7|CRm<<3|op2).			pkgs/vm/hvf.cx:557
-fn	vmh_vtimer_offset	vm.hvf	pkgs	pkgs/vm	int vmh_vtimer_offset(vmh_vcpu *c, uint64_t *off)	The guest's virtual counter now, and its offset (CNTVCT = host counter - offset).			pkgs/vm/hvf.cx:566
-fn	vmh_set_vtimer_offset	vm.hvf	pkgs	pkgs/vm	int vmh_set_vtimer_offset(vmh_vcpu *c, uint64_t off)				pkgs/vm/hvf.cx:570
-fn	vmh_host_ticks	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_host_ticks(void)	The host counter (mach_absolute_time).			pkgs/vm/hvf.cx:576
-fn	vmh_get_simd	vm.hvf	pkgs	pkgs/vm	int vmh_get_simd(vmh_vcpu *c, int reg, unsigned char *q)	Q0..Q31 as 16 bytes each.			pkgs/vm/hvf.cx:582
-fn	vmh_set_simd	vm.hvf	pkgs	pkgs/vm	int vmh_set_simd(vmh_vcpu *c, int reg, const unsigned char *q)				pkgs/vm/hvf.cx:606
-fn	vmh_gic_state	vm.hvf	pkgs	pkgs/vm	long vmh_gic_state(vmh_vm *vm, unsigned char *dst, long cap)	The in-kernel GIC's state (distributor, redistributors, CPU interfaces) as bytes: with DST 0 the size, else DST (CAP bytes) is filled and the size returned.			pkgs/vm/hvf.cx:617
-fn	vmh_gic_set_state	vm.hvf	pkgs	pkgs/vm	int vmh_gic_set_state(vmh_vm *vm, const unsigned char *p, long n)				pkgs/vm/hvf.cx:632
-fn	vmh_ticks_ns	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_ticks_ns(uint64_t ticks)	Counter ticks to nanoseconds (the counter runs at the mach_absolute_time rate).			pkgs/vm/hvf.cx:639
-fn	vmh_usleep	vm.hvf	pkgs	pkgs/vm	void vmh_usleep(uint32_t us)	Sleep US microseconds on the host.			pkgs/vm/hvf.cx:645
-type	vmh_kicker	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_kicker	vmh_run comes back (VMH_EXIT_CANCELED) even while the guest spins without exits.			pkgs/vm/hvf.cx:660
-fn	vmh_kicker_start_watch	vm.hvf	pkgs	pkgs/vm	int vmh_kicker_start_watch(vmh_kicker *k, vmh_vcpu *c, uint32_t period_us, volatile long *prog, volatile long *phase, volatile long *info)				pkgs/vm/hvf.cx:689
-fn	vmh_kicker_start	vm.hvf	pkgs	pkgs/vm	int vmh_kicker_start(vmh_kicker *k, vmh_vcpu *c, uint32_t period_us)				pkgs/vm/hvf.cx:702
-fn	vmh_kicker_stop	vm.hvf	pkgs	pkgs/vm	void vmh_kicker_stop(vmh_kicker *k)				pkgs/vm/hvf.cx:712
-fn	vmh_vcpu_close	vm.hvf	pkgs	pkgs/vm	void vmh_vcpu_close(vmh_vcpu *c)				pkgs/vm/hvf.cx:719
-fn	vmh_close	vm.hvf	pkgs	pkgs/vm	void vmh_close(vmh_vm *vm)				pkgs/vm/hvf.cx:726
-fn	vmh_exit_reason	vm.hvf	pkgs	pkgs/vm	int vmh_exit_reason(const vmh_vcpu *c)				pkgs/vm/hvf.cx:740
-fn	vmh_exit_syndrome	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_exit_syndrome(const vmh_vcpu *c)				pkgs/vm/hvf.cx:747
-fn	vmh_exit_va	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_exit_va(const vmh_vcpu *c)				pkgs/vm/hvf.cx:748
-fn	vmh_exit_pa	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_exit_pa(const vmh_vcpu *c)				pkgs/vm/hvf.cx:749
-fn	vmh_esr_class	vm.hvf	pkgs	pkgs/vm	int vmh_esr_class(uint64_t esr)				pkgs/vm/hvf.cx:752
-fn	vmh_esr_imm16	vm.hvf	pkgs	pkgs/vm	int vmh_esr_imm16(uint64_t esr)	HVC/SMC/BRK immediate (ISS[15:0]).			pkgs/vm/hvf.cx:755
-type	vmh_mmio	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_mmio				pkgs/vm/hvf.cx:764
-fn	vmh_mmio_decode	vm.hvf	pkgs	pkgs/vm	int vmh_mmio_decode(uint64_t esr, vmh_mmio *m)	Decode a data abort syndrome (EC 0x24) into M.			pkgs/vm/hvf.cx:768
-fn	vmh_mmio_store_value	vm.hvf	pkgs	pkgs/vm	int vmh_mmio_store_value(vmh_vcpu *c, const vmh_mmio *m, uint64_t *v)	Read the value a decoded MMIO store writes (XZR reads 0), truncated to its size.			pkgs/vm/hvf.cx:783
-fn	vmh_skip	vm.hvf	pkgs	pkgs/vm	int vmh_skip(vmh_vcpu *c)	Step PC over the 4-byte instruction that trapped (data aborts, WFx, MSR/MRS traps).			pkgs/vm/hvf.cx:798
-fn	vmh_mmio_load_done	vm.hvf	pkgs	pkgs/vm	int vmh_mmio_load_done(vmh_vcpu *c, const vmh_mmio *m, uint64_t v)	Complete a decoded MMIO load with V (sign- or zero-extended per M), skip the instruction.			pkgs/vm/hvf.cx:806
+type	vmh_api	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_api				pkgs/vm/hvf.cx:162
+type	vmh_vm	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_vm				pkgs/vm/hvf.cx:171
+type	vmh_vcpu	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_vcpu				pkgs/vm/hvf.cx:178
+fn	vmh_supported	vm.hvf	pkgs	pkgs/vm	int vmh_supported(void)	1 when this build runs on macOS arm64 (the only Hypervisor.framework target here), else 0.			pkgs/vm/hvf.cx:181
+fn	vmh_open	vm.hvf	pkgs	pkgs/vm	int vmh_open(vmh_vm *vm)	Create the process's VM (Hypervisor.framework allows one per process) into VM.			pkgs/vm/hvf.cx:295
+fn	vmh_mem_alloc	vm.hvf	pkgs	pkgs/vm	int vmh_mem_alloc(long n, unsigned char **p)	N bytes of anonymous private RAM, rounded up to 16 KiB (the Apple silicon page), into *P.			pkgs/vm/hvf.cx:308
+fn	vmh_mem_free	vm.hvf	pkgs	pkgs/vm	int vmh_mem_free(void *p, long n)	Release memory from vmh_mem_alloc (N as passed there).			pkgs/vm/hvf.cx:323
+fn	vmh_map	vm.hvf	pkgs	pkgs/vm	int vmh_map(vmh_vm *vm, void *host, uint64_t gpa, uint64_t n, int prot)	Map N bytes of host memory HOST at guest-physical GPA with PROT (VMH_MEM_*).			pkgs/vm/hvf.cx:332
+fn	vmh_unmap	vm.hvf	pkgs	pkgs/vm	int vmh_unmap(vmh_vm *vm, uint64_t gpa, uint64_t n)				pkgs/vm/hvf.cx:338
+fn	vmh_protect	vm.hvf	pkgs	pkgs/vm	int vmh_protect(vmh_vm *vm, uint64_t gpa, uint64_t n, int prot)	Change the guest access rights of a mapped range (e.g.			pkgs/vm/hvf.cx:344
+fn	vmh_gic_sizes	vm.hvf	pkgs	pkgs/vm	int vmh_gic_sizes(vmh_vm *vm, uint64_t *dist, uint64_t *redist_region, uint64_t *redist_one)	Region sizes the in-kernel GICv3 needs: distributor, whole redistributor region, one vCPU's redistributor.			pkgs/vm/hvf.cx:351
+fn	vmh_gic_want_msi	vm.hvf	pkgs	pkgs/vm	void vmh_gic_want_msi(uint64_t gpa, uint32_t intid, uint32_t n)				pkgs/vm/hvf.cx:373
+fn	vmh_gic_send_msi	vm.hvf	pkgs	pkgs/vm	int vmh_gic_send_msi(vmh_vm *vm, uint64_t addr, uint32_t intid)	A device's message: INTID written to the frame's doorbell at ADDR.			pkgs/vm/hvf.cx:380
+fn	vmh_gic_create	vm.hvf	pkgs	pkgs/vm	int vmh_gic_create(vmh_vm *vm, uint64_t dist_gpa, uint64_t redist_gpa)	Create the in-kernel GICv3 with its distributor at DIST_GPA and redistributors at REDIST_GPA.			pkgs/vm/hvf.cx:387
+fn	vmh_gic_spi	vm.hvf	pkgs	pkgs/vm	int vmh_gic_spi(vmh_vm *vm, uint32_t intid, int level)	Drive shared peripheral interrupt INTID (32..) of the in-kernel GIC to LEVEL.			pkgs/vm/hvf.cx:412
+fn	vmh_vcpu_create	vm.hvf	pkgs	pkgs/vm	int vmh_vcpu_create(vmh_vm *vm, vmh_vcpu *c)	Create a vCPU of VM into C.			pkgs/vm/hvf.cx:419
+fn	vmh_run	vm.hvf	pkgs	pkgs/vm	int vmh_run(vmh_vcpu *c)				pkgs/vm/hvf.cx:432
+fn	vmh_get_reg	vm.hvf	pkgs	pkgs/vm	int vmh_get_reg(vmh_vcpu *c, int reg, uint64_t *v)				pkgs/vm/hvf.cx:437
+fn	vmh_set_reg	vm.hvf	pkgs	pkgs/vm	int vmh_set_reg(vmh_vcpu *c, int reg, uint64_t v)				pkgs/vm/hvf.cx:442
+fn	vmh_get_sys_reg	vm.hvf	pkgs	pkgs/vm	int vmh_get_sys_reg(vmh_vcpu *c, uint16_t reg, uint64_t *v)				pkgs/vm/hvf.cx:447
+fn	vmh_set_sys_reg	vm.hvf	pkgs	pkgs/vm	int vmh_set_sys_reg(vmh_vcpu *c, uint16_t reg, uint64_t v)				pkgs/vm/hvf.cx:452
+fn	vmh_irq	vm.hvf	pkgs	pkgs/vm	int vmh_irq(vmh_vcpu *c, int fiq, int pending)	Assert (PENDING 1) or clear the vCPU's IRQ (FIQ 0) or FIQ (FIQ 1) line.			pkgs/vm/hvf.cx:459
+fn	vmh_vtimer_mask	vm.hvf	pkgs	pkgs/vm	int vmh_vtimer_mask(vmh_vcpu *c, int masked)	After a VMH_EXIT_VTIMER the framework masks the virtual timer; unmask once it is handled.			pkgs/vm/hvf.cx:465
+fn	vmh_gic_get_dist	vm.hvf	pkgs	pkgs/vm	int vmh_gic_get_dist(uint32_t reg, uint64_t *v)	Read-only diagnostics (the guest must not be running on another thread for a stable read): a distributor register by its architectural offset, a redistributor register (offset from the redistributor f...			pkgs/vm/hvf.cx:475
+fn	vmh_gic_get_redist	vm.hvf	pkgs	pkgs/vm	int vmh_gic_get_redist(vmh_vcpu *c, uint32_t reg, uint64_t *v)				pkgs/vm/hvf.cx:479
+fn	vmh_gic_get_icc	vm.hvf	pkgs	pkgs/vm	int vmh_gic_get_icc(vmh_vcpu *c, uint32_t reg, uint64_t *v)				pkgs/vm/hvf.cx:484
+fn	vmh_vtimer_masked	vm.hvf	pkgs	pkgs/vm	int vmh_vtimer_masked(vmh_vcpu *c, int *masked)				pkgs/vm/hvf.cx:489
+fn	vmh_irq_pending	vm.hvf	pkgs	pkgs/vm	int vmh_irq_pending(vmh_vcpu *c, int fiq, int *pending)				pkgs/vm/hvf.cx:498
+fn	vmh_kick	vm.hvf	pkgs	pkgs/vm	int vmh_kick(vmh_vcpu **cs, int n)	Force the N vCPUs in CS out of vmh_run (they exit with VMH_EXIT_CANCELED).			pkgs/vm/hvf.cx:509
+fn	vmh_vcount	vm.hvf	pkgs	pkgs/vm	int vmh_vcount(vmh_vcpu *c, uint64_t *now)	The guest's virtual counter now (CNTVCT_EL0 = mach_absolute_time() - vtimer offset).			pkgs/vm/hvf.cx:521
+fn	vmh_mutex_init	vm.hvf	pkgs	pkgs/vm	int vmh_mutex_init(uint64_t *m)	Host threads and a mutex, for a machine with several vCPUs (each runs on its own thread).			pkgs/vm/hvf.cx:535
+fn	vmh_mutex_lock	vm.hvf	pkgs	pkgs/vm	void vmh_mutex_lock(uint64_t *m)				pkgs/vm/hvf.cx:539
+fn	vmh_mutex_unlock	vm.hvf	pkgs	pkgs/vm	void vmh_mutex_unlock(uint64_t *m)				pkgs/vm/hvf.cx:540
+fn	vmh_thread_start	vm.hvf	pkgs	pkgs/vm	int vmh_thread_start(void **t, void *fn, void *arg)				pkgs/vm/hvf.cx:541
+fn	vmh_thread_join	vm.hvf	pkgs	pkgs/vm	void vmh_thread_join(void *t)				pkgs/vm/hvf.cx:545
+fn	vmh_gic_set_icc	vm.hvf	pkgs	pkgs/vm	int vmh_gic_set_icc(vmh_vcpu *c, uint32_t reg, uint64_t v)	A CPU interface register of the in-kernel GIC (REG: op0<<14|op1<<11|CRn<<7|CRm<<3|op2).			pkgs/vm/hvf.cx:550
+fn	vmh_vtimer_offset	vm.hvf	pkgs	pkgs/vm	int vmh_vtimer_offset(vmh_vcpu *c, uint64_t *off)	The guest's virtual counter now, and its offset (CNTVCT = host counter - offset).			pkgs/vm/hvf.cx:559
+fn	vmh_set_vtimer_offset	vm.hvf	pkgs	pkgs/vm	int vmh_set_vtimer_offset(vmh_vcpu *c, uint64_t off)				pkgs/vm/hvf.cx:563
+fn	vmh_host_ticks	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_host_ticks(void)	The host counter (mach_absolute_time).			pkgs/vm/hvf.cx:569
+fn	vmh_get_simd	vm.hvf	pkgs	pkgs/vm	int vmh_get_simd(vmh_vcpu *c, int reg, unsigned char *q)	Q0..Q31 as 16 bytes each.			pkgs/vm/hvf.cx:575
+fn	vmh_set_simd	vm.hvf	pkgs	pkgs/vm	int vmh_set_simd(vmh_vcpu *c, int reg, const unsigned char *q)				pkgs/vm/hvf.cx:599
+fn	vmh_gic_state	vm.hvf	pkgs	pkgs/vm	long vmh_gic_state(vmh_vm *vm, unsigned char *dst, long cap)	The in-kernel GIC's state (distributor, redistributors, CPU interfaces) as bytes: with DST 0 the size, else DST (CAP bytes) is filled and the size returned.			pkgs/vm/hvf.cx:610
+fn	vmh_gic_set_state	vm.hvf	pkgs	pkgs/vm	int vmh_gic_set_state(vmh_vm *vm, const unsigned char *p, long n)				pkgs/vm/hvf.cx:625
+fn	vmh_ticks_ns	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_ticks_ns(uint64_t ticks)	Counter ticks to nanoseconds (the counter runs at the mach_absolute_time rate).			pkgs/vm/hvf.cx:632
+fn	vmh_usleep	vm.hvf	pkgs	pkgs/vm	void vmh_usleep(uint32_t us)	Sleep US microseconds on the host.			pkgs/vm/hvf.cx:638
+type	vmh_kicker	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_kicker	vmh_run comes back (VMH_EXIT_CANCELED) even while the guest spins without exits.			pkgs/vm/hvf.cx:653
+fn	vmh_kicker_start_watch	vm.hvf	pkgs	pkgs/vm	int vmh_kicker_start_watch(vmh_kicker *k, vmh_vcpu *c, uint32_t period_us, volatile long *prog, volatile long *phase, volatile long *info)				pkgs/vm/hvf.cx:682
+fn	vmh_kicker_start	vm.hvf	pkgs	pkgs/vm	int vmh_kicker_start(vmh_kicker *k, vmh_vcpu *c, uint32_t period_us)				pkgs/vm/hvf.cx:695
+fn	vmh_kicker_stop	vm.hvf	pkgs	pkgs/vm	void vmh_kicker_stop(vmh_kicker *k)				pkgs/vm/hvf.cx:705
+fn	vmh_vcpu_close	vm.hvf	pkgs	pkgs/vm	void vmh_vcpu_close(vmh_vcpu *c)				pkgs/vm/hvf.cx:712
+fn	vmh_close	vm.hvf	pkgs	pkgs/vm	void vmh_close(vmh_vm *vm)				pkgs/vm/hvf.cx:719
+fn	vmh_exit_reason	vm.hvf	pkgs	pkgs/vm	int vmh_exit_reason(const vmh_vcpu *c)				pkgs/vm/hvf.cx:733
+fn	vmh_exit_syndrome	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_exit_syndrome(const vmh_vcpu *c)				pkgs/vm/hvf.cx:740
+fn	vmh_exit_va	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_exit_va(const vmh_vcpu *c)				pkgs/vm/hvf.cx:741
+fn	vmh_exit_pa	vm.hvf	pkgs	pkgs/vm	uint64_t vmh_exit_pa(const vmh_vcpu *c)				pkgs/vm/hvf.cx:742
+fn	vmh_esr_class	vm.hvf	pkgs	pkgs/vm	int vmh_esr_class(uint64_t esr)				pkgs/vm/hvf.cx:745
+fn	vmh_esr_imm16	vm.hvf	pkgs	pkgs/vm	int vmh_esr_imm16(uint64_t esr)	HVC/SMC/BRK immediate (ISS[15:0]).			pkgs/vm/hvf.cx:748
+type	vmh_mmio	vm.hvf	pkgs	pkgs/vm	typedef struct vmh_mmio				pkgs/vm/hvf.cx:757
+fn	vmh_mmio_decode	vm.hvf	pkgs	pkgs/vm	int vmh_mmio_decode(uint64_t esr, vmh_mmio *m)	Decode a data abort syndrome (EC 0x24) into M.			pkgs/vm/hvf.cx:761
+fn	vmh_mmio_store_value	vm.hvf	pkgs	pkgs/vm	int vmh_mmio_store_value(vmh_vcpu *c, const vmh_mmio *m, uint64_t *v)	Read the value a decoded MMIO store writes (XZR reads 0), truncated to its size.			pkgs/vm/hvf.cx:776
+fn	vmh_skip	vm.hvf	pkgs	pkgs/vm	int vmh_skip(vmh_vcpu *c)	Step PC over the 4-byte instruction that trapped (data aborts, WFx, MSR/MRS traps).			pkgs/vm/hvf.cx:791
+fn	vmh_mmio_load_done	vm.hvf	pkgs	pkgs/vm	int vmh_mmio_load_done(vmh_vcpu *c, const vmh_mmio *m, uint64_t v)	Complete a decoded MMIO load with V (sign- or zero-extended per M), skip the instruction.			pkgs/vm/hvf.cx:799
 module	vm.i8042	vm.i8042	pkgs	pkgs/vm	#pragma cx use vm.i8042	PC keyboard controller with a PS/2 keyboard (set 1/2) and an IntelliMouse/Explorer PS/2 mouse; host input via vm.vinput sinks (cxemu)			pkgs/vm/i8042.cx
 type	i8_q	vm.i8042	pkgs	pkgs/vm	typedef struct i8_q				pkgs/vm/i8042.cx:53
 type	i8_dev	vm.i8042	pkgs	pkgs/vm	typedef struct i8_dev				pkgs/vm/i8042.cx:85
@@ -4670,8 +4687,8 @@ fn	pci_cfg_read	vm.pci	pkgs	pkgs/vm	uint32_t pci_cfg_read(pci_bus *b, uint32_t a
 fn	pci_cfg_write	vm.pci	pkgs	pkgs/vm	void pci_cfg_write(pci_bus *b, uint32_t addr, int off, int len, uint32_t v)	Write LEN configuration bytes at OFF (read-only bits keep their value).			pkgs/vm/pci.cx:232
 fn	pci_pio	vm.pci	pkgs	pkgs/vm	int pci_pio(pci_bus *b, int port, int out, unsigned char *d, int size)	One port access: the configuration ports and every enabled I/O BAR.			pkgs/vm/pci.cx:263
 fn	pci_mmio	vm.pci	pkgs	pkgs/vm	int pci_mmio(pci_bus *b, uint64_t a, int len, int wr, unsigned char *md)	One memory access of LEN bytes (1..8) at guest-physical A.			pkgs/vm/pci.cx:300
-fn	pci_bus_snap	vm.pci	pkgs	pkgs/vm	long pci_bus_snap(const pci_bus *b, unsigned char *dst, long cap)	The bus state of B for a snapshot into DST (at most CAP bytes; DST 0: only the size).			pkgs/vm/pci.cx:316
-fn	pci_bus_unsnap	vm.pci	pkgs	pkgs/vm	int pci_bus_unsnap(pci_bus *b, const unsigned char *p, long n)	Put the bus state P (N bytes, from pci_bus_snap) back into B, which was built the same way (the same functions in the same order).			pkgs/vm/pci.cx:349
+fn	pci_bus_snap	vm.pci	pkgs	pkgs/vm	long pci_bus_snap(const pci_bus *b, unsigned char *dst, long cap)	The bus state of B for a snapshot into DST (at most CAP bytes; DST 0: only the size).			pkgs/vm/pci.cx:317
+fn	pci_bus_unsnap	vm.pci	pkgs	pkgs/vm	int pci_bus_unsnap(pci_bus *b, const unsigned char *p, long n)	Put the bus state P (N bytes, from pci_bus_snap) back into B, which was built the same way (the same functions in the same order).			pkgs/vm/pci.cx:350
 module	vm.pl011	vm.pl011	pkgs	pkgs/vm	#pragma cx use vm.pl011	ARM PrimeCell PL011 UART model: registers, ids, TX/RX interrupts (cxemu)			pkgs/vm/pl011.cx
 const	VPL_RX_CAP	vm.pl011	pkgs	pkgs/vm	VPL_RX_CAP = 4096				pkgs/vm/pl011.cx:19
 const	VPL_TX_CAP	vm.pl011	pkgs	pkgs/vm	VPL_TX_CAP = 65536				pkgs/vm/pl011.cx:20
@@ -4748,11 +4765,11 @@ const	VBL_MADV_DONTNEED	vm.vballoon	pkgs	pkgs/vm	VBL_MADV_DONTNEED = 4				pkgs/v
 const	VBL_NR_X86_64	vm.vballoon	pkgs	pkgs/vm	VBL_NR_X86_64 = 28				pkgs/vm/vballoon.cx:31
 const	VBL_NR_ARM64	vm.vballoon	pkgs	pkgs/vm	VBL_NR_ARM64 = 233				pkgs/vm/vballoon.cx:32
 type	vbl_dev	vm.vballoon	pkgs	pkgs/vm	typedef struct vbl_dev				pkgs/vm/vballoon.cx:41
-fn	vbl_init	vm.vballoon	pkgs	pkgs/vm	void vbl_init(vbl_dev *b)				pkgs/vm/vballoon.cx:157
-fn	vbl_set_target	vm.vballoon	pkgs	pkgs/vm	void vbl_set_target(vbl_dev *b, long mib)				pkgs/vm/vballoon.cx:171
-fn	vbl_reported	vm.vballoon	pkgs	pkgs/vm	long vbl_reported(const vbl_dev *b)				pkgs/vm/vballoon.cx:179
-fn	vbl_discarded	vm.vballoon	pkgs	pkgs/vm	long vbl_discarded(const vbl_dev *b)				pkgs/vm/vballoon.cx:180
-fn	vbl_held	vm.vballoon	pkgs	pkgs/vm	long vbl_held(const vbl_dev *b)				pkgs/vm/vballoon.cx:181
+fn	vbl_init	vm.vballoon	pkgs	pkgs/vm	void vbl_init(vbl_dev *b)				pkgs/vm/vballoon.cx:159
+fn	vbl_set_target	vm.vballoon	pkgs	pkgs/vm	void vbl_set_target(vbl_dev *b, long mib)				pkgs/vm/vballoon.cx:173
+fn	vbl_reported	vm.vballoon	pkgs	pkgs/vm	long vbl_reported(const vbl_dev *b)				pkgs/vm/vballoon.cx:181
+fn	vbl_discarded	vm.vballoon	pkgs	pkgs/vm	long vbl_discarded(const vbl_dev *b)				pkgs/vm/vballoon.cx:182
+fn	vbl_held	vm.vballoon	pkgs	pkgs/vm	long vbl_held(const vbl_dev *b)				pkgs/vm/vballoon.cx:183
 module	vm.vblk	vm.vblk	pkgs	pkgs/vm	#pragma cx use vm.vblk	virtio-blk on a raw image: IN/OUT/FLUSH/GET_ID, read-only option, copy-on-write fork overlays (cxemu)			pkgs/vm/vblk.cx
 type	vbk_dev	vm.vblk	pkgs	pkgs/vm	typedef struct vbk_dev				pkgs/vm/vblk.cx:73
 fn	vbk_fault	vm.vblk	pkgs	pkgs/vm	void vbk_fault(vbk_dev *b, long cut, long torn, int vol, uint64_t seed)				pkgs/vm/vblk.cx:287
@@ -4763,14 +4780,14 @@ fn	vbk_zero	vm.vblk	pkgs	pkgs/vm	int vbk_zero(vbk_dev *b, uint64_t off, uint64_t
 fn	vbk_flush	vm.vblk	pkgs	pkgs/vm	int vbk_flush(vbk_dev *b)	Data and, for a fork disk, the overlay map to stable storage.			pkgs/vm/vblk.cx:370
 fn	vbk_log	vm.vblk	pkgs	pkgs/vm	int vbk_log(vbk_dev *b, const char *path)				pkgs/vm/vblk.cx:380
 fn	vbk_log_replay	vm.vblk	pkgs	pkgs/vm	int vbk_log_replay(vbk_dev *b, const char *path, long *writes, long *flushes)	A record cut off at the end (the recording run was killed) ends the replay without an error.			pkgs/vm/vblk.cx:395
-fn	vbk_open	vm.vblk	pkgs	pkgs/vm	int vbk_open(vbk_dev *b, const char *path, int readonly)	Open the raw image PATH (size a multiple of 512) as a virtio-blk device.			pkgs/vm/vblk.cx:517
-fn	vbk_open_cow	vm.vblk	pkgs	pkgs/vm	int vbk_open_cow(vbk_dev *b, const char *base, const char *overlay)	Open a copy-on-write fork disk: reads come from the raw image BASE (never written) until the guest writes, writes go to OVERLAY, a dense file that grows by one cluster per cluster written (a cluster o...			pkgs/vm/vblk.cx:580
-fn	vbk_close	vm.vblk	pkgs	pkgs/vm	void vbk_close(vbk_dev *b)				pkgs/vm/vblk.cx:652
-fn	vbk_save	vm.vblk	pkgs	pkgs/vm	int vbk_save(vbk_dev *b, const char *path)	Copy the image of B to PATH (created or truncated) for a snapshot: all-zero 4 KiB blocks become holes, so a mostly empty image costs little (read in 64 KiB pieces, written per 4 KiB block: a guest's s...			pkgs/vm/vblk.cx:681
-fn	vbk_snap_base	vm.vblk	pkgs	pkgs/vm	int vbk_snap_base(const char *path, char *base, int cap, long *size)				pkgs/vm/vblk.cx:722
-fn	vbk_save_ref	vm.vblk	pkgs	pkgs/vm	int vbk_save_ref(vbk_dev *b, const char *path)				pkgs/vm/vblk.cx:744
-fn	vbk_save_delta	vm.vblk	pkgs	pkgs/vm	int vbk_save_delta(vbk_dev *b, const char *path)	A fork disk's snapshot: PATH holds the data of the clusters the overlay holds, densely in cluster order; PATH.map names them (a record per cluster: 1 = zeros, else slot + 2, in the format of an overla...			pkgs/vm/vblk.cx:771
-fn	vbk_open_fork	vm.vblk	pkgs	pkgs/vm	int vbk_open_fork(vbk_dev *b, const char *snap, const char *overlay)	The fork disk of snapshot disk SNAP over OVERLAY: with SNAP.base (a delta) the base image it names, the overlay a copy of the saved clusters (data file and map) when it does not exist yet; without it ...			pkgs/vm/vblk.cx:840
+fn	vbk_open	vm.vblk	pkgs	pkgs/vm	int vbk_open(vbk_dev *b, const char *path, int readonly)	Open the raw image PATH (size a multiple of 512) as a virtio-blk device.			pkgs/vm/vblk.cx:518
+fn	vbk_open_cow	vm.vblk	pkgs	pkgs/vm	int vbk_open_cow(vbk_dev *b, const char *base, const char *overlay)	Open a copy-on-write fork disk: reads come from the raw image BASE (never written) until the guest writes, writes go to OVERLAY, a dense file that grows by one cluster per cluster written (a cluster o...			pkgs/vm/vblk.cx:581
+fn	vbk_close	vm.vblk	pkgs	pkgs/vm	void vbk_close(vbk_dev *b)				pkgs/vm/vblk.cx:653
+fn	vbk_save	vm.vblk	pkgs	pkgs/vm	int vbk_save(vbk_dev *b, const char *path)	Copy the image of B to PATH (created or truncated) for a snapshot: all-zero 4 KiB blocks become holes, so a mostly empty image costs little (read in 64 KiB pieces, written per 4 KiB block: a guest's s...			pkgs/vm/vblk.cx:682
+fn	vbk_snap_base	vm.vblk	pkgs	pkgs/vm	int vbk_snap_base(const char *path, char *base, int cap, long *size)				pkgs/vm/vblk.cx:723
+fn	vbk_save_ref	vm.vblk	pkgs	pkgs/vm	int vbk_save_ref(vbk_dev *b, const char *path)				pkgs/vm/vblk.cx:745
+fn	vbk_save_delta	vm.vblk	pkgs	pkgs/vm	int vbk_save_delta(vbk_dev *b, const char *path)	A fork disk's snapshot: PATH holds the data of the clusters the overlay holds, densely in cluster order; PATH.map names them (a record per cluster: 1 = zeros, else slot + 2, in the format of an overla...			pkgs/vm/vblk.cx:772
+fn	vbk_open_fork	vm.vblk	pkgs	pkgs/vm	int vbk_open_fork(vbk_dev *b, const char *snap, const char *overlay)	The fork disk of snapshot disk SNAP over OVERLAY: with SNAP.base (a delta) the base image it names, the overlay a copy of the saved clusters (data file and map) when it does not exist yet; without it ...			pkgs/vm/vblk.cx:841
 module	vm.vcon	vm.vcon	pkgs	pkgs/vm	#pragma cx use vm.vcon	virtio console with one multiport port: a whole-buffer byte pipe to a guest program, the cxemu agent channel			pkgs/vm/vcon.cx
 const	VCN_F_MULTIPORT	vm.vcon	pkgs	pkgs/vm	VCN_F_MULTIPORT = 2				pkgs/vm/vcon.cx:26
 const	VCN_DEVICE_READY	vm.vcon	pkgs	pkgs/vm	VCN_DEVICE_READY = 0				pkgs/vm/vcon.cx:27
@@ -4780,37 +4797,38 @@ const	VCN_PORT_OPEN	vm.vcon	pkgs	pkgs/vm	VCN_PORT_OPEN = 6				pkgs/vm/vcon.cx:30
 const	VCN_CTLQ	vm.vcon	pkgs	pkgs/vm	VCN_CTLQ = 8				pkgs/vm/vcon.cx:31
 const	VCN_OUT_MAX	vm.vcon	pkgs	pkgs/vm	VCN_OUT_MAX = 64 << 20				pkgs/vm/vcon.cx:32
 type	vcn_dev	vm.vcon	pkgs	pkgs/vm	typedef struct vcn_dev				pkgs/vm/vcon.cx:47
-fn	vcn_init	vm.vcon	pkgs	pkgs/vm	void vcn_init(vcn_dev *k)	Set up K: one port, not a console.			pkgs/vm/vcon.cx:159
-fn	vcn_send	vm.vcon	pkgs	pkgs/vm	int vcn_send(vcn_dev *k, const void *p, long n)	Queue N bytes for the guest; they enter its buffers now and as it posts more.			pkgs/vm/vcon.cx:173
-fn	vcn_pending	vm.vcon	pkgs	pkgs/vm	long vcn_pending(const vcn_dev *k)				pkgs/vm/vcon.cx:193
+fn	vcn_init	vm.vcon	pkgs	pkgs/vm	void vcn_init(vcn_dev *k)	Set up K: one port, not a console.			pkgs/vm/vcon.cx:161
+fn	vcn_send	vm.vcon	pkgs	pkgs/vm	int vcn_send(vcn_dev *k, const void *p, long n)	Queue N bytes for the guest; they enter its buffers now and as it posts more.			pkgs/vm/vcon.cx:175
+fn	vcn_pending	vm.vcon	pkgs	pkgs/vm	long vcn_pending(const vcn_dev *k)				pkgs/vm/vcon.cx:195
 module	vm.vgpu	vm.vgpu	pkgs	pkgs/vm	#pragma cx use vm.vgpu	virtio-gpu 2D device (cxemu): N monitors (scanouts), host-side mode changes and hotplug, resource/scanout/flush/cursor, framebuffer readback for screenshots			pkgs/vm/vgpu.cx
 const	VGP_MAX_OUT	vm.vgpu	pkgs	pkgs/vm	VGP_MAX_OUT = 16				pkgs/vm/vgpu.cx:39
 const	VGP_MAX_RES	vm.vgpu	pkgs	pkgs/vm	VGP_MAX_RES = 4096				pkgs/vm/vgpu.cx:40
 const	VGP_MAX_PIXELS	vm.vgpu	pkgs	pkgs/vm	VGP_MAX_PIXELS = 64 << 20	all resources together, in pixels (256 MiB)			pkgs/vm/vgpu.cx:41
-const	VGP_EVENT_DISPLAY	vm.vgpu	pkgs	pkgs/vm	VGP_EVENT_DISPLAY = 1				pkgs/vm/vgpu.cx:42
-const	VGP_CMD_GET_DISPLAY_INFO	vm.vgpu	pkgs	pkgs/vm	VGP_CMD_GET_DISPLAY_INFO = 0x0100				pkgs/vm/vgpu.cx:44
-const	VGP_CMD_RESOURCE_FLUSH	vm.vgpu	pkgs	pkgs/vm	VGP_CMD_RESOURCE_FLUSH				pkgs/vm/vgpu.cx:45
-const	VGP_CMD_UPDATE_CURSOR	vm.vgpu	pkgs	pkgs/vm	VGP_CMD_UPDATE_CURSOR = 0x0300				pkgs/vm/vgpu.cx:46
-const	VGP_RESP_OK_NODATA	vm.vgpu	pkgs	pkgs/vm	VGP_RESP_OK_NODATA = 0x1100				pkgs/vm/vgpu.cx:48
-const	VGP_RESP_ERR_UNSPEC	vm.vgpu	pkgs	pkgs/vm	VGP_RESP_ERR_UNSPEC = 0x1200				pkgs/vm/vgpu.cx:49
-const	VGP_RESP_ERR_INVALID_RESOURCE_ID	vm.vgpu	pkgs	pkgs/vm	VGP_RESP_ERR_INVALID_RESOURCE_ID				pkgs/vm/vgpu.cx:50
-const	VGP_FLAG_FENCE	vm.vgpu	pkgs	pkgs/vm	VGP_FLAG_FENCE = 1				pkgs/vm/vgpu.cx:51
-const	VGP_HDR	vm.vgpu	pkgs	pkgs/vm	VGP_HDR = 24				pkgs/vm/vgpu.cx:52
-type	vgp_res	vm.vgpu	pkgs	pkgs/vm	typedef struct vgp_res				pkgs/vm/vgpu.cx:61
-type	vgp_out	vm.vgpu	pkgs	pkgs/vm	typedef struct vgp_out				pkgs/vm/vgpu.cx:68
-type	vgpu_dev	vm.vgpu	pkgs	pkgs/vm	typedef struct vgpu_dev				pkgs/vm/vgpu.cx:80
-type	vgp_snap_head	vm.vgpu	pkgs	pkgs/vm	typedef struct vgp_snap_head	Snapshots: scanouts, cursor and every resource (host pixels and the guest pages it is attached to).			pkgs/vm/vgpu.cx:348
-fn	vgp_init	vm.vgpu	pkgs	pkgs/vm	void vgp_init(vgpu_dev *g, int outputs, uint32_t w, uint32_t h)				pkgs/vm/vgpu.cx:468
-fn	vgp_set_output	vm.vgpu	pkgs	pkgs/vm	int vgp_set_output(vgpu_dev *g, int i, uint32_t w, uint32_t h, int enabled)				pkgs/vm/vgpu.cx:487
-fn	vgp_output	vm.vgpu	pkgs	pkgs/vm	int vgp_output(vgpu_dev *g, int i, int *w, int *h)				pkgs/vm/vgpu.cx:499
-fn	vgp_rgba	vm.vgpu	pkgs	pkgs/vm	int vgp_rgba(vgpu_dev *g, int i, unsigned char *dst)				pkgs/vm/vgpu.cx:530
-fn	vgp_rect	vm.vgpu	pkgs	pkgs/vm	int vgp_rect(vgpu_dev *g, int i, int *rect)				pkgs/vm/vgpu.cx:546
-fn	vgp_res_rgba	vm.vgpu	pkgs	pkgs/vm	int vgp_res_rgba(vgpu_dev *g, int i, unsigned char *dst)				pkgs/vm/vgpu.cx:562
-fn	vgp_changes	vm.vgpu	pkgs	pkgs/vm	long vgp_changes(vgpu_dev *g)				pkgs/vm/vgpu.cx:571
-fn	vgp_offered	vm.vgpu	pkgs	pkgs/vm	int vgp_offered(vgpu_dev *g, int i, int *w, int *h)				pkgs/vm/vgpu.cx:579
-fn	vgp_flushes	vm.vgpu	pkgs	pkgs/vm	long vgp_flushes(vgpu_dev *g, int i)				pkgs/vm/vgpu.cx:586
-fn	vgp_cursor	vm.vgpu	pkgs	pkgs/vm	int vgp_cursor(vgpu_dev *g, int *i, long *x, long *y)				pkgs/vm/vgpu.cx:588
-fn	vgp_free	vm.vgpu	pkgs	pkgs/vm	void vgp_free(vgpu_dev *g)				pkgs/vm/vgpu.cx:596
+const	VGP_MAX_IOV	vm.vgpu	pkgs	pkgs/vm	VGP_MAX_IOV = 1 << 20	backing entries of all resources together (12 MiB of host memory)			pkgs/vm/vgpu.cx:42
+const	VGP_EVENT_DISPLAY	vm.vgpu	pkgs	pkgs/vm	VGP_EVENT_DISPLAY = 1				pkgs/vm/vgpu.cx:43
+const	VGP_CMD_GET_DISPLAY_INFO	vm.vgpu	pkgs	pkgs/vm	VGP_CMD_GET_DISPLAY_INFO = 0x0100				pkgs/vm/vgpu.cx:45
+const	VGP_CMD_RESOURCE_FLUSH	vm.vgpu	pkgs	pkgs/vm	VGP_CMD_RESOURCE_FLUSH				pkgs/vm/vgpu.cx:46
+const	VGP_CMD_UPDATE_CURSOR	vm.vgpu	pkgs	pkgs/vm	VGP_CMD_UPDATE_CURSOR = 0x0300				pkgs/vm/vgpu.cx:47
+const	VGP_RESP_OK_NODATA	vm.vgpu	pkgs	pkgs/vm	VGP_RESP_OK_NODATA = 0x1100				pkgs/vm/vgpu.cx:49
+const	VGP_RESP_ERR_UNSPEC	vm.vgpu	pkgs	pkgs/vm	VGP_RESP_ERR_UNSPEC = 0x1200				pkgs/vm/vgpu.cx:50
+const	VGP_RESP_ERR_INVALID_RESOURCE_ID	vm.vgpu	pkgs	pkgs/vm	VGP_RESP_ERR_INVALID_RESOURCE_ID				pkgs/vm/vgpu.cx:51
+const	VGP_FLAG_FENCE	vm.vgpu	pkgs	pkgs/vm	VGP_FLAG_FENCE = 1				pkgs/vm/vgpu.cx:52
+const	VGP_HDR	vm.vgpu	pkgs	pkgs/vm	VGP_HDR = 24				pkgs/vm/vgpu.cx:53
+type	vgp_res	vm.vgpu	pkgs	pkgs/vm	typedef struct vgp_res				pkgs/vm/vgpu.cx:62
+type	vgp_out	vm.vgpu	pkgs	pkgs/vm	typedef struct vgp_out				pkgs/vm/vgpu.cx:69
+type	vgpu_dev	vm.vgpu	pkgs	pkgs/vm	typedef struct vgpu_dev				pkgs/vm/vgpu.cx:81
+type	vgp_snap_head	vm.vgpu	pkgs	pkgs/vm	typedef struct vgp_snap_head	Snapshots: scanouts, cursor and every resource (host pixels and the guest pages it is attached to).			pkgs/vm/vgpu.cx:356
+fn	vgp_init	vm.vgpu	pkgs	pkgs/vm	void vgp_init(vgpu_dev *g, int outputs, uint32_t w, uint32_t h)				pkgs/vm/vgpu.cx:477
+fn	vgp_set_output	vm.vgpu	pkgs	pkgs/vm	int vgp_set_output(vgpu_dev *g, int i, uint32_t w, uint32_t h, int enabled)				pkgs/vm/vgpu.cx:496
+fn	vgp_output	vm.vgpu	pkgs	pkgs/vm	int vgp_output(vgpu_dev *g, int i, int *w, int *h)				pkgs/vm/vgpu.cx:508
+fn	vgp_rgba	vm.vgpu	pkgs	pkgs/vm	int vgp_rgba(vgpu_dev *g, int i, unsigned char *dst)				pkgs/vm/vgpu.cx:539
+fn	vgp_rect	vm.vgpu	pkgs	pkgs/vm	int vgp_rect(vgpu_dev *g, int i, int *rect)				pkgs/vm/vgpu.cx:555
+fn	vgp_res_rgba	vm.vgpu	pkgs	pkgs/vm	int vgp_res_rgba(vgpu_dev *g, int i, unsigned char *dst)				pkgs/vm/vgpu.cx:571
+fn	vgp_changes	vm.vgpu	pkgs	pkgs/vm	long vgp_changes(vgpu_dev *g)				pkgs/vm/vgpu.cx:580
+fn	vgp_offered	vm.vgpu	pkgs	pkgs/vm	int vgp_offered(vgpu_dev *g, int i, int *w, int *h)				pkgs/vm/vgpu.cx:588
+fn	vgp_flushes	vm.vgpu	pkgs	pkgs/vm	long vgp_flushes(vgpu_dev *g, int i)				pkgs/vm/vgpu.cx:595
+fn	vgp_cursor	vm.vgpu	pkgs	pkgs/vm	int vgp_cursor(vgpu_dev *g, int *i, long *x, long *y)				pkgs/vm/vgpu.cx:597
+fn	vgp_free	vm.vgpu	pkgs	pkgs/vm	void vgp_free(vgpu_dev *g)				pkgs/vm/vgpu.cx:605
 module	vm.vinput	vm.vinput	pkgs	pkgs/vm	#pragma cx use vm.vinput	virtio-input keyboard and absolute tablet, US-layout typing and key combos; sink mode for non-virtio input devices (cxemu)			pkgs/vm/vinput.cx
 const	VIN_EV_SYN	vm.vinput	pkgs	pkgs/vm	VIN_EV_SYN = 0				pkgs/vm/vinput.cx:29
 const	VIN_BTN_LEFT	vm.vinput	pkgs	pkgs/vm	VIN_BTN_LEFT = 0x110				pkgs/vm/vinput.cx:30
@@ -4820,19 +4838,19 @@ const	VIN_QCAP	vm.vinput	pkgs	pkgs/vm	VIN_QCAP = 4096				pkgs/vm/vinput.cx:33
 const	VIN_TURN	vm.vinput	pkgs	pkgs/vm	VIN_TURN = 32				pkgs/vm/vinput.cx:34
 type	vin_dev	vm.vinput	pkgs	pkgs/vm	typedef struct vin_dev				pkgs/vm/vinput.cx:47
 fn	vin_flush	vm.vinput	pkgs	pkgs/vm	void vin_flush(vin_dev *k)	Deliver queued events into the eventq buffers the driver posted: a new turn of at most VIN_TURN events.			pkgs/vm/vinput.cx:123
-fn	vin_init	vm.vinput	pkgs	pkgs/vm	void vin_init(vin_dev *k, int tablet)	Set up K as a keyboard (TABLET 0) or an absolute tablet (1).			pkgs/vm/vinput.cx:164
-fn	vin_event	vm.vinput	pkgs	pkgs/vm	int vin_event(vin_dev *k, int type, int code, int value)	Queue one input event; -ENOSPC when the queue is full (the event is dropped and counted).			pkgs/vm/vinput.cx:180
-fn	vin_key	vm.vinput	pkgs	pkgs/vm	int vin_key(vin_dev *k, int code, int down)				pkgs/vm/vinput.cx:196
-fn	vin_move	vm.vinput	pkgs	pkgs/vm	int vin_move(vin_dev *k, long x, long y, long w, long h)	Pointer to pixel (X, Y) of a W x H screen (tablet).			pkgs/vm/vinput.cx:203
-fn	vin_button	vm.vinput	pkgs	pkgs/vm	int vin_button(vin_dev *k, int btn, int down)				pkgs/vm/vinput.cx:215
-fn	vin_wheel	vm.vinput	pkgs	pkgs/vm	int vin_wheel(vin_dev *k, int clicks)				pkgs/vm/vinput.cx:217
-fn	vin_hwheel	vm.vinput	pkgs	pkgs/vm	int vin_hwheel(vin_dev *k, int clicks)	Horizontal wheel: CLICKS > 0 scrolls right.			pkgs/vm/vinput.cx:224
-fn	vin_ascii_code	vm.vinput	pkgs	pkgs/vm	int vin_ascii_code(int ch)	Key code for ASCII CH (US layout) with 0x100 set when shift is held; 0 when there is none.			pkgs/vm/vinput.cx:241
-fn	vin_type_char	vm.vinput	pkgs	pkgs/vm	int vin_type_char(vin_dev *k, int ch)	Press and release the key(s) for one ASCII character; -EINVAL when it has no key.			pkgs/vm/vinput.cx:263
-type	vin_name	vm.vinput	pkgs	pkgs/vm	typedef struct vin_name				pkgs/vm/vinput.cx:276
-fn	vin_key_code	vm.vinput	pkgs	pkgs/vm	int vin_key_code(const char *name, long n)	Key code for a key name (case-insensitive: "ctrl", "Return", "F4", "Page_Down", or one unshifted US-layout character such as "s" or "/"), or 0.			pkgs/vm/vinput.cx:289
-fn	vin_combo	vm.vinput	pkgs	pkgs/vm	int vin_combo(vin_dev *k, const char *combo)	Press a combination such as "ctrl+shift+t" or "alt+F4": every key down in order, then up in reverse.			pkgs/vm/vinput.cx:306
-fn	vin_flush_some	vm.vinput	pkgs	pkgs/vm	void vin_flush_some(vin_dev *k, int max)	Deliver at most MAX queued events (pacing for the guest's input readers).			pkgs/vm/vinput.cx:327
+fn	vin_init	vm.vinput	pkgs	pkgs/vm	void vin_init(vin_dev *k, int tablet)	Set up K as a keyboard (TABLET 0) or an absolute tablet (1).			pkgs/vm/vinput.cx:165
+fn	vin_event	vm.vinput	pkgs	pkgs/vm	int vin_event(vin_dev *k, int type, int code, int value)	Queue one input event; -ENOSPC when the queue is full (the event is dropped and counted).			pkgs/vm/vinput.cx:181
+fn	vin_key	vm.vinput	pkgs	pkgs/vm	int vin_key(vin_dev *k, int code, int down)				pkgs/vm/vinput.cx:197
+fn	vin_move	vm.vinput	pkgs	pkgs/vm	int vin_move(vin_dev *k, long x, long y, long w, long h)	Pointer to pixel (X, Y) of a W x H screen (tablet).			pkgs/vm/vinput.cx:204
+fn	vin_button	vm.vinput	pkgs	pkgs/vm	int vin_button(vin_dev *k, int btn, int down)				pkgs/vm/vinput.cx:216
+fn	vin_wheel	vm.vinput	pkgs	pkgs/vm	int vin_wheel(vin_dev *k, int clicks)				pkgs/vm/vinput.cx:218
+fn	vin_hwheel	vm.vinput	pkgs	pkgs/vm	int vin_hwheel(vin_dev *k, int clicks)	Horizontal wheel: CLICKS > 0 scrolls right.			pkgs/vm/vinput.cx:225
+fn	vin_ascii_code	vm.vinput	pkgs	pkgs/vm	int vin_ascii_code(int ch)	Key code for ASCII CH (US layout) with 0x100 set when shift is held; 0 when there is none.			pkgs/vm/vinput.cx:242
+fn	vin_type_char	vm.vinput	pkgs	pkgs/vm	int vin_type_char(vin_dev *k, int ch)	Press and release the key(s) for one ASCII character; -EINVAL when it has no key.			pkgs/vm/vinput.cx:264
+type	vin_name	vm.vinput	pkgs	pkgs/vm	typedef struct vin_name				pkgs/vm/vinput.cx:277
+fn	vin_key_code	vm.vinput	pkgs	pkgs/vm	int vin_key_code(const char *name, long n)	Key code for a key name (case-insensitive: "ctrl", "Return", "F4", "Page_Down", or one unshifted US-layout character such as "s" or "/"), or 0.			pkgs/vm/vinput.cx:290
+fn	vin_combo	vm.vinput	pkgs	pkgs/vm	int vin_combo(vin_dev *k, const char *combo)	Press a combination such as "ctrl+shift+t" or "alt+F4": every key down in order, then up in reverse.			pkgs/vm/vinput.cx:307
+fn	vin_flush_some	vm.vinput	pkgs	pkgs/vm	void vin_flush_some(vin_dev *k, int max)	Deliver at most MAX queued events (pacing for the guest's input readers).			pkgs/vm/vinput.cx:328
 module	vm.virt	vm.virt	pkgs	pkgs/vm	#pragma cx use vm.virt	arm64 virt machine, accelerator-neutral: GICv3 layout, PL011 x2, PL031, virtio-mmio, framebuffer, DTB, Image boot (cxemu)			pkgs/vm/virt.cx
 const	VMA_STOP_TIMEOUT	vm.virt	pkgs	pkgs/vm	VMA_STOP_TIMEOUT = 0				pkgs/vm/virt.cx:50
 const	VMA_STOP_RESET	vm.virt	pkgs	pkgs/vm	VMA_STOP_RESET = 1				pkgs/vm/virt.cx:51
@@ -4866,21 +4884,22 @@ fn	vma_snap_config	vm.virt	pkgs	pkgs/vm	int vma_snap_config(const char *dir, vma
 fn	vma_snap_app	vm.virt	pkgs	pkgs/vm	long vma_snap_app(const char *dir, void *dst, long cap)	The caller's APP bytes of snapshot DIR into DST (at most CAP): the byte count, or -ENOENT.			pkgs/vm/virt.cx:940
 fn	vma_restore	vm.virt	pkgs	pkgs/vm	int vma_restore(vma_vm *m, const char *dir)	Restore snapshot DIR into M, set up as vma_snap_config describes and not run or booted yet (no vma_boot_linux).			pkgs/vm/virt.cx:959
 module	vm.virtfw	vm.virtfw	pkgs	pkgs/vm	#pragma cx use vm.virtfw	Firmware-booted arm64 machine over vm.virt: UEFI firmware in flash, variable store, fw_cfg (MMIO), PCI host with ECAM, ACPI tables, ramfb display; Windows 11 arm64 and UEFI Linux guests (cxemu)			pkgs/vm/virtfw.cx
-type	vfw_fw	vm.virtfw	pkgs	pkgs/vm	typedef struct vfw_fw				pkgs/vm/virtfw.cx:96
-fn	vfw_mem	vm.virtfw	pkgs	pkgs/vm	unsigned char *vfw_mem(vfw_fw *fw, uint64_t gpa, uint64_t n)	guest-physical [GPA, GPA+N) of RAM as a host pointer, or 0			pkgs/vm/virtfw.cx:110
-fn	vfw_fb_info	vm.virtfw	pkgs	pkgs/vm	int vfw_fb_info(vfw_fw *fw, uint32_t *w, uint32_t *h)	1 and the size when the guest has set a framebuffer, else 0.			pkgs/vm/virtfw.cx:146
-fn	vfw_fb_rgba	vm.virtfw	pkgs	pkgs/vm	int vfw_fb_rgba(vfw_fw *fw, unsigned char *dst)	The framebuffer as RGBA8 rows (fb_w * fb_h * 4 bytes).			pkgs/vm/virtfw.cx:154
-fn	vfw_vars	vm.virtfw	pkgs	pkgs/vm	int vfw_vars(vfw_fw *fw, const char *path)	Keep the variable store in PATH: its bytes are loaded now (a missing file starts erased; a distribution's AAVMF_VARS.fd copy works as a start) and changes are written back.			pkgs/vm/virtfw.cx:291
-fn	vfw_add_pci	vm.virtfw	pkgs	pkgs/vm	int vfw_add_pci(vfw_fw *fw, pci_dev *d, int slot)	Put D on the bus at 00:SLOT.0 (1 ..			pkgs/vm/virtfw.cx:333
-fn	vfw_pci_msi	vm.virtfw	pkgs	pkgs/vm	void vfw_pci_msi(vfw_fw *fw, uint64_t addr, uint32_t data)	A device's message: a write of DATA (an INTID) to the frame's doorbell.			pkgs/vm/virtfw.cx:340
-fn	vfw_pci_irq	vm.virtfw	pkgs	pkgs/vm	void vfw_pci_irq(vfw_fw *fw, pci_dev *d, int level)	Drive D's INTA line.			pkgs/vm/virtfw.cx:346
-fn	vfw_create	vm.virtfw	pkgs	pkgs/vm	int vfw_create(vfw_fw *fw, vma_vm *m, const unsigned char *rom, long rom_n)	Layer the firmware platform on M (created, nothing booted): ROM is the firmware image (at most 64 MiB; copied).			pkgs/vm/virtfw.cx:459
-fn	vfw_set_kernel	vm.virtfw	pkgs	pkgs/vm	int vfw_set_kernel(vfw_fw *fw, const unsigned char *kernel, long kn, const unsigned char *initrd, long in, const char *cmdline)	Hand the firmware an EFI image to boot instead of a disk: KERNEL is an arm64 Linux Image with the EFI stub (uncompressed), kept by reference with INITRD until the machine is destroyed.			pkgs/vm/virtfw.cx:505
-fn	vfw_start	vm.virtfw	pkgs	pkgs/vm	int vfw_start(vfw_fw *fw)	Publish the ACPI tables and the display file, put the device tree in RAM and point the vCPU at the firmware.			pkgs/vm/virtfw.cx:574
-type	vfw_snaphdr	vm.virtfw	pkgs	pkgs/vm	typedef struct vfw_snaphdr				pkgs/vm/virtfw.cx:635
-fn	vfw_snap	vm.virtfw	pkgs	pkgs/vm	long vfw_snap(void *ud, unsigned char *dst, long cap)				pkgs/vm/virtfw.cx:644
-fn	vfw_unsnap	vm.virtfw	pkgs	pkgs/vm	int vfw_unsnap(void *ud, const unsigned char *p, long n)				pkgs/vm/virtfw.cx:686
-fn	vfw_destroy	vm.virtfw	pkgs	pkgs/vm	void vfw_destroy(vfw_fw *fw)	Flush the variable store and release the platform (the machine itself: vma_destroy).			pkgs/vm/virtfw.cx:732
+type	vfw_fw	vm.virtfw	pkgs	pkgs/vm	typedef struct vfw_fw				pkgs/vm/virtfw.cx:97
+fn	vfw_mem	vm.virtfw	pkgs	pkgs/vm	unsigned char *vfw_mem(vfw_fw *fw, uint64_t gpa, uint64_t n)	guest-physical [GPA, GPA+N) of RAM as a host pointer, or 0			pkgs/vm/virtfw.cx:111
+fn	vfw_fb_info	vm.virtfw	pkgs	pkgs/vm	int vfw_fb_info(vfw_fw *fw, uint32_t *w, uint32_t *h)	1 and the size when the guest has set a framebuffer, else 0.			pkgs/vm/virtfw.cx:147
+fn	vfw_fb_rgba	vm.virtfw	pkgs	pkgs/vm	int vfw_fb_rgba(vfw_fw *fw, unsigned char *dst)	The framebuffer as RGBA8 rows (fb_w * fb_h * 4 bytes).			pkgs/vm/virtfw.cx:155
+fn	vfw_vars	vm.virtfw	pkgs	pkgs/vm	int vfw_vars(vfw_fw *fw, const char *path)	Keep the variable store in PATH: its bytes are loaded now (a missing file starts erased; a distribution's AAVMF_VARS.fd copy works as a start) and changes are written back.			pkgs/vm/virtfw.cx:292
+fn	vfw_add_pci	vm.virtfw	pkgs	pkgs/vm	int vfw_add_pci(vfw_fw *fw, pci_dev *d, int slot)	Put D on the bus at 00:SLOT.0 (1 ..			pkgs/vm/virtfw.cx:334
+fn	vfw_msi_ok	vm.virtfw	pkgs	pkgs/vm	int vfw_msi_ok(vfw_fw *fw, uint64_t addr, uint32_t data)	Would the machine take a message DATA (an INTID) at ADDR? 0; -ENODEV when it has no message frame (fw->msi 0), -EINVAL when that is not the frame's doorbell and one of its interrupts.			pkgs/vm/virtfw.cx:342
+fn	vfw_pci_msi	vm.virtfw	pkgs	pkgs/vm	void vfw_pci_msi(vfw_fw *fw, uint64_t addr, uint32_t data)	A device's message: a write of DATA to the frame's doorbell.			pkgs/vm/virtfw.cx:348
+fn	vfw_pci_irq	vm.virtfw	pkgs	pkgs/vm	void vfw_pci_irq(vfw_fw *fw, pci_dev *d, int level)	Drive D's INTA line.			pkgs/vm/virtfw.cx:354
+fn	vfw_create	vm.virtfw	pkgs	pkgs/vm	int vfw_create(vfw_fw *fw, vma_vm *m, const unsigned char *rom, long rom_n)	Layer the firmware platform on M (created, nothing booted): ROM is the firmware image (at most 64 MiB; copied).			pkgs/vm/virtfw.cx:467
+fn	vfw_set_kernel	vm.virtfw	pkgs	pkgs/vm	int vfw_set_kernel(vfw_fw *fw, const unsigned char *kernel, long kn, const unsigned char *initrd, long in, const char *cmdline)	Hand the firmware an EFI image to boot instead of a disk: KERNEL is an arm64 Linux Image with the EFI stub (uncompressed), kept by reference with INITRD until the machine is destroyed.			pkgs/vm/virtfw.cx:513
+fn	vfw_start	vm.virtfw	pkgs	pkgs/vm	int vfw_start(vfw_fw *fw)	Publish the ACPI tables and the display file, put the device tree in RAM and point the vCPU at the firmware.			pkgs/vm/virtfw.cx:582
+type	vfw_snaphdr	vm.virtfw	pkgs	pkgs/vm	typedef struct vfw_snaphdr				pkgs/vm/virtfw.cx:643
+fn	vfw_snap	vm.virtfw	pkgs	pkgs/vm	long vfw_snap(void *ud, unsigned char *dst, long cap)				pkgs/vm/virtfw.cx:652
+fn	vfw_unsnap	vm.virtfw	pkgs	pkgs/vm	int vfw_unsnap(void *ud, const unsigned char *p, long n)				pkgs/vm/virtfw.cx:694
+fn	vfw_destroy	vm.virtfw	pkgs	pkgs/vm	void vfw_destroy(vfw_fw *fw)	Flush the variable store and release the platform (the machine itself: vma_destroy).			pkgs/vm/virtfw.cx:740
 module	vm.virthvf	vm.virthvf	pkgs	pkgs/vm	#pragma cx use vm.virthvf				pkgs/vm/virthvf.cx
 type	vmhv_hvf	vm.virthvf	pkgs	pkgs/vm	typedef struct vmhv_hvf				pkgs/vm/virthvf.cx:143
 fn	vmhv_smp	vm.virthvf	pkgs	pkgs/vm	void vmhv_smp(int n)				pkgs/vm/virthvf.cx:246
@@ -4890,26 +4909,29 @@ fn	vmhv_open	vm.virthvf	pkgs	pkgs/vm	int vmhv_open(vmhv_hvf *h, vma_accel *a)	Op
 module	vm.virtio	vm.virtio	pkgs	pkgs/vm	#pragma cx use vm.virtio	virtio 1.2 over MMIO: transport registers v2, split virtqueues, chain read/write helpers (cxemu)			pkgs/vm/virtio.cx
 const	VIO_MAXQ	vm.virtio	pkgs	pkgs/vm	VIO_MAXQ = 4				pkgs/vm/virtio.cx:25
 const	VIO_QMAX	vm.virtio	pkgs	pkgs/vm	VIO_QMAX = 256				pkgs/vm/virtio.cx:26
-const	VIO_MAXSEG	vm.virtio	pkgs	pkgs/vm	VIO_MAXSEG = 64				pkgs/vm/virtio.cx:27
-const	VIO_CFG_MAX	vm.virtio	pkgs	pkgs/vm	VIO_CFG_MAX = 256				pkgs/vm/virtio.cx:28
-const	VIO_DESC_NEXT	vm.virtio	pkgs	pkgs/vm	VIO_DESC_NEXT = 1				pkgs/vm/virtio.cx:29
-const	VIO_DESC_WRITE	vm.virtio	pkgs	pkgs/vm	VIO_DESC_WRITE = 2				pkgs/vm/virtio.cx:30
-const	VIO_STATUS_FAILED	vm.virtio	pkgs	pkgs/vm	VIO_STATUS_FAILED = 128				pkgs/vm/virtio.cx:31
-const	VIO_STATUS_NEEDS_RESET	vm.virtio	pkgs	pkgs/vm	VIO_STATUS_NEEDS_RESET = 64				pkgs/vm/virtio.cx:32
-type	vio_queue	vm.virtio	pkgs	pkgs/vm	typedef struct vio_queue				pkgs/vm/virtio.cx:41
-type	vio_seg	vm.virtio	pkgs	pkgs/vm	typedef struct vio_seg				pkgs/vm/virtio.cx:47
-type	vio_chain	vm.virtio	pkgs	pkgs/vm	typedef struct vio_chain				pkgs/vm/virtio.cx:54
-type	vio_dev	vm.virtio	pkgs	pkgs/vm	typedef struct vio_dev				pkgs/vm/virtio.cx:76
-fn	vio_init	vm.virtio	pkgs	pkgs/vm	void vio_init(vio_dev *d, uint32_t id, int nq, uint64_t features)	Prepare D as device ID with NQ queues and FEATURES; config bytes go in d->cfg[0..cfg_n).			pkgs/vm/virtio.cx:79
-fn	vio_config_changed	vm.virtio	pkgs	pkgs/vm	void vio_config_changed(vio_dev *d)	Set the config-change interrupt (after the model changed d->cfg).			pkgs/vm/virtio.cx:102
-fn	vio_mmio_read	vm.virtio	pkgs	pkgs/vm	uint32_t vio_mmio_read(vio_dev *d, uint32_t off, int size)				pkgs/vm/virtio.cx:108
-fn	vio_mmio_write	vm.virtio	pkgs	pkgs/vm	void vio_mmio_write(vio_dev *d, uint32_t off, uint32_t v, int size)				pkgs/vm/virtio.cx:136
-fn	vio_pop	vm.virtio	pkgs	pkgs/vm	int vio_pop(vio_dev *d, int qi, vio_chain *c)	Take the next available descriptor chain of queue QI into C.			pkgs/vm/virtio.cx:203
-fn	vio_push	vm.virtio	pkgs	pkgs/vm	void vio_push(vio_dev *d, int qi, const vio_chain *c, uint32_t written)	Return chain C to the driver with WRITTEN bytes written, and raise the used-buffer interrupt.			pkgs/vm/virtio.cx:257
-fn	vio_chain_read	vm.virtio	pkgs	pkgs/vm	long vio_chain_read(const vio_chain *c, long off, void *dst, long n)	Copy N bytes at byte offset OFF of the driver-readable segments of C into DST; bytes copied.			pkgs/vm/virtio.cx:276
-fn	vio_chain_write	vm.virtio	pkgs	pkgs/vm	long vio_chain_write(const vio_chain *c, long off, const void *src, long n)	Copy N bytes from SRC to byte offset OFF of the device-writable segments of C; bytes copied.			pkgs/vm/virtio.cx:295
-fn	vio_snap	vm.virtio	pkgs	pkgs/vm	long vio_snap(vio_dev *d, unsigned char *dst, long cap)	Write D's state (transport registers, queues, config, then the device model's) into DST: the byte count, or the size needed when CAP is too small.			pkgs/vm/virtio.cx:318
-fn	vio_unsnap	vm.virtio	pkgs	pkgs/vm	int vio_unsnap(vio_dev *d, const unsigned char *p, long n)	Load what vio_snap wrote into D (set up the same way: same device, same callbacks).			pkgs/vm/virtio.cx:329
+const	VIO_QBAD	vm.virtio	pkgs	pkgs/vm	VIO_QBAD = VIO_QMAX * 2	queue size after the driver wrote one that is not allowed: it cannot be enabled			pkgs/vm/virtio.cx:27
+const	VIO_MAXSEG	vm.virtio	pkgs	pkgs/vm	VIO_MAXSEG = 64				pkgs/vm/virtio.cx:28
+const	VIO_CFG_MAX	vm.virtio	pkgs	pkgs/vm	VIO_CFG_MAX = 256				pkgs/vm/virtio.cx:29
+const	VIO_DESC_NEXT	vm.virtio	pkgs	pkgs/vm	VIO_DESC_NEXT = 1				pkgs/vm/virtio.cx:30
+const	VIO_DESC_WRITE	vm.virtio	pkgs	pkgs/vm	VIO_DESC_WRITE = 2				pkgs/vm/virtio.cx:31
+const	VIO_DESC_INDIRECT	vm.virtio	pkgs	pkgs/vm	VIO_DESC_INDIRECT = 4				pkgs/vm/virtio.cx:32
+const	VIO_STATUS_DRIVER_OK	vm.virtio	pkgs	pkgs/vm	VIO_STATUS_DRIVER_OK = 4				pkgs/vm/virtio.cx:33
+const	VIO_STATUS_FAILED	vm.virtio	pkgs	pkgs/vm	VIO_STATUS_FAILED = 128				pkgs/vm/virtio.cx:34
+const	VIO_STATUS_NEEDS_RESET	vm.virtio	pkgs	pkgs/vm	VIO_STATUS_NEEDS_RESET = 64				pkgs/vm/virtio.cx:35
+type	vio_queue	vm.virtio	pkgs	pkgs/vm	typedef struct vio_queue				pkgs/vm/virtio.cx:44
+type	vio_seg	vm.virtio	pkgs	pkgs/vm	typedef struct vio_seg				pkgs/vm/virtio.cx:50
+type	vio_chain	vm.virtio	pkgs	pkgs/vm	typedef struct vio_chain				pkgs/vm/virtio.cx:57
+type	vio_dev	vm.virtio	pkgs	pkgs/vm	typedef struct vio_dev				pkgs/vm/virtio.cx:82
+fn	vio_init	vm.virtio	pkgs	pkgs/vm	void vio_init(vio_dev *d, uint32_t id, int nq, uint64_t features)	Prepare D as device ID with NQ queues and FEATURES; config bytes go in d->cfg[0..cfg_n).			pkgs/vm/virtio.cx:88
+fn	vio_config_changed	vm.virtio	pkgs	pkgs/vm	void vio_config_changed(vio_dev *d)	Set the config-change interrupt (after the model changed d->cfg).			pkgs/vm/virtio.cx:112
+fn	vio_mmio_read	vm.virtio	pkgs	pkgs/vm	uint32_t vio_mmio_read(vio_dev *d, uint32_t off, int size)				pkgs/vm/virtio.cx:141
+fn	vio_mmio_write	vm.virtio	pkgs	pkgs/vm	void vio_mmio_write(vio_dev *d, uint32_t off, uint32_t v, int size)				pkgs/vm/virtio.cx:169
+fn	vio_pop	vm.virtio	pkgs	pkgs/vm	int vio_pop(vio_dev *d, int qi, vio_chain *c)	Take the next available descriptor chain of queue QI into C.			pkgs/vm/virtio.cx:242
+fn	vio_push	vm.virtio	pkgs	pkgs/vm	void vio_push(vio_dev *d, int qi, const vio_chain *c, uint32_t written)	Return chain C to the driver with WRITTEN bytes written, and raise the used-buffer interrupt.			pkgs/vm/virtio.cx:305
+fn	vio_chain_read	vm.virtio	pkgs	pkgs/vm	long vio_chain_read(const vio_chain *c, long off, void *dst, long n)	Copy N bytes at byte offset OFF of the driver-readable segments of C into DST; bytes copied.			pkgs/vm/virtio.cx:324
+fn	vio_chain_write	vm.virtio	pkgs	pkgs/vm	long vio_chain_write(const vio_chain *c, long off, const void *src, long n)	Copy N bytes from SRC to byte offset OFF of the device-writable segments of C; bytes copied.			pkgs/vm/virtio.cx:343
+fn	vio_snap	vm.virtio	pkgs	pkgs/vm	long vio_snap(vio_dev *d, unsigned char *dst, long cap)	Write D's state (transport registers, queues, config, then the device model's) into DST: the byte count, or the size needed when CAP is too small.			pkgs/vm/virtio.cx:366
+fn	vio_unsnap	vm.virtio	pkgs	pkgs/vm	int vio_unsnap(vio_dev *d, const unsigned char *p, long n)	Load what vio_snap wrote into D (set up the same way: same device, same callbacks).			pkgs/vm/virtio.cx:377
 module	vm.virtkvm	vm.virtkvm	pkgs	pkgs/vm	#pragma cx use vm.virtkvm	KVM/arm64 accelerator for vm.virt: SMP vCPUs (time-sliced) with PSCI, in-kernel vGICv3, ONE_REG, SPI lines (cxemu)			pkgs/vm/virtkvm.cx
 type	vmak_kvm	vm.virtkvm	pkgs	pkgs/vm	typedef struct vmak_kvm				pkgs/vm/virtkvm.cx:66
 fn	vmak_open_smp	vm.virtkvm	pkgs	pkgs/vm	int vmak_open_smp(vmak_kvm *k, vma_accel *a, int ncpu)	Open KVM with NCPU vCPUs (PSCI 0.2; vCPU i has MPIDR Aff0 = i; all but vCPU 0 start powered off) and an in-kernel GICv3 at the machine's addresses; point A at it.			pkgs/vm/virtkvm.cx:422
@@ -4929,9 +4951,15 @@ const	VNT_Q_RX	vm.vnet	pkgs	pkgs/vm	VNT_Q_RX = 0				pkgs/vm/vnet.cx:34
 const	VNT_Q_TX	vm.vnet	pkgs	pkgs/vm	VNT_Q_TX = 1				pkgs/vm/vnet.cx:35
 type	vnt_dev	vm.vnet	pkgs	pkgs/vm	typedef struct vnt_dev				pkgs/vm/vnet.cx:50
 fn	vnt_poll	vm.vnet	pkgs	pkgs/vm	int vnt_poll(vnt_dev *n)	Move frames from the backend into the driver's receive buffers; frames delivered.			pkgs/vm/vnet.cx:92
-fn	vnt_init	vm.vnet	pkgs	pkgs/vm	int vnt_init(vnt_dev *n, const unsigned char mac[6], int backend_fd)	Set up N as a virtio-net device with MAC whose frames go to and come from BACKEND_FD (non-blocking, one frame per read/write: a TAP fd), or -1 to install callbacks later.			pkgs/vm/vnet.cx:145
-fn	vnt_backend	vm.vnet	pkgs	pkgs/vm	void vnt_backend(vnt_dev *n, long (*recv)(void *bud, void *buf, long cap), long (*send)(void *bud, const void *buf, long len), void *bud)	Replace the backend with RECV (one frame into BUF: its length, 0 when none, -errno) and SEND (one frame: 0 or -errno), both called with BUD.			pkgs/vm/vnet.cx:168
-fn	vnt_parse_mac	vm.vnet	pkgs	pkgs/vm	int vnt_parse_mac(const char *s, unsigned char mac[6])	Parse "xx:xx:xx:xx:xx:xx" (hex, ':' or '-') into MAC; 0 or -EINVAL (also for a multicast address, whose low bit of the first byte is set).			pkgs/vm/vnet.cx:185
+fn	vnt_init	vm.vnet	pkgs	pkgs/vm	int vnt_init(vnt_dev *n, const unsigned char mac[6], int backend_fd)	Set up N as a virtio-net device with MAC whose frames go to and come from BACKEND_FD (non-blocking, one frame per read/write: a TAP fd), or -1 to install callbacks later.			pkgs/vm/vnet.cx:146
+fn	vnt_backend	vm.vnet	pkgs	pkgs/vm	void vnt_backend(vnt_dev *n, long (*recv)(void *bud, void *buf, long cap), long (*send)(void *bud, const void *buf, long len), void *bud)	Replace the backend with RECV (one frame into BUF: its length, 0 when none, -errno) and SEND (one frame: 0 or -errno), both called with BUD.			pkgs/vm/vnet.cx:169
+fn	vnt_parse_mac	vm.vnet	pkgs	pkgs/vm	int vnt_parse_mac(const char *s, unsigned char mac[6])	Parse "xx:xx:xx:xx:xx:xx" (hex, ':' or '-') into MAC; 0 or -EINVAL (also for a multicast address, whose low bit of the first byte is set).			pkgs/vm/vnet.cx:186
+module	vm.vpci	vm.vpci	pkgs	pkgs/vm	#pragma cx use vm.vpci	virtio 1.2 over PCI (non-transitional): puts a vm.virtio device model on a vm.pci bus, vendor capabilities in one BAR, MSI-X or INTx, snapshot state (cxemu)			pkgs/vm/vpci.cx
+const	VPC_NVEC	vm.vpci	pkgs	pkgs/vm	VPC_NVEC = VIO_MAXQ + 1				pkgs/vm/vpci.cx:33
+const	VPC_ISR	vm.vpci	pkgs	pkgs/vm	VPC_ISR = 0x1000				pkgs/vm/vpci.cx:34
+const	VPC_NO_VECTOR	vm.vpci	pkgs	pkgs/vm	VPC_NO_VECTOR = 0xffff				pkgs/vm/vpci.cx:35
+type	vpc_dev	vm.vpci	pkgs	pkgs/vm	typedef struct vpc_dev				pkgs/vm/vpci.cx:50
+fn	vpc_init	vm.vpci	pkgs	pkgs/vm	int vpc_init(vpc_dev *p, vio_dev *v)				pkgs/vm/vpci.cx:289
 module	vm.vz	vm.vz	pkgs	pkgs/vm	#pragma cx use vm.vz	macOS guests on Apple Virtualization.framework: UTM or cxemu bundles, start/stop/pause/save/restore, NAT, virtio-fs share, vsock, built-in VNC (cxemu)			pkgs/vm/vz.cx
 const	VZ_STOPPED	vm.vz	pkgs	pkgs/vm	VZ_STOPPED = 0	VZVirtualMachineState			pkgs/vm/vz.cx:58
 const	VZ_RUNNING	vm.vz	pkgs	pkgs/vm	VZ_RUNNING = 1	VZVirtualMachineState			pkgs/vm/vz.cx:59
@@ -5069,26 +5097,26 @@ fn	w3_env_mode	vm.win32	pkgs	pkgs/vm	void w3_env_mode(int clean)	CLEAN 1: no hos
 fn	w3_env_put	vm.win32	pkgs	pkgs/vm	int w3_env_put(const char *assign)				pkgs/vm/win32.cx:415
 fn	w3_is_pe	vm.win32	pkgs	pkgs/vm	int w3_is_pe(const char *path)				pkgs/vm/win32.cx:657
 fn	W3_PAD	vm.win32	pkgs	pkgs/vm	W3_PAD(0) W3_PAD(1) W3_PAD(2) W3_PAD(3) W3_PAD(4) W3_PAD(5) W3_PAD(6) W3_PAD(7) W3_PAD(8) W3_PAD(9) W3_PAD(10) W3_PAD(11) W3_PAD(12) W3_PAD(13) W3_PAD(14) W3_PAD(15) W3_PAD(16) W3_PAD(17) W3_PAD(18) W3_PAD(19) W3_PAD(20) W3_PAD(21) W3_PAD(22) W3_PAD(23) W3_PAD(24) W3_PAD(25) W3_PAD(26) W3_PAD(27) W3_PAD(28) W3_PAD(29) W3_PAD(30) W3_PAD(31) W3_PAD(100) W3_PAD(101) W3_PAD(102) W3_PAD(103) W3_PAD(104) W3_PAD(105) W3_PAD(106) W3_PAD(107) W3_PAD(108) W3_PAD(109) W3_PAD(110) W3_PAD(111) W3_PAD(112) W3_PAD(113) W3_PAD(114) W3_PAD(115) W3_PAD(116) W3_PAD(117) W3_PAD(118) W3_PAD(119) W3_PAD(120) W3_PAD(121) W3_PAD(122) W3_PAD(123) W3_PAD(32) W3_PAD(33) W3_PAD(34) W3_PAD(35) W3_PAD(36) #undef W3_PAD static void w3_sleep_ms(U ms)				pkgs/vm/win32.cx:681
-fn	__attribute__	vm.win32	pkgs	pkgs/vm	__attribute__((no_split_stack)) static struct w3_stk *w3_stk_find(unsigned long at)				pkgs/vm/win32.cx:3933
-fn	__attribute__	vm.win32	pkgs	pkgs/vm	__attribute__((no_split_stack)) static long w3_stk_noalt(void *lo, void *hi)				pkgs/vm/win32.cx:3942
-fn	w3_thr_main	vm.win32	pkgs	pkgs/vm	void w3_thr_main(struct w3_thr *t)				pkgs/vm/win32.cx:3997
-fn	w3_ctrl_sig	vm.win32	pkgs	pkgs/vm	void w3_ctrl_sig(int sig, void *info, void *uc)	Children put in a host group of their own only so that their job can be ended (AssignProcessToJobObject).			pkgs/vm/win32.cx:5622
-fn	w3_susp_sig	vm.win32	pkgs	pkgs/vm	void w3_susp_sig(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5839
-fn	w3_fault	vm.win32	pkgs	pkgs/vm	void w3_fault(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5951
-fn	w3_cmd_sig	vm.win32	pkgs	pkgs/vm	void w3_cmd_sig(int sig)				pkgs/vm/win32.cx:7881
-type	w3_cd	vm.win32	pkgs	pkgs/vm	struct w3_cd				pkgs/vm/win32.cx:9049
-type	w3_win	vm.win32	pkgs	pkgs/vm	struct w3_win				pkgs/vm/win32.cx:10051
-fn	w3_desktop	vm.win32	pkgs	pkgs/vm	void w3_desktop(const char *file, int w, int h, long input_fd)				pkgs/vm/win32.cx:10089
-fn	w3_desktop_join	vm.win32	pkgs	pkgs/vm	void w3_desktop_join(const char *file)	Attach to the desktop that another process made with w3_desktop (FILE as given there).			pkgs/vm/win32.cx:10109
-type	w3_face	vm.win32	pkgs	pkgs/vm	struct w3_face				pkgs/vm/win32.cx:10387
-fn	w3_fault_user	vm.win32	pkgs	pkgs/vm	void w3_fault_user(unsigned char *rec, unsigned char *cx, long sig)	A fault in the program's code arrives here on the thread's own stack (see w3_fault).			pkgs/vm/win32.cx:18019
-type	w3_sch	vm.win32	pkgs	pkgs/vm	struct w3_sch				pkgs/vm/win32.cx:20438
-type	w3_wh	vm.win32	pkgs	pkgs/vm	struct w3_wh				pkgs/vm/win32.cx:20806
-fn	w3_strict	vm.win32	pkgs	pkgs/vm	void w3_strict(int on)				pkgs/vm/win32.cx:23608
-fn	w3_dispatch	vm.win32	pkgs	pkgs/vm	U w3_dispatch(U idx, U *a)				pkgs/vm/win32.cx:23617
-fn	w3_probe	vm.win32	pkgs	pkgs/vm	int w3_probe(void)				pkgs/vm/win32.cx:23834
-fn	w3_run	vm.win32	pkgs	pkgs/vm	int w3_run(int argc, char **argv, char **envp)				pkgs/vm/win32.cx:24223
-fn	w3_imports	vm.win32	pkgs	pkgs/vm	int w3_imports(const char *path, int out)	List the imports of PATH on FD: "ok DLL!Name" or "missing DLL!Name".			pkgs/vm/win32.cx:24546
+fn	__attribute__	vm.win32	pkgs	pkgs/vm	__attribute__((no_split_stack)) static struct w3_stk *w3_stk_find(unsigned long at)				pkgs/vm/win32.cx:3959
+fn	__attribute__	vm.win32	pkgs	pkgs/vm	__attribute__((no_split_stack)) static long w3_stk_noalt(void *lo, void *hi)				pkgs/vm/win32.cx:3968
+fn	w3_thr_main	vm.win32	pkgs	pkgs/vm	void w3_thr_main(struct w3_thr *t)				pkgs/vm/win32.cx:4023
+fn	w3_ctrl_sig	vm.win32	pkgs	pkgs/vm	void w3_ctrl_sig(int sig, void *info, void *uc)	Children put in a host group of their own only so that their job can be ended (AssignProcessToJobObject).			pkgs/vm/win32.cx:5648
+fn	w3_susp_sig	vm.win32	pkgs	pkgs/vm	void w3_susp_sig(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5865
+fn	w3_fault	vm.win32	pkgs	pkgs/vm	void w3_fault(int sig, void *info, void *ucv)				pkgs/vm/win32.cx:5977
+fn	w3_cmd_sig	vm.win32	pkgs	pkgs/vm	void w3_cmd_sig(int sig)				pkgs/vm/win32.cx:7913
+type	w3_cd	vm.win32	pkgs	pkgs/vm	struct w3_cd				pkgs/vm/win32.cx:9081
+type	w3_win	vm.win32	pkgs	pkgs/vm	struct w3_win				pkgs/vm/win32.cx:10083
+fn	w3_desktop	vm.win32	pkgs	pkgs/vm	void w3_desktop(const char *file, int w, int h, long input_fd)				pkgs/vm/win32.cx:10121
+fn	w3_desktop_join	vm.win32	pkgs	pkgs/vm	void w3_desktop_join(const char *file)	Attach to the desktop that another process made with w3_desktop (FILE as given there).			pkgs/vm/win32.cx:10141
+type	w3_face	vm.win32	pkgs	pkgs/vm	struct w3_face				pkgs/vm/win32.cx:10419
+fn	w3_fault_user	vm.win32	pkgs	pkgs/vm	void w3_fault_user(unsigned char *rec, unsigned char *cx, long sig)	A fault in the program's code arrives here on the thread's own stack (see w3_fault).			pkgs/vm/win32.cx:18051
+type	w3_sch	vm.win32	pkgs	pkgs/vm	struct w3_sch				pkgs/vm/win32.cx:20470
+type	w3_wh	vm.win32	pkgs	pkgs/vm	struct w3_wh				pkgs/vm/win32.cx:20838
+fn	w3_strict	vm.win32	pkgs	pkgs/vm	void w3_strict(int on)				pkgs/vm/win32.cx:23640
+fn	w3_dispatch	vm.win32	pkgs	pkgs/vm	U w3_dispatch(U idx, U *a)				pkgs/vm/win32.cx:23649
+fn	w3_probe	vm.win32	pkgs	pkgs/vm	int w3_probe(void)				pkgs/vm/win32.cx:23866
+fn	w3_run	vm.win32	pkgs	pkgs/vm	int w3_run(int argc, char **argv, char **envp)				pkgs/vm/win32.cx:24255
+fn	w3_imports	vm.win32	pkgs	pkgs/vm	int w3_imports(const char *path, int out)	List the imports of PATH on FD: "ok DLL!Name" or "missing DLL!Name".			pkgs/vm/win32.cx:24578
 module	vm.x86	vm.x86	pkgs	pkgs/vm	#pragma cx use vm.x86	Software x86_64 CPU: interpreter, paging with soft TLB, long mode, IDT/IST, SYSCALL, SSE2 subset, FXSAVE (cxemu fallback without KVM/WHP/HVF)			pkgs/vm/x86.cx
 const	XC_RUN_BUDGET	vm.x86	pkgs	pkgs/vm	XC_RUN_BUDGET = 0	the instruction budget ran out			pkgs/vm/x86.cx:33
 const	XC_RUN_HLT	vm.x86	pkgs	pkgs/vm	XC_RUN_HLT = 1	HLT with interrupts enabled: wait for an interrupt			pkgs/vm/x86.cx:34
@@ -5171,33 +5199,33 @@ fn	xb_run	vm.x86bt	pkgs	pkgs/vm	int xb_run(xb *b, long budget)	Run about BUDGET 
 fn	xb_stat	vm.x86bt	pkgs	pkgs/vm	uint64_t xb_stat(xb *b, int which)	Counter WHICH (XB_ST_*), 0 when out of range.			pkgs/vm/x86bt.cx:1796
 fn	xb_note	vm.x86bt	pkgs	pkgs/vm	int xb_note(xb *b, char *out, int cap)	Counters as one line of text into OUT; returns its length.			pkgs/vm/x86bt.cx:1799
 fn	xb_note_ops	vm.x86bt	pkgs	pkgs/vm	int xb_note_ops(xb *b, char *out, int cap, int top)	The in-block interpreted opcodes with the highest counts ("0f:b6=123 a4=45 ..."), for picking the next templates; returns the length.			pkgs/vm/x86bt.cx:1814
-module	vm.xhci	vm.xhci	pkgs	pkgs/vm	#pragma cx use vm.xhci	USB xHCI 1.2 host controller with one HID absolute tablet: command/event rings, ports, control and interrupt transfers, MSI-X or INTx (cxemu)			pkgs/vm/xhci.cx
-const	XH_BAR_SIZE	vm.xhci	pkgs	pkgs/vm	XH_BAR_SIZE = 0x4000				pkgs/vm/xhci.cx:59
-const	XH_OP	vm.xhci	pkgs	pkgs/vm	XH_OP = 0x40				pkgs/vm/xhci.cx:60
-const	XH_MSIX	vm.xhci	pkgs	pkgs/vm	XH_MSIX = 0x3000				pkgs/vm/xhci.cx:61
-const	XH_TRB_NORMAL	vm.xhci	pkgs	pkgs/vm	XH_TRB_NORMAL = 1	TRB types			pkgs/vm/xhci.cx:68
-const	XH_TRB_EVDATA	vm.xhci	pkgs	pkgs/vm	XH_TRB_EVDATA = 7	TRB types			pkgs/vm/xhci.cx:69
-const	XH_CMD_ADDRESS	vm.xhci	pkgs	pkgs/vm	XH_CMD_ADDRESS = 11	TRB types			pkgs/vm/xhci.cx:70
-const	XH_CMD_STOP_EP	vm.xhci	pkgs	pkgs/vm	XH_CMD_STOP_EP = 15	TRB types			pkgs/vm/xhci.cx:71
-const	XH_CMD_NOOP	vm.xhci	pkgs	pkgs/vm	XH_CMD_NOOP = 23	TRB types			pkgs/vm/xhci.cx:72
-const	XH_CC_SUCCESS	vm.xhci	pkgs	pkgs/vm	XH_CC_SUCCESS = 1	completion codes			pkgs/vm/xhci.cx:77
-const	XH_CC_NO_SLOTS	vm.xhci	pkgs	pkgs/vm	XH_CC_NO_SLOTS = 9	completion codes			pkgs/vm/xhci.cx:78
-const	XH_CC_CONTEXT_STATE	vm.xhci	pkgs	pkgs/vm	XH_CC_CONTEXT_STATE = 19	completion codes			pkgs/vm/xhci.cx:79
-const	XH_CC_STOPPED	vm.xhci	pkgs	pkgs/vm	XH_CC_STOPPED = 26	completion codes			pkgs/vm/xhci.cx:80
-const	XH_CMD_RS	vm.xhci	pkgs	pkgs/vm	XH_CMD_RS = 1	register bits			pkgs/vm/xhci.cx:89
-const	XH_STS_HCH	vm.xhci	pkgs	pkgs/vm	XH_STS_HCH = 1	register bits			pkgs/vm/xhci.cx:90
-type	xh_ep	vm.xhci	pkgs	pkgs/vm	typedef struct xh_ep				pkgs/vm/xhci.cx:118
-type	xh_slot	vm.xhci	pkgs	pkgs/vm	typedef struct xh_slot				pkgs/vm/xhci.cx:130
-type	xh_port	vm.xhci	pkgs	pkgs/vm	typedef struct xh_port				pkgs/vm/xhci.cx:136
-type	xh_dev	vm.xhci	pkgs	pkgs/vm	typedef struct xh_dev				pkgs/vm/xhci.cx:182
-fn	xh_nic_attach	vm.xhci	pkgs	pkgs/vm	void xh_nic_attach(xh_dev *x, const unsigned char mac[6], long (*rx)(void *ud, void *buf, long cap), long (*tx)(void *ud, const void *buf, long n), void *ud)	Attach the adapter to root port 2 (after xh_power_on, before the guest runs): RX is polled for frames for the guest (0 none), TX takes one frame from the guest; UD goes to both.			pkgs/vm/xhci.cx:1231
-fn	xh_tablet_sink	vm.xhci	pkgs	pkgs/vm	int xh_tablet_sink(void *ud, int type, int code, int value)	The vm.vinput sink for the tablet (UD = the xh_dev): EV_ABS ABS_X/ABS_Y 0..32767, EV_KEY BTN_LEFT/RIGHT/MIDDLE, EV_REL REL_WHEEL/REL_HWHEEL accumulate; EV_SYN queues one HID report.			pkgs/vm/xhci.cx:1857
-fn	xh_kbd_sink	vm.xhci	pkgs	pkgs/vm	int xh_kbd_sink(void *ud, int type, int code, int value)	The vm.vinput sink for the keyboard (UD = the xh_dev, kbd_on set): EV_KEY Linux key codes (press = 1 or 2, release = 0) change the pressed set (six keys and the modifiers); EV_SYN queues one report wh...			pkgs/vm/xhci.cx:1917
-fn	xh_input_ready	vm.xhci	pkgs	pkgs/vm	int xh_input_ready(xh_dev *x)	1 when the guest has a transfer queued on the tablet's interrupt endpoint: input sent now is read at once.			pkgs/vm/xhci.cx:1963
-fn	xh_poll	vm.xhci	pkgs	pkgs/vm	void xh_poll(xh_dev *x)	Complete waiting interrupt-IN transfers with queued reports (call once per host slice).			pkgs/vm/xhci.cx:1990
-type	xh_snaphdr	vm.xhci	pkgs	pkgs/vm	typedef struct xh_snaphdr { uint32_t magic, size; int64_t mf_age; } xh_snaphdr				pkgs/vm/xhci.cx:2006
-fn	xh_power_on	vm.xhci	pkgs	pkgs/vm	void xh_power_on(xh_dev *x)				pkgs/vm/xhci.cx:2055
-fn	xh_init	vm.xhci	pkgs	pkgs/vm	void xh_init(xh_dev *x)	Set up X as an xHCI controller with the tablet on root port 1 (the same as xh_power_on).			pkgs/vm/xhci.cx:2075
+module	vm.xhci	vm.xhci	pkgs	pkgs/vm	#pragma cx use vm.xhci	USB xHCI 1.2 host controller with one HID absolute tablet (or touch screen) and keyboard: command/event rings, ports, control and interrupt transfers, MSI-X or INTx (cxemu)			pkgs/vm/xhci.cx
+const	XH_BAR_SIZE	vm.xhci	pkgs	pkgs/vm	XH_BAR_SIZE = 0x4000				pkgs/vm/xhci.cx:61
+const	XH_OP	vm.xhci	pkgs	pkgs/vm	XH_OP = 0x40				pkgs/vm/xhci.cx:62
+const	XH_MSIX	vm.xhci	pkgs	pkgs/vm	XH_MSIX = 0x3000				pkgs/vm/xhci.cx:63
+const	XH_TRB_NORMAL	vm.xhci	pkgs	pkgs/vm	XH_TRB_NORMAL = 1	TRB types			pkgs/vm/xhci.cx:70
+const	XH_TRB_EVDATA	vm.xhci	pkgs	pkgs/vm	XH_TRB_EVDATA = 7	TRB types			pkgs/vm/xhci.cx:71
+const	XH_CMD_ADDRESS	vm.xhci	pkgs	pkgs/vm	XH_CMD_ADDRESS = 11	TRB types			pkgs/vm/xhci.cx:72
+const	XH_CMD_STOP_EP	vm.xhci	pkgs	pkgs/vm	XH_CMD_STOP_EP = 15	TRB types			pkgs/vm/xhci.cx:73
+const	XH_CMD_NOOP	vm.xhci	pkgs	pkgs/vm	XH_CMD_NOOP = 23	TRB types			pkgs/vm/xhci.cx:74
+const	XH_CC_SUCCESS	vm.xhci	pkgs	pkgs/vm	XH_CC_SUCCESS = 1	completion codes			pkgs/vm/xhci.cx:79
+const	XH_CC_NO_SLOTS	vm.xhci	pkgs	pkgs/vm	XH_CC_NO_SLOTS = 9	completion codes			pkgs/vm/xhci.cx:80
+const	XH_CC_CONTEXT_STATE	vm.xhci	pkgs	pkgs/vm	XH_CC_CONTEXT_STATE = 19	completion codes			pkgs/vm/xhci.cx:81
+const	XH_CC_STOPPED	vm.xhci	pkgs	pkgs/vm	XH_CC_STOPPED = 26	completion codes			pkgs/vm/xhci.cx:82
+const	XH_CMD_RS	vm.xhci	pkgs	pkgs/vm	XH_CMD_RS = 1	register bits			pkgs/vm/xhci.cx:91
+const	XH_STS_HCH	vm.xhci	pkgs	pkgs/vm	XH_STS_HCH = 1	register bits			pkgs/vm/xhci.cx:92
+type	xh_ep	vm.xhci	pkgs	pkgs/vm	typedef struct xh_ep				pkgs/vm/xhci.cx:120
+type	xh_slot	vm.xhci	pkgs	pkgs/vm	typedef struct xh_slot				pkgs/vm/xhci.cx:132
+type	xh_port	vm.xhci	pkgs	pkgs/vm	typedef struct xh_port				pkgs/vm/xhci.cx:138
+type	xh_dev	vm.xhci	pkgs	pkgs/vm	typedef struct xh_dev				pkgs/vm/xhci.cx:188
+fn	xh_nic_attach	vm.xhci	pkgs	pkgs/vm	void xh_nic_attach(xh_dev *x, const unsigned char mac[6], long (*rx)(void *ud, void *buf, long cap), long (*tx)(void *ud, const void *buf, long n), void *ud)	Attach the adapter to root port 2 (after xh_power_on, before the guest runs): RX is polled for frames for the guest (0 none), TX takes one frame from the guest; UD goes to both.			pkgs/vm/xhci.cx:1292
+fn	xh_tablet_sink	vm.xhci	pkgs	pkgs/vm	int xh_tablet_sink(void *ud, int type, int code, int value)	The vm.vinput sink for the tablet (UD = the xh_dev): EV_ABS ABS_X/ABS_Y 0..32767, EV_KEY BTN_LEFT/RIGHT/MIDDLE, EV_REL REL_WHEEL/REL_HWHEEL accumulate; EV_SYN queues one HID report.			pkgs/vm/xhci.cx:1933
+fn	xh_kbd_sink	vm.xhci	pkgs	pkgs/vm	int xh_kbd_sink(void *ud, int type, int code, int value)	The vm.vinput sink for the keyboard (UD = the xh_dev, kbd_on set): EV_KEY Linux key codes (press = 1 or 2, release = 0) change the pressed set (six keys and the modifiers); EV_SYN queues one report wh...			pkgs/vm/xhci.cx:1993
+fn	xh_input_ready	vm.xhci	pkgs	pkgs/vm	int xh_input_ready(xh_dev *x)	1 when the guest has a transfer queued on the tablet's interrupt endpoint: input sent now is read at once.			pkgs/vm/xhci.cx:2039
+fn	xh_poll	vm.xhci	pkgs	pkgs/vm	void xh_poll(xh_dev *x)	Complete waiting interrupt-IN transfers with queued reports (call once per host slice).			pkgs/vm/xhci.cx:2066
+type	xh_snaphdr	vm.xhci	pkgs	pkgs/vm	typedef struct xh_snaphdr { uint32_t magic, size; int64_t mf_age; } xh_snaphdr				pkgs/vm/xhci.cx:2085
+fn	xh_power_on	vm.xhci	pkgs	pkgs/vm	void xh_power_on(xh_dev *x)				pkgs/vm/xhci.cx:2142
+fn	xh_init	vm.xhci	pkgs	pkgs/vm	void xh_init(xh_dev *x)	Set up X as an xHCI controller with the tablet on root port 1 (the same as xh_power_on).			pkgs/vm/xhci.cx:2162
 module	vm.xnu	vm.xnu	pkgs	pkgs/vm	#pragma cx use vm.xnu				pkgs/vm/xnu.cx
 const	G_RDX	vm.xnu	pkgs	pkgs/vm	G_RDX	gregs index in the Linux x86_64 ucontext (uc_mcontext starts at byte 40)			pkgs/vm/xnu.cx:144
 fn	xn_errno_l2d	vm.xnu	pkgs	pkgs/vm	long xn_errno_l2d(long e)				pkgs/vm/xnu.cx:187
@@ -5206,22 +5234,23 @@ fn	xn_sig_l2d	vm.xnu	pkgs	pkgs/vm	int xn_sig_l2d(int s)				pkgs/vm/xnu.cx:210
 fn	xn_oflags_d2l	vm.xnu	pkgs	pkgs/vm	long xn_oflags_d2l(long f)				pkgs/vm/xnu.cx:215
 fn	xn_stat_l2d	vm.xnu	pkgs	pkgs/vm	void xn_stat_l2d(const unsigned char *l, unsigned char *d)	Linux struct stat (144 bytes) -> Darwin struct stat64 (144 bytes)			pkgs/vm/xnu.cx:246
 fn	xn_dents_l2d	vm.xnu	pkgs	pkgs/vm	long xn_dents_l2d(const unsigned char *in, long n, unsigned char *out, long cap, long *used)	Linux dirent64 records -> Darwin struct direntry (getdirentries64).			pkgs/vm/xnu.cx:269
-fn	__attribute__	vm.xnu	pkgs	pkgs/vm	__attribute__((section(".text"))) static const unsigned char xn_restorer[] =	rt_sigreturn trampoline inside the loader image (allowed by the dispatch range)			pkgs/vm/xnu.cx:373
-fn	xn_is_macho	vm.xnu	pkgs	pkgs/vm	int xn_is_macho(const char *path)				pkgs/vm/xnu.cx:418
-fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1120
-fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1186
-fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1205
-fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(close, 6) XI1(read, 3) XI1(write, 4) XI1(open, 5) XI1(dup, 41) XI1(dup2, 90) XI1(kill, 37) XI1(socket, 97) XI1(bind, 104) XI1(connect, 98) XI1(accept, 30) XI1(listen, 106) XI1(getpeername, 31) XI1(getsockname, 32) XI1(getsockopt, 118) XI1(setsockopt, 105) XI1(recvmsg, 27) XI1(shutdown, 134) XI1(fchown, 123) XI1(lseek, 199) XI1(fsync, 95) XI1(ftruncate, 201) XI1(chdir, 12) XI1(chmod, 15) XI1(access, 33) XI1(mkdir, 136) XI1(rmdir, 137) XI1(unlink, 10) XI1(symlink, 57) XI1(readlink, 58) XI1(utimes, 138) XI1(getuid, 24) XI1(geteuid, 25) XI1(getgid, 47) XI1(getegid, 43) XI1(getppid, 39) XI1(poll, 230) XI1(munmap, 73) XI1(mprotect, 74) XI1(mmap, 197) XI1(stat_i64, 338) XI1(lstat_i64, 340) XI1(fstat_i64, 339) XI1(fstatat_i64, 470) XI1(statfs_i64, 345) XI1(sendto, 133) XI1(recvfrom, 29) XI1(execve, 59) static long xi_recv(long s, long b, long n, long fl, long e, long f)				pkgs/vm/xnu.cx:1489
-type	XiDir	vm.xnu	pkgs	pkgs/vm	typedef struct { int used, fd; long pos, at, len; char buf[4096]; } XiDir	directory streams for programs that import them (the Tape back end does); the records are getdirentries64's, which are Darwin's struct dirent			pkgs/vm/xnu.cx:1673
-fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:1952
-fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:1954
-fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:2152
-fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:2166
-fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:2172
-fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:2182
-fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:2195
-fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:2197
-fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:2201
+fn	__attribute__	vm.xnu	pkgs	pkgs/vm	__attribute__((section(".text"))) static const unsigned char xn_restorer[] =	rt_sigreturn trampoline inside the loader image (allowed by the dispatch range)			pkgs/vm/xnu.cx:374
+fn	xn_is_macho	vm.xnu	pkgs	pkgs/vm	int xn_is_macho(const char *path)				pkgs/vm/xnu.cx:419
+fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1136
+fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1202
+fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1221
+fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(close, 6) XI1(read, 3) XI1(write, 4) XI1(open, 5) XI1(dup, 41) XI1(dup2, 90) XI1(kill, 37) XI1(socket, 97) XI1(bind, 104) XI1(connect, 98) XI1(accept, 30) XI1(listen, 106) XI1(getpeername, 31) XI1(getsockname, 32) XI1(getsockopt, 118) XI1(setsockopt, 105) XI1(recvmsg, 27) XI1(shutdown, 134) XI1(fchown, 123) XI1(lseek, 199) XI1(fsync, 95) XI1(ftruncate, 201) XI1(chdir, 12) XI1(chmod, 15) XI1(access, 33) XI1(mkdir, 136) XI1(rmdir, 137) XI1(unlink, 10) XI1(symlink, 57) XI1(readlink, 58) XI1(utimes, 138) XI1(getuid, 24) XI1(geteuid, 25) XI1(getgid, 47) XI1(getegid, 43) XI1(getppid, 39) XI1(poll, 230) XI1(munmap, 73) XI1(mprotect, 74) XI1(mmap, 197) XI1(stat_i64, 338) XI1(lstat_i64, 340) XI1(fstat_i64, 339) XI1(fstatat_i64, 470) XI1(statfs_i64, 345) XI1(sendto, 133) XI1(recvfrom, 29) XI1(execve, 59) static long xi_recv(long s, long b, long n, long fl, long e, long f)				pkgs/vm/xnu.cx:1505
+type	XiDir	vm.xnu	pkgs	pkgs/vm	typedef struct { int used, fd; long pos, at, len; char buf[4096]; } XiDir	directory streams for programs that import them (the Tape back end does); the records are getdirentries64's, which are Darwin's struct dirent			pkgs/vm/xnu.cx:1689
+const	XN_EMU_STACKADDR	vm.xnu	pkgs	pkgs/vm	XN_EMU_STACKADDR = 22				pkgs/vm/xnu.cx:1764
+fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:2008
+fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:2010
+fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:2208
+fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:2222
+fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:2228
+fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x, const long *sp)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:2238
+fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:2268
+fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:2270
+fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:2274
 module	vm.xnuemu	vm.xnuemu	pkgs	pkgs/vm	#pragma cx use vm.xnuemu				pkgs/vm/xnuemu.cx
 fn	xne_install	vm.xnuemu	pkgs	pkgs/vm	int xne_install(void)				pkgs/vm/xnuemu.cx:228
 module	vt.parse	vt.parse	pkgs	pkgs/vt	#pragma cx use vt.parse	DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation			pkgs/vt/parse.cx
@@ -5865,35 +5894,36 @@ fn	sy_wait_port	sys.net	std	std/sys	int sy_wait_port(int port, long ms)	0 once 1
 fn	sy_send_all	sys.net	std	std/sys	int sy_send_all(int fd, const void *buf, long n)	Send all N bytes of BUF.	returns-neg-errno	all	std/sys/net.cx:290
 fn	sy_recv	sys.net	std	std/sys	long sy_recv(int fd, void *buf, long n)	Read up to N bytes.	returns-neg-errno	all	std/sys/net.cx:303
 fn	sy_send	sys.net	std	std/sys	long sy_send(int fd, const void *buf, long n)	Send what one send(MSG_NOSIGNAL) takes of the N bytes at BUF.	returns-neg-errno	all	std/sys/net.cx:314
-fn	sy_tcp_send_until	sys.net	std	std/sys	long sy_tcp_send_until(int fd, const void *buf, long n, sy_deadline_t d)	One completed send or receive on an owned, already nonblocking TCP socket.	returns-neg-errno	all	std/sys/net.cx:345
-fn	sy_tcp_recv_until	sys.net	std	std/sys	long sy_tcp_recv_until(int fd, void *buf, long n, sy_deadline_t d)		returns-neg-errno	all	std/sys/net.cx:349
-fn	sy_resolve4	sys.net	std	std/sys	int sy_resolve4(const char *host, char *ip, int cap)	Resolve HOST to its first IPv4 address, written dotted ("127.0.0.1") into IP (CAP bytes).	returns-neg-errno	all	std/sys/net.cx:411
-fn	sy_tcp_dial	sys.net	std	std/sys	int sy_tcp_dial(const char *host, int port)	Connect to HOST:PORT over IPv4 TCP, trying each resolved address in turn.	returns-neg-errno	all	std/sys/net.cx:432
-fn	sy_net_error	sys.net	std	std/sys	const char *sy_net_error(int rc)	The text for a code from any sy_* call: the resolver's message for an SY_EAI_BASE value, the errno text for -errno, "ok" for 0 or more.	returns-neg-errno	all	std/sys/net.cx:466
-const	SY_SO_RCVTIMEO_MS	sys.net	std	std/sys	SY_SO_RCVTIMEO_MS				std/sys/net.cx:515
-type	sy_addr_t	sys.net	std	std/sys	typedef struct { int family; int port; unsigned char ip[16]; unsigned scope; char path[108]; } sy_addr_t				std/sys/net.cx:517
-fn	sy_addr_parse	sys.net	std	std/sys	int sy_addr_parse(sy_addr_t *a, const char *text, int port)	Parse a v4 dotted or v6 colon address (optional %NUMERIC scope) into A.	returns-neg-errno	all	std/sys/net.cx:633
-fn	sy_addr_fmt	sys.net	std	std/sys	int sy_addr_fmt(const sy_addr_t *a, char *dst, int cap)	Text of A into DST (CAP bytes): v4 "1.2.3.4:80", v6 "[::1]:80", unix the path.	returns-neg-errno	all	std/sys/net.cx:659
-fn	sy_addr_loopback	sys.net	std	std/sys	int sy_addr_loopback(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:681
-fn	sy_addr_any	sys.net	std	std/sys	int sy_addr_any(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:690
-fn	sy_resolve	sys.net	std	std/sys	int sy_resolve(const char *host, int port, int family, sy_addr_t *out, int max)	Resolve HOST:PORT (FAMILY 0: v4 and v6, else SY_AF_INET4/6) into OUT (MAX entries).	returns-neg-errno	all	std/sys/net.cx:699
-fn	sy_tcp_bind	sys.net	std	std/sys	int sy_tcp_bind(const sy_addr_t *a)	A TCP socket bound to A and not listening: holds a port that refuses connections.	returns-neg-errno	all	std/sys/net.cx:738
-fn	sy_tcp_listen_at	sys.net	std	std/sys	int sy_tcp_listen_at(const sy_addr_t *a, int backlog, int flags)	Bind A and listen.	returns-neg-errno	all	std/sys/net.cx:745
-fn	sy_tcp_accept_from	sys.net	std	std/sys	int sy_tcp_accept_from(int fd, long ms, sy_addr_t *peer)	Accept like sy_tcp_accept and report the peer into PEER (may be NULL).	returns-neg-errno	all	std/sys/net.cx:755
-fn	sy_tcp_connect_to	sys.net	std	std/sys	int sy_tcp_connect_to(const sy_addr_t *a, long ms)	Connect to A within MS (negative: system default).	returns-neg-errno	all	std/sys/net.cx:834
-fn	sy_sock_local	sys.net	std	std/sys	int sy_sock_local(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:839
-fn	sy_sock_peer	sys.net	std	std/sys	int sy_sock_peer(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:849
-fn	sy_shutdown	sys.net	std	std/sys	int sy_shutdown(int fd, int how)	HOW: SY_SHUT_RD / SY_SHUT_WR / SY_SHUT_RDWR.	returns-neg-errno	all	std/sys/net.cx:860
-fn	sy_sockopt_set	sys.net	std	std/sys	int sy_sockopt_set(int fd, int opt, long val)	Set a socket option from the closed SY_SO_* set.	returns-neg-errno	all	std/sys/net.cx:934
-fn	sy_sockopt_get	sys.net	std	std/sys	int sy_sockopt_get(int fd, int opt, long *val)	Read a socket option (also SY_SO_ERROR and SY_SO_ACCEPTCONN, 1 on a listening socket).	returns-neg-errno	all	std/sys/net.cx:973
-fn	sy_tcp_connect_until	sys.net	std	std/sys	int sy_tcp_connect_until(const sy_addr_t *a, sy_deadline_t d)	Connect one resolved IPv4 or IPv6 address using a positive absolute monotonic deadline.	returns-neg-errno	all	std/sys/net.cx:1064
-fn	sy_tcp_connect_from	sys.net	std	std/sys	int sy_tcp_connect_from(const sy_addr_t *local, const sy_addr_t *a, sy_deadline_t d)	Like sy_tcp_connect_until but from the local address LOCAL (same family; port included), with SO_REUSEADDR and SO_REUSEPORT set so the port can be shared with a listener bound with SY_LISTEN_REUSEPORT...	returns-neg-errno	all	std/sys/net.cx:1071
-fn	sy_tcp_connect_start	sys.net	std	std/sys	int sy_tcp_connect_start(const sy_addr_t *a, int *in_progress)	Start connecting to one resolved IPv4 or IPv6 address without waiting: for event loops that watch the fd themselves.	returns-neg-errno	all	std/sys/net.cx:1080
-fn	sy_udp_bind	sys.net	std	std/sys	int sy_udp_bind(const sy_addr_t *a)	Bind a UDP socket to A.	returns-neg-errno	all	std/sys/net.cx:1105
-fn	sy_udp_send_to	sys.net	std	std/sys	long sy_udp_send_to(int fd, const void *buf, long n, const sy_addr_t *to)	Send one datagram of N bytes to TO.	returns-neg-errno	all	std/sys/net.cx:1111
-fn	sy_udp_recv_from	sys.net	std	std/sys	long sy_udp_recv_from(int fd, void *buf, long n, sy_addr_t *from, long ms)	Receive one datagram within MS (negative: forever).	returns-neg-errno	all	std/sys/net.cx:1152
-fn	sy_unix_listen	sys.net	std	std/sys	int sy_unix_listen(const char *path, int backlog)	Listen on a unix socket at PATH (not removed if present).	returns-neg-errno	all	std/sys/net.cx:1175
-fn	sy_unix_connect	sys.net	std	std/sys	int sy_unix_connect(const char *path, long ms)	Connect to the unix socket at PATH within MS (negative: none).	returns-neg-errno	all	std/sys/net.cx:1192
+fn	sy_tcp_send_until	sys.net	std	std/sys	long sy_tcp_send_until(int fd, const void *buf, long n, sy_deadline_t d)	One completed send or receive on an owned, already nonblocking TCP socket.	returns-neg-errno	all	std/sys/net.cx:360
+fn	sy_tcp_recv_until	sys.net	std	std/sys	long sy_tcp_recv_until(int fd, void *buf, long n, sy_deadline_t d)		returns-neg-errno	all	std/sys/net.cx:364
+fn	sy_resolve4	sys.net	std	std/sys	int sy_resolve4(const char *host, char *ip, int cap)	Resolve HOST to its first IPv4 address, written dotted ("127.0.0.1") into IP (CAP bytes).	returns-neg-errno	all	std/sys/net.cx:426
+fn	sy_tcp_dial	sys.net	std	std/sys	int sy_tcp_dial(const char *host, int port)	Connect to HOST:PORT over IPv4 TCP, trying each resolved address in turn.	returns-neg-errno	all	std/sys/net.cx:447
+fn	sy_net_error	sys.net	std	std/sys	const char *sy_net_error(int rc)	The text for a code from any sy_* call: the resolver's message for an SY_EAI_BASE value, the errno text for -errno, "ok" for 0 or more.	returns-neg-errno	all	std/sys/net.cx:481
+const	SY_SO_RCVTIMEO_MS	sys.net	std	std/sys	SY_SO_RCVTIMEO_MS				std/sys/net.cx:531
+const	SY_SO_ACCEPTCONN	sys.net	std	std/sys	SY_SO_ACCEPTCONN	ACCEPTCONN: read only, 1 on a listening socket; NWRITE: read only, unacked send bytes (macOS)			std/sys/net.cx:532
+type	sy_addr_t	sys.net	std	std/sys	typedef struct { int family; int port; unsigned char ip[16]; unsigned scope; char path[108]; } sy_addr_t				std/sys/net.cx:533
+fn	sy_addr_parse	sys.net	std	std/sys	int sy_addr_parse(sy_addr_t *a, const char *text, int port)	Parse a v4 dotted or v6 colon address (optional %NUMERIC scope) into A.	returns-neg-errno	all	std/sys/net.cx:649
+fn	sy_addr_fmt	sys.net	std	std/sys	int sy_addr_fmt(const sy_addr_t *a, char *dst, int cap)	Text of A into DST (CAP bytes): v4 "1.2.3.4:80", v6 "[::1]:80", unix the path.	returns-neg-errno	all	std/sys/net.cx:675
+fn	sy_addr_loopback	sys.net	std	std/sys	int sy_addr_loopback(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:697
+fn	sy_addr_any	sys.net	std	std/sys	int sy_addr_any(sy_addr_t *a, int family, int port)		returns-neg-errno	all	std/sys/net.cx:706
+fn	sy_resolve	sys.net	std	std/sys	int sy_resolve(const char *host, int port, int family, sy_addr_t *out, int max)	Resolve HOST:PORT (FAMILY 0: v4 and v6, else SY_AF_INET4/6) into OUT (MAX entries).	returns-neg-errno	all	std/sys/net.cx:715
+fn	sy_tcp_bind	sys.net	std	std/sys	int sy_tcp_bind(const sy_addr_t *a)	A TCP socket bound to A and not listening: holds a port that refuses connections.	returns-neg-errno	all	std/sys/net.cx:754
+fn	sy_tcp_listen_at	sys.net	std	std/sys	int sy_tcp_listen_at(const sy_addr_t *a, int backlog, int flags)	Bind A and listen.	returns-neg-errno	all	std/sys/net.cx:761
+fn	sy_tcp_accept_from	sys.net	std	std/sys	int sy_tcp_accept_from(int fd, long ms, sy_addr_t *peer)	Accept like sy_tcp_accept and report the peer into PEER (may be NULL).	returns-neg-errno	all	std/sys/net.cx:771
+fn	sy_tcp_connect_to	sys.net	std	std/sys	int sy_tcp_connect_to(const sy_addr_t *a, long ms)	Connect to A within MS (negative: system default).	returns-neg-errno	all	std/sys/net.cx:850
+fn	sy_sock_local	sys.net	std	std/sys	int sy_sock_local(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:855
+fn	sy_sock_peer	sys.net	std	std/sys	int sy_sock_peer(int fd, sy_addr_t *a)		returns-neg-errno	all	std/sys/net.cx:865
+fn	sy_shutdown	sys.net	std	std/sys	int sy_shutdown(int fd, int how)	HOW: SY_SHUT_RD / SY_SHUT_WR / SY_SHUT_RDWR.	returns-neg-errno	all	std/sys/net.cx:876
+fn	sy_sockopt_set	sys.net	std	std/sys	int sy_sockopt_set(int fd, int opt, long val)	Set a socket option from the closed SY_SO_* set.	returns-neg-errno	all	std/sys/net.cx:950
+fn	sy_sockopt_get	sys.net	std	std/sys	int sy_sockopt_get(int fd, int opt, long *val)	Read a socket option (also SY_SO_ERROR, SY_SO_ACCEPTCONN, and SY_SO_NWRITE on macOS).	returns-neg-errno	all	std/sys/net.cx:1005
+fn	sy_tcp_connect_until	sys.net	std	std/sys	int sy_tcp_connect_until(const sy_addr_t *a, sy_deadline_t d)	Connect one resolved IPv4 or IPv6 address using a positive absolute monotonic deadline.	returns-neg-errno	all	std/sys/net.cx:1097
+fn	sy_tcp_connect_from	sys.net	std	std/sys	int sy_tcp_connect_from(const sy_addr_t *local, const sy_addr_t *a, sy_deadline_t d)	Like sy_tcp_connect_until but from the local address LOCAL (same family; port included), with SO_REUSEADDR and SO_REUSEPORT set so the port can be shared with a listener bound with SY_LISTEN_REUSEPORT...	returns-neg-errno	all	std/sys/net.cx:1104
+fn	sy_tcp_connect_start	sys.net	std	std/sys	int sy_tcp_connect_start(const sy_addr_t *a, int *in_progress)	Start connecting to one resolved IPv4 or IPv6 address without waiting: for event loops that watch the fd themselves.	returns-neg-errno	all	std/sys/net.cx:1113
+fn	sy_udp_bind	sys.net	std	std/sys	int sy_udp_bind(const sy_addr_t *a)	Bind a UDP socket to A.	returns-neg-errno	all	std/sys/net.cx:1138
+fn	sy_udp_send_to	sys.net	std	std/sys	long sy_udp_send_to(int fd, const void *buf, long n, const sy_addr_t *to)	Send one datagram of N bytes to TO.	returns-neg-errno	all	std/sys/net.cx:1144
+fn	sy_udp_recv_from	sys.net	std	std/sys	long sy_udp_recv_from(int fd, void *buf, long n, sy_addr_t *from, long ms)	Receive one datagram within MS (negative: forever).	returns-neg-errno	all	std/sys/net.cx:1185
+fn	sy_unix_listen	sys.net	std	std/sys	int sy_unix_listen(const char *path, int backlog)	Listen on a unix socket at PATH (not removed if present).	returns-neg-errno	all	std/sys/net.cx:1208
+fn	sy_unix_connect	sys.net	std	std/sys	int sy_unix_connect(const char *path, long ms)	Connect to the unix socket at PATH within MS (negative: none).	returns-neg-errno	all	std/sys/net.cx:1225
 module	sys.netmsg	sys.netmsg	std	std/sys	#pragma cx use sys.netmsg				std/sys/netmsg.cx
 fn	sy_snm_sendto	sys.netmsg	std	std/sys	long sy_snm_sendto(int fd, const void *buf, long n, const unsigned char *sa, int salen)	Send N bytes of BUF as one datagram to address SA (SALEN bytes) on FD.	returns-neg-errno	linux,macos	std/sys/netmsg.cx:66
 fn	sy_snm_recvfrom	sys.netmsg	std	std/sys	long sy_snm_recvfrom(int fd, void *buf, long n, unsigned char *sa, int *salen, int *flags)	Receive one datagram into BUF (room N).	returns-neg-errno	linux,macos	std/sys/netmsg.cx:76
@@ -5942,13 +5972,13 @@ const	SYNW_PEER	sys.netwin	std	std/sys	SYNW_PEER = 12	Internal L0 Winsock bridge
 const	SYNW_NONBLOCK	sys.netwin	std	std/sys	SYNW_NONBLOCK = 16	Internal L0 Winsock bridge.			std/sys/netwin.cx:26
 const	SYNW_GETNONBLOCK	sys.netwin	std	std/sys	SYNW_GETNONBLOCK = 19	Internal L0 Winsock bridge.			std/sys/netwin.cx:27
 fn	syn_win_errno	sys.netwin	std	std/sys	int syn_win_errno(int wsa_code)	WSA system codes are not the errno numbers carried by the prelude.	returns-neg-errno	windows	std/sys/netwin.cx:31
-fn	syn_win_call	sys.netwin	std	std/sys	long syn_win_call(int op, unsigned long long a, unsigned long long b, unsigned long long c, unsigned long long d, unsigned long long e, unsigned long long f)		returns-neg-errno	windows	std/sys/netwin.cx:338
-fn	syn_win_close_fd	sys.netwin	std	std/sys	int syn_win_close_fd(int fd, int *handled)		returns-neg-errno	windows	std/sys/netwin.cx:357
-fn	syn_win_base_handle	sys.netwin	std	std/sys	int syn_win_base_handle(int fd, unsigned long long *out)	The base handle of the socket behind FD into *OUT.	returns-neg-errno	windows	std/sys/netwin.cx:462
-fn	syn_win_poll_many	sys.netwin	std	std/sys	int syn_win_poll_many(const int *fds, const short *events, short *revents, int n, int ms)		returns-neg-errno	windows	std/sys/netwin.cx:467
-fn	syn_win_dup_socket	sys.netwin	std	std/sys	int syn_win_dup_socket(int fd, int pid, void *info)	Make the socket behind token FD usable by the process PID: fills INFO (628 bytes, a WSAPROTOCOL_INFOW) and returns 628, or -errno (-ENOTSOCK: not a live socket).	returns-neg-errno	windows	std/sys/netwin.cx:517
-fn	syn_win_adopt_socket	sys.netwin	std	std/sys	int syn_win_adopt_socket(const void *info)	The socket described by INFO (from syn_win_dup_socket in another process) as a token of this process, or -errno.	returns-neg-errno	windows	std/sys/netwin.cx:524
-fn	syn_win_accept_now	sys.netwin	std	std/sys	long syn_win_accept_now(int fd, void *addr, int *alen)		returns-neg-errno	windows	std/sys/netwin.cx:616
+fn	syn_win_call	sys.netwin	std	std/sys	long syn_win_call(int op, unsigned long long a, unsigned long long b, unsigned long long c, unsigned long long d, unsigned long long e, unsigned long long f)		returns-neg-errno	windows	std/sys/netwin.cx:339
+fn	syn_win_close_fd	sys.netwin	std	std/sys	int syn_win_close_fd(int fd, int *handled)		returns-neg-errno	windows	std/sys/netwin.cx:358
+fn	syn_win_base_handle	sys.netwin	std	std/sys	int syn_win_base_handle(int fd, unsigned long long *out)	The base handle of the socket behind FD into *OUT.	returns-neg-errno	windows	std/sys/netwin.cx:547
+fn	syn_win_poll_many	sys.netwin	std	std/sys	int syn_win_poll_many(const int *fds, const short *events, short *revents, int n, int ms)		returns-neg-errno	windows	std/sys/netwin.cx:552
+fn	syn_win_dup_socket	sys.netwin	std	std/sys	int syn_win_dup_socket(int fd, int pid, void *info)	Make the socket behind token FD usable by the process PID: fills INFO (628 bytes, a WSAPROTOCOL_INFOW) and returns 628, or -errno (-ENOTSOCK: not a live socket).	returns-neg-errno	windows	std/sys/netwin.cx:602
+fn	syn_win_adopt_socket	sys.netwin	std	std/sys	int syn_win_adopt_socket(const void *info)	The socket described by INFO (from syn_win_dup_socket in another process) as a token of this process, or -errno.	returns-neg-errno	windows	std/sys/netwin.cx:609
+fn	syn_win_accept_now	sys.netwin	std	std/sys	long syn_win_accept_now(int fd, void *addr, int *alen)		returns-neg-errno	windows	std/sys/netwin.cx:701
 module	sys.poll	sys.poll	std	std/sys	#pragma cx use sys.poll				std/sys/poll.cx
 const	SY_POLLIN	sys.poll	std	std/sys	SY_POLLIN = 0x001	data to read (or a peer hang-up to read as end of stream)			std/sys/poll.cx:22
 const	SY_POLLPRI	sys.poll	std	std/sys	SY_POLLPRI = 0x002				std/sys/poll.cx:23
@@ -6070,36 +6100,36 @@ type	syp_test_inj_t	sys.proc	std	std/sys	typedef struct { int active; int callsi
 fn	sy_proc_own_cap	sys.proc	std	std/sys	int sy_proc_own_cap(void)	How many children this process can have at once (live, abandoned and lost ones count); a spawn beyond it is -EAGAIN.	pure-no-error	all	std/sys/proc.cx:963
 fn	sy_proc_own_stats	sys.proc	std	std/sys	int sy_proc_own_stats(int *live, int *abandoned, int *lost)		returns-neg-errno	all	std/sys/proc.cx:965
 fn	sy_proc_own_drain	sys.proc	std	std/sys	int sy_proc_own_drain(int budget_ms)		returns-neg-errno	all	std/sys/proc.cx:1030
-fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:2033
-fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:2085
-fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:2139
-fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:2161
-fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:2198
-fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes and give up the child's handle; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:2254
-fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:2297
-fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:2319
-fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:2339
-fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:2347
-fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:2443
-fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:2451
-fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:2508
-type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:2510
-fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:2553
-fn	sy_proc_times	sys.proc	std	std/sys	int sy_proc_times(sy_rusage_t *self, sy_rusage_t *children)		returns-neg-errno	all	std/sys/proc.cx:2614
-fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:2652
-fn	sy_proc_win_job	sys.proc	std	std/sys	unsigned long long sy_proc_win_job(int pid)	For sys.aio, not for programs: the job object of the child PID that sy_proc_spawn started on Windows, still owned by this module (do not close it), or 0 (not such a child, no job, not Windows).	returns-neg-errno	all	std/sys/proc.cx:2715
-fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:2720
-fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:2743
-fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:2752
-fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:2754
-fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:2764
-fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:2773
-fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:2780
-fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:2781
-fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:2786
-fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:2790
-fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:2793
-fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:2806
+fn	sy_proc_spawn	sys.proc	std	std/sys	int sy_proc_spawn(const sy_spawn_t *o, sy_child_t *c)		returns-neg-errno	all	std/sys/proc.cx:2120
+fn	sy_proc_kill	sys.proc	std	std/sys	int sy_proc_kill(sy_child_t *c, int sig)	Signal the child (its whole group when it has one).	returns-neg-errno	all	std/sys/proc.cx:2172
+fn	sy_proc_try_wait	sys.proc	std	std/sys	int sy_proc_try_wait(sy_child_t *c, sy_exit_t *st)	1 reaped (*ST filled), 0 still running, -errno.	returns-neg-errno	all	std/sys/proc.cx:2226
+fn	sy_proc_wait	sys.proc	std	std/sys	int sy_proc_wait(sy_child_t *c, sy_exit_t *st)	On expiry, signal the group with SIGKILL and reap the direct child.	returns-neg-errno	all	std/sys/proc.cx:2248
+fn	sy_proc_end	sys.proc	std	std/sys	int sy_proc_end(sy_child_t *c, int grace_ms, sy_exit_t *st)		returns-neg-errno	all	std/sys/proc.cx:2285
+fn	sy_proc_close	sys.proc	std	std/sys	int sy_proc_close(sy_child_t *c)	Close the parent ends of the pipes and give up the child's handle; neither kills nor waits.	returns-neg-errno	all	std/sys/proc.cx:2341
+fn	sy_proc_run_capture	sys.proc	std	std/sys	int sy_proc_run_capture(const sy_spawn_t *o, char *out, int cap, int *cut, sy_exit_t *st)	spawn + capture merged stdout/stderr (draining pipe continuously to prevent buffer deadlock) + wait + close.	returns-neg-errno	all	std/sys/proc.cx:2384
+fn	sy_proc_run	sys.proc	std	std/sys	int sy_proc_run(const sy_spawn_t *o, sy_exit_t *st)	spawn + wait + close.	returns-neg-errno	all	std/sys/proc.cx:2406
+fn	sy_ppid	sys.proc	std	std/sys	int sy_ppid(void)		returns-neg-errno	all	std/sys/proc.cx:2426
+fn	sy_spawn_pipe	sys.proc	std	std/sys	int sy_spawn_pipe(char **argv, const char *cwd, int flags, int *out_fd, int *err_fd)	Start ARGV in its own process group (sy_kill/sy_killpg take its children too), in directory CWD (0: the caller's), stdin from /dev/null, stdout and stderr merged into one pipe whose read end is *OUT_F...	returns-neg-errno	all	std/sys/proc.cx:2434
+fn	sy_wait_status	sys.proc	std	std/sys	int sy_wait_status(int pid, int nohang, int *exited, int *code, int *sig)	Wait for PID with the status taken apart: *EXITED 1 and *CODE the exit code, or *EXITED 0 and SIG the terminating signal (any pointer may be 0).	returns-neg-errno	all	std/sys/proc.cx:2530
+fn	sy_wait_any	sys.proc	std	std/sys	int sy_wait_any(int nohang, int *exited, int *code, int *sig)	Reap any direct child and return its PID.	returns-neg-errno	all	std/sys/proc.cx:2538
+fn	sy_wait_job	sys.proc	std	std/sys	int sy_wait_job(int pid, int nohang, int *state, int *value)		returns-neg-errno	all	std/sys/proc.cx:2595
+type	sy_rusage_t	sys.proc	std	std/sys	typedef struct { long user_ms; long sys_ms; long maxrss_kb; long minflt; long majflt; long nvcsw; long nivcsw; } sy_rusage_t				std/sys/proc.cx:2597
+fn	sy_wait_rusage	sys.proc	std	std/sys	int sy_wait_rusage(int pid, int nohang, sy_rusage_t *out)	Reap a positive PID with its own usage.	returns-neg-errno	all	std/sys/proc.cx:2640
+fn	sy_proc_times	sys.proc	std	std/sys	int sy_proc_times(sy_rusage_t *self, sy_rusage_t *children)		returns-neg-errno	all	std/sys/proc.cx:2701
+fn	sy_signal	sys.proc	std	std/sys	int sy_signal(int pid, int sig)	Send signal SIG to the one process PID (no group).	returns-neg-errno	all	std/sys/proc.cx:2739
+fn	sy_proc_win_job	sys.proc	std	std/sys	unsigned long long sy_proc_win_job(int pid)	For sys.aio, not for programs: the job object of the child PID that sy_proc_spawn started on Windows, still owned by this module (do not close it), or 0 (not such a child, no job, not Windows).	returns-neg-errno	all	std/sys/proc.cx:2802
+fn	sy_wait	sys.proc	std	std/sys	int sy_wait(int pid, int nohang)	Wait for PID.	returns-neg-errno	all	std/sys/proc.cx:2807
+fn	sy_kill	sys.proc	std	std/sys	int sy_kill(int pid)	Kill PID's process group and PID with SIGKILL, then reap PID.	returns-neg-errno	all	std/sys/proc.cx:2830
+fn	sy_pid	sys.proc	std	std/sys	int sy_pid(void)	This process's pid.	returns-neg-errno	all	std/sys/proc.cx:2839
+fn	sy_proc_test_reset	sys.proc	std	std/sys	void sy_proc_test_reset(void)		returns-neg-errno	all	std/sys/proc.cx:2841
+fn	sy_proc_test_slot	sys.proc	std	std/sys	int sy_proc_test_slot(int idx, sy_proc_test_slot_t *out)		returns-neg-errno	all	std/sys/proc.cx:2851
+fn	sy_proc_test_meta	sys.proc	std	std/sys	void sy_proc_test_meta(int *owner_pid, int *lost, int *atexit_armed, unsigned *gen_seq)		returns-neg-errno	all	std/sys/proc.cx:2860
+fn	sy_proc_test_events_count	sys.proc	std	std/sys	int sy_proc_test_events_count(void)		returns-neg-errno	all	std/sys/proc.cx:2867
+fn	sy_proc_test_event	sys.proc	std	std/sys	int sy_proc_test_event(int idx, sy_proc_test_ev_t *out)		returns-neg-errno	all	std/sys/proc.cx:2868
+fn	sy_proc_test_inject_setup_err	sys.proc	std	std/sys	void sy_proc_test_inject_setup_err(int step, int err)		returns-neg-errno	all	std/sys/proc.cx:2873
+fn	sy_proc_test_inject_handshake_wait_err	sys.proc	std	std/sys	void sy_proc_test_inject_handshake_wait_err(int err)		returns-neg-errno	all	std/sys/proc.cx:2877
+fn	sy_proc_test_inject_syscall	sys.proc	std	std/sys	void sy_proc_test_inject_syscall(int callsite, int pid, int count, int err)		returns-neg-errno	all	std/sys/proc.cx:2880
+fn	sy_proc_test_clock_advance	sys.proc	std	std/sys	void sy_proc_test_clock_advance(long delta_ms)		returns-neg-errno	all	std/sys/proc.cx:2893
 module	sys.refusals	sys.refusals	std	std/sys	#pragma cx use sys.refusals				std/sys/refusals.cx
 const	SY_REFUSAL_NONE	sys.refusals	std	std/sys	SY_REFUSAL_NONE = 0	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:16
 const	SY_REFUSAL_FS_FDATASYNC_WIN	sys.refusals	std	std/sys	SY_REFUSAL_FS_FDATASYNC_WIN = 1	Generated by tools/refusals-gen.cx --write from exec/facts/refusals.tsv; do not edit by hand.			std/sys/refusals.cx:17
@@ -6954,40 +6984,40 @@ fn	sy_tty_raw	sys.tty	std	std/sys	int sy_tty_raw(sy_tty_t *t)	Turn the modes in 
 fn	sy_tty_size	sys.tty	std	std/sys	int sy_tty_size(int fd, int *rows, int *cols)	The size of the terminal on FD in character cells.	returns-neg-errno	linux,macos	std/sys/tty.cx:82
 fn	sy_tty_noecho	sys.tty	std	std/sys	int sy_tty_noecho(int fd, int on)	Toggle terminal echo on FD while preserving canonical line editing and all other termios flags (for password prompts).	returns-neg-errno	linux,macos	std/sys/tty.cx:91
 module	sys.winbridge	sys.winbridge	std	std/sys	#pragma cx use sys.winbridge				std/sys/winbridge.cx
-fn	sy_win_addr0	sys.winbridge	std	std/sys	unsigned long long sy_win_addr0(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1260
-fn	sy_win_addr1	sys.winbridge	std	std/sys	unsigned long long sy_win_addr1(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1261
-fn	sy_win_addr3	sys.winbridge	std	std/sys	unsigned long long sy_win_addr3(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1262
-fn	sy_win_hostcall	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1263
-fn	sy_win_hostcall12	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall12(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1264
-fn	sy_win_sym	sys.winbridge	std	std/sys	unsigned long long sy_win_sym(const char *name)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1265
-fn	sy_win_call4	sys.winbridge	std	std/sys	unsigned long long sy_win_call4(unsigned long long fn, unsigned long long a0, unsigned long long a1, unsigned long long a2, unsigned long long a3)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1266
-fn	sy_win_fail	sys.winbridge	std	std/sys	int sy_win_fail(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1267
-fn	sy_win_ft2unix	sys.winbridge	std	std/sys	long sy_win_ft2unix(const void *ft_ptr)		pure-no-error	windows	std/sys/winbridge.cx:1268
-fn	sy_win_dup	sys.winbridge	std	std/sys	int sy_win_dup(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1269
-fn	sy_win_fd_handle	sys.winbridge	std	std/sys	unsigned long long sy_win_fd_handle(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1270
-fn	sy_win_dup2	sys.winbridge	std	std/sys	int sy_win_dup2(int fd, int nfd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1271
-fn	sy_win_pipe	sys.winbridge	std	std/sys	int sy_win_pipe(int *fds)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1272
-fn	sy_win_environ	sys.winbridge	std	std/sys	char **sy_win_environ(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1273
-fn	sy_win_pty_slot	sys.winbridge	std	std/sys	int sy_win_pty_slot(int fd)	Windows pseudo consoles (std/sys/winbridge.cx, MiniCon G1); elsewhere -1, -ENOSYS or 0.	returns-neg-errno	windows	std/sys/winbridge.cx:1276
-fn	sy_win_pty_read	sys.winbridge	std	std/sys	long sy_win_pty_read(int slot, void *buf, long n)		returns-neg-errno	windows	std/sys/winbridge.cx:1277
-fn	sy_win_pipe_gone	sys.winbridge	std	std/sys	void sy_win_pipe_gone(int fd)		returns-void	windows	std/sys/winbridge.cx:1292
-fn	sy_win_pty_write	sys.winbridge	std	std/sys	long sy_win_pty_write(int slot, const void *buf, long n)		returns-neg-errno	windows	std/sys/winbridge.cx:1294
-fn	sy_win_pty_close	sys.winbridge	std	std/sys	int sy_win_pty_close(int slot)		returns-neg-errno	windows	std/sys/winbridge.cx:1295
-fn	sy_win_pty_nonblock	sys.winbridge	std	std/sys	int sy_win_pty_nonblock(int slot, int on)		returns-neg-errno	windows	std/sys/winbridge.cx:1296
-fn	sy_win_apipe_nonblock	sys.winbridge	std	std/sys	int sy_win_apipe_nonblock(int fd, int on)		returns-neg-errno	windows	std/sys/winbridge.cx:1297
-fn	sy_win_pty_open	sys.winbridge	std	std/sys	int sy_win_pty_open(int *master, char *name, int cap)		returns-neg-errno	windows	std/sys/winbridge.cx:1298
-fn	sy_win_pty_resize	sys.winbridge	std	std/sys	int sy_win_pty_resize(int fd, int rows, int cols)		returns-neg-errno	windows	std/sys/winbridge.cx:1299
-fn	sy_win_pty_size	sys.winbridge	std	std/sys	int sy_win_pty_size(int fd, int *rows, int *cols)		returns-neg-errno	windows	std/sys/winbridge.cx:1300
-fn	sy_win_pty_hpc	sys.winbridge	std	std/sys	unsigned long long sy_win_pty_hpc(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1301
-fn	sy_pipe_listen	sys.winbridge	std	std/sys	int sy_pipe_listen(const char *name)	Listen on the Windows named pipe NAME (the full \\.\pipe\NAME path); -ENOSYS on Linux and macOS, where unix sockets do this job.	returns-neg-errno	all	std/sys/winbridge.cx:1303
-fn	sy_pipe_accept	sys.winbridge	std	std/sys	int sy_pipe_accept(int lfd)	Accept the next client on a sy_pipe_listen fd (Windows); -ENOSYS on Linux and macOS.	returns-neg-errno	all	std/sys/winbridge.cx:1305
-fn	sy_pipe_fifo_reader	sys.winbridge	std	std/sys	int sy_pipe_fifo_reader(const char *name, int nonblock)	A FIFO reader on the Windows named pipe NAME: a listener fd that reads, polls and closes as the connection once its writer connects (-EAGAIN meanwhile when non-blocking, the default here); -ENOSYS on ...	returns-neg-errno	windows	std/sys/winbridge.cx:1307
-fn	sy_pipe_fifo_rdwr	sys.winbridge	std	std/sys	int sy_pipe_fifo_rdwr(const char *name, int nonblock)	A FIFO opened read-write on the Windows named pipe NAME: one fd, its writes read back by itself and by other readers, no end of file; -ENOSYS on Linux and macOS.	returns-neg-errno	windows	std/sys/winbridge.cx:1309
-fn	sy_pipe_connect	sys.winbridge	std	std/sys	int sy_pipe_connect(const char *name, int ms)	Connect to the Windows named pipe NAME, waiting up to MS while every instance is busy (-ENOENT, -ETIMEDOUT); -ENOSYS on Linux and macOS.	returns-neg-errno	all	std/sys/winbridge.cx:1311
-fn	sy_pipe_connect_sync	sys.winbridge	std	std/sys	int sy_pipe_connect_sync(const char *name, int ms)	Like sy_pipe_connect, but the client end is read-only and a plain synchronous handle, the kind a child process can use as its stdin with ordinary ReadFile; the listening side stays overlapped, so its ...	returns-neg-errno	all	std/sys/winbridge.cx:1313
-fn	sy_win_slot_poll	sys.winbridge	std	std/sys	int sy_win_slot_poll(const int *fds, const short *events, short *revents, int n, int ms, int *others)	sy_poll's Windows half for pseudo-console and pipe fds; see sy_win_slot_poll_os.	returns-neg-errno	windows	std/sys/winbridge.cx:1315
-fn	sy_win_lcwd	sys.winbridge	std	std/sys	const char *sy_win_lcwd(void)	The logical working directory, or 0 when there is none.	pure-no-error	all	std/sys/winbridge.cx:1326
-fn	sy_win_lcwd_set	sys.winbridge	std	std/sys	int sy_win_lcwd_set(const char *p)	Set it to P (0 or "" clears it).	returns-neg-errno	all	std/sys/winbridge.cx:1329
+fn	sy_win_addr0	sys.winbridge	std	std/sys	unsigned long long sy_win_addr0(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1269
+fn	sy_win_addr1	sys.winbridge	std	std/sys	unsigned long long sy_win_addr1(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1270
+fn	sy_win_addr3	sys.winbridge	std	std/sys	unsigned long long sy_win_addr3(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1271
+fn	sy_win_hostcall	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1272
+fn	sy_win_hostcall12	sys.winbridge	std	std/sys	unsigned long long sy_win_hostcall12(unsigned long long fn, const void *args, int argc)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1273
+fn	sy_win_sym	sys.winbridge	std	std/sys	unsigned long long sy_win_sym(const char *name)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1274
+fn	sy_win_call4	sys.winbridge	std	std/sys	unsigned long long sy_win_call4(unsigned long long fn, unsigned long long a0, unsigned long long a1, unsigned long long a2, unsigned long long a3)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1275
+fn	sy_win_fail	sys.winbridge	std	std/sys	int sy_win_fail(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1276
+fn	sy_win_ft2unix	sys.winbridge	std	std/sys	long sy_win_ft2unix(const void *ft_ptr)		pure-no-error	windows	std/sys/winbridge.cx:1277
+fn	sy_win_dup	sys.winbridge	std	std/sys	int sy_win_dup(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1278
+fn	sy_win_fd_handle	sys.winbridge	std	std/sys	unsigned long long sy_win_fd_handle(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1279
+fn	sy_win_dup2	sys.winbridge	std	std/sys	int sy_win_dup2(int fd, int nfd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1280
+fn	sy_win_pipe	sys.winbridge	std	std/sys	int sy_win_pipe(int *fds)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1281
+fn	sy_win_environ	sys.winbridge	std	std/sys	char **sy_win_environ(void)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1282
+fn	sy_win_pty_slot	sys.winbridge	std	std/sys	int sy_win_pty_slot(int fd)	Windows pseudo consoles (std/sys/winbridge.cx, MiniCon G1); elsewhere -1, -ENOSYS or 0.	returns-neg-errno	windows	std/sys/winbridge.cx:1285
+fn	sy_win_pty_read	sys.winbridge	std	std/sys	long sy_win_pty_read(int slot, void *buf, long n)		returns-neg-errno	windows	std/sys/winbridge.cx:1286
+fn	sy_win_pipe_gone	sys.winbridge	std	std/sys	void sy_win_pipe_gone(int fd)		returns-void	windows	std/sys/winbridge.cx:1301
+fn	sy_win_pty_write	sys.winbridge	std	std/sys	long sy_win_pty_write(int slot, const void *buf, long n)		returns-neg-errno	windows	std/sys/winbridge.cx:1303
+fn	sy_win_pty_close	sys.winbridge	std	std/sys	int sy_win_pty_close(int slot)		returns-neg-errno	windows	std/sys/winbridge.cx:1304
+fn	sy_win_pty_nonblock	sys.winbridge	std	std/sys	int sy_win_pty_nonblock(int slot, int on)		returns-neg-errno	windows	std/sys/winbridge.cx:1305
+fn	sy_win_apipe_nonblock	sys.winbridge	std	std/sys	int sy_win_apipe_nonblock(int fd, int on)		returns-neg-errno	windows	std/sys/winbridge.cx:1306
+fn	sy_win_pty_open	sys.winbridge	std	std/sys	int sy_win_pty_open(int *master, char *name, int cap)		returns-neg-errno	windows	std/sys/winbridge.cx:1307
+fn	sy_win_pty_resize	sys.winbridge	std	std/sys	int sy_win_pty_resize(int fd, int rows, int cols)		returns-neg-errno	windows	std/sys/winbridge.cx:1308
+fn	sy_win_pty_size	sys.winbridge	std	std/sys	int sy_win_pty_size(int fd, int *rows, int *cols)		returns-neg-errno	windows	std/sys/winbridge.cx:1309
+fn	sy_win_pty_hpc	sys.winbridge	std	std/sys	unsigned long long sy_win_pty_hpc(int fd)		returns-neg-errno-or-null	windows	std/sys/winbridge.cx:1310
+fn	sy_pipe_listen	sys.winbridge	std	std/sys	int sy_pipe_listen(const char *name)	Listen on the Windows named pipe NAME (the full \\.\pipe\NAME path); -ENOSYS on Linux and macOS, where unix sockets do this job.	returns-neg-errno	all	std/sys/winbridge.cx:1312
+fn	sy_pipe_accept	sys.winbridge	std	std/sys	int sy_pipe_accept(int lfd)	Accept the next client on a sy_pipe_listen fd (Windows); -ENOSYS on Linux and macOS.	returns-neg-errno	all	std/sys/winbridge.cx:1314
+fn	sy_pipe_fifo_reader	sys.winbridge	std	std/sys	int sy_pipe_fifo_reader(const char *name, int nonblock)	A FIFO reader on the Windows named pipe NAME: a listener fd that reads, polls and closes as the connection once its writer connects (-EAGAIN meanwhile when non-blocking, the default here); -ENOSYS on ...	returns-neg-errno	windows	std/sys/winbridge.cx:1316
+fn	sy_pipe_fifo_rdwr	sys.winbridge	std	std/sys	int sy_pipe_fifo_rdwr(const char *name, int nonblock)	A FIFO opened read-write on the Windows named pipe NAME: one fd, its writes read back by itself and by other readers, no end of file; -ENOSYS on Linux and macOS.	returns-neg-errno	windows	std/sys/winbridge.cx:1318
+fn	sy_pipe_connect	sys.winbridge	std	std/sys	int sy_pipe_connect(const char *name, int ms)	Connect to the Windows named pipe NAME, waiting up to MS while every instance is busy (-ENOENT, -ETIMEDOUT); -ENOSYS on Linux and macOS.	returns-neg-errno	all	std/sys/winbridge.cx:1320
+fn	sy_pipe_connect_sync	sys.winbridge	std	std/sys	int sy_pipe_connect_sync(const char *name, int ms)	Like sy_pipe_connect, but the client end is read-only and a plain synchronous handle, the kind a child process can use as its stdin with ordinary ReadFile; the listening side stays overlapped, so its ...	returns-neg-errno	all	std/sys/winbridge.cx:1322
+fn	sy_win_slot_poll	sys.winbridge	std	std/sys	int sy_win_slot_poll(const int *fds, const short *events, short *revents, int n, int ms, int *others)	sy_poll's Windows half for pseudo-console and pipe fds; see sy_win_slot_poll_os.	returns-neg-errno	windows	std/sys/winbridge.cx:1324
+fn	sy_win_lcwd	sys.winbridge	std	std/sys	const char *sy_win_lcwd(void)	The logical working directory, or 0 when there is none.	pure-no-error	all	std/sys/winbridge.cx:1335
+fn	sy_win_lcwd_set	sys.winbridge	std	std/sys	int sy_win_lcwd_set(const char *p)	Set it to P (0 or "" clears it).	returns-neg-errno	all	std/sys/winbridge.cx:1338
 module	sys.winsym	sys.winsym	std	std/sys	#pragma cx use sys.winsym	look up a kernel32 function by name and call it.			std/sys/winsym.cx
 fn	sy_winsym_k32	sys.winsym	std	std/sys	void *sy_winsym_k32(void)		internal-returns-null	windows	std/sys/winsym.cx:49
 fn	sy_winsym	sys.winsym	std	std/sys	unsigned long long sy_winsym(const char *name)		internal-returns-zero	windows	std/sys/winsym.cx:50
@@ -7286,6 +7316,9 @@ fn	TerminateProcess	libc	base	base/posix	TerminateProcess	libc function; host sy
 fn	WaitForSingleObject	libc	base	base/posix	WaitForSingleObject	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	WideCharToMultiByte	libc	base	base/posix	WideCharToMultiByte	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_configure_narrow_argv	libc	base	base/posix	_configure_narrow_argv	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	_fileno	libc	base	base/posix	_fileno	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	_popen	libc	base	base/posix	_popen	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
+fn	_pclose	libc	base	base/posix	_pclose	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_get_osfhandle	libc	base	base/posix	_get_osfhandle	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_open_osfhandle	libc	base	base/posix	_open_osfhandle	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv
 fn	_initialize_narrow_environment	libc	base	base/posix	_initialize_narrow_environment	libc function; host symbol glibc -, Darwin -.			cx:facts/libc-bridge.tsv

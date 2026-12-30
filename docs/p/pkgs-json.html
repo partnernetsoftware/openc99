@@ -107,53 +107,53 @@
 </ul></nav>
 <article>
 <h1>json — <code>pkgs/json</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/README.md"><code>pkgs/json/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/README.md"><code>pkgs/json/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#jsonjq"><code>json.jq</code></a></td><td><code>#pragma cx use json.jq</code></td><td>-</td><td>-</td><td><code>pkgs/json/check-jq.cx</code></td><td></td></tr>
 <tr><td><a href="#jsonjson"><code>json.json</code></a></td><td><code>#pragma cx use json.json</code></td><td>0.2.2</td><td>mem.heap,mem.bytes,text.num</td><td><code>pkgs/json/check-json.cx</code></td><td>The JSON package: strict RFC 8259 parser to a js_val tree (exact number text, depth and node caps, byte-offset errors), emitter, builders and editing</td></tr>
 </tbody></table></div>
 <h2 id="jsonjq">json.jq</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx"><code>pkgs/json/jq.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx"><code>pkgs/json/jq.cx</code></a></p>
 <h3 id="jq_buf_put"><a class="self" href="#jq_buf_put">jq_buf_put</a></h3>
 <pre class="code"><code>void jq_buf_put(jq_buf *b, const char *s, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L68">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L68">source</a></p>
 <h3 id="jq_buf_free"><a class="self" href="#jq_buf_free">jq_buf_free</a></h3>
 <pre class="code"><code>void jq_buf_free(jq_buf *b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L69">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L69">source</a></p>
 <h3 id="jq_dump"><a class="self" href="#jq_dump">jq_dump</a></h3>
 <pre class="code"><code>void jq_dump(jq_buf *b, const js_val *v, int indent, int sort)
 </code></pre>
 <p>Append V in jq's output format: INDENT 0 compact, N spaces, -1 tab; SORT orders object keys.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L222">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L222">source</a></p>
 <h3 id="jq_compile"><a class="self" href="#jq_compile">jq_compile</a></h3>
 <pre class="code"><code>jq_prog *jq_compile(const char *src, long len, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L2963">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L2963">source</a></p>
 <h3 id="jq_set_stack_budget"><a class="self" href="#jq_set_stack_budget">jq_set_stack_budget</a></h3>
 <pre class="code"><code>void jq_set_stack_budget(jq_prog *prog, long bytes)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L2980">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L2980">source</a></p>
 <h3 id="jq_free"><a class="self" href="#jq_free">jq_free</a></h3>
 <pre class="code"><code>void jq_free(jq_prog *prog)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L2981">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L2981">source</a></p>
 <h3 id="jq_bind"><a class="self" href="#jq_bind">jq_bind</a></h3>
 <pre class="code"><code>int jq_bind(jq_prog *prog, const char *name, const js_val *val)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L2994">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L2994">source</a></p>
 <h3 id="jq_run"><a class="self" href="#jq_run">jq_run</a></h3>
 <pre class="code"><code>int jq_run(jq_prog *prog, const js_val *input, jq_out_fn fn, void *ctx, char *err, long errcap, jq_status *st)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L3011">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L3011">source</a></p>
 <h3 id="jq_scan_value"><a class="self" href="#jq_scan_value">jq_scan_value</a></h3>
 <pre class="code"><code>long jq_scan_value(const char *p, long n, long i, long *start)
 </code></pre>
 <p>Input streams: the end of the next JSON text in P[0..n) at or after I (its first byte in *START);
 -1 when only white space is left, -2 when the text cannot start a value. Scalars end at white space or
 at a structural character; the text itself is checked by js_parse_ex.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/jq.cx#L3063">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/jq.cx#L3063">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="jq_buf"><td><code>jq_buf</code></td><td>type</td><td><code>typedef struct jq_buf { char *p; long n; long cap; } jq_buf</code></td><td></td></tr>
@@ -203,7 +203,7 @@ at a structural character; the text itself is checked by js_parse_ex.</p>
 <tr id="jq_final"><td><code>jq_final</code></td><td>type</td><td><code>typedef struct { jq_out_fn fn; void *ctx; } jq_final</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="jsonjson">json.json</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx"><code>pkgs/json/json.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx"><code>pkgs/json/json.cx</code></a></p>
 <p>The JSON package: strict RFC 8259 parser to a js_val tree (exact number text, depth and node caps, byte-offset errors), emitter, builders and editing</p>
 <h3 id="js_share"><a class="self" href="#js_share">js_share</a></h3>
 <pre class="code"><code>js_val *js_share(js_val *v)
@@ -213,170 +213,170 @@ and the last call frees.  A shared node must not be edited: js_unshare(v) hands 
 node only the caller owns (V itself, or a copy of its top level whose members are shared), or returns 0
 without memory and leaves V as it was.  Edit from the root down, unsharing each node on the way.  The count
 is not atomic: one thread at a time may use values that share nodes.  js_clone never shares.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L160">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L160">source</a></p>
 <h3 id="js_free"><a class="self" href="#js_free">js_free</a></h3>
 <pre class="code"><code>void js_free(js_val *v)
 </code></pre>
 <p>No recursion, however deep the tree: a node being freed keeps the way back to its parent in its (unused)
 string field while its members go first.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L163">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L163">source</a></p>
 <h3 id="js_parse_ex"><a class="self" href="#js_parse_ex">js_parse_ex</a></h3>
 <pre class="code"><code>js_val *js_parse_ex(const char *text, long len, int flags, int max_depth, long max_nodes, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L414">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L414">source</a></p>
 <h3 id="js_parse"><a class="self" href="#js_parse">js_parse</a></h3>
 <pre class="code"><code>js_val *js_parse(const char *text, long len, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L435">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L435">source</a></p>
 <h3 id="js_parse_keepdup"><a class="self" href="#js_parse_keepdup">js_parse_keepdup</a></h3>
 <pre class="code"><code>js_val *js_parse_keepdup(const char *text, long len, char *err, long errcap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L436">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L436">source</a></p>
 <h3 id="js_num_text"><a class="self" href="#js_num_text">js_num_text</a></h3>
 <pre class="code"><code>const char *js_num_text(const js_val *v, long *len)
 </code></pre>
 <p>Exact text of a number from JS_NUMTEXT or js_mk_numtext (NUL-terminated; LEN optional).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L438">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L438">source</a></p>
 <h3 id="js_kind"><a class="self" href="#js_kind">js_kind</a></h3>
 <pre class="code"><code>int js_kind(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L443">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L443">source</a></p>
 <h3 id="js_len"><a class="self" href="#js_len">js_len</a></h3>
 <pre class="code"><code>long js_len(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L444">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L444">source</a></p>
 <h3 id="js_at"><a class="self" href="#js_at">js_at</a></h3>
 <pre class="code"><code>js_val *js_at(const js_val *v, long i)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L450">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L450">source</a></p>
 <h3 id="js_obj_key_at"><a class="self" href="#js_obj_key_at">js_obj_key_at</a></h3>
 <pre class="code"><code>const char *js_obj_key_at(const js_val *v, long i, long *len)
 </code></pre>
 <p>Borrow the key of object member I; LEN receives its byte length on success.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L455">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L455">source</a></p>
 <h3 id="js_key"><a class="self" href="#js_key">js_key</a></h3>
 <pre class="code"><code>const char *js_key(const js_val *v, long i)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L460">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L460">source</a></p>
 <h3 id="js_obj_item_at"><a class="self" href="#js_obj_item_at">js_obj_item_at</a></h3>
 <pre class="code"><code>js_val *js_obj_item_at(const js_val *v, long i)
 </code></pre>
 <p>Borrow the value of object member I; unlike js_at, do not index arrays.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L463">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L463">source</a></p>
 <h3 id="js_getn"><a class="self" href="#js_getn">js_getn</a></h3>
 <pre class="code"><code>js_val *js_getn(const js_val *v, const char *key, long kn)
 </code></pre>
 <p>Member KEY (first KN bytes) of object V; the last duplicate wins.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L467">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L467">source</a></p>
 <h3 id="js_get"><a class="self" href="#js_get">js_get</a></h3>
 <pre class="code"><code>js_val *js_get(const js_val *v, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L474">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L474">source</a></p>
 <h3 id="js_str"><a class="self" href="#js_str">js_str</a></h3>
 <pre class="code"><code>const char *js_str(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L480">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L480">source</a></p>
 <h3 id="js_str_len"><a class="self" href="#js_str_len">js_str_len</a></h3>
 <pre class="code"><code>long js_str_len(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L481">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L481">source</a></p>
 <h3 id="js_num"><a class="self" href="#js_num">js_num</a></h3>
 <pre class="code"><code>double js_num(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L482">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L482">source</a></p>
 <h3 id="js_bool"><a class="self" href="#js_bool">js_bool</a></h3>
 <pre class="code"><code>int js_bool(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L483">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L483">source</a></p>
 <h3 id="js_path"><a class="self" href="#js_path">js_path</a></h3>
 <pre class="code"><code>js_val *js_path(const js_val *v, const char *path)
 </code></pre>
 <p>Dotted path: &quot;a.b.0.c&quot;. A segment of only digits indexes an array; on an object it is a key.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L485">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L485">source</a></p>
 <h3 id="js_esc"><a class="self" href="#js_esc">js_esc</a></h3>
 <pre class="code"><code>int js_esc(char *dst, long cap, const char *s, long n, long *outlen)
 </code></pre>
 <p>Writes S (N bytes) as a JSON string body (no surrounding quotes) to DST, NUL-terminated.
 Returns 1 when everything fit, 0 when truncated (DST holds the longest whole-escape
 prefix), -1 on bad arguments. *OUTLEN (may be 0) gets the bytes written.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L506">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L506">source</a></p>
 <h3 id="js_emit"><a class="self" href="#js_emit">js_emit</a></h3>
 <pre class="code"><code>long js_emit(const js_val *v, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L647">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L647">source</a></p>
 <h3 id="js_emit_pretty"><a class="self" href="#js_emit_pretty">js_emit_pretty</a></h3>
 <pre class="code"><code>long js_emit_pretty(const js_val *v, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L648">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L648">source</a></p>
 <h3 id="js_mk_obj"><a class="self" href="#js_mk_obj">js_mk_obj</a></h3>
 <pre class="code"><code>js_val *js_mk_obj(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L669">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L669">source</a></p>
 <h3 id="js_mk_arr"><a class="self" href="#js_mk_arr">js_mk_arr</a></h3>
 <pre class="code"><code>js_val *js_mk_arr(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L670">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L670">source</a></p>
 <h3 id="js_mk_num"><a class="self" href="#js_mk_num">js_mk_num</a></h3>
 <pre class="code"><code>js_val *js_mk_num(double d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L671">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L671">source</a></p>
 <h3 id="js_mk_numtext"><a class="self" href="#js_mk_numtext">js_mk_numtext</a></h3>
 <pre class="code"><code>js_val *js_mk_numtext(const char *text, long len)
 </code></pre>
 <p>Copy exactly one JSON number token; len &lt; 0 means NUL-terminated input.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L673">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L673">source</a></p>
 <h3 id="js_mk_bool"><a class="self" href="#js_mk_bool">js_mk_bool</a></h3>
 <pre class="code"><code>js_val *js_mk_bool(int b)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L680">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L680">source</a></p>
 <h3 id="js_mk_null"><a class="self" href="#js_mk_null">js_mk_null</a></h3>
 <pre class="code"><code>js_val *js_mk_null(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L681">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L681">source</a></p>
 <h3 id="js_mk_str"><a class="self" href="#js_mk_str">js_mk_str</a></h3>
 <pre class="code"><code>js_val *js_mk_str(const char *s, long n)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L682">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L682">source</a></p>
 <h3 id="js_obj_setn"><a class="self" href="#js_obj_setn">js_obj_setn</a></h3>
 <pre class="code"><code>int js_obj_setn(js_val *o, const char *key, long kn, js_val *child)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L713">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L713">source</a></p>
 <h3 id="js_obj_set"><a class="self" href="#js_obj_set">js_obj_set</a></h3>
 <pre class="code"><code>int js_obj_set(js_val *o, const char *key, js_val *child)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L726">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L726">source</a></p>
 <h3 id="js_arr_push"><a class="self" href="#js_arr_push">js_arr_push</a></h3>
 <pre class="code"><code>int js_arr_push(js_val *a, js_val *child)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L732">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L732">source</a></p>
 <h3 id="js_clone"><a class="self" href="#js_clone">js_clone</a></h3>
 <pre class="code"><code>js_val *js_clone(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L765">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L765">source</a></p>
 <h3 id="js_unshare"><a class="self" href="#js_unshare">js_unshare</a></h3>
 <pre class="code"><code>js_val *js_unshare(js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L766">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L766">source</a></p>
 <h3 id="js_obj_putn"><a class="self" href="#js_obj_putn">js_obj_putn</a></h3>
 <pre class="code"><code>int js_obj_putn(js_val *o, const char *key, long kn, js_val *child)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L800">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L800">source</a></p>
 <h3 id="js_obj_put"><a class="self" href="#js_obj_put">js_obj_put</a></h3>
 <pre class="code"><code>int js_obj_put(js_val *o, const char *key, js_val *child)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L810">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L810">source</a></p>
 <h3 id="js_obj_deln"><a class="self" href="#js_obj_deln">js_obj_deln</a></h3>
 <pre class="code"><code>int js_obj_deln(js_val *o, const char *key, long kn)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L816">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L816">source</a></p>
 <h3 id="js_obj_del"><a class="self" href="#js_obj_del">js_obj_del</a></h3>
 <pre class="code"><code>int js_obj_del(js_val *o, const char *key)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L827">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L827">source</a></p>
 <h3 id="js_assert_tree"><a class="self" href="#js_assert_tree">js_assert_tree</a></h3>
 <pre class="code"><code>int js_assert_tree(const js_val *v)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/22d9b95f65eb40b051eaadda123a674bc42ca50b/pkgs/json/json.cx#L880">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/494074d8c77a7c856226db145165e2db081687c8/pkgs/json/json.cx#L880">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="js_val"><td><code>js_val</code></td><td>type</td><td><code>typedef struct js_val</code></td><td></td></tr>
@@ -387,7 +387,7 @@ prefix), -1 on bad arguments. *OUTLEN (may be 0) gets the bytes written.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/22d9b95f65eb40b051eaadda123a674bc42ca50b/docs/api">cx-pkgs docs/api</a> at <code>22d9b95f65eb</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/494074d8c77a7c856226db145165e2db081687c8/docs/api">cx-pkgs docs/api</a> at <code>494074d8c77a</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
