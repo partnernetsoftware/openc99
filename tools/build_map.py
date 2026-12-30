@@ -84,7 +84,9 @@ def load(tree, released):
         if "pub" not in theme:
             continue
         key, items = theme["key"], []
-        for it in theme.get("ch", []):
+        planned = [it for it in tree.get("timeline", {}).get("plan", [])
+                   if "pub" in it and it["pub"].get("room") == key]
+        for it in list(theme.get("ch", [])) + planned:
             if "pub" not in it:
                 continue
             p, where = it["pub"], "item " + it["key"]
