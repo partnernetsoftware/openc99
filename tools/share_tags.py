@@ -16,6 +16,8 @@ import html, pathlib, re, struct, sys
 SITE = "https://openc99.com"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = ("brand/",)
+# WeChat takes the first <img> of the body as the thumbnail (the square logo), as nomadcraft.app does
+WX = '<div hidden aria-hidden="true" style="display:none"><img src="%s/assets/share-square.png" width="500" height="500" alt="" loading="lazy"></div>' % SITE
 REQUIRED = ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:image",
             "twitter:card", "twitter:image"]
 
@@ -107,6 +109,16 @@ def main():
             doc = doc.replace("</head>", block(doc, rel) + "</head>", 1)
             p.write_text(doc, encoding="utf-8")
             changed += 1
+        m = re.search(r"<body[^>]*>", doc)
+        if m and WX not in doc:
+            if check:
+                bad.append("%s: no square logo image at the top of the body" % rel)
+            else:
+                doc = doc[: m.end()] + WX + doc[m.end():]
+                p.write_text(doc, encoding="utf-8")
+                changed += 1
+        elif m and doc.find("<img", m.end()) < doc.find(WX):
+            bad.append("%s: the square logo is not the first image of the body" % rel)
         for k in missing(doc):
             bad.append("%s: missing %s" % (rel, k))
         for u in re.findall(r'(?:og|twitter):image" content="%s(/[^"]+)"' % re.escape(SITE), doc):
