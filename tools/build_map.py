@@ -329,6 +329,7 @@ def main(argv):
     # the generators do not write share tags; add them to the pages just written
     import subprocess
     subprocess.run([sys.executable, str(root / "tools" / "share_tags.py")], check=True)
+    subprocess.run([sys.executable, str(root / "tools" / "site_chrome.py")], check=True)
     print("%d rooms, %d cards, newest release %s" % (len(rooms), sum(len(r["items"]) for r in rooms), rel[0][0]))
 
 
