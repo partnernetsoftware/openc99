@@ -31,7 +31,7 @@
   <div class="cta"><a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.158">获取 cx 0.5.158</a><a class="btn" href="/zh/map/#room-apps">项目地图中的应用</a></div>
 </div></div>
 <section class="block"><div class="wrap">
-  <h2>常用程序</h2><p class="sub">一个 shell、一组常用命令、一个静态文件服务器、一个文件加密程序、一个 makefile 构建工具和一个虚拟机监视器。</p>
+  <h2>常用程序</h2><p class="sub">一个 shell、一组常用命令、一个静态文件服务器、一个文件加密程序、一个 makefile 构建工具、一个虚拟机监视器和一个 Lean 4 证明检查器。</p>
   <div class="gallery-grid featured-grid">
     <article class="card feature" id="cxbox"><div class="card-head"><div><p class="kicker">命令行</p><h3>cxbox</h3></div><span class="st ok">可用</span></div>
       <p class="desc">seq 生成八个数字，tac 反转数据流，head 保留反转流中的六行。</p>
@@ -101,6 +101,16 @@ bin
 init</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div></dl>
       <code class="try">sh cx.com build --via-tape apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; sh cx.com build --via-tape apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">公开应用列表</a></article>
+    <article class="card feature" id="lean-check"><div class="card-head"><div><p class="kicker">证明检查</p><h3>lean-check</h3></div><span class="st wip">实验</span></div>
+      <p class="desc">用 cx 编写的 Lean 4 证明检查器。它读取 Lean 库的文本导出（格式 3.1.0），重建每个声明，只有当所有定义和定理都通过类型检查时，才接受文件。它检查证明，不生成证明、不运行 Lean，也不读取 .olean 文件。</p>
+      <figure class="shot"><figcaption>两次真实运行的完整输出 · cx 0.5.158 · 未省略行 · 损坏副本：第 60 行 Eq.rec 规则的 rhs 由 41 改为 40</figcaption><pre class="code">ACCEPTED declarations=16 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=5 arithmetic_checked=0 arithmetic_on_trust=0 lines=145 steps=198 peak_terms=172 peak_stack=3008
+REFUSED line 60 Eq: declaration with a loose variable
+partial declarations=2 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=0 arithmetic_checked=0 arithmetic_on_trust=0 lines=60 steps=42 peak_terms=109 peak_stack=3008</pre></figure>
+      <dl class="meta"><div><dt>Mathlib</dt><dd>它接受了 Lean 4.37.1 对应版本的完整 mathlib 导出：共 758,648 个声明，其中 537,346 个是定理。</dd></div><div><dt>限制</dt><dd>归约顺序或资源上限仍可能导致有效文件被拒绝。</dd></div></dl>
+      <p class="command-label">1 · 使用默认后端构建</p>
+      <code class="try">sh ./cx.com build pkgs/lean/lean-check.cx -o lean-check</code>
+      <p class="command-label">2 · 制作损坏副本并运行两次检查（拒绝时退出状态为 1）</p>
+      <code class="try">cp pkgs/lean/fixtures/core.txt gallery-lean-core-broken.txt &amp;&amp; sed -i '60s/"rhs":41/"rhs":40/' gallery-lean-core-broken.txt &amp;&amp; ./lean-check pkgs/lean/fixtures/core.txt &amp;&amp; ./lean-check gallery-lean-core-broken.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">公开来源</a></article>
   </div>
 </div></section>
 <section class="block"><div class="wrap">
