@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lean-check · openc99</title>
-<meta name="description" content="用 cx 编写的 Lean 4 证明检查器。它读取 Lean 库的文本导出（格式 3.1.0），重建每个声明，只有当所有定义和定理都通过类型检查时，才接受文件。它检查证明，不生成证明、不运行 Lean，也不读取 .olean 文件。">
+<meta name="description" content="检查 Lean 4 文本导出中定义和定理的类型。">
 <link rel="canonical" href="https://openc99.com/zh/gallery/lean-check/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/gallery/lean-check/">
 <link rel="alternate" hreflang="zh-CN" href="https://openc99.com/zh/gallery/lean-check/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="openc99">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="lean-check · openc99">
-<meta property="og:description" content="用 cx 编写的 Lean 4 证明检查器。它读取 Lean 库的文本导出（格式 3.1.0），重建每个声明，只有当所有定义和定理都通过类型检查时，才接受文件。它检查证明，不生成证明、不运行 Lean，也不读取 .olean 文件。">
+<meta property="og:description" content="检查 Lean 4 文本导出中定义和定理的类型。">
 <meta property="og:url" content="https://openc99.com/zh/gallery/lean-check/">
 <meta property="og:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="openc99">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="lean-check · openc99">
-<meta name="twitter:description" content="用 cx 编写的 Lean 4 证明检查器。它读取 Lean 库的文本导出（格式 3.1.0），重建每个声明，只有当所有定义和定理都通过类型检查时，才接受文件。它检查证明，不生成证明、不运行 Lean，也不读取 .olean 文件。">
+<meta name="twitter:description" content="检查 Lean 4 文本导出中定义和定理的类型。">
 <meta name="twitter:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
@@ -55,15 +55,11 @@
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#lean-check">返回展厅</a></p>
   <article class="card feature" id="lean-check"><div class="card-head"><div><p class="kicker">证明检查</p><h1>lean-check</h1></div><span class="st wip">实验</span></div>
-      <p class="desc">用 cx 编写的 Lean 4 证明检查器。它读取 Lean 库的文本导出（格式 3.1.0），重建每个声明，只有当所有定义和定理都通过类型检查时，才接受文件。它检查证明，不生成证明、不运行 Lean，也不读取 .olean 文件。</p>
-      <figure class="shot"><figcaption>两次真实运行的完整输出 · cx 0.5.160 · 未省略行 · 损坏副本：第 60 行 Eq.rec 规则的 rhs 由 41 改为 40</figcaption><pre class="code">ACCEPTED declarations=16 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=5 arithmetic_checked=0 arithmetic_on_trust=0 lines=145 steps=198 peak_terms=172 peak_stack=1968
-REFUSED line 60 Eq: declaration with a loose variable
-partial declarations=2 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=0 arithmetic_checked=0 arithmetic_on_trust=0 lines=60 steps=42 peak_terms=109 peak_stack=1968</pre></figure>
-      <dl class="meta"><div><dt>Mathlib</dt><dd>它接受了 Lean 4.37.1 对应版本的完整 mathlib 导出：共 758,648 个声明，其中 537,346 个是定理。</dd></div><div><dt>限制</dt><dd>归约顺序或资源上限仍可能导致有效文件被拒绝。</dd></div></dl>
-      <p class="command-label">1 · 使用默认后端构建</p>
-      <code class="try">cx build pkgs/lean/lean-check.cx -o lean-check</code>
-      <p class="command-label">2 · 制作损坏副本并运行两次检查（拒绝时退出状态为 1）</p>
-      <code class="try">cp pkgs/lean/fixtures/core.txt gallery-lean-core-broken.txt &amp;&amp; sed -i '60s/"rhs":41/"rhs":40/' gallery-lean-core-broken.txt &amp;&amp; ./lean-check pkgs/lean/fixtures/core.txt &amp;&amp; ./lean-check gallery-lean-core-broken.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">公开来源</a></article>
+      <p class="desc">检查 Lean 4 文本导出中定义和定理的类型。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">ACCEPTED declarations=16</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>已测试 Linux x86_64、Windows arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>仅限文本导出 3.1.0，不生成证明、不运行 Lean、不读 .olean。归约顺序或资源上限可导致有效文件被拒。</dd></div><div><dt>Mathlib</dt><dd>Lean 4.37.1 完整导出通过：758,648 个声明（537,346 个定理）</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行已构建的检查器</p>
+      <code class="try">./lean-check pkgs/lean/fixtures/core.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">公开来源</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>
