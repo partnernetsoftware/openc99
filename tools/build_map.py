@@ -326,6 +326,9 @@ def main(argv):
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         (root / name).write_text(doc, encoding="utf-8")
         print("wrote", name)
+    # the generators do not write share tags; add them to the pages just written
+    import subprocess
+    subprocess.run([sys.executable, str(root / "tools" / "share_tags.py")], check=True)
     print("%d rooms, %d cards, newest release %s" % (len(rooms), sum(len(r["items"]) for r in rooms), rel[0][0]))
 
 
