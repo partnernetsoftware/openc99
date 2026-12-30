@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ujs · openc99</title>
-<meta name="description" content="把文档列出的 UJS 子集编译成 WebAssembly，并检查或运行生成的模块。">
+<meta name="description" content="将 UJS-1_ship 子集编译为 WebAssembly，并验证或运行模块。">
 <link rel="canonical" href="https://openc99.com/zh/gallery/ujs/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/gallery/ujs/">
 <link rel="alternate" hreflang="zh-CN" href="https://openc99.com/zh/gallery/ujs/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="openc99">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="ujs · openc99">
-<meta property="og:description" content="把文档列出的 UJS 子集编译成 WebAssembly，并检查或运行生成的模块。">
+<meta property="og:description" content="将 UJS-1_ship 子集编译为 WebAssembly，并验证或运行模块。">
 <meta property="og:url" content="https://openc99.com/zh/gallery/ujs/">
 <meta property="og:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="openc99">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ujs · openc99">
-<meta name="twitter:description" content="把文档列出的 UJS 子集编译成 WebAssembly，并检查或运行生成的模块。">
+<meta name="twitter:description" content="将 UJS-1_ship 子集编译为 WebAssembly，并验证或运行模块。">
 <meta name="twitter:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
@@ -54,7 +54,10 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#ujs">返回展厅</a></p>
-  <article class="card" id="ujs"><div class="card-head"><div><p class="kicker">语言工具</p><h1>ujs</h1></div><span class="st wip">实验</span></div><p class="desc">把文档列出的 UJS 子集编译成 WebAssembly，并检查或运行生成的模块。</p><figure class="shot"><figcaption>真实标准输出；省略 stderr 构建警告 · cx 0.5.160</figcaption><pre class="code">ujs.com 0.0.7</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64；Windows x86_64</dd></div></dl><code class="try">cx build -DUJS_HOST apps/ujs/product/ujs_main.cx apps/ujs/product/host1_vm.cx apps/ujs/seed/stage0/compiler_min.cx -o ujs-host &amp;&amp; ./ujs-host --version</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L81">公开应用列表</a></article>
+  <article class="card" id="ujs"><div class="card-head"><div><p class="kicker">语言工具</p><h1>ujs</h1></div><span class="st wip">实验</span></div><p class="desc">将 UJS-1_ship 子集编译为 WebAssembly，并验证或运行模块。</p>
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">ujs.com 0.0.7</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64；Windows x86_64</dd></div><div><dt>状态</dt><dd>实验；文档列有宿主镜像检查</dd></div><div><dt>限制</dt><dd>仅宿主镜像；无 Windows arm64、M3/compiler_core、IntNet 或 Pages/UXE。</dd></div><div><dt>批量检查</dt><dd>--verify-list MANIFEST PREFIX 检查模块结构和必需导出。</dd></div></dl>
+      <code class="try">cx build -DUJS_HOST apps/ujs/product/ujs_main.cx apps/ujs/product/host1_vm.cx apps/ujs/seed/stage0/compiler_min.cx -o ujs-host &amp;&amp; ./ujs-host --version</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L81">公开应用列表</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

@@ -54,11 +54,13 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cx-ctr">返回展厅</a></p>
-  <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">容器</p><h1>cx-ctr</h1></div><span class="st wip">实验</span></div><p class="desc">拉取 OCI 镜像，并作为 Linux 容器运行。</p><figure class="shot"><figcaption>真实完整用法输出 · cx 0.5.160</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
-       cx-ctr [--root DIR] images | ps | rootfs REF | rm ID... | logs ID | stop ID
-       cx-ctr [--root DIR] exec [-e K=V]... [-w DIR] [--privileged] ID CMD [ARG...]
-       cx-ctr [--root DIR] run [--rm] [-d] [--name N] [--hostname H] [-e K=V]... [-w DIR] [--entrypoint P]
-              [--net host|none] [-p [HP:]CP]... [--memory N[k|m|g]] [--pids N] [--cpus F] [-v H:C[:ro]]... [-u UID[:GID]] [--privileged] [--no-overlay] REF [CMD [ARG...]]</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>拉取和存储：六个目标；容器：Linux</dd></div></dl><code class="try">cx apps/cx-ctr/cx-ctr.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L50">公开应用列表</a></article>
+  <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">容器</p><h1>cx-ctr</h1></div><span class="st wip">实验</span></div>
+      <p class="desc">拉取 OCI 镜像，并作为 Linux 容器运行。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
+       cx-ctr [--root DIR] run [--rm] [-d] [--name N] [--hostname H] [-e K=V]... [-w DIR] [--entrypoint P]</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>拉取和存储：六个目标；容器：Linux</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>不支持镜像构建、推送和 zstd 层；cgroup 限制需要可写的层级。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
+      <code class="try">cx apps/cx-ctr/cx-ctr.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L50">公开应用列表</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

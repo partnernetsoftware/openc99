@@ -54,9 +54,14 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cxdis">返回展厅</a></p>
-  <article class="card" id="cxdis"><div class="card-head"><div><p class="kicker">开发工具</p><h1>cxdis</h1></div><span class="st ok">可用</span></div><p class="desc">反汇编可执行文件或原始文件中的 x86_64 和 arm64 指令。</p><figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">       0:	90                   	nop
+  <article class="card" id="cxdis"><div class="card-head"><div><p class="kicker">开发工具</p><h1>cxdis</h1></div><span class="st ok">可用</span></div>
+      <p class="desc">反汇编可执行文件或原始文件中的 x86_64 和 arm64 指令。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">       0:	90                   	nop
        1:	90                   	nop
-       2:	c3                   	ret</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div></dl><code class="try">printf '\220\220\303' &gt; raw-x86.bin &amp;&amp; cx apps/cxdis/cxdis.cx -- --raw -a x86_64 raw-x86.bin</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxdis/README.md">公开来源</a></article>
+       2:	c3                   	ret</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>代码后的常量数据会被当作指令列出；不解码 EVEX、标量 AdvSIMD 和 SVE。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
+      <code class="try">printf '\220\220\303' &gt; raw-x86.bin &amp;&amp; cx apps/cxdis/cxdis.cx -- --raw -a x86_64 raw-x86.bin</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxdis/README.md">公开来源</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

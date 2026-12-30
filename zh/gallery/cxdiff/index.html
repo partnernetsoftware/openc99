@@ -54,10 +54,15 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cxdiff">返回展厅</a></p>
-  <article class="card" id="cxdiff"><div class="card-head"><div><p class="kicker">命令行</p><h1>cxdiff</h1></div><span class="st ok">可用</span></div><p class="desc">显示两个文件或目录树之间的改动。</p><figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">2c2
+  <article class="card" id="cxdiff"><div class="card-head"><div><p class="kicker">命令行</p><h1>cxdiff</h1></div><span class="st ok">可用</span></div>
+      <p class="desc">显示两个文件或目录树之间的改动。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">2c2
 &lt; beta
 ---
-&gt; gamma</pre></figure><dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div></dl><code class="try">printf 'alpha\nbeta\n' &gt; old.txt &amp;&amp; printf 'alpha\ngamma\n' &gt; new.txt &amp;&amp; cx apps/cxdiff/cxdiff.cx -- old.txt new.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
+&gt; gamma</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>每个文件最多 1 GiB 和 16,777,216 行；搜索预算用尽后改动列表可能不是最短。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
+      <code class="try">printf 'alpha\nbeta\n' &gt; old.txt &amp;&amp; printf 'alpha\ngamma\n' &gt; new.txt &amp;&amp; cx apps/cxdiff/cxdiff.cx -- old.txt new.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cxemu · openc99</title>
-<meta name="description" content="自检启动一个实模式虚拟机，向来宾 COM1 写入 OK 后复位；mkinitrd 把静态来宾 init 与设备、目录条目打包。">
+<meta name="description" content="虚拟机监视器，含 CPU、机器、设备和代理控制；本卡演示自检。">
 <link rel="canonical" href="https://openc99.com/zh/gallery/cxemu/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/gallery/cxemu/">
 <link rel="alternate" hreflang="zh-CN" href="https://openc99.com/zh/gallery/cxemu/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="openc99">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="cxemu · openc99">
-<meta property="og:description" content="自检启动一个实模式虚拟机，向来宾 COM1 写入 OK 后复位；mkinitrd 把静态来宾 init 与设备、目录条目打包。">
+<meta property="og:description" content="虚拟机监视器，含 CPU、机器、设备和代理控制；本卡演示自检。">
 <meta property="og:url" content="https://openc99.com/zh/gallery/cxemu/">
 <meta property="og:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="openc99">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="cxemu · openc99">
-<meta name="twitter:description" content="自检启动一个实模式虚拟机，向来宾 COM1 写入 OK 后复位；mkinitrd 把静态来宾 init 与设备、目录条目打包。">
+<meta name="twitter:description" content="虚拟机监视器，含 CPU、机器、设备和代理控制；本卡演示自检。">
 <meta name="twitter:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
@@ -55,18 +55,12 @@
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cxemu">返回展厅</a></p>
   <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">虚拟机</p><h1>cxemu</h1></div><span class="st wip">实验</span></div>
-      <p class="desc">自检启动一个实模式虚拟机，向来宾 COM1 写入 OK 后复位；mkinitrd 把静态来宾 init 与设备、目录条目打包。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
+      <p class="desc">虚拟机监视器，含 CPU、机器、设备和代理控制；本卡演示自检。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
 gallery-init.cpio: 190496 bytes
-dev
-dev/console
-dev/null
-proc
-sys
-tmp
-bin
 init</pre></figure>
-      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div></dl>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>仅展示软件 CPU 自检与 initramfs 打包。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">公开应用列表</a></article>
 </main>
 <footer><div class="wrap">

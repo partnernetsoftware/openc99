@@ -54,7 +54,12 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/gallery/#cx-darwin">Back to the gallery</a></p>
-  <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">Compatibility</p><h1>cx-darwin</h1></div><span class="st wip">experimental</span></div><p class="desc">Runs cx-built macOS command-line programs on Linux without a macOS guest.</p><figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">hello from a cross-target build</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64; osx/arm64 also runs through the software CPU on x86_64</dd></div></dl><code class="try">printf 'int puts(const char *); int main(void) { puts("hello from a cross-target build"); return 0; }\n' &gt; hello.c &amp;&amp; cx build -b osx/x86_64 hello.c -o hello-mac &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- hello-mac</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+  <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">Compatibility</p><h1>cx-darwin</h1></div><span class="st wip">experimental</span></div>
+      <p class="desc">Runs cx-built macOS command-line programs on Linux without a macOS guest.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">hello from a cross-target build</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64; osx/arm64 also runs through the software CPU on x86_64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No dyld, frameworks or GUI; only a few libSystem imports are supported.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf 'int puts(const char*);int main(){puts("hello from a cross-target build");}' &gt; h.c &amp;&amp; cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>

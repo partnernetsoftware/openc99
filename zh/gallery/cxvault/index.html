@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cxvault · openc99</title>
-<meta name="description" content="口令加密生成 ASCII 封装的 age v1 文件，再从描述符 3 读取口令解密，恢复六行输入。">
+<meta name="description" content="用口令或 X25519 接收者加密、解密 age v1 文件。">
 <link rel="canonical" href="https://openc99.com/zh/gallery/cxvault/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/gallery/cxvault/">
 <link rel="alternate" hreflang="zh-CN" href="https://openc99.com/zh/gallery/cxvault/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="openc99">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="cxvault · openc99">
-<meta property="og:description" content="口令加密生成 ASCII 封装的 age v1 文件，再从描述符 3 读取口令解密，恢复六行输入。">
+<meta property="og:description" content="用口令或 X25519 接收者加密、解密 age v1 文件。">
 <meta property="og:url" content="https://openc99.com/zh/gallery/cxvault/">
 <meta property="og:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="openc99">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="cxvault · openc99">
-<meta name="twitter:description" content="口令加密生成 ASCII 封装的 age v1 文件，再从描述符 3 读取口令解密，恢复六行输入。">
+<meta name="twitter:description" content="用口令或 X25519 接收者加密、解密 age v1 文件。">
 <meta name="twitter:image" content="https://openc99.com/assets/share-gallery-zh.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
@@ -55,15 +55,12 @@
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#cxvault">返回展厅</a></p>
   <article class="card feature" id="cxvault"><div class="card-head"><div><p class="kicker">数据与加密</p><h1>cxvault</h1></div><span class="st ok">可用</span></div>
-      <p class="desc">口令加密生成 ASCII 封装的 age v1 文件，再从描述符 3 读取口令解密，恢复六行输入。</p>
+      <p class="desc">用口令或 X25519 接收者加密、解密 age v1 文件。</p>
       <figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">alpha
 beta
-gamma
-delta
-epsilon
-omega</pre></figure>
-      <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可使用文档列出的接收者和口令选项</dd></div></dl>
-      <code class="try">printf '%s\n' 'alpha' 'beta' 'gamma' 'delta' 'epsilon' 'omega' &gt; gallery-plain.txt &amp;&amp; printf 'gallery passphrase\n' &gt; gallery-pass.txt &amp;&amp; cx apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a -o gallery-plain.age gallery-plain.txt 3&lt;gallery-pass.txt &amp;&amp; cx apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 -o gallery-roundtrip.txt gallery-plain.age 3&lt;gallery-pass.txt &amp;&amp; cat gallery-roundtrip.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">公开来源</a></article>
+gamma</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可使用文档列出的接收者和口令选项</dd></div><div><dt>限制</dt><dd>不支持 SSH、插件或混合 ML-KEM 接收者。</dd></div></dl>
+      <code class="try">printf 'gallery passphrase\n' &gt; pass.txt &amp;&amp; printf 'alpha\nbeta\ngamma\n' | cx apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a 3&lt;pass.txt | cx apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 3&lt;pass.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">公开来源</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

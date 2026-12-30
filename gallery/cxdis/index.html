@@ -54,9 +54,14 @@
 </div></header>
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/gallery/#cxdis">Back to the gallery</a></p>
-  <article class="card" id="cxdis"><div class="card-head"><div><p class="kicker">Developer</p><h1>cxdis</h1></div><span class="st ok">usable</span></div><p class="desc">Disassembles x86_64 and arm64 instructions from executable or raw files.</p><figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">       0:	90                   	nop
+  <article class="card" id="cxdis"><div class="card-head"><div><p class="kicker">Developer</p><h1>cxdis</h1></div><span class="st ok">usable</span></div>
+      <p class="desc">Disassembles x86_64 and arm64 instructions from executable or raw files.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">       0:	90                   	nop
        1:	90                   	nop
-       2:	c3                   	ret</pre></figure><dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl><code class="try">printf '\220\220\303' &gt; raw-x86.bin &amp;&amp; cx apps/cxdis/cxdis.cx -- --raw -a x86_64 raw-x86.bin</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxdis/README.md">Public source</a></article>
+       2:	c3                   	ret</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Constant data after code is listed as instructions; EVEX, scalar AdvSIMD and SVE are not decoded.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf '\220\220\303' &gt; raw-x86.bin &amp;&amp; cx apps/cxdis/cxdis.cx -- --raw -a x86_64 raw-x86.bin</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxdis/README.md">Public source</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>
