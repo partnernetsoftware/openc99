@@ -127,7 +127,7 @@ def card_page(lang, slug, card, title, desc, gallery):
 {share_head(lang, path, title, desc)}
 {styles}
 </head>
-<body class="gallery">
+<body class="gallery"><div hidden aria-hidden="true" style="display:none"><img src="https://openc99.com/assets/share-square.png" width="500" height="500" alt="" loading="lazy"></div>
 {header}
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="{href}">{back}</a></p>
