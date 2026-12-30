@@ -58,6 +58,8 @@ jobs:
             .cx-src "$(git -C .cx-src rev-parse HEAD)"
       - name: Check published cx commands
         run: python3 tools/check_cx_commands.py
+      - name: Check gallery share pages
+        run: python3 tools/build_gallery_pages.py --check
       - name: Commit when the docs changed
         run: |
           set -euo pipefail

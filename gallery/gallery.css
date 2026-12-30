@@ -78,3 +78,13 @@ body.gallery .desc{max-width:72ch}
 body.gallery .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 body.gallery .featured-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
 body.gallery .shot img{max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top}
+
+.card-link{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--muted)}
+.card-link:hover{color:var(--accent);text-decoration-color:currentColor}
+.card-share{display:inline-flex;align-items:center;min-height:32px;margin-top:6px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font:500 12px var(--display);text-decoration:none}
+.card-share:hover{color:var(--accent);border-color:currentColor}
+.share-status{display:inline-block;margin-left:8px;color:var(--muted);font-size:12px}
+main.gallery-detail{padding-top:24px;padding-bottom:36px}
+.gallery-back{margin:0 0 16px}
+.gallery-detail .card h1{font-size:clamp(24px,4vw,34px);overflow-wrap:anywhere}
+@media (pointer:coarse){.card-share{min-height:44px}}
