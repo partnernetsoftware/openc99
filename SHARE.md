@@ -1,13 +1,13 @@
 # Gallery share pages
 
-Each of the 31 gallery cards has a permanent URL in English and Chinese. For example, `/gallery/lean-check/` and `/zh/gallery/lean-check/` serve the localized card, its own title and description, and a link back to the card's original gallery anchor. Each language uses one shared gallery preview image across its card pages. Both use the same square logo image.
+Each of the 55 gallery cards has a permanent URL in English and Chinese. For example, `/gallery/lean-check/` and `/zh/gallery/lean-check/` serve the localized card, its own title and description, and a link back to the card's original gallery anchor. Each language uses one shared gallery preview image across its card pages. Both use the same square logo image.
 
 Gallery titles and Share links point to the permanent pages. A touch device with Web Share support opens the native share sheet. The clipboard path copies the permanent HTTPS URL and displays a localized confirmation for two seconds. The Share link also opens the card when scripts are disabled. Opening a legacy hash URL keeps the browser's anchor scroll and updates the title and three Open Graph fields in the browser. Crawlers receive card-specific metadata directly at the permanent URLs.
 
 ## Files
 
 - `gallery/index.html` and `zh/gallery/index.html` are the source for the card content and retain all card IDs.
-- `gallery/<id>/index.html` and `zh/gallery/<id>/index.html` are the 62 generated card pages.
+- `gallery/<id>/index.html` and `zh/gallery/<id>/index.html` are the 110 generated card pages.
 - `gallery/share.js` handles sharing, clipboard feedback and hash metadata. `gallery/gallery.css` styles the title links, Share control and card pages.
 - `tools/build_gallery_pages.py` generates the pages, gallery links and head snippets. `.github/workflows/docs-sync.yml` runs its check mode alongside the existing command check.
 - `assets/share-gallery-en.png`, `assets/share-gallery-zh.png`, `assets/share-home-en.png` and `assets/share-home-zh.png` are opaque 1200×630 preview cards. `assets/share-square.png` is an opaque 500×500 preview. `apple-touch-icon.png` is 180×180. All six use the mark cropped from `brand/openc99-logo-mark.png` with ImageMagick.

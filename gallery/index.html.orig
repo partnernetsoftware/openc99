@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openc99 · Gallery</title>
+<meta name="description" content="Public cx-pkgs applications with real output from released cx 0.5.160, documented systems, states, commands and source links.">
+<!-- BEGIN SHARE HEAD -->
+<link rel="canonical" href="https://openc99.com/gallery/">
+<link rel="alternate" hreflang="en" href="https://openc99.com/gallery/">
+<link rel="alternate" hreflang="zh-CN" href="https://openc99.com/zh/gallery/">
+<link rel="alternate" hreflang="x-default" href="https://openc99.com/gallery/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="openc99">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="openc99 · Gallery">
+<meta property="og:description" content="Public cx-pkgs applications with real output from released cx 0.5.160, documented systems, states, commands and source links.">
+<meta property="og:url" content="https://openc99.com/gallery/">
+<meta property="og:image" content="https://openc99.com/assets/share-gallery-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="openc99">
+<meta property="og:image" content="https://openc99.com/assets/share-square.png">
+<meta property="og:image:width" content="500">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="openc99">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="openc99 · Gallery">
+<meta name="twitter:description" content="Public cx-pkgs applications with real output from released cx 0.5.160, documented systems, states, commands and source links.">
+<meta name="twitter:image" content="https://openc99.com/assets/share-gallery-en.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- END SHARE HEAD -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/gallery/gallery.css">
+<link rel="stylesheet" href="/assets/linkfx.css">
+<script src="/assets/linkfx.js" defer></script>
+<script src="/gallery/share.js" defer></script>
+<link rel="stylesheet" href="/assets/chrome.css">
+</head>
+<body class="gallery"><div hidden aria-hidden="true" style="display:none"><img src="https://openc99.com/assets/share-square.png" width="500" height="500" alt="" loading="lazy"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg class="mark" viewBox="0 0 440 440" aria-hidden="true" focusable="false"><mask id="o99m"><rect width="440" height="440" rx="96" fill="#fff"/><path d="M326.5 145.4A130 130 0 1 0 326.5 294.6" fill="none" stroke="#000" stroke-width="58"/><rect x="300" y="190" width="64" height="60"/><circle cx="200" cy="220" r="30"/></mask><rect width="440" height="440" rx="96" fill="currentColor" mask="url(#o99m)"/></svg><span class="word">openc99<sup>™</sup></span> <small>/ cx</small></a>
+  <nav aria-label="Sections">
+    <a href="/#how">How it works</a>
+    <a href="/#modules">Modules</a>
+    <a href="/#safety">Safety</a>
+    <a href="/#targets">Targets</a>
+    <a href="/#install">Install</a>
+    <a href="/#trust">Trust</a>
+    <span><a href="/docs/">API docs</a></span>
+    <span><a href="/blog/">Blog</a></span>
+    <span><a href="/gallery/" aria-current="page">Gallery</a></span>
+    <span><a href="/map/">Map</a></span>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><span aria-current="page">EN</span><a href="/zh/gallery/" hreflang="zh" lang="zh">中文</a></div>
+</div></header>
+<main>
+<div class="gallery-hero"><div class="wrap">
+  <p class="eyebrow">cx-pkgs · public applications</p>
+  <h1>Gallery</h1>
+  <p class="lead">Public programs with real output from released cx 0.5.160. Each card states a command, its state and a public source, and the systems where documented.</p>
+  <p class="hint"><a href="/#install">Install</a> cx, then run from the cx-pkgs root. Each capture comes from the command sequence printed on its card; excerpts are labelled. Terminal text comes from real runs and is not an illustration.</p>
+  <div class="cta"><a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.160">Get cx 0.5.160</a><a class="btn" href="/map/#room-apps">Applications on the map</a></div>
+</div></div>
+<section class="block"><div class="wrap">
+  <h2>Everyday programs</h2><p class="sub">A shell, common commands, a static-file server, file encryption, a makefile builder, a virtual machine monitor and a Lean 4 proof checker.</p>
+  <div class="gallery-grid featured-grid">
+    <article class="card feature" id="cxbox"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxbox/">cxbox</a></h3><a class="card-share" href="/gallery/cxbox/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Bundles common script commands for generating sequences, reversing line order, and taking the first lines.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">8
+7
+6</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable (offline checks documented)</dd></div><div><dt>Limits</dt><dd>C locale only (one byte per character).</dd></div></dl>
+      <p class="command-label">With cxbox on PATH</p>
+      <code class="try">cxbox seq 1 8 | cxbox tac | cxbox head -n 6</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxbox/README.md">Public source</a></article>
+    <article class="card feature" id="cxsh"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxsh/">cxsh</a></h3><a class="card-share" href="/gallery/cxsh/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Runs POSIX shell scripts with functions, loops, and positional parameters.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">color=red
+color=blue
+count=2</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; documented scope and known limits</dd></div><div><dt>Limits</dt><dd>POSIX locale; macOS suites have not run natively; no vi/emacs editing.</dd></div><div><dt>Builtins</dt><dd>mapfile -t, arrays, pushd, and popd are available.</dd></div></dl>
+      <code class="try">cx apps/cxsh/cxsh.cx -- -c 'show() { printf "color=%s\n" "$1"; }; set -- red blue; for x; do show "$x"; done; printf "count=%s\n" "$#"'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsh/README.md">Public source</a></article>
+    <article class="card feature" id="cxserve"><div class="card-head"><div><p class="kicker">Network</p><h3><a class="card-link" href="/gallery/cxserve/">cxserve</a></h3><a class="card-share" href="/gallery/cxserve/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Serves static files from a specified directory over HTTP/1.1.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">&lt;h1&gt;cxserve&lt;/h1&gt;
+&lt;p&gt;static file&lt;/p&gt;</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64</dd></div><div><dt>State</dt><dd>Usable on the listed target</dd></div><div><dt>Limits</dt><dd>GET and HEAD only. No reverse proxy, uploads, authentication, compression, or HTTP/2.</dd></div></dl>
+      <p class="command-label">With the demo directory served on 127.0.0.1:42013</p>
+      <code class="try">curl -fsS http://127.0.0.1:42013/</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L28">Public app list</a></article>
+    <article class="card feature" id="cxvault"><div class="card-head"><div><p class="kicker">Data and encryption</p><h3><a class="card-link" href="/gallery/cxvault/">cxvault</a></h3><a class="card-share" href="/gallery/cxvault/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Encrypts and decrypts age v1 files with passphrases or X25519 recipients.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">alpha
+beta
+gamma</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux and macOS · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable with documented recipient and passphrase options</dd></div><div><dt>Limits</dt><dd>No SSH, plugin, or hybrid ML-KEM recipients.</dd></div></dl>
+      <code class="try">printf 'gallery passphrase\n' &gt; pass.txt &amp;&amp; printf 'alpha\nbeta\ngamma\n' | cx apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a 3&lt;pass.txt | cx apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 3&lt;pass.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">Public source</a></article>
+    <article class="card feature" id="cxbuild"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxbuild/">cxbuild</a></h3><a class="card-share" href="/gallery/cxbuild/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Builds targets from Makefile dependency rules and automatic variables.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">target=report inputs=one two</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Built-in C rules need c17; no target-specific variables, vpath, double-colon rules or job server.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
+    <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">Virtual machines</p><h3><a class="card-link" href="/gallery/cxemu/">cxemu</a></h3><a class="card-share" href="/gallery/cxemu/">Share</a></div><span class="st wip">experimental</span></div>
+      <p class="desc">Virtual machine monitor with CPU models, devices and agent control; this card shows its self-test.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
+gallery-init.cpio: 190496 bytes
+init</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>Soft CPU selftest and initramfs build only.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
+    <article class="card feature" id="lean-check"><div class="card-head"><div><p class="kicker">Proof checking</p><h3><a class="card-link" href="/gallery/lean-check/">lean-check</a></h3><a class="card-share" href="/gallery/lean-check/">Share</a></div><span class="st wip">experimental</span></div>
+      <p class="desc">Type-checks definitions and theorems in Lean 4 text exports.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">ACCEPTED declarations=16</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Tested on Linux x86_64 and Windows arm64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>Text export 3.1.0 only. No proof generation, Lean execution, or .olean input. Reduction order or resource limits can reject valid files.</dd></div><div><dt>Mathlib</dt><dd>Accepted the full Lean 4.37.1 export (758,648 declarations, including 537,346 theorems)</dd></div></dl>
+      <p class="command-label">Run the built checker from the cx-pkgs root</p>
+      <code class="try">./lean-check pkgs/lean/fixtures/core.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">Public source</a></article>
+  </div>
+</div></section>
+<section class="block"><div class="wrap">
+  <h2>More public programs</h2><p class="sub">The remaining public entries in apps/README.md, in the same order as that list.</p>
+  <div class="gallery-grid more-grid">
+    <article class="card" id="cxawk"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxawk/">cxawk</a></h3><a class="card-share" href="/gallery/cxawk/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Processes records and fields with POSIX awk programs.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">hello</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Windows excludes shell commands; bytes are characters; multi-character RS uses the first character; no hex constants.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cxawk/cxawk.cx -- 'BEGIN { print "hello" }'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="cxsed"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxsed/">cxsed</a></h3><a class="card-share" href="/gallery/cxsed/">Share</a></div><span class="st ok">usable</span></div><p class="desc">Edits text streams and files with POSIX sed scripts.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">line: one
+line: two</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; table checks documented</dd></div><div><dt>Limits</dt><dd>C locale only; multibyte locales and listed GNU extensions are unsupported.</dd></div></dl>
+      <code class="try">printf 'one\ntwo\n' | cx apps/cxsed/cxsed.cx -- 's/^/line: /'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsed/README.md">Public source</a></article>
+    <article class="card" id="cxgrep"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxgrep/">cxgrep</a></h3><a class="card-share" href="/gallery/cxgrep/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Selects lines that match POSIX regular expressions or fixed strings.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">1:alpha
+3:gamma</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Bytes are characters; -i folds ASCII only; back-reference lines max 65536 bytes.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf 'alpha\nbeta\ngamma\n' | cx apps/cxgrep/cxgrep.cx -- -n 'a.*a'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="cxfind"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxfind/">cxfind</a></h3><a class="card-share" href="/gallery/cxfind/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Walks directory trees and tests or prints matching paths.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">apps/cxfind/cxfind.cx</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>No locales: bytes are characters, and -ok accepts only y/Y.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cxfind/cxfind.cx -- apps/cxfind -name 'cxfind.*'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L19">Public app list</a></article>
+    <article class="card" id="cxsort"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxsort/">cxsort</a></h3><a class="card-share" href="/gallery/cxsort/">Share</a></div><span class="st ok">usable</span></div><p class="desc">Sorts, merges, and checks text lines with POSIX sort keys.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">apple
+pear
+plum</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; table and generated-case checks documented</dd></div><div><dt>Limits</dt><dd>C locale only; no long options, obsolete keys, or listed GNU extensions.</dd></div></dl>
+      <code class="try">printf 'pear\nplum\napple\n' | cx apps/cxsort/cxsort.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsort/README.md">Public source</a></article>
+    <article class="card" id="cxdiff"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxdiff/">cxdiff</a></h3><a class="card-share" href="/gallery/cxdiff/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Shows changes between two files or directory trees.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">2c2
+&lt; beta
+---
+&gt; gamma</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>At most 1 GiB and 16,777,216 lines per file; changes may not be minimal after the search budget.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf 'alpha\nbeta\n' &gt; old.txt &amp;&amp; printf 'alpha\ngamma\n' &gt; new.txt &amp;&amp; cx apps/cxdiff/cxdiff.cx -- old.txt new.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="cxpax"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxpax/">cxpax</a></h3><a class="card-share" href="/gallery/cxpax/">Share</a></div><span class="st ok">usable</span></div><p class="desc">Reads, writes, lists, and safely extracts pax and tar archives.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">note.txt</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; archive and safety checks documented</dd></div><div><dt>Limits</dt><dd>No cpio; names are bytes without locale conversion.</dd></div></dl>
+      <code class="try">printf 'gallery note\n' &gt; note.txt &amp;&amp; cx apps/cxpax/cxpax.cx -- -w -f notes.tar note.txt &amp;&amp; cx apps/cxpax/cxpax.cx -- -f notes.tar</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L22">Public app list</a></article>
+    <article class="card" id="px"><div class="card-head"><div><p class="kicker">Network</p><h3><a class="card-link" href="/gallery/px/">px</a></h3><a class="card-share" href="/gallery/px/">Share</a></div><span class="st ok">usable</span></div><p class="desc">Forwards TCP and UDP ports and serves documented proxy protocols.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">px 0.5.0 (P4c)</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64; Windows x86_64 client only</dd></div><div><dt>State</dt><dd>Usable on listed targets; loopback tests documented</dd></div><div><dt>Limits</dt><dd>TLS 1.3 only; macOS and Linux arm64 are untested natively.</dd></div><div><dt>Listeners</dt><dd>--port-file writes bound service ports, one per line.</dd></div></dl>
+      <code class="try">cx apps/px/px.cx -- -V</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L29">Public app list</a></article>
+    <article class="card" id="cxkv"><div class="card-head"><div><p class="kicker">Data</p><h3><a class="card-link" href="/gallery/cxkv/">cxkv</a></h3><a class="card-share" href="/gallery/cxkv/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Stores, retrieves, scans and checks key-value pairs in a file.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">greeting	hello</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Keys 1 to 1024 bytes, values up to 64 MiB; one exclusive writer lock.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cxkv/cxkv.cx -- gallery.kv put greeting hello &amp;&amp; cx apps/cxkv/cxkv.cx -- gallery.kv scan</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxkv/README.md">Public source</a></article>
+    <article class="card" id="cxdis"><div class="card-head"><div><p class="kicker">Developer</p><h3><a class="card-link" href="/gallery/cxdis/">cxdis</a></h3><a class="card-share" href="/gallery/cxdis/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Disassembles x86_64 and arm64 instructions from executable or raw files.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">       0:	90                   	nop
+       1:	90                   	nop
+       2:	c3                   	ret</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Constant data after code is listed as instructions; EVEX, scalar AdvSIMD and SVE are not decoded.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf '\220\220\303' &gt; raw-x86.bin &amp;&amp; cx apps/cxdis/cxdis.cx -- --raw -a x86_64 raw-x86.bin</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxdis/README.md">Public source</a></article>
+    <article class="card" id="cxas"><div class="card-head"><div><p class="kicker">Developer</p><h3><a class="card-link" href="/gallery/cxas/">cxas</a></h3><a class="card-share" href="/gallery/cxas/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Assembles x86_64 and arm64 instruction lines into listings or raw bytes.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">       0:	90	nop
+       1:	c3	ret</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>No labels, directives or sections; unsupported instruction forms are errors.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf 'nop\nret\n' &gt; simple-x86.asm &amp;&amp; cx apps/cxas/cxas.cx -- -a x86_64 simple-x86.asm</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxas/README.md">Public source</a></article>
+    <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">Containers</p><h3><a class="card-link" href="/gallery/cx-ctr/">cx-ctr</a></h3><a class="card-share" href="/gallery/cx-ctr/">Share</a></div><span class="st wip">experimental</span></div>
+      <p class="desc">Pulls OCI images and runs them as Linux containers.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
+       cx-ctr [--root DIR] run [--rm] [-d] [--name N] [--hostname H] [-e K=V]... [-w DIR] [--entrypoint P]</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Pull/store: six targets; containers: Linux</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No image build or push; zstd layers refused; cgroup limits need a writable hierarchy.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cx-ctr/cx-ctr.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L50">Public app list</a></article>
+    <article class="card" id="cx-img"><div class="card-head"><div><p class="kicker">Containers</p><h3><a class="card-link" href="/gallery/cx-img/">cx-img</a></h3><a class="card-share" href="/gallery/cx-img/">Share</a></div><span class="st ok">usable</span></div>
+      <p class="desc">Writes an OCI image archive around a static program without a base image.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">image sha256:9480eb5b83b6e9cf24d3a4a2cd2560da2306c8d230252fbf0e33ea4104bf8070
+layer 144163 bytes (gzip), tar 526336 bytes, archive 152064 bytes</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64; writes Linux amd64 or arm64 images</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Static ELF entrypoint only; no image push yet.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx build apps/cx-img/sample/hello-svc.cx -o hello-svc &amp;&amp; cx apps/cx-img/cx-img.cx -- build --out hello.tar --tag cx-hello:latest --entrypoint /hello-svc --file ./hello-svc:/hello-svc</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="cx-win32"><div class="card-head"><div><p class="kicker">Compatibility</p><h3><a class="card-link" href="/gallery/cx-win32/">cx-win32</a></h3><a class="card-share" href="/gallery/cx-win32/">Share</a></div><span class="st wip">experimental</span></div>
+      <p class="desc">Runs supported Windows x86_64 console programs on Linux.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">cx-win32: ok</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 host; Windows x86_64 programs</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No Windows kernel; unimplemented calls end the run with exit 125.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cx-win32/cx-win32.cx -- --probe</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L57">Public app list</a></article>
+    <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">Compatibility</p><h3><a class="card-link" href="/gallery/cx-darwin/">cx-darwin</a></h3><a class="card-share" href="/gallery/cx-darwin/">Share</a></div><span class="st wip">experimental</span></div>
+      <p class="desc">Runs cx-built macOS command-line programs on Linux without a macOS guest.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">hello from a cross-target build</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64; osx/arm64 also runs through the software CPU on x86_64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No dyld, frameworks or GUI; only a few libSystem imports are supported.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">printf 'int puts(const char*);int main(){puts("hello from a cross-target build");}' &gt; h.c &amp;&amp; cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="cxq-runner"><div class="card-head"><div><p class="kicker">CI</p><h3><a class="card-link" href="/gallery/cxq-runner/">cxq-runner</a></h3><a class="card-share" href="/gallery/cxq-runner/">Share</a></div><span class="st wip">experimental</span></div><p class="desc">Prepares ephemeral one-job GitHub Actions runners in cxemu virtual machines.</p>
+      <figure class="shot"><figcaption>Actual final output line · cx 0.5.160</figcaption><pre class="code">targets: 7 ok</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux and macOS hosts</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>Routed jobs cannot use artifact/cache actions; real runs need images, credentials, and virtualization.</dd></div><div><dt>Offline tools</dt><dd>lint-no-artifacts checks routed workflows; pf-anchor prints draft pf rules.</dd></div></dl>
+      <code class="try">cx apps/cxq-runner/cxq-runner.cx -- targets --targets apps/cxq-runner/targets.tsv</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="cxq-check"><div class="card-head"><div><p class="kicker">CI</p><h3><a class="card-link" href="/gallery/cxq-check/">cxq-check</a></h3><a class="card-share" href="/gallery/cxq-check/">Share</a></div></div><p class="desc">Runs one command in a Windows guest and returns its output and status.</p>
+      <figure class="shot"><figcaption>Actual usage output · cx 0.5.160</figcaption><pre class="code">usage: cxq-check prepare|run --cxemu BIN --firmware OVMF.fd ... (see the file header)</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Guest: Windows x86_64; host not specified</dd></div><div><dt>State</dt><dd>Undeclared; usage and launch paths checked</dd></div><div><dt>Limits</dt><dd>Requires cxemu-fw beside cxemu, OVMF, a Windows disk, and KVM.</dd></div></dl>
+      <code class="try">cx apps/cxq-check/cxq-check.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxq-check/cxq-check.cx">Public source</a></article>
+    <article class="card" id="progfuzz"><div class="card-head"><div><p class="kicker">Testing</p><h3><a class="card-link" href="/gallery/progfuzz/">progfuzz</a></h3><a class="card-share" href="/gallery/progfuzz/">Share</a></div><span class="st ok">usable</span></div><p class="desc">Generates SQL and C cases, compares results with references, and shrinks differences.</p>
+      <figure class="shot"><figcaption>Actual generated case excerpt · cx 0.5.160</figcaption><pre class="code">create table t0(a,b,c);
+insert into t0 values(-2,6,-1);
+insert into t0 values(NULL,0,6);</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; offline checks documented</dd></div><div><dt>Limits</dt><dd>Differential C runs require a trusted reference compiler.</dd></div><div><dt>Generators</dt><dd>gen sql emits SQL; gen intops emits C directly.</dd></div></dl>
+      <code class="try">cx apps/progfuzz/progfuzz.cx -- gen sql --seed 1</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>
+    <article class="card" id="toolfuzz"><div class="card-head"><div><p class="kicker">Testing</p><h3><a class="card-link" href="/gallery/toolfuzz/">toolfuzz</a></h3><a class="card-share" href="/gallery/toolfuzz/">Share</a></div><span class="st ok">usable</span></div><p class="desc">Generates repeatable awk, sed, and make cases and records crashes, hangs, and differences.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">TOOLFUZZ tool=awk seed=21 start=0 cases=1 seeds=0 findings=0 confirmed-by-ref=0 diffs=0 setup-errors=0</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; reproducibility checks documented</dd></div><div><dt>Limits</dt><dd>Cases use documented resource limits; recursive MAKE cases are skipped.</dd></div></dl>
+      <code class="try">cx build apps/cxawk/cxawk.cx -o cxawk &amp;&amp; cx apps/toolfuzz/toolfuzz.cx -- --tool awk --exe "$PWD/cxawk" --dir "$PWD/tf" --seed 21 --cases 1</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/toolfuzz/README.md">Public source</a></article>
+    <article class="card" id="shape-acct"><div class="card-head"><div><p class="kicker">Testing</p><h3><a class="card-link" href="/gallery/shape-acct/">shape-acct</a></h3><a class="card-share" href="/gallery/shape-acct/">Share</a></div></div><p class="desc">Checks HTTP, SQLite, JSON, TLS, and file modules together.</p>
+      <figure class="shot"><figcaption>Final line of one real run · cx 0.5.160</figcaption><pre class="code">SHAPE_ACCT PASS pass=21 fail=0</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Integration gate; default and Tape backends checked</dd></div><div><dt>Limits</dt><dd>macOS and Windows manifest rows are known-break; loopback networking is required.</dd></div></dl>
+      <code class="try">mkdir -p gallery-shape-acct &amp;&amp; cx build apps/shape-acct/shape-acct.cx pkgs/sqlite/amalg/sqlite-cx.c -o shape-acct
+./shape-acct gallery-shape-acct</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L73">Public app list</a></article>
+    <article class="card" id="shape-trade"><div class="card-head"><div><p class="kicker">Testing</p><h3><a class="card-link" href="/gallery/shape-trade/">shape-trade</a></h3><a class="card-share" href="/gallery/shape-trade/">Share</a></div></div><p class="desc">Checks networking, TLS, JSON, timers, child processes, and logging together.</p>
+      <figure class="shot"><figcaption>Final line of one real run · cx 0.5.160</figcaption><pre class="code">SHAPE_TRADE PASS pass=15 fail=0</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Integration gate; default and Tape backends checked</dd></div><div><dt>Limits</dt><dd>Requires an existing scratch directory and an ephemeral loopback port.</dd></div><div><dt>Client mode</dt><dd>shape-trade client PORT DIR connects to a test exchange.</dd></div></dl>
+      <code class="try">mkdir -p gallery-shape-trade &amp;&amp; cx apps/shape-trade/shape-trade.cx -- gallery-shape-trade</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L74">Public app list</a></article>
+    <article class="card" id="wasm2cx"><div class="card-head"><div><p class="kicker">Language tools</p><h3><a class="card-link" href="/gallery/wasm2cx/">wasm2cx</a></h3><a class="card-share" href="/gallery/wasm2cx/">Share</a></div><span class="st wip">experimental</span></div><p class="desc">Translates WebAssembly 1.0 binaries into cx modules.</p>
+      <figure class="shot"><figcaption>Actual generated file excerpt · cx 0.5.160</figcaption><pre class="code">#pragma cx module hand
+/* Generated from a WebAssembly module by lang.wasm.tocx. Do not edit. */
+
+enum { hand_w_MAXPAGES = 0 };</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Experimental; fixture checks documented</dd></div><div><dt>Limits</dt><dd>No WASI or full validation; one non-thread-safe instance per module.</dd></div></dl>
+      <code class="try">cx apps/wasm2cx/wasm2cx.cx -- pkgs/lang/wasm/fixtures/hand.bin -o hand.cx</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/wasm2cx/README.md">Public source</a></article>
+    <article class="card" id="ujs"><div class="card-head"><div><p class="kicker">Language tools</p><h3><a class="card-link" href="/gallery/ujs/">ujs</a></h3><a class="card-share" href="/gallery/ujs/">Share</a></div><span class="st wip">experimental</span></div><p class="desc">Compiles the UJS-1_ship subset to WebAssembly and verifies or runs modules.</p>
+      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">ujs.com 0.0.7</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux and macOS · x86_64 and arm64; Windows x86_64</dd></div><div><dt>State</dt><dd>Experimental; host image checks documented</dd></div><div><dt>Limits</dt><dd>Host image only; no Windows arm64, M3/compiler_core, IntNet, or Pages/UXE.</dd></div><div><dt>Batch check</dt><dd>--verify-list MANIFEST PREFIX checks module structure and required exports.</dd></div></dl>
+      <code class="try">cx build -DUJS_HOST apps/ujs/product/ujs_main.cx apps/ujs/product/host1_vm.cx apps/ujs/seed/stage0/compiler_min.cx -o ujs-host &amp;&amp; ./ujs-host --version</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L81">Public app list</a></article>
+    <article class="card" id="cxbun"><div class="card-head"><div><p class="kicker">Language tools</p><h3><a class="card-link" href="/gallery/cxbun/">cxbun</a></h3><a class="card-share" href="/gallery/cxbun/">Share</a></div><span class="st wip">experimental</span></div>
+      <p class="desc">Provides selected Bun-compatible parsers, path, glob, semver, diff and CSS utilities without a JavaScript engine.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">true</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No JavaScript engine; only the listed parts are ported.</dd></div></dl>
+      <p class="command-label">From the cx-pkgs root</p>
+      <code class="try">cx apps/cxbun/cxbun.cx -- semver satisfies 1.2.3 '^1.0.0'</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L82">Public app list</a></article>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>
+  <span><a href="https://github.com/partnernetsoftware/openc99">Website source</a> · MIT OR Apache-2.0 · <a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a> · <a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></span>
+</div></footer>
+</body>
+</html>
