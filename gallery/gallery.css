@@ -71,7 +71,7 @@ footer a{color:var(--muted)}
 @media (min-width:860px){.more-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.more-grid .card{padding:14px}.more-grid .card h3{font-size:16px}.more-grid .shot pre.code{max-height:140px}.more-grid #cxdis .shot pre.code{font-size:9px;padding-left:8px;padding-right:8px}}
 
 /* Gallery-only wide layout: body.gallery scopes these rules so every other page keeps the shared 920px .wrap. */
-body.gallery .wrap{max-width:1920px;padding-left:clamp(16px,2.5vw,48px);padding-right:clamp(16px,2.5vw,48px)}
+body.gallery .wrap{max-width:1920px;padding-left:clamp(16px,3vw,64px);padding-right:clamp(16px,3vw,64px)}
 body.gallery header.top .wrap{max-width:1920px}
 body.gallery .gallery-hero .lead{max-width:68ch}
 body.gallery .desc{max-width:72ch}

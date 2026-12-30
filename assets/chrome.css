@@ -19,5 +19,11 @@ header.top .hsearch input{font:400 13px var(--display);color:var(--ink);backgrou
 footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:13px;margin-top:40px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--muted)}
-/* one width for the header and footer on every page, whatever the page content uses */
-html body header.top .wrap:not(#x),html body footer .wrap:not(#x){max-width:1080px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box}
+/* one width and one set of side margins for the header and footer on every page: the same as the gallery and the map */
+html body header.top .wrap:not(#x),html body footer .wrap:not(#x){max-width:1920px;margin-left:auto;margin-right:auto;width:100%;box-sizing:border-box;padding-left:clamp(16px,3vw,64px);padding-right:clamp(16px,3vw,64px)}
+header.top nav{margin-left:auto}
+header.top .wrap{row-gap:8px}
+@media (max-width:760px){
+  header.top .lang{order:2;margin-left:auto}
+  header.top nav{order:3;flex-basis:100%;margin-left:0;gap:6px 16px}
+}

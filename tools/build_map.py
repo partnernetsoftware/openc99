@@ -112,7 +112,7 @@ def load(tree, released):
 
 
 # The map inherits the home page's style, header and footer and adds its own layout.
-MAP_CSS = """.wrap{max-width:none;padding-inline:clamp(16px,3vw,64px)}
+MAP_CSS = """.wrap{max-width:1920px;padding-inline:clamp(16px,3vw,64px)}
 .mh{padding:16px 0 4px}.mh h1{font-size:clamp(28px,4vw,38px);font-weight:600;line-height:1.15}
 .mh p{margin:4px 0 0;color:var(--muted);max-width:70ch}
 .mh .hint{margin:2px 0 6px;max-width:75ch;font-size:14px}
