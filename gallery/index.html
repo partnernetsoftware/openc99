@@ -66,15 +66,13 @@
   <h2>Everyday programs</h2><p class="sub">A shell, common commands, a static-file server, file encryption, a makefile builder, a virtual machine monitor and a Lean 4 proof checker.</p>
   <div class="gallery-grid featured-grid">
     <article class="card feature" id="cxbox"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxbox/">cxbox</a></h3><a class="card-share" href="/gallery/cxbox/">Share</a></div><span class="st ok">usable</span></div>
-      <p class="desc">seq supplies eight numbers, tac reverses the stream, and head keeps six lines from that reversed stream.</p>
-      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">8
+      <p class="desc">Bundles common script commands for generating sequences, reversing line order, and taking the first lines.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">8
 7
-6
-5
-4
-3</pre></figure>
-      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; offline checks are documented</dd></div></dl>
-      <code class="try">cx apps/cxbox/cxbox.cx -- seq 1 8 | cx apps/cxbox/cxbox.cx -- tac &gt; gallery-reversed.txt &amp;&amp; cx apps/cxbox/cxbox.cx -- head -n 6 gallery-reversed.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxbox/README.md">Public source</a></article>
+6</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable (offline checks documented)</dd></div><div><dt>Limits</dt><dd>C locale only (one byte per character).</dd></div></dl>
+      <p class="command-label">With cxbox on PATH</p>
+      <code class="try">cxbox seq 1 8 | cxbox tac | cxbox head -n 6</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxbox/README.md">Public source</a></article>
     <article class="card feature" id="cxsh"><div class="card-head"><div><p class="kicker">Command line</p><h3><a class="card-link" href="/gallery/cxsh/">cxsh</a></h3><a class="card-share" href="/gallery/cxsh/">Share</a></div><span class="st ok">usable</span></div>
       <p class="desc">A function formats each value, a pipeline feeds values from the positional-parameter list through that function, and the script prints the list length.</p>
       <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">color=red
@@ -86,17 +84,12 @@ count=5</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; documented scope and known limits</dd></div></dl>
       <code class="try">printf '%s\n' 'show() { printf "color=%s\n" "$1"; }' 'set -- red green blue gold white' 'for color; do printf "%s\n" "$color"; done | while IFS= read -r color; do show "$color"; done' 'printf "count=%s\n" "$#"' &gt; gallery-colors.cxsh &amp;&amp; cx apps/cxsh/cxsh.cx -- gallery-colors.cxsh</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsh/README.md">Public source</a></article>
     <article class="card feature" id="cxserve"><div class="card-head"><div><p class="kicker">Network</p><h3><a class="card-link" href="/gallery/cxserve/">cxserve</a></h3><a class="card-share" href="/gallery/cxserve/">Share</a></div><span class="st ok">usable</span></div>
-      <p class="desc">The server reads index.html from the named directory and answers the loopback GET with the content type and length. curl -w prints the response metadata, curl -o saves the body, and cat prints the saved five-line body.</p>
-      <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">status=200
-content_type=text/html; charset=utf-8
-size=93
-&lt;h1&gt;cxserve&lt;/h1&gt;
-&lt;p&gt;static file&lt;/p&gt;
-&lt;p&gt;HTTP/1.1&lt;/p&gt;
-&lt;p&gt;GET request&lt;/p&gt;
-&lt;p&gt;served locally&lt;/p&gt;</pre></figure>
-      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64</dd></div><div><dt>State</dt><dd>Usable on the documented target</dd></div></dl>
-      <code class="try">mkdir -p gallery-www &amp;&amp; printf '%s\n' '&lt;h1&gt;cxserve&lt;/h1&gt;' '&lt;p&gt;static file&lt;/p&gt;' '&lt;p&gt;HTTP/1.1&lt;/p&gt;' '&lt;p&gt;GET request&lt;/p&gt;' '&lt;p&gt;served locally&lt;/p&gt;' &gt; gallery-www/index.html &amp;&amp; cx build apps/cxserve/cxserve.cx -o gallery-cxserve-bin &amp;&amp; (./gallery-cxserve-bin gallery-www -l 127.0.0.1:42013 &gt;gallery-cxserve.out 2&gt;gallery-cxserve.log &amp; server=$!; sleep 1; curl -fsS -o gallery-response.html -w 'status=%{http_code}\ncontent_type=%{content_type}\nsize=%{size_download}\n' http://127.0.0.1:42013/ &amp;&amp; cat gallery-response.html; result=$?; kill -INT "$server"; wait "$server"; exit "$result")</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L28">Public app list</a></article>
+      <p class="desc">Serves static files from a specified directory over HTTP/1.1.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">&lt;h1&gt;cxserve&lt;/h1&gt;
+&lt;p&gt;static file&lt;/p&gt;</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64</dd></div><div><dt>State</dt><dd>Usable on the listed target</dd></div><div><dt>Limits</dt><dd>GET and HEAD only. No reverse proxy, uploads, authentication, compression, or HTTP/2.</dd></div></dl>
+      <p class="command-label">With the demo directory served on 127.0.0.1:42013</p>
+      <code class="try">curl -fsS http://127.0.0.1:42013/</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L28">Public app list</a></article>
     <article class="card feature" id="cxvault"><div class="card-head"><div><p class="kicker">Data and encryption</p><h3><a class="card-link" href="/gallery/cxvault/">cxvault</a></h3><a class="card-share" href="/gallery/cxvault/">Share</a></div><span class="st ok">usable</span></div>
       <p class="desc">Passphrase encryption writes an armored age v1 file, and decryption with the passphrase on descriptor 3 recovers the six input lines.</p>
       <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">alpha
@@ -134,15 +127,11 @@ init</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl>
       <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
     <article class="card feature" id="lean-check"><div class="card-head"><div><p class="kicker">Proof checking</p><h3><a class="card-link" href="/gallery/lean-check/">lean-check</a></h3><a class="card-share" href="/gallery/lean-check/">Share</a></div><span class="st wip">experimental</span></div>
-      <p class="desc">A proof checker for Lean 4 written in cx. It reads the text export of a Lean library (format 3.1.0), rebuilds every declaration, and accepts the file only when each definition and theorem type-checks. It checks proofs; it does not write proofs, run Lean, or read .olean files.</p>
-      <figure class="shot"><figcaption>Actual output from two real runs · cx 0.5.160 · complete, no lines omitted · broken copy: Eq.rec rule rhs 41 → 40 on line 60</figcaption><pre class="code">ACCEPTED declarations=16 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=5 arithmetic_checked=0 arithmetic_on_trust=0 lines=145 steps=198 peak_terms=172 peak_stack=1968
-REFUSED line 60 Eq: declaration with a loose variable
-partial declarations=2 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=0 arithmetic_checked=0 arithmetic_on_trust=0 lines=60 steps=42 peak_terms=109 peak_stack=1968</pre></figure>
-      <dl class="meta"><div><dt>Mathlib</dt><dd>It accepted the whole mathlib export for Lean 4.37.1: 758,648 declarations, 537,346 of them theorems.</dd></div><div><dt>Limit</dt><dd>Reduction order or resource limits can still cause valid files to be rejected.</dd></div></dl>
-      <p class="command-label">1 · Build with the default back end</p>
-      <code class="try">cx build pkgs/lean/lean-check.cx -o lean-check</code>
-      <p class="command-label">2 · Make the broken copy, then run both checks (refusal exits 1)</p>
-      <code class="try">cp pkgs/lean/fixtures/core.txt gallery-lean-core-broken.txt &amp;&amp; sed -i '60s/"rhs":41/"rhs":40/' gallery-lean-core-broken.txt &amp;&amp; ./lean-check pkgs/lean/fixtures/core.txt &amp;&amp; ./lean-check gallery-lean-core-broken.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">Public source</a></article>
+      <p class="desc">Type-checks definitions and theorems in Lean 4 text exports.</p>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">ACCEPTED declarations=16</pre></figure>
+      <dl class="meta"><div><dt>Systems</dt><dd>Tested on Linux x86_64 and Windows arm64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>Text export 3.1.0 only. No proof generation, Lean execution, or .olean input. Reduction order or resource limits can reject valid files.</dd></div><div><dt>Mathlib</dt><dd>Accepted the full Lean 4.37.1 export (758,648 declarations, including 537,346 theorems)</dd></div></dl>
+      <p class="command-label">Run the built checker from the cx-pkgs root</p>
+      <code class="try">./lean-check pkgs/lean/fixtures/core.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">Public source</a></article>
   </div>
 </div></section>
 <section class="block"><div class="wrap">
