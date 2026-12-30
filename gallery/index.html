@@ -26,12 +26,12 @@
 <div class="gallery-hero"><div class="wrap">
   <p class="eyebrow">cx-pkgs · public applications</p>
   <h1>Gallery</h1>
-  <p class="lead">Public programs with real output from released cx 0.5.158. Each card states documented systems, a command, its state and a public source.</p>
+  <p class="lead">Public programs with real output from released cx 0.5.158. Each card states a command, its state and a public source, and the systems where documented.</p>
   <p class="hint">Run commands from the cx-pkgs root with cx.com placed there. Each capture comes from the command sequence printed on its card; excerpts are labelled. Terminal text comes from real runs and is not an illustration.</p>
   <div class="cta"><a class="btn primary" href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.158">Get cx 0.5.158</a><a class="btn" href="/map/#room-apps">Applications on the map</a></div>
 </div></div>
 <section class="block"><div class="wrap">
-  <h2>Everyday programs</h2><p class="sub">A shell, common commands, a static-file server, file encryption, a makefile builder and a virtual machine monitor.</p>
+  <h2>Everyday programs</h2><p class="sub">A shell, common commands, a static-file server, file encryption, a makefile builder, a virtual machine monitor and a Lean 4 proof checker.</p>
   <div class="gallery-grid featured-grid">
     <article class="card feature" id="cxbox"><div class="card-head"><div><p class="kicker">Command line</p><h3>cxbox</h3></div><span class="st ok">usable</span></div>
       <p class="desc">seq supplies eight numbers, tac reverses the stream, and head keeps six lines from that reversed stream.</p>
@@ -101,6 +101,16 @@ bin
 init</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div></dl>
       <code class="try">sh cx.com build --via-tape apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; sh cx.com build --via-tape apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
+    <article class="card feature" id="lean-check"><div class="card-head"><div><p class="kicker">Proof checking</p><h3>lean-check</h3></div><span class="st wip">experimental</span></div>
+      <p class="desc">A proof checker for Lean 4 written in cx. It reads the text export of a Lean library (format 3.1.0), rebuilds every declaration, and accepts the file only when each definition and theorem type-checks. It checks proofs; it does not write proofs, run Lean, or read .olean files.</p>
+      <figure class="shot"><figcaption>Actual output from two real runs · cx 0.5.158 · complete, no lines omitted · broken copy: Eq.rec rule rhs 41 → 40 on line 60</figcaption><pre class="code">ACCEPTED declarations=16 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=5 arithmetic_checked=0 arithmetic_on_trust=0 lines=145 steps=198 peak_terms=172 peak_stack=3008
+REFUSED line 60 Eq: declaration with a loose variable
+partial declarations=2 theorems=0 definitions=0 opaques=0 axioms=0 inductive_groups=0 arithmetic_checked=0 arithmetic_on_trust=0 lines=60 steps=42 peak_terms=109 peak_stack=3008</pre></figure>
+      <dl class="meta"><div><dt>Mathlib</dt><dd>It accepted the whole mathlib export for Lean 4.37.1: 758,648 declarations, 537,346 of them theorems.</dd></div><div><dt>Limit</dt><dd>Reduction order or resource limits can still cause valid files to be rejected.</dd></div></dl>
+      <p class="command-label">1 · Build with the default back end</p>
+      <code class="try">sh ./cx.com build pkgs/lean/lean-check.cx -o lean-check</code>
+      <p class="command-label">2 · Make the broken copy, then run both checks (refusal exits 1)</p>
+      <code class="try">cp pkgs/lean/fixtures/core.txt gallery-lean-core-broken.txt &amp;&amp; sed -i '60s/"rhs":41/"rhs":40/' gallery-lean-core-broken.txt &amp;&amp; ./lean-check pkgs/lean/fixtures/core.txt &amp;&amp; ./lean-check gallery-lean-core-broken.txt</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">Public source</a></article>
   </div>
 </div></section>
 <section class="block"><div class="wrap">
