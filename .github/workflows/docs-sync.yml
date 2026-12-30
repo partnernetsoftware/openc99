@@ -56,10 +56,14 @@ jobs:
           cd ..
           timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)" \
             .cx-src "$(git -C .cx-src rev-parse HEAD)"
+      - name: Add share tags to the generated pages
+        run: python3 tools/share_tags.py
       - name: Check published cx commands
         run: python3 tools/check_cx_commands.py
       - name: Check gallery share pages
         run: python3 tools/build_gallery_pages.py --check
+      - name: Check share tags on every page
+        run: python3 tools/share_tags.py --check
       - name: Commit when the docs changed
         run: |
           set -euo pipefail

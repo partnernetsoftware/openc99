@@ -98,6 +98,9 @@ def main(argv):
     for name, text in out.items():
         (root / name).write_text(text, encoding="utf-8")
         print("wrote", name)
+    # the generators do not write share tags; add them to the pages just written
+    import subprocess
+    subprocess.run([sys.executable, str(root / "tools" / "share_tags.py")], check=True)
     if "--version" in argv:
         src = root / "tools" / "artifact-source.json"
         info = json.loads(src.read_text(encoding="utf-8"))
