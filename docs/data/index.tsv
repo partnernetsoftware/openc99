@@ -156,8 +156,8 @@ fn	ax_usage	argx.args	pkgs	pkgs/argx	int ax_usage(const ax_opt *spec, const char
 fn	ax_die	argx.args	pkgs	pkgs/argx	void ax_die(const char *tool, int rc, const char *fmt, ...)	Print "TOOL: MSG" (printf-style) and a newline on stderr, then exit RC.			pkgs/argx/args.cx:495
 fn	ax_main	argx.args	pkgs	pkgs/argx	int ax_main(const char *tool, const ax_opt *spec, int argc, char **argv)	The usual tool entry: parse; on --help print the usage on stdout and exit 0; on a refusal print "TOOL: REASONS" then the usage on stderr and exit 2.			pkgs/argx/args.cx:514
 module	asm.a64asm	asm.a64asm	pkgs	pkgs/asm	#pragma cx use asm.a64asm	AArch64 assembler: one line to an instruction word (crypto, NEON, integer basics)			pkgs/asm/a64asm.cx
-type	aa_row	asm.a64asm	pkgs	pkgs/asm	typedef struct aa_row { const char *mn, *pat; unsigned base; int flags; } aa_row	flags: 1 copy Rn into Rm (mov v), 2 Rd may be sp, 4 Rn may be sp, 8 only with sp (mov x, sp)			pkgs/asm/a64asm.cx:16
-fn	aa_assemble	asm.a64asm	pkgs	pkgs/asm	int aa_assemble(const char *line, unsigned long long pc, unsigned *word)				pkgs/asm/a64asm.cx:618
+type	aa_row	asm.a64asm	pkgs	pkgs/asm	typedef struct aa_row { const char *mn, *pat; unsigned base; int flags; } aa_row	flags: 1 copy Rn into Rm (mov v), 2 Rd may be sp, 4 Rn may be sp, 8 only with sp (mov x, sp)			pkgs/asm/a64asm.cx:17
+fn	aa_assemble	asm.a64asm	pkgs	pkgs/asm	int aa_assemble(const char *line, unsigned long long pc, unsigned *word)				pkgs/asm/a64asm.cx:702
 module	asm.a64dis	asm.a64dis	pkgs	pkgs/asm	#pragma cx use asm.a64dis	AArch64 instruction decoder to assembler text (base integer, LSE, scalar FP, system)			pkgs/asm/a64dis.cx
 type	da_out	asm.a64dis	pkgs	pkgs/asm	typedef struct da_out { char *o; long cap; } da_out				pkgs/asm/a64dis.cx:24
 fn	da_decode	asm.a64dis	pkgs	pkgs/asm	int da_decode(unsigned w, unsigned long long pc, char *out, long cap)				pkgs/asm/a64dis.cx:884
@@ -248,13 +248,13 @@ const	CF_ARM_SHA2	cpu.feat	pkgs	pkgs/cpu	CF_ARM_SHA2 = 1 << 20				pkgs/cpu/feat.
 fn	cf_mask	cpu.feat	pkgs	pkgs/cpu	long cf_mask(void)				pkgs/cpu/feat.cx:118
 fn	cf_limit	cpu.feat	pkgs	pkgs/cpu	void cf_limit(long keep)				pkgs/cpu/feat.cx:123
 module	crypto.aes	crypto.aes	pkgs	pkgs/crypto	#pragma cx use crypto.aes	AES block cipher key schedule and encrypt/decrypt blocks			pkgs/crypto/aes.cx
-type	cs_aes_key	crypto.aes	pkgs	pkgs/crypto	typedef struct cs_aes_key				pkgs/crypto/aes.cx:34
-fn	cs_aes_init	crypto.aes	pkgs	pkgs/crypto	int cs_aes_init(cs_aes_key *k, const unsigned char *key, long len)				pkgs/crypto/aes.cx:89
-fn	cs_aes_encrypt_block	crypto.aes	pkgs	pkgs/crypto	void cs_aes_encrypt_block(const cs_aes_key *k, const unsigned char in[16], unsigned char out[16])				pkgs/crypto/aes.cx:106
-fn	cs_aes_decrypt_block	crypto.aes	pkgs	pkgs/crypto	void cs_aes_decrypt_block(const cs_aes_key *k, const unsigned char in[16], unsigned char out[16])				pkgs/crypto/aes.cx:133
-fn	cs_aes_hw	crypto.aes	pkgs	pkgs/crypto	int cs_aes_hw(void)	1 when AES runs on the CPU's AES instructions here, which take the same time for every key and block; 0 when it runs on the table code below, whose memory accesses depend on key and data.			pkgs/crypto/aes.cx:152
-fn	cs_aes_encrypt_blocks	crypto.aes	pkgs	pkgs/crypto	int cs_aes_encrypt_blocks(const cs_aes_key *k, const unsigned char *in, unsigned char *out, long nblocks)				pkgs/crypto/aes.cx:156
-fn	cs_aes_ctr32	crypto.aes	pkgs	pkgs/crypto	int cs_aes_ctr32(const cs_aes_key *k, unsigned char ctr[16], const unsigned char *in, unsigned char *out, long nblocks)				pkgs/crypto/aes.cx:164
+type	cs_aes_key	crypto.aes	pkgs	pkgs/crypto	typedef struct cs_aes_key				pkgs/crypto/aes.cx:35
+fn	cs_aes_init	crypto.aes	pkgs	pkgs/crypto	int cs_aes_init(cs_aes_key *k, const unsigned char *key, long len)				pkgs/crypto/aes.cx:88
+fn	cs_aes_encrypt_block	crypto.aes	pkgs	pkgs/crypto	void cs_aes_encrypt_block(const cs_aes_key *k, const unsigned char in[16], unsigned char out[16])				pkgs/crypto/aes.cx:105
+fn	cs_aes_decrypt_block	crypto.aes	pkgs	pkgs/crypto	void cs_aes_decrypt_block(const cs_aes_key *k, const unsigned char in[16], unsigned char out[16])				pkgs/crypto/aes.cx:132
+fn	cs_aes_hw	crypto.aes	pkgs	pkgs/crypto	int cs_aes_hw(void)	1 when AES runs on the CPU's AES instructions here, which take the same time for every key and block; 0 when it runs on the table code below, whose memory accesses depend on key and data.			pkgs/crypto/aes.cx:151
+fn	cs_aes_encrypt_blocks	crypto.aes	pkgs	pkgs/crypto	int cs_aes_encrypt_blocks(const cs_aes_key *k, const unsigned char *in, unsigned char *out, long nblocks)				pkgs/crypto/aes.cx:155
+fn	cs_aes_ctr32	crypto.aes	pkgs	pkgs/crypto	int cs_aes_ctr32(const cs_aes_key *k, unsigned char ctr[16], const unsigned char *in, unsigned char *out, long nblocks)				pkgs/crypto/aes.cx:163
 module	crypto.b64	crypto.b64	pkgs	pkgs/crypto	#pragma cx use crypto.b64	Base64 encode and decode			pkgs/crypto/b64.cx
 fn	cs_b64_len	crypto.b64	pkgs	pkgs/crypto	long cs_b64_len(long n)	Needed output capacity for cs_b64_encode: 4 groups, NUL included; -1 for a length that is refused.			pkgs/crypto/b64.cx:36
 fn	cs_b64_encode	crypto.b64	pkgs	pkgs/crypto	int cs_b64_encode(const void *in, long n, char *out, long outcap)				pkgs/crypto/b64.cx:38
@@ -324,9 +324,9 @@ fn	cs_poly1305	crypto.chacha20poly1305	pkgs	pkgs/crypto	int cs_poly1305(const un
 fn	cs_chacha20poly1305_seal	crypto.chacha20poly1305	pkgs	pkgs/crypto	int cs_chacha20poly1305_seal(const unsigned char key[32], const unsigned char nonce[12], const void *aad, long alen, const void *in, long n, void *out, unsigned char tag[16])				pkgs/crypto/chacha20poly1305.cx:266
 fn	cs_chacha20poly1305_open	crypto.chacha20poly1305	pkgs	pkgs/crypto	int cs_chacha20poly1305_open(const unsigned char key[32], const unsigned char nonce[12], const void *aad, long alen, const void *in, long n, void *out, const unsigned char tag[16])				pkgs/crypto/chacha20poly1305.cx:285
 module	crypto.crc32	crypto.crc32	pkgs	pkgs/crypto	#pragma cx use crypto.crc32	CRC-32 (IEEE 802.3) and 32-bit FNV-1a checksums for wire formats that specify them			pkgs/crypto/crc32.cx
-fn	cs_crc32_update	crypto.crc32	pkgs	pkgs/crypto	unsigned cs_crc32_update(unsigned crc, const void *data, long n)	Continue a CRC-32: pass 0 for the first call, the previous result afterwards.			pkgs/crypto/crc32.cx:66
-fn	cs_crc32	crypto.crc32	pkgs	pkgs/crypto	unsigned cs_crc32(const void *data, long n)				pkgs/crypto/crc32.cx:74
-fn	cs_fnv1a32	crypto.crc32	pkgs	pkgs/crypto	unsigned cs_fnv1a32(const void *data, long n)	FNV-1a, 32-bit: offset basis 0x811C9DC5, prime 0x01000193.			pkgs/crypto/crc32.cx:79
+fn	cs_crc32_update	crypto.crc32	pkgs	pkgs/crypto	unsigned cs_crc32_update(unsigned crc, const void *data, long n)	Continue a CRC-32: pass 0 for the first call, the previous result afterwards.			pkgs/crypto/crc32.cx:65
+fn	cs_crc32	crypto.crc32	pkgs	pkgs/crypto	unsigned cs_crc32(const void *data, long n)				pkgs/crypto/crc32.cx:73
+fn	cs_fnv1a32	crypto.crc32	pkgs	pkgs/crypto	unsigned cs_fnv1a32(const void *data, long n)	FNV-1a, 32-bit: offset basis 0x811C9DC5, prime 0x01000193.			pkgs/crypto/crc32.cx:78
 module	crypto.ct	crypto.ct	pkgs	pkgs/crypto	#pragma cx use crypto.ct	constant-time comparison and selection helpers			pkgs/crypto/ct.cx
 fn	cs_ct_eq	crypto.ct	pkgs	pkgs/crypto	int cs_ct_eq(const void *a, const void *b, long n)				pkgs/crypto/ct.cx:13
 fn	cs_ct_wipe	crypto.ct	pkgs	pkgs/crypto	void cs_ct_wipe(void *p, long n)				pkgs/crypto/ct.cx:25
@@ -349,11 +349,11 @@ fn	cs_ed25519_pubkey	crypto.ed25519sign	pkgs	pkgs/crypto	int cs_ed25519_pubkey(c
 fn	cs_ed25519_sign	crypto.ed25519sign	pkgs	pkgs/crypto	int cs_ed25519_sign(const unsigned char seed[32], const unsigned char *msg, long mlen, unsigned char sig[64])				pkgs/crypto/ed25519sign.cx:458
 fn	cs_ed25519_verify	crypto.ed25519sign	pkgs	pkgs/crypto	int cs_ed25519_verify(const unsigned char pub[32], const unsigned char *msg, long mlen, const unsigned char sig[64])				pkgs/crypto/ed25519sign.cx:503
 module	crypto.gcm	crypto.gcm	pkgs	pkgs/crypto	#pragma cx use crypto.gcm	AES-GCM AEAD			pkgs/crypto/gcm.cx
-fn	cs_gcm_hw	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_hw(void)	1 when both halves of GCM run on CPU instructions here (AES and the carry-less multiply), which take the same time for every key and message; 0 when either runs on portable code that does not.			pkgs/crypto/gcm.cx:110
-fn	cs_gcm_h	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_h(const unsigned char *key, long klen, unsigned char out16[16])				pkgs/crypto/gcm.cx:123
-fn	cs_gcm_ghash	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_ghash(const unsigned char *h16, const unsigned char *aad, long alen, const unsigned char *ct, long clen, unsigned char out16[16])	GHASH over AAD and ciphertext, the value that gets XORed with E(K, J0) to form the tag.			pkgs/crypto/gcm.cx:135
-fn	cs_gcm_seal	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_seal(const unsigned char *key, long klen, const unsigned char *nonce, long nlen, const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, unsigned char tag[16])				pkgs/crypto/gcm.cx:213
-fn	cs_gcm_open	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_open(const unsigned char *key, long klen, const unsigned char *nonce, long nlen, const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, const unsigned char tag[16])				pkgs/crypto/gcm.cx:225
+fn	cs_gcm_hw	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_hw(void)	1 when both halves of GCM run on CPU instructions here (AES and the carry-less multiply), which take the same time for every key and message; 0 when either runs on portable code that does not.			pkgs/crypto/gcm.cx:109
+fn	cs_gcm_h	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_h(const unsigned char *key, long klen, unsigned char out16[16])				pkgs/crypto/gcm.cx:122
+fn	cs_gcm_ghash	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_ghash(const unsigned char *h16, const unsigned char *aad, long alen, const unsigned char *ct, long clen, unsigned char out16[16])	GHASH over AAD and ciphertext, the value that gets XORed with E(K, J0) to form the tag.			pkgs/crypto/gcm.cx:134
+fn	cs_gcm_seal	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_seal(const unsigned char *key, long klen, const unsigned char *nonce, long nlen, const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, unsigned char tag[16])				pkgs/crypto/gcm.cx:212
+fn	cs_gcm_open	crypto.gcm	pkgs	pkgs/crypto	int cs_gcm_open(const unsigned char *key, long klen, const unsigned char *nonce, long nlen, const unsigned char *aad, long alen, const unsigned char *in, long n, unsigned char *out, const unsigned char tag[16])				pkgs/crypto/gcm.cx:224
 module	crypto.hkdf	crypto.hkdf	pkgs	pkgs/crypto	#pragma cx use crypto.hkdf	HKDF-SHA256 extract and expand			pkgs/crypto/hkdf.cx
 fn	cs_hkdf_extract_sha256	crypto.hkdf	pkgs	pkgs/crypto	int cs_hkdf_extract_sha256(const void *salt, long slen, const void *ikm, long ilen, unsigned char prk[32])				pkgs/crypto/hkdf.cx:22
 fn	cs_hkdf_expand_sha256	crypto.hkdf	pkgs	pkgs/crypto	int cs_hkdf_expand_sha256(const void *prk, long plen, const void *info, long ilen, void *out, long outlen)				pkgs/crypto/hkdf.cx:26
@@ -423,15 +423,15 @@ fn	cs_sha224_final	crypto.sha224	pkgs	pkgs/crypto	int cs_sha224_final(cs_sha224_
 fn	cs_sha224	crypto.sha224	pkgs	pkgs/crypto	int cs_sha224(const void *data, long n, unsigned char out[28])				pkgs/crypto/sha224.cx:38
 fn	cs_sha224_hex	crypto.sha224	pkgs	pkgs/crypto	int cs_sha224_hex(const void *data, long n, char hex[57])				pkgs/crypto/sha224.cx:45
 module	crypto.sha256	crypto.sha256	pkgs	pkgs/crypto	#pragma cx use crypto.sha256	SHA-256 and HMAC-SHA256			pkgs/crypto/sha256.cx
-type	cs_sha256_t	crypto.sha256	pkgs	pkgs/crypto	typedef struct cs_sha256_t				pkgs/crypto/sha256.cx:28
-fn	cs_sha256_init_iv	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_init_iv(cs_sha256_t *s, const unsigned iv[8])	Start a digest from the eight-word initial hash value IV.			pkgs/crypto/sha256.cx:87
-fn	cs_sha256_init	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_init(cs_sha256_t *s)				pkgs/crypto/sha256.cx:97
-fn	cs_sha256_update	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_update(cs_sha256_t *s, const void *p, long n)				pkgs/crypto/sha256.cx:104
-fn	cs_sha256_final	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_final(cs_sha256_t *s, unsigned char out[32])				pkgs/crypto/sha256.cx:130
-fn	cs_sha256	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256(const void *data, long n, unsigned char out[32])				pkgs/crypto/sha256.cx:156
-fn	cs_sha256_hex	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_hex(const void *data, long n, char hex[65])	Lowercase hex of the 32 digest bytes plus a NUL: -1 on bad arguments, 0 otherwise.			pkgs/crypto/sha256.cx:164
-fn	cs_hmac_sha256	crypto.sha256	pkgs	pkgs/crypto	int cs_hmac_sha256(const void *key, long klen, const void *data, long dlen, unsigned char out[32])				pkgs/crypto/sha256.cx:179
-fn	cs_hmac_sha256_hex	crypto.sha256	pkgs	pkgs/crypto	int cs_hmac_sha256_hex(const void *key, long klen, const void *data, long dlen, char hex[65])				pkgs/crypto/sha256.cx:202
+type	cs_sha256_t	crypto.sha256	pkgs	pkgs/crypto	typedef struct cs_sha256_t				pkgs/crypto/sha256.cx:29
+fn	cs_sha256_init_iv	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_init_iv(cs_sha256_t *s, const unsigned iv[8])	Start a digest from the eight-word initial hash value IV.			pkgs/crypto/sha256.cx:86
+fn	cs_sha256_init	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_init(cs_sha256_t *s)				pkgs/crypto/sha256.cx:96
+fn	cs_sha256_update	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_update(cs_sha256_t *s, const void *p, long n)				pkgs/crypto/sha256.cx:103
+fn	cs_sha256_final	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_final(cs_sha256_t *s, unsigned char out[32])				pkgs/crypto/sha256.cx:129
+fn	cs_sha256	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256(const void *data, long n, unsigned char out[32])				pkgs/crypto/sha256.cx:155
+fn	cs_sha256_hex	crypto.sha256	pkgs	pkgs/crypto	int cs_sha256_hex(const void *data, long n, char hex[65])	Lowercase hex of the 32 digest bytes plus a NUL: -1 on bad arguments, 0 otherwise.			pkgs/crypto/sha256.cx:163
+fn	cs_hmac_sha256	crypto.sha256	pkgs	pkgs/crypto	int cs_hmac_sha256(const void *key, long klen, const void *data, long dlen, unsigned char out[32])				pkgs/crypto/sha256.cx:178
+fn	cs_hmac_sha256_hex	crypto.sha256	pkgs	pkgs/crypto	int cs_hmac_sha256_hex(const void *key, long klen, const void *data, long dlen, char hex[65])				pkgs/crypto/sha256.cx:201
 module	crypto.sha512	crypto.sha512	pkgs	pkgs/crypto	#pragma cx use crypto.sha512	SHA-512 and SHA-384 (FIPS 180-4)			pkgs/crypto/sha512.cx
 type	cs_sha512_t	crypto.sha512	pkgs	pkgs/crypto	typedef struct cs_sha512_t				pkgs/crypto/sha512.cx:20
 fn	cs_sha512_init	crypto.sha512	pkgs	pkgs/crypto	int cs_sha512_init(cs_sha512_t *s)				pkgs/crypto/sha512.cx:96
@@ -1642,6 +1642,118 @@ fn	lk_x_restore	lean.kernel	pkgs	pkgs/lean	int lk_x_restore(int save)	Put back t
 fn	lk_x_forget	lean.kernel	pkgs	pkgs/lean	void lk_x_forget(int save)	Forget that save and the later ones; the state stays as it is.			pkgs/lean/kernel.cx:3712
 fn	lk_statement	lean.kernel	pkgs	pkgs/lean	long lk_statement(int name, char *out, long cap)	The kind and statement of a declared name as text, cut to cap - 1 bytes: "theorem Name.{u} : type".			pkgs/lean/kernel.cx:3716
 fn	lk_axioms_of	lean.kernel	pkgs	pkgs/lean	long lk_axioms_of(int name, char *out, long cap)	The axioms one declaration rests on: its statement and its proof or value, and so on through everything those mention (for an inductive type its constructors too).			pkgs/lean/kernel.cx:3739
+module	lean.olean	lean.olean	pkgs	pkgs/lean	#pragma cx use lean.olean	Reads Lean 4.37.1 compiled library files (.olean) and streams NDJSON 3.1.0 declarations to lean.kernel			pkgs/lean/olean.cx
+const	LO_HDR_SIZE	lean.olean	pkgs	pkgs/lean	LO_HDR_SIZE = 88				pkgs/lean/olean.cx:16
+const	LO_DATA_OFF	lean.olean	pkgs	pkgs/lean	LO_DATA_OFF = 96				pkgs/lean/olean.cx:17
+const	LO_FORMAT_VER	lean.olean	pkgs	pkgs/lean	LO_FORMAT_VER = 4				pkgs/lean/olean.cx:18
+const	LO_ERRCAP	lean.olean	pkgs	pkgs/lean	LO_ERRCAP = 512				pkgs/lean/olean.cx:19
+const	LO_TAG_MAX_CTOR	lean.olean	pkgs	pkgs/lean	LO_TAG_MAX_CTOR = 243				pkgs/lean/olean.cx:21
+const	LO_TAG_PROMISE	lean.olean	pkgs	pkgs/lean	LO_TAG_PROMISE = 244				pkgs/lean/olean.cx:22
+const	LO_TAG_CLOSURE	lean.olean	pkgs	pkgs/lean	LO_TAG_CLOSURE = 245				pkgs/lean/olean.cx:23
+const	LO_TAG_ARRAY	lean.olean	pkgs	pkgs/lean	LO_TAG_ARRAY = 246				pkgs/lean/olean.cx:24
+const	LO_TAG_STRUCT_ARRAY	lean.olean	pkgs	pkgs/lean	LO_TAG_STRUCT_ARRAY = 247				pkgs/lean/olean.cx:25
+const	LO_TAG_SARRAY	lean.olean	pkgs	pkgs/lean	LO_TAG_SARRAY = 248				pkgs/lean/olean.cx:26
+const	LO_TAG_STRING	lean.olean	pkgs	pkgs/lean	LO_TAG_STRING = 249				pkgs/lean/olean.cx:27
+const	LO_TAG_MPZ	lean.olean	pkgs	pkgs/lean	LO_TAG_MPZ = 250				pkgs/lean/olean.cx:28
+const	LO_TAG_THUNK	lean.olean	pkgs	pkgs/lean	LO_TAG_THUNK = 251				pkgs/lean/olean.cx:29
+const	LO_TAG_TASK	lean.olean	pkgs	pkgs/lean	LO_TAG_TASK = 252				pkgs/lean/olean.cx:30
+const	LO_TAG_REF	lean.olean	pkgs	pkgs/lean	LO_TAG_REF = 253				pkgs/lean/olean.cx:31
+const	LO_TAG_EXTERNAL	lean.olean	pkgs	pkgs/lean	LO_TAG_EXTERNAL = 254				pkgs/lean/olean.cx:32
+const	LO_TAG_RESERVED	lean.olean	pkgs	pkgs/lean	LO_TAG_RESERVED = 255				pkgs/lean/olean.cx:33
+const	LO_L_ZERO	lean.olean	pkgs	pkgs/lean	LO_L_ZERO = 0				pkgs/lean/olean.cx:35
+const	LO_L_SUCC	lean.olean	pkgs	pkgs/lean	LO_L_SUCC = 1				pkgs/lean/olean.cx:36
+const	LO_L_MAX	lean.olean	pkgs	pkgs/lean	LO_L_MAX = 2				pkgs/lean/olean.cx:37
+const	LO_L_IMAX	lean.olean	pkgs	pkgs/lean	LO_L_IMAX = 3				pkgs/lean/olean.cx:38
+const	LO_L_PARAM	lean.olean	pkgs	pkgs/lean	LO_L_PARAM = 4				pkgs/lean/olean.cx:39
+const	LO_E_BVAR	lean.olean	pkgs	pkgs/lean	LO_E_BVAR = 1				pkgs/lean/olean.cx:41
+const	LO_E_SORT	lean.olean	pkgs	pkgs/lean	LO_E_SORT = 2				pkgs/lean/olean.cx:42
+const	LO_E_CONST	lean.olean	pkgs	pkgs/lean	LO_E_CONST = 3				pkgs/lean/olean.cx:43
+const	LO_E_APP	lean.olean	pkgs	pkgs/lean	LO_E_APP = 4				pkgs/lean/olean.cx:44
+const	LO_E_LAM	lean.olean	pkgs	pkgs/lean	LO_E_LAM = 5				pkgs/lean/olean.cx:45
+const	LO_E_FORALL	lean.olean	pkgs	pkgs/lean	LO_E_FORALL = 6				pkgs/lean/olean.cx:46
+const	LO_E_LET	lean.olean	pkgs	pkgs/lean	LO_E_LET = 7				pkgs/lean/olean.cx:47
+const	LO_E_NAT	lean.olean	pkgs	pkgs/lean	LO_E_NAT = 8				pkgs/lean/olean.cx:48
+const	LO_E_STR	lean.olean	pkgs	pkgs/lean	LO_E_STR = 9				pkgs/lean/olean.cx:49
+const	LO_E_PROJ	lean.olean	pkgs	pkgs/lean	LO_E_PROJ = 10				pkgs/lean/olean.cx:50
+const	LO_C_AXIOM	lean.olean	pkgs	pkgs/lean	LO_C_AXIOM = 0				pkgs/lean/olean.cx:52
+const	LO_C_DEF	lean.olean	pkgs	pkgs/lean	LO_C_DEF = 1				pkgs/lean/olean.cx:53
+const	LO_C_THM	lean.olean	pkgs	pkgs/lean	LO_C_THM = 2				pkgs/lean/olean.cx:54
+const	LO_C_OPAQUE	lean.olean	pkgs	pkgs/lean	LO_C_OPAQUE = 3				pkgs/lean/olean.cx:55
+const	LO_C_QUOT	lean.olean	pkgs	pkgs/lean	LO_C_QUOT = 4				pkgs/lean/olean.cx:56
+const	LO_C_IND	lean.olean	pkgs	pkgs/lean	LO_C_IND = 5				pkgs/lean/olean.cx:57
+const	LO_C_CTOR	lean.olean	pkgs	pkgs/lean	LO_C_CTOR = 6				pkgs/lean/olean.cx:58
+const	LO_C_REC	lean.olean	pkgs	pkgs/lean	LO_C_REC = 7				pkgs/lean/olean.cx:59
+const	LO_MAX_FILE_BYTES	lean.olean	pkgs	pkgs/lean	LO_MAX_FILE_BYTES = 536870912	512 MiB per .olean file			pkgs/lean/olean.cx:61
+const	LO_MAX_OBJS_REGION	lean.olean	pkgs	pkgs/lean	LO_MAX_OBJS_REGION = 16000000				pkgs/lean/olean.cx:62
+const	LO_MAX_ARRAY_LEN	lean.olean	pkgs	pkgs/lean	LO_MAX_ARRAY_LEN = 10000000				pkgs/lean/olean.cx:63
+const	LO_MAX_STR_BYTES	lean.olean	pkgs	pkgs/lean	LO_MAX_STR_BYTES = 64000000				pkgs/lean/olean.cx:64
+const	LO_MAX_STR_BYTES_TOTAL	lean.olean	pkgs	pkgs/lean	LO_MAX_STR_BYTES_TOTAL = 268435456	256 MiB global interned string buffer cap			pkgs/lean/olean.cx:65
+const	LO_MAX_NAME_PART_BYTES	lean.olean	pkgs	pkgs/lean	LO_MAX_NAME_PART_BYTES = 10000				pkgs/lean/olean.cx:66
+const	LO_MAX_MPZ_LIMBS	lean.olean	pkgs	pkgs/lean	LO_MAX_MPZ_LIMBS = 10400	64-bit limbs (~200.3k decimal digits)			pkgs/lean/olean.cx:67
+const	LO_MAX_NAT_DIGITS	lean.olean	pkgs	pkgs/lean	LO_MAX_NAT_DIGITS = 200000				pkgs/lean/olean.cx:68
+const	LO_MAX_TOTAL_MPZ_WORDS	lean.olean	pkgs	pkgs/lean	LO_MAX_TOTAL_MPZ_WORDS = 65536	global 32-bit multi-limb (wn > 4) MPZ conversion budget			pkgs/lean/olean.cx:69
+const	LO_MAX_NAME_NUM_DIGITS	lean.olean	pkgs	pkgs/lean	LO_MAX_NAME_NUM_DIGITS = 4096				pkgs/lean/olean.cx:70
+const	LO_MAX_NAME_DEPTH	lean.olean	pkgs	pkgs/lean	LO_MAX_NAME_DEPTH = 1000				pkgs/lean/olean.cx:71
+const	LO_MAX_LEVEL_DEPTH	lean.olean	pkgs	pkgs/lean	LO_MAX_LEVEL_DEPTH = 2000				pkgs/lean/olean.cx:72
+const	LO_MAX_EXPR_DEPTH_DEF	lean.olean	pkgs	pkgs/lean	LO_MAX_EXPR_DEPTH_DEF = 65536				pkgs/lean/olean.cx:73
+const	LO_MAX_LIST_LEN	lean.olean	pkgs	pkgs/lean	LO_MAX_LIST_LEN = 100000				pkgs/lean/olean.cx:74
+const	LO_MAX_LIST_ELEMS_TOTAL	lean.olean	pkgs	pkgs/lean	LO_MAX_LIST_ELEMS_TOTAL = 8000000	global cap on interned list elements			pkgs/lean/olean.cx:75
+const	LO_MAX_RULES_TOTAL	lean.olean	pkgs	pkgs/lean	LO_MAX_RULES_TOTAL = 2000000	global cap on recursor rules			pkgs/lean/olean.cx:76
+const	LO_MAX_LIST_STEPS	lean.olean	pkgs	pkgs/lean	LO_MAX_LIST_STEPS = 50000000	global cap on list/rules cons nodes and tail copies			pkgs/lean/olean.cx:77
+const	LO_MAX_IND_GROUP	lean.olean	pkgs	pkgs/lean	LO_MAX_IND_GROUP = 4096	max inductive types in one mutual group			pkgs/lean/olean.cx:78
+const	LO_MAX_IND_CTORS	lean.olean	pkgs	pkgs/lean	LO_MAX_IND_CTORS = 65536	max constructors in one mutual group			pkgs/lean/olean.cx:79
+const	LO_MAX_OUT_LINE	lean.olean	pkgs	pkgs/lean	LO_MAX_OUT_LINE = 134217728	128 MiB max single NDJSON line			pkgs/lean/olean.cx:80
+const	LO_MAX_IMPORT_DEPTH	lean.olean	pkgs	pkgs/lean	LO_MAX_IMPORT_DEPTH = 4096				pkgs/lean/olean.cx:81
+const	LO_MAX_MODULES	lean.olean	pkgs	pkgs/lean	LO_MAX_MODULES = 65536				pkgs/lean/olean.cx:82
+const	LO_MAX_CONSTS	lean.olean	pkgs	pkgs/lean	LO_MAX_CONSTS = 4000000				pkgs/lean/olean.cx:83
+const	LO_MAX_STRS	lean.olean	pkgs	pkgs/lean	LO_MAX_STRS = 16000000				pkgs/lean/olean.cx:84
+const	LO_MAX_NAMES	lean.olean	pkgs	pkgs/lean	LO_MAX_NAMES = 16000000				pkgs/lean/olean.cx:85
+const	LO_MAX_LEVELS	lean.olean	pkgs	pkgs/lean	LO_MAX_LEVELS = 8000000				pkgs/lean/olean.cx:86
+const	LO_MAX_EXPRS	lean.olean	pkgs	pkgs/lean	LO_MAX_EXPRS = 256000000				pkgs/lean/olean.cx:87
+const	LO_MAX_CTOR_SZ	lean.olean	pkgs	pkgs/lean	LO_MAX_CTOR_SZ = 4192				pkgs/lean/olean.cx:88
+const	LO_MAX_COUNT	lean.olean	pkgs	pkgs/lean	LO_MAX_COUNT = 100000000				pkgs/lean/olean.cx:89
+const	LO_MAX_SEARCH_PATHS	lean.olean	pkgs	pkgs/lean	LO_MAX_SEARCH_PATHS = 64				pkgs/lean/olean.cx:90
+const	LO_MAX_PATH_LEN	lean.olean	pkgs	pkgs/lean	LO_MAX_PATH_LEN = 4096				pkgs/lean/olean.cx:91
+type	lo_span	lean.olean	pkgs	pkgs/lean	typedef struct { int64_t off; int len; uint32_t hash; int next; } lo_span				pkgs/lean/olean.cx:238
+type	lo_nm	lean.olean	pkgs	pkgs/lean	typedef struct lo_nm				pkgs/lean/olean.cx:248
+type	lo_lv	lean.olean	pkgs	pkgs/lean	typedef struct lo_lv				pkgs/lean/olean.cx:257
+type	lo_ex	lean.olean	pkgs	pkgs/lean	typedef struct lo_ex				pkgs/lean/olean.cx:267
+type	lo_rule	lean.olean	pkgs	pkgs/lean	typedef struct { int ctor, nfields, rhs; } lo_rule				pkgs/lean/olean.cx:268
+type	lo_ci	lean.olean	pkgs	pkgs/lean	typedef struct lo_ci				pkgs/lean/olean.cx:283
+type	lo_mod	lean.olean	pkgs	pkgs/lean	typedef struct lo_mod				pkgs/lean/olean.cx:289
+type	lo_recnode	lean.olean	pkgs	pkgs/lean	typedef struct { int rec_cidx, next; } lo_recnode				pkgs/lean/olean.cx:290
+type	lo_region	lean.olean	pkgs	pkgs/lean	typedef struct lo_region				pkgs/lean/olean.cx:687
+type	lo_regset	lean.olean	pkgs	pkgs/lean	typedef struct lo_regset				pkgs/lean/olean.cx:692
+const	LO_MK_NAME	lean.olean	pkgs	pkgs/lean	LO_MK_NAME = 1				pkgs/lean/olean.cx:1013
+const	LO_MK_LEVEL	lean.olean	pkgs	pkgs/lean	LO_MK_LEVEL = 2				pkgs/lean/olean.cx:1014
+const	LO_MK_EXPR	lean.olean	pkgs	pkgs/lean	LO_MK_EXPR = 3				pkgs/lean/olean.cx:1015
+const	LO_MK_MPZ	lean.olean	pkgs	pkgs/lean	LO_MK_MPZ = 4				pkgs/lean/olean.cx:1016
+const	LO_MK_STR	lean.olean	pkgs	pkgs/lean	LO_MK_STR = 5				pkgs/lean/olean.cx:1017
+const	LO_MK_LIST_NAME	lean.olean	pkgs	pkgs/lean	LO_MK_LIST_NAME = 6				pkgs/lean/olean.cx:1018
+const	LO_MK_LIST_LEVEL	lean.olean	pkgs	pkgs/lean	LO_MK_LIST_LEVEL = 7				pkgs/lean/olean.cx:1019
+const	LO_MK_REC_RULES	lean.olean	pkgs	pkgs/lean	LO_MK_REC_RULES = 8				pkgs/lean/olean.cx:1020
+type	lo_mcell	lean.olean	pkgs	pkgs/lean	typedef struct lo_mcell				pkgs/lean/olean.cx:1027
+type	lo_lslice	lean.olean	pkgs	pkgs/lean	typedef struct { int64_t ib_off; int len; int lid; } lo_lslice				pkgs/lean/olean.cx:1029
+type	lo_rslice	lean.olean	pkgs	pkgs/lean	typedef struct { int off; int len; } lo_rslice				pkgs/lean/olean.cx:1030
+type	lo_memo	lean.olean	pkgs	pkgs/lean	typedef struct lo_memo				pkgs/lean/olean.cx:1040
+fn	lo_test_b1e9_mul	lean.olean	pkgs	pkgs/lean	long lo_test_b1e9_mul(const uint32_t *a, long na, const uint32_t *b, long nb, uint32_t *out)	Test hook for differential verification of lo_b1e9_mul against schoolbook multiplication.			pkgs/lean/olean.cx:1315
+type	lo_dframe	lean.olean	pkgs	pkgs/lean	typedef struct lo_dframe				pkgs/lean/olean.cx:1608
+type	lo_impframe	lean.olean	pkgs	pkgs/lean	typedef struct lo_impframe				pkgs/lean/olean.cx:2725
+type	lo_epair	lean.olean	pkgs	pkgs/lean	typedef struct { int a, b; } lo_epair				pkgs/lean/olean.cx:2810
+type	lo_efr	lean.olean	pkgs	pkgs/lean	typedef struct { int id; unsigned char phase; } lo_efr				pkgs/lean/olean.cx:3109
+type	lo_cfr	lean.olean	pkgs	pkgs/lean	typedef struct lo_cfr				pkgs/lean/olean.cx:3644
+fn	lo_close	lean.olean	pkgs	pkgs/lean	void lo_close(void)				pkgs/lean/olean.cx:3803
+fn	lo_open	lean.olean	pkgs	pkgs/lean	int lo_open(void)				pkgs/lean/olean.cx:3843
+fn	lo_set_max_depth	lean.olean	pkgs	pkgs/lean	void lo_set_max_depth(int expr_depth)				pkgs/lean/olean.cx:3873
+fn	lo_add_search_path	lean.olean	pkgs	pkgs/lean	int lo_add_search_path(const char *dir)				pkgs/lean/olean.cx:3877
+fn	lo_add_env_search_path	lean.olean	pkgs	pkgs/lean	int lo_add_env_search_path(void)				pkgs/lean/olean.cx:3913
+fn	lo_load_parts_buffers	lean.olean	pkgs	pkgs/lean	int lo_load_parts_buffers(const unsigned char **bufs, const long *lens, int nparts)	Load a multi-part .olean directly from memory buffers (for testing and embedding).			pkgs/lean/olean.cx:3936
+fn	lo_load_buffer	lean.olean	pkgs	pkgs/lean	int lo_load_buffer(const unsigned char *buf, long len)				pkgs/lean/olean.cx:3960
+fn	lo_load_file	lean.olean	pkgs	pkgs/lean	int lo_load_file(const char *path)				pkgs/lean/olean.cx:3994
+fn	lo_load_module	lean.olean	pkgs	pkgs/lean	int lo_load_module(const char *mod_name)				pkgs/lean/olean.cx:4021
+fn	lo_stream	lean.olean	pkgs	pkgs/lean	int lo_stream(lo_emit_fn emit, void *ctx)	Stream the loaded environment as Lean 4 NDJSON 3.1.0 lines to `emit`.			pkgs/lean/olean.cx:4037
+fn	lo_error	lean.olean	pkgs	pkgs/lean	const char *lo_error(void)				pkgs/lean/olean.cx:4073
+fn	lo_count	lean.olean	pkgs	pkgs/lean	long lo_count(int what)				pkgs/lean/olean.cx:4075
 module	log.errormon	log.errormon	pkgs	pkgs/log	#pragma cx use log.errormon	Severity classifier, alert-level mapper, and JSONL error logger			pkgs/log/errormon.cx
 fn	em_determine_severity	log.errormon	pkgs	pkgs/log	const char *em_determine_severity(const char *message)	Order matches scripts/error-monitor.ts determineSeverity verbatim:   timeout | network    -> "medium"   database | critical  -> "critical"   parse | validation   -> "low"   otherwise            -> "me...			pkgs/log/errormon.cx:35
 fn	em_map_alert_severity	log.errormon	pkgs	pkgs/log	const char *em_map_alert_severity(const char *sev)				pkgs/log/errormon.cx:45
@@ -3381,47 +3493,48 @@ const	PX_SSH_ERR_HOSTKEY	proxy.ssh	pkgs	pkgs/proxy	PX_SSH_ERR_HOSTKEY = -3503			
 const	PX_SSH_ERR_AUTH	proxy.ssh	pkgs	pkgs/proxy	PX_SSH_ERR_AUTH = -3504				pkgs/proxy/ssh.cx:64
 const	PX_SSH_ERR_FLOW	proxy.ssh	pkgs	pkgs/proxy	PX_SSH_ERR_FLOW = -3506				pkgs/proxy/ssh.cx:65
 const	PX_SSH_ERR_KEY	proxy.ssh	pkgs	pkgs/proxy	PX_SSH_ERR_KEY = -3507				pkgs/proxy/ssh.cx:66
-type	px_ssh_cipher_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_cipher_t				pkgs/proxy/ssh.cx:127
-type	px_ssh_chan_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_chan_t				pkgs/proxy/ssh.cx:158
-type	px_ssh_cfg_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_cfg_t				pkgs/proxy/ssh.cx:191
-type	px_ssh_rk_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_rk_t				pkgs/proxy/ssh.cx:202
-type	px_ssh_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_t				pkgs/proxy/ssh.cx:281
-fn	px_ssh_build_ed25519_pubblob	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_build_ed25519_pubblob(const unsigned char pub32[32], unsigned char *out, long cap)	Build canonical RFC 8709 "ssh-ed25519" host/user public key blob (51 bytes).			pkgs/proxy/ssh.cx:371
-fn	px_ssh_ed25519_fingerprint	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_ed25519_fingerprint(const unsigned char pub32[32], char fp_hex[65])				pkgs/proxy/ssh.cx:379
-fn	px_ssh_parse_ed25519_pubkey	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_parse_ed25519_pubkey(const char *spec, unsigned char pub32[32])	Parse an authorized_key specification: either 64-hex raw Ed25519 pubkey or OpenSSH "ssh-ed25519 <b64>".			pkgs/proxy/ssh.cx:387
-fn	px_ssh_parse_ed25519_pem	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_parse_ed25519_pem(const char *pem, long pem_len, unsigned char priv32[32])	Decode an unencrypted Ed25519 PKCS#8 PEM private key.			pkgs/proxy/ssh.cx:444
-fn	px_ssh_load_or_gen_hostkey	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_load_or_gen_hostkey(const char *path, unsigned char priv32[32], unsigned char pub32[32], char fp_hex[65], int *generated)	Load an Ed25519 host key from PATH, or generate on first run with strict 0600 permissions (2:cc mandatory).			pkgs/proxy/ssh.cx:501
-fn	px_ssh_chan_free	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_chan_free(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:1021
-fn	px_ssh_cfg_init	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_cfg_init(px_ssh_cfg_t *cfg)				pkgs/proxy/ssh.cx:1040
-fn	px_ssh_init	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_init(px_ssh_t *s, const px_ssh_cfg_t *cfg)				pkgs/proxy/ssh.cx:1049
-fn	px_ssh_free	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_free(px_ssh_t *s)				pkgs/proxy/ssh.cx:1085
-fn	px_ssh_can_read_wire	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_can_read_wire(const px_ssh_t *s)				pkgs/proxy/ssh.cx:1109
-fn	px_ssh_feed	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_feed(px_ssh_t *s, const unsigned char *wire, long len)	Feed raw TCP/carrier bytes into the SSHv2 state machine.			pkgs/proxy/ssh.cx:2038
-fn	px_ssh_tx_avail	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_tx_avail(const px_ssh_t *s)				pkgs/proxy/ssh.cx:2200
-fn	px_ssh_take_tx	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_take_tx(px_ssh_t *s, unsigned char *out, long cap)				pkgs/proxy/ssh.cx:2204
-fn	px_ssh_open_direct_tcpip	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_open_direct_tcpip(px_ssh_t *s, const char *dst_host, int dst_port, const char *orig_host, int orig_port)				pkgs/proxy/ssh.cx:2219
-fn	px_ssh_request_tcpip_forward	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_request_tcpip_forward(px_ssh_t *s, const char *bind_addr, int bind_port)				pkgs/proxy/ssh.cx:2253
-fn	px_ssh_reply_tcpip_forward	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_reply_tcpip_forward(px_ssh_t *s, int ok, int bound_port)				pkgs/proxy/ssh.cx:2267
-fn	px_ssh_open_forwarded_tcpip	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_open_forwarded_tcpip(px_ssh_t *s, const char *bind_addr, int bind_port, const char *orig_addr, int orig_port)				pkgs/proxy/ssh.cx:2284
-fn	px_ssh_accept_channel	proxy.ssh	pkgs	pkgs/proxy	px_ssh_chan_t *px_ssh_accept_channel(px_ssh_t *s)				pkgs/proxy/ssh.cx:2311
-fn	px_ssh_get_channel	proxy.ssh	pkgs	pkgs/proxy	px_ssh_chan_t *px_ssh_get_channel(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:2323
-fn	px_ssh_chan_write	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_write(px_ssh_t *s, unsigned local_id, const unsigned char *data, long len)				pkgs/proxy/ssh.cx:2327
-fn	px_ssh_chan_read	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_read(px_ssh_t *s, unsigned local_id, unsigned char *out, long cap)				pkgs/proxy/ssh.cx:2359
-fn	px_ssh_chan_eof	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_eof(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:2396
-fn	px_ssh_peer_closes_owed	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_peer_closes_owed(const px_ssh_t *s)	How many channels S has closed and freed whose CLOSE from the peer has not arrived yet.			pkgs/proxy/ssh.cx:2411
-fn	px_ssh_chan_close	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_close(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:2415
-fn	px_ssh_send_raw_msg	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_send_raw_msg(px_ssh_t *s, const unsigned char *pl, long plen)	Helper for negative tests: inject an arbitrary SSHv2 packet directly through the active cipher.			pkgs/proxy/ssh.cx:2430
-fn	px_ssh_pop_request	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_pop_request(px_ssh_t *s, unsigned *lcid, char *type, int *want_reply, unsigned char *data, long cap, long *dlen)	Take the oldest queued channel request.			pkgs/proxy/ssh.cx:2440
-fn	px_ssh_chan_reply	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_reply(px_ssh_t *s, unsigned local_id, int ok)	Answer a request that had want_reply: CHANNEL_SUCCESS or CHANNEL_FAILURE.			pkgs/proxy/ssh.cx:2476
-fn	px_ssh_chan_write_ext	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_write_ext(px_ssh_t *s, unsigned local_id, const unsigned char *data, long len)	stderr (CHANNEL_EXTENDED_DATA type 1); same flow rules as px_ssh_chan_write.			pkgs/proxy/ssh.cx:2486
-fn	px_ssh_chan_exit_status	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_exit_status(px_ssh_t *s, unsigned local_id, unsigned code)	"exit-status" request (no reply wanted).			pkgs/proxy/ssh.cx:2515
-fn	px_ssh_chan_exit_signal	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_exit_signal(px_ssh_t *s, unsigned local_id, const char *name)	"exit-signal" request: NAME is the signal without "SIG" (e.g.			pkgs/proxy/ssh.cx:2529
-fn	px_ssh_chan_send_room	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_send_room(px_ssh_t *s, unsigned local_id)	Bytes the channel can take now (send window), 0 when it is gone; for callers that pump a child's output.			pkgs/proxy/ssh.cx:2546
-fn	px_ssh_rekey	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_rekey(px_ssh_t *s)	Start a key re-exchange now (needs cfg.allow_rekey, a logged-in connection, none running): 0, or -EPERM.			pkgs/proxy/ssh.cx:2557
-fn	px_ssh_rekeys	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_rekeys(const px_ssh_t *s)	Key exchanges finished after the first one.			pkgs/proxy/ssh.cx:2563
-fn	px_ssh_open_session	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_open_session(px_ssh_t *s)	Client: open a "session" channel.			pkgs/proxy/ssh.cx:2568
-fn	px_ssh_chan_request	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_request(px_ssh_t *s, unsigned local_id, const char *type, int want_reply, const unsigned char *data, long dlen)	Client: send a channel request; DATA is the type-specific part after want_reply.			pkgs/proxy/ssh.cx:2591
-fn	px_ssh_chan_read_ext	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_read_ext(px_ssh_t *s, unsigned local_id, unsigned char *out, long cap)	Read what the peer sent as stderr (extended data type 1); like px_ssh_chan_read.			pkgs/proxy/ssh.cx:2606
+type	px_ssh_cipher_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_cipher_t				pkgs/proxy/ssh.cx:129
+type	px_ssh_chan_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_chan_t				pkgs/proxy/ssh.cx:160
+type	px_ssh_cfg_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_cfg_t				pkgs/proxy/ssh.cx:202
+type	px_ssh_rk_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_rk_t				pkgs/proxy/ssh.cx:213
+type	px_ssh_auth_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_auth_t				pkgs/proxy/ssh.cx:223
+type	px_ssh_t	proxy.ssh	pkgs	pkgs/proxy	typedef struct px_ssh_t				pkgs/proxy/ssh.cx:303
+fn	px_ssh_build_ed25519_pubblob	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_build_ed25519_pubblob(const unsigned char pub32[32], unsigned char *out, long cap)	Build canonical RFC 8709 "ssh-ed25519" host/user public key blob (51 bytes).			pkgs/proxy/ssh.cx:395
+fn	px_ssh_ed25519_fingerprint	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_ed25519_fingerprint(const unsigned char pub32[32], char fp_hex[65])				pkgs/proxy/ssh.cx:403
+fn	px_ssh_parse_ed25519_pubkey	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_parse_ed25519_pubkey(const char *spec, unsigned char pub32[32])	Parse an authorized_key specification: either 64-hex raw Ed25519 pubkey or OpenSSH "ssh-ed25519 <b64>".			pkgs/proxy/ssh.cx:411
+fn	px_ssh_parse_ed25519_pem	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_parse_ed25519_pem(const char *pem, long pem_len, unsigned char priv32[32])	Decode an unencrypted Ed25519 PKCS#8 PEM private key.			pkgs/proxy/ssh.cx:468
+fn	px_ssh_load_or_gen_hostkey	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_load_or_gen_hostkey(const char *path, unsigned char priv32[32], unsigned char pub32[32], char fp_hex[65], int *generated)	Load an Ed25519 host key from PATH, or generate on first run with strict 0600 permissions (2:cc mandatory).			pkgs/proxy/ssh.cx:525
+fn	px_ssh_chan_free	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_chan_free(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:1055
+fn	px_ssh_cfg_init	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_cfg_init(px_ssh_cfg_t *cfg)				pkgs/proxy/ssh.cx:1074
+fn	px_ssh_init	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_init(px_ssh_t *s, const px_ssh_cfg_t *cfg)				pkgs/proxy/ssh.cx:1083
+fn	px_ssh_free	proxy.ssh	pkgs	pkgs/proxy	void px_ssh_free(px_ssh_t *s)				pkgs/proxy/ssh.cx:1119
+fn	px_ssh_can_read_wire	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_can_read_wire(const px_ssh_t *s)				pkgs/proxy/ssh.cx:1143
+fn	px_ssh_feed	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_feed(px_ssh_t *s, const unsigned char *wire, long len)	Feed raw TCP/carrier bytes into the SSHv2 state machine.			pkgs/proxy/ssh.cx:2249
+fn	px_ssh_tx_avail	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_tx_avail(const px_ssh_t *s)				pkgs/proxy/ssh.cx:2431
+fn	px_ssh_take_tx	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_take_tx(px_ssh_t *s, unsigned char *out, long cap)				pkgs/proxy/ssh.cx:2435
+fn	px_ssh_open_direct_tcpip	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_open_direct_tcpip(px_ssh_t *s, const char *dst_host, int dst_port, const char *orig_host, int orig_port)				pkgs/proxy/ssh.cx:2450
+fn	px_ssh_request_tcpip_forward	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_request_tcpip_forward(px_ssh_t *s, const char *bind_addr, int bind_port)				pkgs/proxy/ssh.cx:2484
+fn	px_ssh_reply_tcpip_forward	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_reply_tcpip_forward(px_ssh_t *s, int ok, int bound_port)				pkgs/proxy/ssh.cx:2498
+fn	px_ssh_open_forwarded_tcpip	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_open_forwarded_tcpip(px_ssh_t *s, const char *bind_addr, int bind_port, const char *orig_addr, int orig_port)				pkgs/proxy/ssh.cx:2515
+fn	px_ssh_accept_channel	proxy.ssh	pkgs	pkgs/proxy	px_ssh_chan_t *px_ssh_accept_channel(px_ssh_t *s)				pkgs/proxy/ssh.cx:2542
+fn	px_ssh_get_channel	proxy.ssh	pkgs	pkgs/proxy	px_ssh_chan_t *px_ssh_get_channel(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:2554
+fn	px_ssh_chan_write	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_write(px_ssh_t *s, unsigned local_id, const unsigned char *data, long len)				pkgs/proxy/ssh.cx:2558
+fn	px_ssh_chan_read	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_read(px_ssh_t *s, unsigned local_id, unsigned char *out, long cap)				pkgs/proxy/ssh.cx:2590
+fn	px_ssh_chan_eof	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_eof(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:2627
+fn	px_ssh_peer_closes_owed	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_peer_closes_owed(const px_ssh_t *s)	How many channels S has closed and freed whose CLOSE from the peer has not arrived yet.			pkgs/proxy/ssh.cx:2642
+fn	px_ssh_chan_close	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_close(px_ssh_t *s, unsigned local_id)				pkgs/proxy/ssh.cx:2646
+fn	px_ssh_send_raw_msg	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_send_raw_msg(px_ssh_t *s, const unsigned char *pl, long plen)	Helper for negative tests: inject an arbitrary SSHv2 packet directly through the active cipher.			pkgs/proxy/ssh.cx:2661
+fn	px_ssh_pop_request	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_pop_request(px_ssh_t *s, unsigned *lcid, char *type, int *want_reply, unsigned char *data, long cap, long *dlen)	Take the oldest queued channel request.			pkgs/proxy/ssh.cx:2671
+fn	px_ssh_chan_reply	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_reply(px_ssh_t *s, unsigned local_id, int ok)	Answer a request that had want_reply: CHANNEL_SUCCESS or CHANNEL_FAILURE.			pkgs/proxy/ssh.cx:2707
+fn	px_ssh_chan_write_ext	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_write_ext(px_ssh_t *s, unsigned local_id, const unsigned char *data, long len)	stderr (CHANNEL_EXTENDED_DATA type 1); same flow rules as px_ssh_chan_write.			pkgs/proxy/ssh.cx:2717
+fn	px_ssh_chan_exit_status	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_exit_status(px_ssh_t *s, unsigned local_id, unsigned code)	"exit-status" request (no reply wanted).			pkgs/proxy/ssh.cx:2746
+fn	px_ssh_chan_exit_signal	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_exit_signal(px_ssh_t *s, unsigned local_id, const char *name)	"exit-signal" request: NAME is the signal without "SIG" (e.g.			pkgs/proxy/ssh.cx:2760
+fn	px_ssh_chan_send_room	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_send_room(px_ssh_t *s, unsigned local_id)	Bytes the channel can take now (send window), 0 when it is gone; for callers that pump a child's output.			pkgs/proxy/ssh.cx:2777
+fn	px_ssh_rekey	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_rekey(px_ssh_t *s)	Start a key re-exchange now (needs cfg.allow_rekey, a logged-in connection, none running): 0, or -EPERM.			pkgs/proxy/ssh.cx:2788
+fn	px_ssh_rekeys	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_rekeys(const px_ssh_t *s)	Key exchanges finished after the first one.			pkgs/proxy/ssh.cx:2794
+fn	px_ssh_open_session	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_open_session(px_ssh_t *s)	Client: open a "session" channel.			pkgs/proxy/ssh.cx:2799
+fn	px_ssh_chan_request	proxy.ssh	pkgs	pkgs/proxy	int px_ssh_chan_request(px_ssh_t *s, unsigned local_id, const char *type, int want_reply, const unsigned char *data, long dlen)	Client: send a channel request; DATA is the type-specific part after want_reply.			pkgs/proxy/ssh.cx:2822
+fn	px_ssh_chan_read_ext	proxy.ssh	pkgs	pkgs/proxy	long px_ssh_chan_read_ext(px_ssh_t *s, unsigned local_id, unsigned char *out, long cap)	Read what the peer sent as stderr (extended data type 1); like px_ssh_chan_read.			pkgs/proxy/ssh.cx:2837
 module	proxy.tlsclient	proxy.tlsclient	pkgs	pkgs/proxy	#pragma cx use proxy.tlsclient	Non-blocking streaming TLS 1.3 client transport with RFC 7301 ALPN and fail-closed X.509/pin verification			pkgs/proxy/tlsclient.cx
 const	PX_TLS_REC_MAX	proxy.tlsclient	pkgs	pkgs/proxy	PX_TLS_REC_MAX = 16640				pkgs/proxy/tlsclient.cx:40
 const	PX_TLS_APP_CHUNK	proxy.tlsclient	pkgs	pkgs/proxy	PX_TLS_APP_CHUNK = 16384				pkgs/proxy/tlsclient.cx:41
@@ -3853,6 +3966,52 @@ fn	sq_col_i64	sqlite.db	pkgs	pkgs/sqlite	long sq_col_i64(sq_stmt *st, int c)				
 fn	sq_col_text	sqlite.db	pkgs	pkgs/sqlite	const char *sq_col_text(sq_stmt *st, int c)				pkgs/sqlite/db.cx:200
 fn	sq_col_len	sqlite.db	pkgs	pkgs/sqlite	long sq_col_len(sq_stmt *st, int c)				pkgs/sqlite/db.cx:201
 fn	sq_col_name	sqlite.db	pkgs	pkgs/sqlite	const char *sq_col_name(sq_stmt *st, int c)				pkgs/sqlite/db.cx:202
+module	sshd.pass	sshd.pass	pkgs	pkgs/sshd	#pragma cx use sshd.pass	sshd.pass -- Password hashing (scrypt), CIDR source allowlist, per-source rate limit, and interactive password prompt / strict-permission file storage for sshd and cxsshd.			pkgs/sshd/pass.cx
+const	SSHD_PASS_MAX	sshd.pass	pkgs	pkgs/sshd	SSHD_PASS_MAX = 128				pkgs/sshd/pass.cx:28
+const	SSHD_PASS_SALT_LEN	sshd.pass	pkgs	pkgs/sshd	SSHD_PASS_SALT_LEN = 16				pkgs/sshd/pass.cx:29
+const	SSHD_PASS_DK_LEN	sshd.pass	pkgs	pkgs/sshd	SSHD_PASS_DK_LEN = 32				pkgs/sshd/pass.cx:30
+const	SSHD_PASS_LINE_MAX	sshd.pass	pkgs	pkgs/sshd	SSHD_PASS_LINE_MAX = 256				pkgs/sshd/pass.cx:31
+const	SSHD_SCRYPT_LOG2N	sshd.pass	pkgs	pkgs/sshd	SSHD_SCRYPT_LOG2N = 15	N = 32768 (32 MiB with r=8, p=1)			pkgs/sshd/pass.cx:32
+const	SSHD_SCRYPT_R	sshd.pass	pkgs	pkgs/sshd	SSHD_SCRYPT_R = 8				pkgs/sshd/pass.cx:33
+const	SSHD_SCRYPT_P	sshd.pass	pkgs	pkgs/sshd	SSHD_SCRYPT_P = 1				pkgs/sshd/pass.cx:34
+const	SSHD_SCRYPT_MIN_LOG2N	sshd.pass	pkgs	pkgs/sshd	SSHD_SCRYPT_MIN_LOG2N = 14	minimum N = 16384 accepted by default			pkgs/sshd/pass.cx:35
+const	SSHD_SCRYPT_MAX_LOG2N	sshd.pass	pkgs	pkgs/sshd	SSHD_SCRYPT_MAX_LOG2N = 20				pkgs/sshd/pass.cx:36
+const	SSHD_SCRYPT_MAX_MEM	sshd.pass	pkgs	pkgs/sshd	SSHD_SCRYPT_MAX_MEM = 268435456	256 MiB			pkgs/sshd/pass.cx:37
+const	SSHD_CIDR_MAX	sshd.pass	pkgs	pkgs/sshd	SSHD_CIDR_MAX = 32				pkgs/sshd/pass.cx:38
+const	SSHD_RATE_SLOTS	sshd.pass	pkgs	pkgs/sshd	SSHD_RATE_SLOTS = 64				pkgs/sshd/pass.cx:39
+type	sshd_passhash_t	sshd.pass	pkgs	pkgs/sshd	typedef struct sshd_passhash_t				pkgs/sshd/pass.cx:50
+type	sshd_cidr_t	sshd.pass	pkgs	pkgs/sshd	typedef struct sshd_cidr_t				pkgs/sshd/pass.cx:56
+type	sshd_cidr_list_t	sshd.pass	pkgs	pkgs/sshd	typedef struct sshd_cidr_list_t				pkgs/sshd/pass.cx:61
+type	sshd_rate_entry_t	sshd.pass	pkgs	pkgs/sshd	typedef struct sshd_rate_entry_t				pkgs/sshd/pass.cx:71
+type	sshd_rate_t	sshd.pass	pkgs	pkgs/sshd	typedef struct sshd_rate_t				pkgs/sshd/pass.cx:76
+fn	sshd_pass_hash_params	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_hash_params(const unsigned char *pw, long pwlen, int log2n, long r, long p, char *out, long cap)				pkgs/sshd/pass.cx:80
+fn	sshd_pass_hash	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_hash(const unsigned char *pw, long pwlen, char *out, long cap)				pkgs/sshd/pass.cx:111
+fn	sshd_pass_parse	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_parse(const char *line, int min_log2n, sshd_passhash_t *out)				pkgs/sshd/pass.cx:133
+fn	sshd_pass_verify	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_verify(const sshd_passhash_t *h, const unsigned char *pw, long pwlen)	Constant-time password verification.			pkgs/sshd/pass.cx:178
+type	sshd_u64	sshd.pass	pkgs	pkgs/sshd	typedef unsigned long long sshd_u64				pkgs/sshd/pass.cx:208
+fn	sshd_pass_last_error	sshd.pass	pkgs	pkgs/sshd	const char *sshd_pass_last_error(void)				pkgs/sshd/pass.cx:217
+fn	sshd_pass_load_file_err	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_load_file_err(const char *path, int min_log2n, sshd_passhash_t *out, char *err, long err_cap)	Load and parse a password hash file, storing any detailed permission/ACL refusal message in ERR.			pkgs/sshd/pass.cx:441
+fn	sshd_pass_load_file	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_load_file(const char *path, int min_log2n, sshd_passhash_t *out)				pkgs/sshd/pass.cx:460
+fn	sshd_win_norm_account	sshd.pass	pkgs	pkgs/sshd	int sshd_win_norm_account(const char *acct, char *out, long cap)	Normalize a Windows account name before LookupAccountNameW: maps "LocalSystem" (case-insensitive) to "SYSTEM" and strips a leading ".\" local-machine prefix.			pkgs/sshd/pass.cx:479
+fn	sshd_utf8_to_utf16	sshd.pass	pkgs	pkgs/sshd	int sshd_utf8_to_utf16(const char *s, unsigned short *w, int cap)	Convert NUL-terminated UTF-8 S to UTF-16 in W (capacity CAP code units including NUL).			pkgs/sshd/pass.cx:499
+fn	sshd_win_norm_path	sshd.pass	pkgs	pkgs/sshd	int sshd_win_norm_path(const char *path, char *out, long cap)	Normalize a Windows file path before Win32 wide-char file calls so paths exceeding MAX_PATH (260) succeed without requiring LongPathsEnabled:   - Already device-prefixed paths (\\?\...			pkgs/sshd/pass.cx:557
+fn	sshd_win_path_to_utf16	sshd.pass	pkgs	pkgs/sshd	int sshd_win_path_to_utf16(const char *path, unsigned short *w, int cap)	Normalize Windows absolute/UNC paths to \\?\ / \\?\UNC\ form and convert strictly from UTF-8 to UTF-16 in W (capacity CAP code units including NUL).			pkgs/sshd/pass.cx:656
+fn	sshd_utf16_to_utf8	sshd.pass	pkgs	pkgs/sshd	long sshd_utf16_to_utf8(const unsigned short *ws, char *out, long cap)	Convert NUL-terminated UTF-16 WS to UTF-8 in OUT (capacity CAP bytes including NUL).			pkgs/sshd/pass.cx:667
+fn	sshd_win_dacl_matches	sshd.pass	pkgs	pkgs/sshd	int sshd_win_dacl_matches(const unsigned char *want, const unsigned char *got)	Verify that a binary Win32 DACL GOT has the exact same explicit non-inherited ACCESS_ALLOWED ACEs (type, access mask, and SID) as WANT, with no extra or inherited ACEs.			pkgs/sshd/pass.cx:712
+fn	sshd_win_acl_format_err	sshd.pass	pkgs	pkgs/sshd	void sshd_win_acl_format_err(const char *path, const char *account, const char *reason, char *err, long err_cap)	Format a clear refusal error naming the password file, the offending account (or reason), and how to fix it.			pkgs/sshd/pass.cx:778
+fn	sshd_win_dacl_check_read	sshd.pass	pkgs	pkgs/sshd	int sshd_win_dacl_check_read(const unsigned char *dacl, unsigned dacl_cap, const unsigned char *owner_sid, unsigned owner_len, const unsigned char *proc_sid, unsigned proc_len, unsigned char *bad_sid, unsigned *bad_sid_len)	Check whether a Win32 binary DACL grants read, write, or permission-change rights ONLY to OWNER_SID, PROC_SID (the account the server/service runs as), SYSTEM (S-1-5-18), or Administrators (S-1-5-32-5...			pkgs/sshd/pass.cx:834
+fn	sshd_win_account_sid_str	sshd.pass	pkgs	pkgs/sshd	int sshd_win_account_sid_str(const char *acct, char *out, long cap)				pkgs/sshd/pass.cx:1055
+fn	sshd_win_service_account	sshd.pass	pkgs	pkgs/sshd	int sshd_win_service_account(const char *svc_name, char *out, long cap)	Query the Windows service account name (lpServiceStartName) for an installed service.			pkgs/sshd/pass.cx:1062
+fn	sshd_pass_write_file	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_write_file(const char *path, const char *line, const char *win_account)	Atomically write a password hash line to PATH with restrictive permissions:   POSIX: mode 0600 (random temp name with O_CREAT|O_EXCL + fchmod + fsync + rename).			pkgs/sshd/pass.cx:1184
+fn	sshd_pass_read_fd	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_read_fd(int fd, const char *prompt, char *out, long cap, long *out_len)				pkgs/sshd/pass.cx:1310
+fn	sshd_pass_read_twice_fd	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_read_twice_fd(int fd, char *out, long cap, long *out_len)	Read a password twice interactively on FD (or -1 for stdin / /dev/tty).			pkgs/sshd/pass.cx:1320
+fn	sshd_pass_read_twice	sshd.pass	pkgs	pkgs/sshd	int sshd_pass_read_twice(char *out, long cap, long *out_len)				pkgs/sshd/pass.cx:1349
+fn	sshd_cidr_parse_list	sshd.pass	pkgs	pkgs/sshd	int sshd_cidr_parse_list(const char *spec, sshd_cidr_list_t *out)	Parse a comma-separated list of IPv4/IPv6 CIDRs (or bare IPs).			pkgs/sshd/pass.cx:1427
+fn	sshd_cidr_match	sshd.pass	pkgs	pkgs/sshd	int sshd_cidr_match(const sshd_cidr_list_t *list, const sy_addr_t *addr)				pkgs/sshd/pass.cx:1463
+fn	sshd_rate_init	sshd.pass	pkgs	pkgs/sshd	void sshd_rate_init(sshd_rate_t *rt)				pkgs/sshd/pass.cx:1487
+fn	sshd_rate_blocked	sshd.pass	pkgs	pkgs/sshd	int sshd_rate_blocked(sshd_rate_t *rt, const sy_addr_t *peer, long now_ms)				pkgs/sshd/pass.cx:1491
+fn	sshd_rate_fail	sshd.pass	pkgs	pkgs/sshd	int sshd_rate_fail(sshd_rate_t *rt, const sy_addr_t *peer, long now_ms, int max_fails, long window_ms, long block_ms)	Record one failed password attempt from PEER.			pkgs/sshd/pass.cx:1510
+fn	sshd_rate_reset	sshd.pass	pkgs	pkgs/sshd	void sshd_rate_reset(sshd_rate_t *rt, const sy_addr_t *peer)	Clear PEER's rate-limit slot after a verified password login.			pkgs/sshd/pass.cx:1571
 module	sshd.sftp	sshd.sftp	pkgs	pkgs/sshd	#pragma cx use sshd.sftp	sftp -- SFTP version 3 server over a byte stream (sans-IO, pure cx).			pkgs/sshd/sftp.cx
 const	SFTP_MAX_PKT	sshd.sftp	pkgs	pkgs/sshd	SFTP_MAX_PKT = 262144	largest packet taken (OpenSSH's own limit)			pkgs/sshd/sftp.cx:26
 const	SFTP_OUT_CAP	sshd.sftp	pkgs	pkgs/sshd	SFTP_OUT_CAP = 393216				pkgs/sshd/sftp.cx:27
@@ -3871,49 +4030,49 @@ type	sftp_t	sshd.sftp	pkgs	pkgs/sshd	typedef struct sftp_t				pkgs/sshd/sftp.cx:
 type	sf_rd_t	sshd.sftp	pkgs	pkgs/sshd	typedef struct { const unsigned char *p; long n, pos; int bad; } sf_rd_t				pkgs/sshd/sftp.cx:70
 type	sf_attr_t	sshd.sftp	pkgs	pkgs/sshd	typedef struct { unsigned flags; uint64_t size; unsigned uid, gid, perm, atime, mtime; } sf_attr_t				pkgs/sshd/sftp.cx:106
 type	sf_wr_t	sshd.sftp	pkgs	pkgs/sshd	typedef struct { sftp_t *f; long start; } sf_wr_t				pkgs/sshd/sftp.cx:123
-fn	sftp_new	sshd.sftp	pkgs	pkgs/sshd	sftp_t *sftp_new(const char *dir)	Start a server whose relative paths mean DIR (an absolute path; "" = the process's directory).			pkgs/sshd/sftp.cx:684
-fn	sftp_watch	sshd.sftp	pkgs	pkgs/sshd	void sftp_watch(sftp_t *f, int verbose, unsigned conn, void (*say)(unsigned conn, const char *line))				pkgs/sshd/sftp.cx:698
-fn	sftp_free	sshd.sftp	pkgs	pkgs/sshd	void sftp_free(sftp_t *f)				pkgs/sshd/sftp.cx:704
-fn	sftp_want	sshd.sftp	pkgs	pkgs/sshd	long sftp_want(const sftp_t *f)	Room for more input: 0 while the answers wait to be taken.			pkgs/sshd/sftp.cx:724
-fn	sftp_feed	sshd.sftp	pkgs	pkgs/sshd	long sftp_feed(sftp_t *f, const unsigned char *data, long n)	Take bytes the client sent; returns how many were consumed (fewer than N when the output is full: take the answers with sftp_take, then offer the rest again).			pkgs/sshd/sftp.cx:749
-fn	sftp_run	sshd.sftp	pkgs	pkgs/sshd	void sftp_run(sftp_t *f)	Run queued packets after the output was drained.			pkgs/sshd/sftp.cx:765
-fn	sftp_take	sshd.sftp	pkgs	pkgs/sshd	long sftp_take(sftp_t *f, unsigned char *out, long cap)				pkgs/sshd/sftp.cx:767
-fn	sftp_pending	sshd.sftp	pkgs	pkgs/sshd	long sftp_pending(const sftp_t *f)				pkgs/sshd/sftp.cx:777
-fn	sftp_bad	sshd.sftp	pkgs	pkgs/sshd	int sftp_bad(const sftp_t *f)				pkgs/sshd/sftp.cx:778
+fn	sftp_new	sshd.sftp	pkgs	pkgs/sshd	sftp_t *sftp_new(const char *dir)	Start a server whose relative paths mean DIR (an absolute path; "" = the process's directory).			pkgs/sshd/sftp.cx:693
+fn	sftp_watch	sshd.sftp	pkgs	pkgs/sshd	void sftp_watch(sftp_t *f, int verbose, unsigned conn, void (*say)(unsigned conn, const char *line))				pkgs/sshd/sftp.cx:707
+fn	sftp_free	sshd.sftp	pkgs	pkgs/sshd	void sftp_free(sftp_t *f)				pkgs/sshd/sftp.cx:713
+fn	sftp_want	sshd.sftp	pkgs	pkgs/sshd	long sftp_want(const sftp_t *f)	Room for more input: 0 while the answers wait to be taken.			pkgs/sshd/sftp.cx:733
+fn	sftp_feed	sshd.sftp	pkgs	pkgs/sshd	long sftp_feed(sftp_t *f, const unsigned char *data, long n)	Take bytes the client sent; returns how many were consumed (fewer than N when the output is full: take the answers with sftp_take, then offer the rest again).			pkgs/sshd/sftp.cx:758
+fn	sftp_run	sshd.sftp	pkgs	pkgs/sshd	void sftp_run(sftp_t *f)	Run queued packets after the output was drained.			pkgs/sshd/sftp.cx:774
+fn	sftp_take	sshd.sftp	pkgs	pkgs/sshd	long sftp_take(sftp_t *f, unsigned char *out, long cap)				pkgs/sshd/sftp.cx:776
+fn	sftp_pending	sshd.sftp	pkgs	pkgs/sshd	long sftp_pending(const sftp_t *f)				pkgs/sshd/sftp.cx:786
+fn	sftp_bad	sshd.sftp	pkgs	pkgs/sshd	int sftp_bad(const sftp_t *f)				pkgs/sshd/sftp.cx:787
 module	sshd.sshd	sshd.sshd	pkgs	pkgs/sshd	#pragma cx use sshd.sshd	sshd -- SSH server engine for logins: exec, shell, pty, signals (pure cx, one thread).			pkgs/sshd/sshd.cx
-const	SSHD_MAX_CONNS	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_CONNS = 32				pkgs/sshd/sshd.cx:49
-const	SSHD_MAX_PENDING	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_PENDING = 6	connections that have not logged in yet; the oldest is dropped for a new one			pkgs/sshd/sshd.cx:50
-const	SSHD_MAX_PENDING_PER_ADDR	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_PENDING_PER_ADDR = 4	of them, one address holds at most this many			pkgs/sshd/sshd.cx:51
-const	SSHD_MAX_SESS	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_SESS = 8	sessions of one connection, unless cfg.max_sessions says otherwise			pkgs/sshd/sshd.cx:52
-const	SSHD_HARD_MAX_SESS	sshd.sshd	pkgs	pkgs/sshd	SSHD_HARD_MAX_SESS = 64				pkgs/sshd/sshd.cx:53
-const	SSHD_MAX_FWD	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_FWD = 8	forwarded connections of one login			pkgs/sshd/sshd.cx:54
-const	SSHD_FWD_BUF	sshd.sshd	pkgs	pkgs/sshd	SSHD_FWD_BUF = 8192				pkgs/sshd/sshd.cx:55
-const	SSHD_FWD_DRAIN_MS	sshd.sshd	pkgs	pkgs/sshd	SSHD_FWD_DRAIN_MS = 10000	after the peer closed a forward: time to write what it sent to the target			pkgs/sshd/sshd.cx:56
-const	SSHD_MAX_KEYS	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_KEYS = 64				pkgs/sshd/sshd.cx:57
-const	SSHD_BUF	sshd.sshd	pkgs	pkgs/sshd	SSHD_BUF = 16384				pkgs/sshd/sshd.cx:58
-const	SSHD_OUT_ROUNDS	sshd.sshd	pkgs	pkgs/sshd	SSHD_OUT_ROUNDS = 2	chunks a tick per session: more delays other sessions' keystrokes			pkgs/sshd/sshd.cx:59
-const	SSHD_POLL_OUT	sshd.sshd	pkgs	pkgs/sshd	SSHD_POLL_OUT = 64	command output pipes the loop waits on (POSIX); more are still read every 5 ms			pkgs/sshd/sshd.cx:60
-const	SSHD_STDIN_CHUNK	sshd.sshd	pkgs	pkgs/sshd	SSHD_STDIN_CHUNK = 4096	a write to a terminal's input may block on Windows: keep it small (pipes take SSHD_BUF)			pkgs/sshd/sshd.cx:61
-const	SSHD_GRACE_MS	sshd.sshd	pkgs	pkgs/sshd	SSHD_GRACE_MS = 30000	time to authenticate			pkgs/sshd/sshd.cx:62
-const	SSHD_DRAIN_MS	sshd.sshd	pkgs	pkgs/sshd	SSHD_DRAIN_MS = 500	after the child exits: quiet time before its output is cut			pkgs/sshd/sshd.cx:63
-type	sshd_cfg_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_cfg_t				pkgs/sshd/sshd.cx:90
-type	sshd_count_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct { unsigned conn; long began, in, out, exited_at, last_out; } sshd_count_t				pkgs/sshd/sshd.cx:92
-type	sshd_sess_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_sess_t				pkgs/sshd/sshd.cx:119
-type	sshd_fwd_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_fwd_t				pkgs/sshd/sshd.cx:135
-type	sshd_conn_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_conn_t				pkgs/sshd/sshd.cx:160
-type	sshd_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_t				pkgs/sshd/sshd.cx:177
-fn	sshd_cfg_init	sshd.sshd	pkgs	pkgs/sshd	void sshd_cfg_init(sshd_cfg_t *c)				pkgs/sshd/sshd.cx:239
-fn	sshd_load_authkeys	sshd.sshd	pkgs	pkgs/sshd	int sshd_load_authkeys(const char *path, unsigned char *keys, int cap)	Parse an authorized_keys file: one "ssh-ed25519 KEY [comment]" per line; blank lines and # comments skipped; a line with options or another key type is skipped (not an error).			pkgs/sshd/sshd.cx:266
-fn	sshd_port	sshd.sshd	pkgs	pkgs/sshd	int sshd_port(const sshd_t *d)				pkgs/sshd/sshd.cx:291
-fn	sshd_open	sshd.sshd	pkgs	pkgs/sshd	int sshd_open(sshd_t *d, const sshd_cfg_t *cfg)	Open the listener and the host key.			pkgs/sshd/sshd.cx:315
-fn	sshd_hostkey_fp	sshd.sshd	pkgs	pkgs/sshd	const char *sshd_hostkey_fp(const sshd_t *d)	SHA-256 fingerprint of the host key, as ssh prints it ("SHA256:..." after this hex form is converted by the caller); 64 hex characters.			pkgs/sshd/sshd.cx:345
-fn	sshd_fwd_allowed	sshd.sshd	pkgs	pkgs/sshd	int sshd_fwd_allowed(const char *rules, const char *host, int port)	Does RULES allow HOST:PORT? RULES: entries "ADDR:PORT" or "ADDR:LOW-HIGH" (ADDR an address literal, "localhost" or "*", an IPv6 address in brackets or bare), separated by commas or spaces.			pkgs/sshd/sshd.cx:816
-fn	sshd_step	sshd.sshd	pkgs	pkgs/sshd	int sshd_step(sshd_t *d, long ms)				pkgs/sshd/sshd.cx:1326
-fn	sshd_logins	sshd.sshd	pkgs	pkgs/sshd	int sshd_logins(const sshd_t *d)	Number of connections that completed a login since sshd_open.			pkgs/sshd/sshd.cx:1398
-fn	sshd_sessions_started	sshd.sshd	pkgs	pkgs/sshd	int sshd_sessions_started(const sshd_t *d)				pkgs/sshd/sshd.cx:1399
-fn	sshd_children_killed	sshd.sshd	pkgs	pkgs/sshd	int sshd_children_killed(void)				pkgs/sshd/sshd.cx:1400
-fn	sshd_live_sessions	sshd.sshd	pkgs	pkgs/sshd	int sshd_live_sessions(const sshd_t *d)				pkgs/sshd/sshd.cx:1401
-fn	sshd_close	sshd.sshd	pkgs	pkgs/sshd	void sshd_close(sshd_t *d)				pkgs/sshd/sshd.cx:1408
+const	SSHD_MAX_CONNS	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_CONNS = 32				pkgs/sshd/sshd.cx:52
+const	SSHD_MAX_PENDING	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_PENDING = 6	connections that have not logged in yet; the oldest is dropped for a new one			pkgs/sshd/sshd.cx:53
+const	SSHD_MAX_PENDING_PER_ADDR	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_PENDING_PER_ADDR = 4	of them, one address holds at most this many			pkgs/sshd/sshd.cx:54
+const	SSHD_MAX_SESS	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_SESS = 8	sessions of one connection, unless cfg.max_sessions says otherwise			pkgs/sshd/sshd.cx:55
+const	SSHD_HARD_MAX_SESS	sshd.sshd	pkgs	pkgs/sshd	SSHD_HARD_MAX_SESS = 64				pkgs/sshd/sshd.cx:56
+const	SSHD_MAX_FWD	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_FWD = 8	forwarded connections of one login			pkgs/sshd/sshd.cx:57
+const	SSHD_FWD_BUF	sshd.sshd	pkgs	pkgs/sshd	SSHD_FWD_BUF = 8192				pkgs/sshd/sshd.cx:58
+const	SSHD_FWD_DRAIN_MS	sshd.sshd	pkgs	pkgs/sshd	SSHD_FWD_DRAIN_MS = 10000	after the peer closed a forward: time to write what it sent to the target			pkgs/sshd/sshd.cx:59
+const	SSHD_MAX_KEYS	sshd.sshd	pkgs	pkgs/sshd	SSHD_MAX_KEYS = 64				pkgs/sshd/sshd.cx:60
+const	SSHD_BUF	sshd.sshd	pkgs	pkgs/sshd	SSHD_BUF = 16384				pkgs/sshd/sshd.cx:61
+const	SSHD_OUT_ROUNDS	sshd.sshd	pkgs	pkgs/sshd	SSHD_OUT_ROUNDS = 2	chunks a tick per session: more delays other sessions' keystrokes			pkgs/sshd/sshd.cx:62
+const	SSHD_POLL_OUT	sshd.sshd	pkgs	pkgs/sshd	SSHD_POLL_OUT = 64	command output pipes the loop waits on (POSIX); more are still read every 5 ms			pkgs/sshd/sshd.cx:63
+const	SSHD_STDIN_CHUNK	sshd.sshd	pkgs	pkgs/sshd	SSHD_STDIN_CHUNK = 4096	a write to a terminal's input may block on Windows: keep it small (pipes take SSHD_BUF)			pkgs/sshd/sshd.cx:64
+const	SSHD_GRACE_MS	sshd.sshd	pkgs	pkgs/sshd	SSHD_GRACE_MS = 30000	time to authenticate			pkgs/sshd/sshd.cx:65
+const	SSHD_DRAIN_MS	sshd.sshd	pkgs	pkgs/sshd	SSHD_DRAIN_MS = 500	after the child exits: quiet time before its output is cut			pkgs/sshd/sshd.cx:66
+type	sshd_cfg_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_cfg_t				pkgs/sshd/sshd.cx:103
+type	sshd_count_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct { unsigned conn; long began, in, out, exited_at, last_out; } sshd_count_t				pkgs/sshd/sshd.cx:105
+type	sshd_sess_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_sess_t				pkgs/sshd/sshd.cx:132
+type	sshd_fwd_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_fwd_t				pkgs/sshd/sshd.cx:148
+type	sshd_conn_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_conn_t				pkgs/sshd/sshd.cx:179
+type	sshd_t	sshd.sshd	pkgs	pkgs/sshd	typedef struct sshd_t				pkgs/sshd/sshd.cx:202
+fn	sshd_cfg_init	sshd.sshd	pkgs	pkgs/sshd	void sshd_cfg_init(sshd_cfg_t *c)				pkgs/sshd/sshd.cx:268
+fn	sshd_load_authkeys	sshd.sshd	pkgs	pkgs/sshd	int sshd_load_authkeys(const char *path, unsigned char *keys, int cap)	Parse an authorized_keys file: one "ssh-ed25519 KEY [comment]" per line; blank lines and # comments skipped; a line with options or another key type is skipped (not an error).			pkgs/sshd/sshd.cx:295
+fn	sshd_port	sshd.sshd	pkgs	pkgs/sshd	int sshd_port(const sshd_t *d)				pkgs/sshd/sshd.cx:320
+fn	sshd_open	sshd.sshd	pkgs	pkgs/sshd	int sshd_open(sshd_t *d, const sshd_cfg_t *cfg)	Open the listener and the host key.			pkgs/sshd/sshd.cx:344
+fn	sshd_hostkey_fp	sshd.sshd	pkgs	pkgs/sshd	const char *sshd_hostkey_fp(const sshd_t *d)	SHA-256 fingerprint of the host key, as ssh prints it ("SHA256:..." after this hex form is converted by the caller); 64 hex characters.			pkgs/sshd/sshd.cx:386
+fn	sshd_fwd_allowed	sshd.sshd	pkgs	pkgs/sshd	int sshd_fwd_allowed(const char *rules, const char *host, int port)	Does RULES allow HOST:PORT? RULES: entries "ADDR:PORT" or "ADDR:LOW-HIGH" (ADDR an address literal, "localhost" or "*", an IPv6 address in brackets or bare), separated by commas or spaces.			pkgs/sshd/sshd.cx:867
+fn	sshd_step	sshd.sshd	pkgs	pkgs/sshd	int sshd_step(sshd_t *d, long ms)				pkgs/sshd/sshd.cx:1509
+fn	sshd_logins	sshd.sshd	pkgs	pkgs/sshd	int sshd_logins(const sshd_t *d)	Number of connections that completed a login since sshd_open.			pkgs/sshd/sshd.cx:1652
+fn	sshd_sessions_started	sshd.sshd	pkgs	pkgs/sshd	int sshd_sessions_started(const sshd_t *d)				pkgs/sshd/sshd.cx:1653
+fn	sshd_children_killed	sshd.sshd	pkgs	pkgs/sshd	int sshd_children_killed(void)				pkgs/sshd/sshd.cx:1654
+fn	sshd_live_sessions	sshd.sshd	pkgs	pkgs/sshd	int sshd_live_sessions(const sshd_t *d)				pkgs/sshd/sshd.cx:1655
+fn	sshd_close	sshd.sshd	pkgs	pkgs/sshd	void sshd_close(sshd_t *d)				pkgs/sshd/sshd.cx:1662
 module	stream.rw	stream.rw	pkgs	pkgs/stream	#pragma cx use stream.rw	Buffered stream reader and writer			pkgs/stream/rw.cx
 fn	xs_reader_fd	stream.rw	pkgs	pkgs/stream	int xs_reader_fd(int *r, int fd, long bufcap)				pkgs/stream/rw.cx:164
 fn	xs_reader_mem	stream.rw	pkgs	pkgs/stream	int xs_reader_mem(int *r, const unsigned char *p, int64_t n)				pkgs/stream/rw.cx:171
@@ -4274,35 +4433,36 @@ fn	a6_get_pc	vm.a64	pkgs	pkgs/vm	uint64_t a6_get_pc(a6_cpu *c)				pkgs/vm/a64.cx
 fn	a6_set_pc	vm.a64	pkgs	pkgs/vm	void a6_set_pc(a6_cpu *c, uint64_t v)				pkgs/vm/a64.cx:3023
 fn	a6_get_pstate	vm.a64	pkgs	pkgs/vm	uint32_t a6_get_pstate(a6_cpu *c)				pkgs/vm/a64.cx:3024
 module	vm.a64bt	vm.a64bt	pkgs	pkgs/vm	#pragma cx use vm.a64bt	Block translator for the software arm64 CPU: A64 guest blocks to x86-64 host code, block chaining, inline soft TLB, interpreter fallback per instruction (x86-64 hosts; elsewhere vm.a64 interprets)			pkgs/vm/a64bt.cx
-const	AB_JC_N	vm.a64bt	pkgs	pkgs/vm	AB_JC_N = 4096	jump cache entries per mode			pkgs/vm/a64bt.cx:41
-const	AB_NMODE	vm.a64bt	pkgs	pkgs/vm	AB_NMODE = 5				pkgs/vm/a64bt.cx:42
-const	AB_MAX_INS	vm.a64bt	pkgs	pkgs/vm	AB_MAX_INS = 64	guest instructions per block			pkgs/vm/a64bt.cx:43
-const	AB_EMIT_CAP	vm.a64bt	pkgs	pkgs/vm	AB_EMIT_CAP = 32768	host bytes per block			pkgs/vm/a64bt.cx:44
-const	AB_HASH_N	vm.a64bt	pkgs	pkgs/vm	AB_HASH_N = 65536				pkgs/vm/a64bt.cx:45
-const	AB_PHASH_N	vm.a64bt	pkgs	pkgs/vm	AB_PHASH_N = 16384				pkgs/vm/a64bt.cx:46
-const	AB_MAX_BLK	vm.a64bt	pkgs	pkgs/vm	AB_MAX_BLK = 160000				pkgs/vm/a64bt.cx:47
-const	AB_MAX_PAGE	vm.a64bt	pkgs	pkgs/vm	AB_MAX_PAGE = 60000				pkgs/vm/a64bt.cx:48
-const	AB_NSLOT	vm.a64bt	pkgs	pkgs/vm	AB_NSLOT = 262144				pkgs/vm/a64bt.cx:49
-const	AB_SLOT_BYTES	vm.a64bt	pkgs	pkgs/vm	AB_SLOT_BYTES = 2097152	AB_NSLOT * 8			pkgs/vm/a64bt.cx:50
-const	AB_REGION	vm.a64bt	pkgs	pkgs/vm	AB_REGION = 100663296	96 MiB: chain slots, then code			pkgs/vm/a64bt.cx:51
-const	AB_ARENA	vm.a64bt	pkgs	pkgs/vm	AB_ARENA = 12582912	guest byte copies			pkgs/vm/a64bt.cx:52
-const	AB_PROT	vm.a64bt	pkgs	pkgs/vm	AB_PROT = 16384	protection changes are made in multiples of this			pkgs/vm/a64bt.cx:53
-const	AH_R8	vm.a64bt	pkgs	pkgs/vm	AH_R8 = 8	host registers			pkgs/vm/a64bt.cx:61
-const	AB_ST_STALE	vm.a64bt	pkgs	pkgs/vm	AB_ST_STALE = 5				pkgs/vm/a64bt.cx:64
-const	AB_ST_HBYTES	vm.a64bt	pkgs	pkgs/vm	AB_ST_HBYTES = 10				pkgs/vm/a64bt.cx:65
-type	ab_jce	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_jce				pkgs/vm/a64bt.cx:70
-type	ab_ctx	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_ctx	what translated code reaches through host rbp; one per mode			pkgs/vm/a64bt.cx:79
-type	ab_blk	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_blk				pkgs/vm/a64bt.cx:90
-type	ab_page	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_page				pkgs/vm/a64bt.cx:99
-type	ab_stub	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_stub				pkgs/vm/a64bt.cx:106
-type	ab	vm.a64bt	pkgs	pkgs/vm	typedef struct ab				pkgs/vm/a64bt.cx:161
-fn	a6b_detach	vm.a64bt	pkgs	pkgs/vm	void a6b_detach(ab *b)				pkgs/vm/a64bt.cx:1580
-fn	a6b_attach	vm.a64bt	pkgs	pkgs/vm	ab *a6b_attach(a6_cpu *c)	Attach a block translator to C.			pkgs/vm/a64bt.cx:1602
-fn	a6b_run	vm.a64bt	pkgs	pkgs/vm	int a6b_run(ab *b, long budget)	Run about BUDGET instructions; the same contract as a6_run.			pkgs/vm/a64bt.cx:1656
-fn	a6b_set_max_ins	vm.a64bt	pkgs	pkgs/vm	void a6b_set_max_ins(ab *b, int n)	Make blocks of at most N guest instructions (tests: 1 gives instruction-exact runs).			pkgs/vm/a64bt.cx:1732
-fn	a6b_stat	vm.a64bt	pkgs	pkgs/vm	uint64_t a6b_stat(ab *b, int which)	Counter WHICH (AB_ST_*), 0 when out of range.			pkgs/vm/a64bt.cx:1737
-fn	a6b_note	vm.a64bt	pkgs	pkgs/vm	int a6b_note(ab *b, char *out, int cap)	Counters as one line of text into OUT; returns its length.			pkgs/vm/a64bt.cx:1740
-fn	a6b_note_ops	vm.a64bt	pkgs	pkgs/vm	int a6b_note_ops(ab *b, char *out, int cap, int top)	The in-block interpreted instruction classes (bits 31..21, hex) with the highest counts, for picking the next templates; returns the length.			pkgs/vm/a64bt.cx:1755
+const	AB_JC_N	vm.a64bt	pkgs	pkgs/vm	AB_JC_N = 4096	jump cache entries per mode			pkgs/vm/a64bt.cx:42
+const	AB_NMODE	vm.a64bt	pkgs	pkgs/vm	AB_NMODE = 5				pkgs/vm/a64bt.cx:43
+const	AB_MAX_INS	vm.a64bt	pkgs	pkgs/vm	AB_MAX_INS = 64	guest instructions per block			pkgs/vm/a64bt.cx:44
+const	AB_EMIT_CAP	vm.a64bt	pkgs	pkgs/vm	AB_EMIT_CAP = 32768	host bytes per block			pkgs/vm/a64bt.cx:45
+const	AB_HASH_N	vm.a64bt	pkgs	pkgs/vm	AB_HASH_N = 65536				pkgs/vm/a64bt.cx:46
+const	AB_PHASH_N	vm.a64bt	pkgs	pkgs/vm	AB_PHASH_N = 16384				pkgs/vm/a64bt.cx:47
+const	AB_MAX_BLK	vm.a64bt	pkgs	pkgs/vm	AB_MAX_BLK = 160000				pkgs/vm/a64bt.cx:48
+const	AB_MAX_PAGE	vm.a64bt	pkgs	pkgs/vm	AB_MAX_PAGE = 60000				pkgs/vm/a64bt.cx:49
+const	AB_NSLOT	vm.a64bt	pkgs	pkgs/vm	AB_NSLOT = 262144				pkgs/vm/a64bt.cx:50
+const	AB_SLOT_BYTES	vm.a64bt	pkgs	pkgs/vm	AB_SLOT_BYTES = 2097152	AB_NSLOT * 8			pkgs/vm/a64bt.cx:51
+const	AB_REGION	vm.a64bt	pkgs	pkgs/vm	AB_REGION = 100663296	96 MiB: chain slots, then code			pkgs/vm/a64bt.cx:52
+const	AB_ARENA	vm.a64bt	pkgs	pkgs/vm	AB_ARENA = 12582912	guest byte copies			pkgs/vm/a64bt.cx:53
+const	AB_PROT	vm.a64bt	pkgs	pkgs/vm	AB_PROT = 16384	protection changes are made in multiples of this			pkgs/vm/a64bt.cx:54
+const	AH_R8	vm.a64bt	pkgs	pkgs/vm	AH_R8 = 8	host registers			pkgs/vm/a64bt.cx:62
+const	AH_R12	vm.a64bt	pkgs	pkgs/vm	AH_R12 = 12	host registers			pkgs/vm/a64bt.cx:63
+const	AB_ST_STALE	vm.a64bt	pkgs	pkgs/vm	AB_ST_STALE = 5				pkgs/vm/a64bt.cx:68
+const	AB_ST_HBYTES	vm.a64bt	pkgs	pkgs/vm	AB_ST_HBYTES = 10				pkgs/vm/a64bt.cx:69
+type	ab_jce	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_jce				pkgs/vm/a64bt.cx:74
+type	ab_ctx	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_ctx	what translated code reaches through host rbp; one per mode			pkgs/vm/a64bt.cx:83
+type	ab_blk	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_blk				pkgs/vm/a64bt.cx:94
+type	ab_page	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_page				pkgs/vm/a64bt.cx:103
+type	ab_stub	vm.a64bt	pkgs	pkgs/vm	typedef struct ab_stub				pkgs/vm/a64bt.cx:110
+type	ab	vm.a64bt	pkgs	pkgs/vm	typedef struct ab				pkgs/vm/a64bt.cx:165
+fn	a6b_detach	vm.a64bt	pkgs	pkgs/vm	void a6b_detach(ab *b)				pkgs/vm/a64bt.cx:1632
+fn	a6b_attach	vm.a64bt	pkgs	pkgs/vm	ab *a6b_attach(a6_cpu *c)	Attach a block translator to C.			pkgs/vm/a64bt.cx:1654
+fn	a6b_run	vm.a64bt	pkgs	pkgs/vm	int a6b_run(ab *b, long budget)	Run about BUDGET instructions; the same contract as a6_run.			pkgs/vm/a64bt.cx:1708
+fn	a6b_set_max_ins	vm.a64bt	pkgs	pkgs/vm	void a6b_set_max_ins(ab *b, int n)	Make blocks of at most N guest instructions (tests: 1 gives instruction-exact runs).			pkgs/vm/a64bt.cx:1784
+fn	a6b_stat	vm.a64bt	pkgs	pkgs/vm	uint64_t a6b_stat(ab *b, int which)	Counter WHICH (AB_ST_*), 0 when out of range.			pkgs/vm/a64bt.cx:1789
+fn	a6b_note	vm.a64bt	pkgs	pkgs/vm	int a6b_note(ab *b, char *out, int cap)	Counters as one line of text into OUT; returns its length.			pkgs/vm/a64bt.cx:1792
+fn	a6b_note_ops	vm.a64bt	pkgs	pkgs/vm	int a6b_note_ops(ab *b, char *out, int cap, int top)	The in-block interpreted instruction classes (bits 31..21, hex) with the highest counts, for picking the next templates; returns the length.			pkgs/vm/a64bt.cx:1807
 module	vm.acpi	vm.acpi	pkgs	pkgs/vm	#pragma cx use vm.acpi	ACPI tables for the firmware-booted PC: AML encoder, DSDT, FADT, MADT, WAET, RSDT/XSDT/RSDP and the firmware table-loader script (cxemu)			pkgs/vm/acpi.cx
 type	ac_cfg	vm.acpi	pkgs	pkgs/vm	typedef struct ac_cfg				pkgs/vm/acpi.cx:38
 type	ac_out	vm.acpi	pkgs	pkgs/vm	typedef struct ac_out				pkgs/vm/acpi.cx:47
@@ -5239,20 +5399,21 @@ fn	xn_is_macho	vm.xnu	pkgs	pkgs/vm	int xn_is_macho(const char *path)				pkgs/vm/
 fn	xn_sig	vm.xnu	pkgs	pkgs/vm	void xn_sig(int ls, void *info, void *ucv)	Linux handler for every signal the program catches			pkgs/vm/xnu.cx:1136
 fn	xn_sys	vm.xnu	pkgs	pkgs/vm	void xn_sys(int sig, void *info, void *ucv)	x86_64: SIGSYS from Syscall User Dispatch; %eax = class << 24 | number			pkgs/vm/xnu.cx:1202
 fn	xn_trap	vm.xnu	pkgs	pkgs/vm	void xn_trap(int sig, void *info, void *ucv)	arm64: SIGTRAP from a patched `svc #0x80`; x16 = number (negative: Mach trap), x0..x5 the arguments; result in x0 (and x1), carry (PSTATE.C) set on error with x0 = errno			pkgs/vm/xnu.cx:1221
-fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(close, 6) XI1(read, 3) XI1(write, 4) XI1(open, 5) XI1(dup, 41) XI1(dup2, 90) XI1(kill, 37) XI1(socket, 97) XI1(bind, 104) XI1(connect, 98) XI1(accept, 30) XI1(listen, 106) XI1(getpeername, 31) XI1(getsockname, 32) XI1(getsockopt, 118) XI1(setsockopt, 105) XI1(recvmsg, 27) XI1(shutdown, 134) XI1(fchown, 123) XI1(lseek, 199) XI1(fsync, 95) XI1(ftruncate, 201) XI1(chdir, 12) XI1(chmod, 15) XI1(access, 33) XI1(mkdir, 136) XI1(rmdir, 137) XI1(unlink, 10) XI1(symlink, 57) XI1(readlink, 58) XI1(utimes, 138) XI1(getuid, 24) XI1(geteuid, 25) XI1(getgid, 47) XI1(getegid, 43) XI1(getppid, 39) XI1(poll, 230) XI1(munmap, 73) XI1(mprotect, 74) XI1(mmap, 197) XI1(stat_i64, 338) XI1(lstat_i64, 340) XI1(fstat_i64, 339) XI1(fstatat_i64, 470) XI1(statfs_i64, 345) XI1(sendto, 133) XI1(recvfrom, 29) XI1(execve, 59) static long xi_recv(long s, long b, long n, long fl, long e, long f)				pkgs/vm/xnu.cx:1505
-type	XiDir	vm.xnu	pkgs	pkgs/vm	typedef struct { int used, fd; long pos, at, len; char buf[4096]; } XiDir	directory streams for programs that import them (the Tape back end does); the records are getdirentries64's, which are Darwin's struct dirent			pkgs/vm/xnu.cx:1689
-const	XN_EMU_STACKADDR	vm.xnu	pkgs	pkgs/vm	XN_EMU_STACKADDR = 22				pkgs/vm/xnu.cx:1764
-fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:2008
-fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:2010
-fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:2208
-fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:2222
-fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:2228
-fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x, const long *sp)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:2238
-fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:2268
-fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:2270
-fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3].			pkgs/vm/xnu.cx:2274
+fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(close, 6) XI1(read, 3) XI1(write, 4) XI1(open, 5) XI1(dup, 41) XI1(dup2, 90) XI1(kill, 37) XI1(socket, 97) XI1(bind, 104) XI1(connect, 98) XI1(accept, 30) XI1(listen, 106) XI1(getpeername, 31) XI1(getsockname, 32) XI1(getsockopt, 118) XI1(setsockopt, 105) XI1(recvmsg, 27) XI1(shutdown, 134) static long xi_raise(long a, long b, long c, long d, long e, long f)				pkgs/vm/xnu.cx:1527
+fn	XI1	vm.xnu	pkgs	pkgs/vm	XI1(fchown, 123) XI1(lseek, 199) XI1(fsync, 95) XI1(ftruncate, 201) XI1(chdir, 12) XI1(chmod, 15) XI1(access, 33) XI1(mkdir, 136) XI1(rmdir, 137) XI1(unlink, 10) XI1(symlink, 57) XI1(readlink, 58) XI1(utimes, 138) XI1(getuid, 24) XI1(geteuid, 25) XI1(getgid, 47) XI1(getegid, 43) XI1(getppid, 39) XI1(poll, 230) XI1(munmap, 73) XI1(mprotect, 74) XI1(mmap, 197) XI1(stat_i64, 338) XI1(lstat_i64, 340) XI1(fstat_i64, 339) XI1(fstatat_i64, 470) XI1(statfs_i64, 345) XI1(sendto, 133) XI1(recvfrom, 29) XI1(execve, 59) static long xi_recv(long s, long b, long n, long fl, long e, long f)				pkgs/vm/xnu.cx:1534
+type	XiDir	vm.xnu	pkgs	pkgs/vm	typedef struct { int used, fd; long pos, at, len; char buf[4096]; } XiDir	directory streams for programs that import them (the Tape back end does); the records are getdirentries64's, which are Darwin's struct dirent			pkgs/vm/xnu.cx:1715
+const	XN_EMU_STACKADDR	vm.xnu	pkgs	pkgs/vm	XN_EMU_STACKADDR = 22				pkgs/vm/xnu.cx:1790
+fn	xn_load_stage	vm.xnu	pkgs	pkgs/vm	const char *xn_load_stage(void)	the loader step that failed last ("segment map", "bind", ...), for error messages			pkgs/vm/xnu.cx:2035
+fn	xn_run	vm.xnu	pkgs	pkgs/vm	int xn_run(int argc, char **argv, char **envp)				pkgs/vm/xnu.cx:2037
+fn	xn_probe	vm.xnu	pkgs	pkgs/vm	int xn_probe(void)	0 when this host can run them: Linux x86_64 with Syscall User Dispatch (turned on and off again here), or Linux arm64 (svc patching needs nothing from the kernel); otherwise -ENOSYS.			pkgs/vm/xnu.cx:2235
+fn	xn_set_emu	vm.xnu	pkgs	pkgs/vm	void xn_set_emu(int (*start)(unsigned long pc, unsigned long sp, long argc, char **argv, char **envp, char **apple))				pkgs/vm/xnu.cx:2249
+fn	xn_emu_syscall	vm.xnu	pkgs	pkgs/vm	long xn_emu_syscall(long nr, long *x, long *x1, long *uc)	Darwin system call NR with arguments X[0..5]; UC: a ucontext whose signal mask (sigprocmask) the emulator keeps.			pkgs/vm/xnu.cx:2255
+fn	xn_emu_import	vm.xnu	pkgs	pkgs/vm	long xn_emu_import(long k, long *x, const long *sp)	import stub K with arguments X: the result (Darwin conventions: -1 and ___error)			pkgs/vm/xnu.cx:2265
+fn	xn_emu_signal_pending	vm.xnu	pkgs	pkgs/vm	int xn_emu_signal_pending(void)				pkgs/vm/xnu.cx:2295
+fn	xn_emu_stub_page	vm.xnu	pkgs	pkgs/vm	unsigned long xn_emu_stub_page(void)				pkgs/vm/xnu.cx:2297
+fn	xn_emu_next_signal	vm.xnu	pkgs	pkgs/vm	int xn_emu_next_signal(long *uc, unsigned long *h, long *saved)	the next caught Darwin signal not blocked by the mask in UC (0: none); its handler, trampoline, sa_mask and flags in H[0..3], and the mask to restore on sigreturn in *SAVED.			pkgs/vm/xnu.cx:2302
 module	vm.xnuemu	vm.xnuemu	pkgs	pkgs/vm	#pragma cx use vm.xnuemu				pkgs/vm/xnuemu.cx
-fn	xne_install	vm.xnuemu	pkgs	pkgs/vm	int xne_install(void)				pkgs/vm/xnuemu.cx:228
+fn	xne_install	vm.xnuemu	pkgs	pkgs/vm	int xne_install(void)				pkgs/vm/xnuemu.cx:235
 module	vt.parse	vt.parse	pkgs	pkgs/vt	#pragma cx use vt.parse	DEC/ANSI terminal parser with UTF-8 (Williams state machine, vte conventions); no allocation			pkgs/vt/parse.cx
 type	vt_csi	vt.parse	pkgs	pkgs/vt	typedef struct vt_csi	One CSI, DCS or ESC sequence.			pkgs/vt/parse.cx:38
 type	vt_handler	vt.parse	pkgs	pkgs/vt	typedef struct vt_handler	Callbacks; any may be 0.			pkgs/vt/parse.cx:50
@@ -5298,8 +5459,8 @@ fn	vt_screen_take_reply	vt.screen	pkgs	pkgs/vt	long vt_screen_take_reply(vt_scre
 fn	vt_screen_dirty	vt.screen	pkgs	pkgs/vt	int vt_screen_dirty(const vt_screen *s, int row)	1 when the row changed since the last vt_screen_clear_dirty.			pkgs/vt/screen.cx:1305
 fn	vt_screen_clear_dirty	vt.screen	pkgs	pkgs/vt	void vt_screen_clear_dirty(vt_screen *s)				pkgs/vt/screen.cx:1309
 module	win.capture	win.capture	pkgs	pkgs/win	#pragma cx use win.capture	Windows screen capture through GDI BitBlt into a DIB section as 0x00RRGGBB; x86_64 only for now, -ENOSYS elsewhere			pkgs/win/capture.cx
-fn	wcap_size	win.capture	pkgs	pkgs/win	int wcap_size(int *w, int *h)				pkgs/win/capture.cx:107
-fn	wcap_capture	win.capture	pkgs	pkgs/win	int wcap_capture(unsigned *dst, long cap_px, int *w, int *h)				pkgs/win/capture.cx:108
+fn	wcap_size	win.capture	pkgs	pkgs/win	int wcap_size(int *w, int *h)				pkgs/win/capture.cx:108
+fn	wcap_capture	win.capture	pkgs	pkgs/win	int wcap_capture(unsigned *dst, long cap_px, int *w, int *h)				pkgs/win/capture.cx:109
 module	win.clip	win.clip	pkgs	pkgs/win	#pragma cx use win.clip	Windows clipboard as UTF-8 text (CF_UNICODETEXT through user32/kernel32, owned by a message-only window, busy retry)			pkgs/win/clip.cx
 fn	wc_get_text	win.clip	pkgs	pkgs/win	int wc_get_text(char **out, long *n)				pkgs/win/clip.cx:163
 fn	wc_set_text	win.clip	pkgs	pkgs/win	int wc_set_text(const char *s, long n)				pkgs/win/clip.cx:164
@@ -5824,9 +5985,9 @@ const	SY_AT_NOFOLLOW	sys.fs	std	std/sys	SY_AT_NOFOLLOW = 1	the final component o
 fn	sy_openat_dir	sys.fs	std	std/sys	int sy_openat_dir(int dfd, const char *rel, int flags)	Open directory REL for reading, relative to the open directory DFD (sy_at_fdcwd() of sys.posix: relative to the working directory; an absolute REL ignores DFD).	returns-neg-errno	all	std/sys/fs.cx:3509
 fn	sy_statat	sys.fs	std	std/sys	int sy_statat(int dfd, const char *rel, sy_stat_t *out, int flags)	stat REL relative to the open directory DFD (as sy_openat_dir) into OUT.	returns-neg-errno	all	std/sys/fs.cx:3519
 module	sys.guard	sys.guard	std	std/sys	#pragma cx use sys.guard				std/sys/guard.cx
-fn	sy_guard	sys.guard	std	std/sys	int sy_guard(void (*fn)(void *), void *ud)		returns-neg-errno	all	std/sys/guard.cx:22
-fn	sy_guard_fail	sys.guard	std	std/sys	void sy_guard_fail(void)		returns-neg-errno	all	std/sys/guard.cx:36
-fn	sy_guard_active	sys.guard	std	std/sys	int sy_guard_active(void)	1 inside a guard, 0 outside.	returns-neg-errno	all	std/sys/guard.cx:42
+fn	sy_guard	sys.guard	std	std/sys	int sy_guard(void (*fn)(void *), void *ud)		returns-neg-errno	all	std/sys/guard.cx:20
+fn	sy_guard_fail	sys.guard	std	std/sys	void sy_guard_fail(void)		returns-neg-errno	all	std/sys/guard.cx:34
+fn	sy_guard_active	sys.guard	std	std/sys	int sy_guard_active(void)	1 inside a guard, 0 outside.	returns-neg-errno	all	std/sys/guard.cx:40
 module	sys.hostid	sys.hostid	std	std/sys	#pragma cx use sys.hostid				std/sys/hostid.cx
 fn	tn_self	sys.hostid	std	std/sys	const char *tn_self(void)		returns-neg-errno	all	std/sys/hostid.cx:40
 fn	tn_self_launch	sys.hostid	std	std/sys	const char *tn_self_launch(void)		returns-neg-errno	all	std/sys/hostid.cx:43
@@ -5847,10 +6008,10 @@ fn	sy_veprintf	sys.io	std	std/sys	int sy_veprintf(const char *fmt, va_list ap)	v
 fn	sy_printf	sys.io	std	std/sys	int sy_printf(const char *fmt, ...)	printf(FMT, ...) to stdout.	returns-neg-errno	all	std/sys/io.cx:43
 fn	sy_eprintf	sys.io	std	std/sys	int sy_eprintf(const char *fmt, ...)	fprintf(stderr, FMT, ...).	returns-neg-errno	all	std/sys/io.cx:53
 fn	sy_puts	sys.io	std	std/sys	int sy_puts(const char *s)	puts(S): S and a newline to stdout; what the prelude's puts returns (nonnegative).	returns-neg-errno	all	std/sys/io.cx:63
-fn	sy_isatty	sys.io	std	std/sys	int sy_isatty(int fd)	1 when FD is a terminal, else 0 (isatty; never -errno).	returns-neg-errno	all	std/sys/io.cx:68
-fn	sy_strerror	sys.io	std	std/sys	const char *sy_strerror(int e)	The prelude's strerror text for E, given as errno (E > 0) or as a sy_* -errno (E < 0).	returns-neg-errno	all	std/sys/io.cx:74
-fn	sy_fd_nonblock	sys.io	std	std/sys	int sy_fd_nonblock(int fd, int on)	O_NONBLOCK on FD on (ON != 0) or off: F_GETFL then F_SETFL on Unix, or FIONBIO on Winsock tagged fds on Windows.	returns-neg-errno	all	std/sys/io.cx:118
-fn	sy_fd_cloexec	sys.io	std	std/sys	int sy_fd_cloexec(int fd, int on)	FD_CLOEXEC on FD on (ON != 0) or off: F_GETFD then F_SETFD.	returns-neg-errno	all	std/sys/io.cx:124
+fn	sy_isatty	sys.io	std	std/sys	int sy_isatty(int fd)	1 when FD is a terminal, else 0 (isatty; never -errno).	returns-neg-errno	all	std/sys/io.cx:95
+fn	sy_strerror	sys.io	std	std/sys	const char *sy_strerror(int e)	The prelude's strerror text for E, given as errno (E > 0) or as a sy_* -errno (E < 0).	returns-neg-errno	all	std/sys/io.cx:101
+fn	sy_fd_nonblock	sys.io	std	std/sys	int sy_fd_nonblock(int fd, int on)	O_NONBLOCK on FD on (ON != 0) or off: F_GETFL then F_SETFL on Unix, or FIONBIO on Winsock tagged fds on Windows.	returns-neg-errno	all	std/sys/io.cx:145
+fn	sy_fd_cloexec	sys.io	std	std/sys	int sy_fd_cloexec(int fd, int on)	FD_CLOEXEC on FD on (ON != 0) or off: F_GETFD then F_SETFD.	returns-neg-errno	all	std/sys/io.cx:151
 module	sys.landlock	sys.landlock	std	std/sys	#pragma cx use sys.landlock	Landlock ABI 1 filesystem rules.			std/sys/landlock.cx
 const	SY_LL_ACCESS_FS_EXECUTE	sys.landlock	std	std/sys	SY_LL_ACCESS_FS_EXECUTE = 1 << 0				std/sys/landlock.cx:25
 const	SY_LL_ACCESS_FS_WRITE_FILE	sys.landlock	std	std/sys	SY_LL_ACCESS_FS_WRITE_FILE = 1 << 1				std/sys/landlock.cx:26
@@ -5991,72 +6152,72 @@ type	sy_pollfd_t	sys.poll	std	std/sys	typedef struct { int fd; short events; sho
 fn	sy_poll	sys.poll	std	std/sys	int sy_poll(sy_pollfd_t *fds, int n, long ms)	Wait up to MS milliseconds (negative: forever) until one of the N entries of FDS is ready; N 0 just sleeps.	returns-neg-errno	linux,macos,windows	std/sys/poll.cx:144
 fn	sy_poll_until	sys.poll	std	std/sys	int sy_poll_until(sy_pollfd_t *fds, int n, sy_deadline_t d)	Wait for readiness strictly before the positive monotonic deadline D.	returns-neg-errno	linux,macos,windows	std/sys/poll.cx:162
 module	sys.posix	sys.posix	std	std/sys	#pragma cx use sys.posix				std/sys/posix.cx
-fn	sy_win_group_job_set	sys.posix	std	std/sys	void sy_win_group_job_set(int pg, unsigned long long job)	Windows: remember JOB (the job a child of this process runs in) as holding group PG, so sy_killpg reaches its descendants whose parents have ended; forget it before the handle is closed.	returns-neg-errno	windows	std/sys/posix.cx:427
-fn	sy_win_group_job_forget	sys.posix	std	std/sys	void sy_win_group_job_forget(unsigned long long job)		returns-neg-errno	windows	std/sys/posix.cx:428
-fn	sy_win_signal_pid	sys.posix	std	std/sys	int sy_win_signal_pid(int pid, int sig)	The signal of sy_signal for any one process on Windows (the shared part of sy_signal and sy_killpg there): 0 probes, 18 resumes, 19 to 22 suspend, 17 and 23 probe, any other signal ends it with status...	returns-neg-errno	windows	std/sys/posix.cx:433
-fn	sy_setpgid	sys.posix	std	std/sys	int sy_setpgid(int pid, int pgid)	Put process PID (0: this one) into process group PGID (0: the group whose id is PID, a new group led by it).	returns-neg-errno	all	std/sys/posix.cx:444
-fn	sy_at_fdcwd	sys.posix	std	std/sys	int sy_at_fdcwd(void)	The directory fd that means "relative to the current directory" for sy_openat/sy_linkat (-1 where these calls are unavailable).	returns-neg-errno	all	std/sys/posix.cx:452
-fn	sy_setsid	sys.posix	std	std/sys	long sy_setsid(void)	Start a new session (the caller becomes its leader, with no controlling tty).	returns-neg-errno	all	std/sys/posix.cx:456
-fn	sy_getpgid	sys.posix	std	std/sys	long sy_getpgid(int pid)	The process group of PID (0: this process), or -errno.	returns-neg-errno	all	std/sys/posix.cx:464
-fn	sy_child_subreaper	sys.posix	std	std/sys	int sy_child_subreaper(void)	Adopt orphaned descendants of this process.	returns-neg-errno	all	std/sys/posix.cx:471
-fn	sy_killpg	sys.posix	std	std/sys	int sy_killpg(int pgrp, int sig)	Send SIG to every process of group PGRP.	returns-neg-errno	all	std/sys/posix.cx:486
-fn	sy_socketpair	sys.posix	std	std/sys	int sy_socketpair(int sv[2])	A connected pair of AF_UNIX stream sockets into SV.	returns-neg-errno	all	std/sys/posix.cx:492
-fn	sy_tcgetpgrp	sys.posix	std	std/sys	long sy_tcgetpgrp(int fd)	The foreground process group of the terminal on FD, or -errno (-ENOTTY).	returns-neg-errno	all	std/sys/posix.cx:498
-fn	sy_tcsetpgrp	sys.posix	std	std/sys	int sy_tcsetpgrp(int fd, int pgrp)	Make PGRP the foreground process group of the terminal on FD.	returns-neg-errno	all	std/sys/posix.cx:506
-fn	sy_pty_open	sys.posix	std	std/sys	int sy_pty_open(int *master, char *name, int cap)	Open a new pseudo-terminal: the master side (opened read-write, not as a controlling terminal) goes to *MASTER and the slave's path ("/dev/pts/3", "/dev/ttys004") to NAME, NUL-terminated, at most CAP ...	returns-neg-errno	all	std/sys/posix.cx:522
-fn	sy_pty_slave	sys.posix	std	std/sys	int sy_pty_slave(const char *name)	Open the slave side NAME (from sy_pty_open) read-write, close-on-exec and NOT as a controlling terminal (O_NOCTTY): a host that is a session leader without a terminal keeps none, and a child started w...	returns-neg-errno	all	std/sys/posix.cx:558
-fn	sy_tty_make_ctty	sys.posix	std	std/sys	int sy_tty_make_ctty(int fd)	Make the terminal on FD the controlling terminal of this process, which must be a session leader without one (call sy_setsid first).	returns-neg-errno	all	std/sys/posix.cx:573
-type	SypWinsize	sys.posix	std	std/sys	typedef struct { unsigned short row, col, xpixel, ypixel; } SypWinsize	struct winsize: rows, columns, then two pixel sizes, four unsigned shorts on every target.			std/sys/posix.cx:579
-fn	sy_pty_resize	sys.posix	std	std/sys	int sy_pty_resize(int fd, int rows, int cols)	Set the window size of the terminal on FD (master or slave) to ROWS x COLS (TIOCSWINSZ); the kernel sends SIGWINCH to the terminal's foreground group when the size changes.	returns-neg-errno	all	std/sys/posix.cx:585
-fn	sy_pty_size	sys.posix	std	std/sys	int sy_pty_size(int fd, int *rows, int *cols)	The window size of the terminal on FD (TIOCGWINSZ) into *ROWS and *COLS.	returns-neg-errno	all	std/sys/posix.cx:597
-fn	sy_openat	sys.posix	std	std/sys	int sy_openat(int dfd, const char *path, int flags, int mode)	openat(2): PATH relative to directory DFD (sy_at_fdcwd() for the cwd).	returns-neg-errno	all	std/sys/posix.cx:611
-fn	sy_readlinkat	sys.posix	std	std/sys	long sy_readlinkat(int dfd, const char *rel, char *dst, long cap)		returns-neg-errno	all	std/sys/posix.cx:635
-fn	sy_openat_read_nofollow	sys.posix	std	std/sys	int sy_openat_read_nofollow(int dfd, const char *rel)	Open REL without following a final symlink.	returns-neg-errno	all	std/sys/posix.cx:656
-fn	sy_openat_dir_nofollow	sys.posix	std	std/sys	int sy_openat_dir_nofollow(int dfd, const char *name)	Open one child directory of borrowed DFD using O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC.	returns-neg-errno	all	std/sys/posix.cx:668
-fn	sy_open_dir_nofollow	sys.posix	std	std/sys	int sy_open_dir_nofollow(const char *path)	Open directory PATH without following a final symlink (O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC), normalizing trailing '/' so POSIX does not dereference a symlink before O_NOFOLLOW.	returns-neg-errno	all	std/sys/posix.cx:681
-fn	sy_linkat	sys.posix	std	std/sys	int sy_linkat(int oldd, const char *oldp, int newd, const char *newp, int flags)	linkat(2): a new hard link NEWP (in NEWD) to OLDP (in OLDD).	returns-neg-errno	all	std/sys/posix.cx:716
-fn	sy_mkdirat	sys.posix	std	std/sys	int sy_mkdirat(int dfd, const char *name, int mode)	mkdirat(2): directory NAME in DFD with MODE.	returns-neg-errno	all	std/sys/posix.cx:726
-fn	sy_unlinkat	sys.posix	std	std/sys	int sy_unlinkat(int dfd, const char *name, int dir)	unlinkat(2): remove NAME in DFD; DIR 1 removes an (empty) directory.	returns-neg-errno	all	std/sys/posix.cx:734
-fn	sy_dir_names	sys.posix	std	std/sys	int sy_dir_names(int dfd, char *out, int cap)	The entry names of the open directory DFD (without "." and ".."), each NUL-terminated, one after another in OUT.	returns-neg-errno	all	std/sys/posix.cx:746
-type	sy_tty_t	sys.posix	std	std/sys	typedef struct { unsigned char b[128]; } sy_tty_t	Terminal modes, saved and put back whole (the kernel's termios through its ioctl: TCGETS/TCSETS[F] on Linux, TIOCGETA/TIOCSETA[F] on macOS).			std/sys/posix.cx:781
-fn	sy_tty_get	sys.posix	std	std/sys	int sy_tty_get(int fd, sy_tty_t *t)	The modes of the terminal on FD into T.	returns-neg-errno	all	std/sys/posix.cx:790
-fn	sy_tty_set	sys.posix	std	std/sys	int sy_tty_set(int fd, const sy_tty_t *t, int flush)	Set the terminal on FD to T.	returns-neg-errno	all	std/sys/posix.cx:800
-fn	sy_tty_same	sys.posix	std	std/sys	int sy_tty_same(const sy_tty_t *a, const sy_tty_t *b)	1 when A and B hold the same modes.	returns-neg-errno	all	std/sys/posix.cx:806
-fn	sy_flock	sys.posix	std	std/sys	int sy_flock(int fd, int op)	flock(2) on FD: OP is 1 shared, 2 exclusive, 8 unlock, |4 not to wait.	returns-neg-errno	all	std/sys/posix.cx:933
-fn	sy_lockf	sys.posix	std	std/sys	int sy_lockf(int fd, int excl, int wait)		returns-neg-errno	all	std/sys/posix.cx:970
-fn	sy_unlockf	sys.posix	std	std/sys	int sy_unlockf(int fd)		returns-neg-errno	all	std/sys/posix.cx:972
-fn	sy_trylock_ex	sys.posix	std	std/sys	int sy_trylock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:1021
-fn	sy_unlock_ex	sys.posix	std	std/sys	int sy_unlock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:1023
-type	sy_rlimit_t	sys.posix	std	std/sys	typedef struct sy_rlimit_t	Generic POSIX resource limits (rlimit).			std/sys/posix.cx:1031
-const	SY_RLIM_CPU	sys.posix	std	std/sys	SY_RLIM_CPU = 0				std/sys/posix.cx:1034
-const	SY_RLIM_FSIZE	sys.posix	std	std/sys	SY_RLIM_FSIZE = 1				std/sys/posix.cx:1035
-const	SY_RLIM_DATA	sys.posix	std	std/sys	SY_RLIM_DATA = 2				std/sys/posix.cx:1036
-const	SY_RLIM_STACK	sys.posix	std	std/sys	SY_RLIM_STACK = 3				std/sys/posix.cx:1037
-const	SY_RLIM_CORE	sys.posix	std	std/sys	SY_RLIM_CORE = 4				std/sys/posix.cx:1038
-const	SY_RLIM_AS	sys.posix	std	std/sys	SY_RLIM_AS = 5				std/sys/posix.cx:1039
-const	SY_RLIM_NOFILE	sys.posix	std	std/sys	SY_RLIM_NOFILE = 6				std/sys/posix.cx:1040
-fn	sy_getrlimit	sys.posix	std	std/sys	int sy_getrlimit(int res, sy_rlimit_t *out)		returns-neg-errno	all	std/sys/posix.cx:1096
-fn	sy_setrlimit	sys.posix	std	std/sys	int sy_setrlimit(int res, const sy_rlimit_t *lim)	Set a resource limit; 0 or -errno.	returns-neg-errno	all	std/sys/posix.cx:1125
-fn	sy_rlimit_as	sys.posix	std	std/sys	long sy_rlimit_as(void)	Current RLIMIT_AS soft limit in bytes, -1 when unlimited (or no address-space limit on Windows), or negative -errno on syscall failure.	returns-neg-errno	all	std/sys/posix.cx:1176
-type	sy_dir_t	sys.posix	std	std/sys	typedef struct { int h; int kind; long name_n; char name[256]; } sy_dir_t				std/sys/posix.cx:1191
-fn	sy_dir_open	sys.posix	std	std/sys	int sy_dir_open(sy_dir_t *d, const char *path)	Open directory PATH for iteration with sy_dir_next.	returns-neg-errno	all	std/sys/posix.cx:1449
-fn	sy_dir_next	sys.posix	std	std/sys	int sy_dir_next(sy_dir_t *d)	The next entry of D (not "." or ".."): 1 with D->name, D->name_n and D->kind set ('f' 'd' 'l' 's' 'p' or '?'), 0 at the end, -errno otherwise (-ENAMETOOLONG: the name is over 255 bytes; the entry is s...	returns-neg-errno	all	std/sys/posix.cx:1467
-fn	sy_dir_openat	sys.posix	std	std/sys	int sy_dir_openat(sy_dir_t *d, int dfd, const char *rel, int flags)	Open directory REL for iteration, relative to the open directory DFD (sy_at_fdcwd(): the working directory), with FLAGS as sy_openat_dir of sys.fs (0, or SY_AT_NOFOLLOW: a REL that is a link is -ELOOP...	returns-neg-errno	all	std/sys/posix.cx:1481
-fn	sy_dir_next_name	sys.posix	std	std/sys	int sy_dir_next_name(sy_dir_t *d, char *name, long cap)	As sy_dir_next, with the name in the caller's NAME[0..CAP) (NUL-terminated) for names that do not fit D->name: a Windows name can be 255 UTF-16 units, up to 765 bytes of UTF-8.	returns-neg-errno	all	std/sys/posix.cx:1504
-fn	sy_dir_fd	sys.posix	std	std/sys	int sy_dir_fd(const sy_dir_t *d)	The descriptor of the directory D lists, for sy_statat, sy_openat_dir and sy_dir_openat.	returns-neg-errno	all	std/sys/posix.cx:1518
-fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	returns-neg-errno	all	std/sys/posix.cx:1524
-fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:1535
-fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:1587
-fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:1593
-fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:1638
-fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1675
-fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1681
-fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1689
-fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1700
-fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1712
-const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1728
-const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1729
-fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1736
+fn	sy_win_group_job_set	sys.posix	std	std/sys	void sy_win_group_job_set(int pg, unsigned long long job)	Windows: remember JOB (the job a child of this process runs in) as holding group PG, so sy_killpg reaches its descendants whose parents have ended; forget it before the handle is closed.	returns-neg-errno	windows	std/sys/posix.cx:437
+fn	sy_win_group_job_forget	sys.posix	std	std/sys	void sy_win_group_job_forget(unsigned long long job)		returns-neg-errno	windows	std/sys/posix.cx:438
+fn	sy_win_signal_pid	sys.posix	std	std/sys	int sy_win_signal_pid(int pid, int sig)	The signal of sy_signal for any one process on Windows (the shared part of sy_signal and sy_killpg there): 0 probes, 18 resumes, 19 to 22 suspend, 17 and 23 probe, any other signal ends it with status...	returns-neg-errno	windows	std/sys/posix.cx:443
+fn	sy_setpgid	sys.posix	std	std/sys	int sy_setpgid(int pid, int pgid)	Put process PID (0: this one) into process group PGID (0: the group whose id is PID, a new group led by it).	returns-neg-errno	all	std/sys/posix.cx:454
+fn	sy_at_fdcwd	sys.posix	std	std/sys	int sy_at_fdcwd(void)	The directory fd that means "relative to the current directory" for sy_openat/sy_linkat (-1 where these calls are unavailable).	returns-neg-errno	all	std/sys/posix.cx:462
+fn	sy_setsid	sys.posix	std	std/sys	long sy_setsid(void)	Start a new session (the caller becomes its leader, with no controlling tty).	returns-neg-errno	all	std/sys/posix.cx:466
+fn	sy_getpgid	sys.posix	std	std/sys	long sy_getpgid(int pid)	The process group of PID (0: this process), or -errno.	returns-neg-errno	all	std/sys/posix.cx:474
+fn	sy_child_subreaper	sys.posix	std	std/sys	int sy_child_subreaper(void)	Adopt orphaned descendants of this process.	returns-neg-errno	all	std/sys/posix.cx:481
+fn	sy_killpg	sys.posix	std	std/sys	int sy_killpg(int pgrp, int sig)	Send SIG to every process of group PGRP.	returns-neg-errno	all	std/sys/posix.cx:496
+fn	sy_socketpair	sys.posix	std	std/sys	int sy_socketpair(int sv[2])	A connected pair of AF_UNIX stream sockets into SV.	returns-neg-errno	all	std/sys/posix.cx:502
+fn	sy_tcgetpgrp	sys.posix	std	std/sys	long sy_tcgetpgrp(int fd)	The foreground process group of the terminal on FD, or -errno (-ENOTTY).	returns-neg-errno	all	std/sys/posix.cx:508
+fn	sy_tcsetpgrp	sys.posix	std	std/sys	int sy_tcsetpgrp(int fd, int pgrp)	Make PGRP the foreground process group of the terminal on FD.	returns-neg-errno	all	std/sys/posix.cx:516
+fn	sy_pty_open	sys.posix	std	std/sys	int sy_pty_open(int *master, char *name, int cap)	Open a new pseudo-terminal: the master side (opened read-write, not as a controlling terminal) goes to *MASTER and the slave's path ("/dev/pts/3", "/dev/ttys004") to NAME, NUL-terminated, at most CAP ...	returns-neg-errno	all	std/sys/posix.cx:532
+fn	sy_pty_slave	sys.posix	std	std/sys	int sy_pty_slave(const char *name)	Open the slave side NAME (from sy_pty_open) read-write, close-on-exec and NOT as a controlling terminal (O_NOCTTY): a host that is a session leader without a terminal keeps none, and a child started w...	returns-neg-errno	all	std/sys/posix.cx:568
+fn	sy_tty_make_ctty	sys.posix	std	std/sys	int sy_tty_make_ctty(int fd)	Make the terminal on FD the controlling terminal of this process, which must be a session leader without one (call sy_setsid first).	returns-neg-errno	all	std/sys/posix.cx:583
+type	SypWinsize	sys.posix	std	std/sys	typedef struct { unsigned short row, col, xpixel, ypixel; } SypWinsize	struct winsize: rows, columns, then two pixel sizes, four unsigned shorts on every target.			std/sys/posix.cx:589
+fn	sy_pty_resize	sys.posix	std	std/sys	int sy_pty_resize(int fd, int rows, int cols)	Set the window size of the terminal on FD (master or slave) to ROWS x COLS (TIOCSWINSZ); the kernel sends SIGWINCH to the terminal's foreground group when the size changes.	returns-neg-errno	all	std/sys/posix.cx:595
+fn	sy_pty_size	sys.posix	std	std/sys	int sy_pty_size(int fd, int *rows, int *cols)	The window size of the terminal on FD (TIOCGWINSZ) into *ROWS and *COLS.	returns-neg-errno	all	std/sys/posix.cx:607
+fn	sy_openat	sys.posix	std	std/sys	int sy_openat(int dfd, const char *path, int flags, int mode)	openat(2): PATH relative to directory DFD (sy_at_fdcwd() for the cwd).	returns-neg-errno	all	std/sys/posix.cx:621
+fn	sy_readlinkat	sys.posix	std	std/sys	long sy_readlinkat(int dfd, const char *rel, char *dst, long cap)		returns-neg-errno	all	std/sys/posix.cx:645
+fn	sy_openat_read_nofollow	sys.posix	std	std/sys	int sy_openat_read_nofollow(int dfd, const char *rel)	Open REL without following a final symlink.	returns-neg-errno	all	std/sys/posix.cx:666
+fn	sy_openat_dir_nofollow	sys.posix	std	std/sys	int sy_openat_dir_nofollow(int dfd, const char *name)	Open one child directory of borrowed DFD using O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC.	returns-neg-errno	all	std/sys/posix.cx:678
+fn	sy_open_dir_nofollow	sys.posix	std	std/sys	int sy_open_dir_nofollow(const char *path)	Open directory PATH without following a final symlink (O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC), normalizing trailing '/' so POSIX does not dereference a symlink before O_NOFOLLOW.	returns-neg-errno	all	std/sys/posix.cx:691
+fn	sy_linkat	sys.posix	std	std/sys	int sy_linkat(int oldd, const char *oldp, int newd, const char *newp, int flags)	linkat(2): a new hard link NEWP (in NEWD) to OLDP (in OLDD).	returns-neg-errno	all	std/sys/posix.cx:726
+fn	sy_mkdirat	sys.posix	std	std/sys	int sy_mkdirat(int dfd, const char *name, int mode)	mkdirat(2): directory NAME in DFD with MODE.	returns-neg-errno	all	std/sys/posix.cx:736
+fn	sy_unlinkat	sys.posix	std	std/sys	int sy_unlinkat(int dfd, const char *name, int dir)	unlinkat(2): remove NAME in DFD; DIR 1 removes an (empty) directory.	returns-neg-errno	all	std/sys/posix.cx:744
+fn	sy_dir_names	sys.posix	std	std/sys	int sy_dir_names(int dfd, char *out, int cap)	The entry names of the open directory DFD (without "." and ".."), each NUL-terminated, one after another in OUT.	returns-neg-errno	all	std/sys/posix.cx:756
+type	sy_tty_t	sys.posix	std	std/sys	typedef struct { unsigned char b[128]; } sy_tty_t	Terminal modes, saved and put back whole (the kernel's termios through its ioctl: TCGETS/TCSETS[F] on Linux, TIOCGETA/TIOCSETA[F] on macOS).			std/sys/posix.cx:791
+fn	sy_tty_get	sys.posix	std	std/sys	int sy_tty_get(int fd, sy_tty_t *t)	The modes of the terminal on FD into T.	returns-neg-errno	all	std/sys/posix.cx:800
+fn	sy_tty_set	sys.posix	std	std/sys	int sy_tty_set(int fd, const sy_tty_t *t, int flush)	Set the terminal on FD to T.	returns-neg-errno	all	std/sys/posix.cx:810
+fn	sy_tty_same	sys.posix	std	std/sys	int sy_tty_same(const sy_tty_t *a, const sy_tty_t *b)	1 when A and B hold the same modes.	returns-neg-errno	all	std/sys/posix.cx:816
+fn	sy_flock	sys.posix	std	std/sys	int sy_flock(int fd, int op)	flock(2) on FD: OP is 1 shared, 2 exclusive, 8 unlock, |4 not to wait.	returns-neg-errno	all	std/sys/posix.cx:943
+fn	sy_lockf	sys.posix	std	std/sys	int sy_lockf(int fd, int excl, int wait)		returns-neg-errno	all	std/sys/posix.cx:980
+fn	sy_unlockf	sys.posix	std	std/sys	int sy_unlockf(int fd)		returns-neg-errno	all	std/sys/posix.cx:982
+fn	sy_trylock_ex	sys.posix	std	std/sys	int sy_trylock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:1031
+fn	sy_unlock_ex	sys.posix	std	std/sys	int sy_unlock_ex(int fd)		returns-neg-errno	all	std/sys/posix.cx:1033
+type	sy_rlimit_t	sys.posix	std	std/sys	typedef struct sy_rlimit_t	Generic POSIX resource limits (rlimit).			std/sys/posix.cx:1041
+const	SY_RLIM_CPU	sys.posix	std	std/sys	SY_RLIM_CPU = 0				std/sys/posix.cx:1044
+const	SY_RLIM_FSIZE	sys.posix	std	std/sys	SY_RLIM_FSIZE = 1				std/sys/posix.cx:1045
+const	SY_RLIM_DATA	sys.posix	std	std/sys	SY_RLIM_DATA = 2				std/sys/posix.cx:1046
+const	SY_RLIM_STACK	sys.posix	std	std/sys	SY_RLIM_STACK = 3				std/sys/posix.cx:1047
+const	SY_RLIM_CORE	sys.posix	std	std/sys	SY_RLIM_CORE = 4				std/sys/posix.cx:1048
+const	SY_RLIM_AS	sys.posix	std	std/sys	SY_RLIM_AS = 5				std/sys/posix.cx:1049
+const	SY_RLIM_NOFILE	sys.posix	std	std/sys	SY_RLIM_NOFILE = 6				std/sys/posix.cx:1050
+fn	sy_getrlimit	sys.posix	std	std/sys	int sy_getrlimit(int res, sy_rlimit_t *out)		returns-neg-errno	all	std/sys/posix.cx:1106
+fn	sy_setrlimit	sys.posix	std	std/sys	int sy_setrlimit(int res, const sy_rlimit_t *lim)	Set a resource limit; 0 or -errno.	returns-neg-errno	all	std/sys/posix.cx:1135
+fn	sy_rlimit_as	sys.posix	std	std/sys	long sy_rlimit_as(void)	Current RLIMIT_AS soft limit in bytes, -1 when unlimited (or no address-space limit on Windows), or negative -errno on syscall failure.	returns-neg-errno	all	std/sys/posix.cx:1186
+type	sy_dir_t	sys.posix	std	std/sys	typedef struct { int h; int kind; long name_n; char name[256]; } sy_dir_t				std/sys/posix.cx:1201
+fn	sy_dir_open	sys.posix	std	std/sys	int sy_dir_open(sy_dir_t *d, const char *path)	Open directory PATH for iteration with sy_dir_next.	returns-neg-errno	all	std/sys/posix.cx:1459
+fn	sy_dir_next	sys.posix	std	std/sys	int sy_dir_next(sy_dir_t *d)	The next entry of D (not "." or ".."): 1 with D->name, D->name_n and D->kind set ('f' 'd' 'l' 's' 'p' or '?'), 0 at the end, -errno otherwise (-ENAMETOOLONG: the name is over 255 bytes; the entry is s...	returns-neg-errno	all	std/sys/posix.cx:1477
+fn	sy_dir_openat	sys.posix	std	std/sys	int sy_dir_openat(sy_dir_t *d, int dfd, const char *rel, int flags)	Open directory REL for iteration, relative to the open directory DFD (sy_at_fdcwd(): the working directory), with FLAGS as sy_openat_dir of sys.fs (0, or SY_AT_NOFOLLOW: a REL that is a link is -ELOOP...	returns-neg-errno	all	std/sys/posix.cx:1491
+fn	sy_dir_next_name	sys.posix	std	std/sys	int sy_dir_next_name(sy_dir_t *d, char *name, long cap)	As sy_dir_next, with the name in the caller's NAME[0..CAP) (NUL-terminated) for names that do not fit D->name: a Windows name can be 255 UTF-16 units, up to 765 bytes of UTF-8.	returns-neg-errno	all	std/sys/posix.cx:1514
+fn	sy_dir_fd	sys.posix	std	std/sys	int sy_dir_fd(const sy_dir_t *d)	The descriptor of the directory D lists, for sy_statat, sy_openat_dir and sy_dir_openat.	returns-neg-errno	all	std/sys/posix.cx:1528
+fn	sy_dir_close	sys.posix	std	std/sys	int sy_dir_close(sy_dir_t *d)	Close D.	returns-neg-errno	all	std/sys/posix.cx:1534
+fn	sy_walk_paths	sys.posix	std	std/sys	int sy_walk_paths(const char *root, int (*visit)(const char *, int, void *), void *ctx)	Visit descendants without following links.	returns-neg-errno-or-callback-status	all	std/sys/posix.cx:1545
+fn	sy_remove_all	sys.posix	std	std/sys	int sy_remove_all(const char *path)	rm -r PATH (Rust remove_dir_all; Node rm recursive).	returns-neg-errno	all	std/sys/posix.cx:1597
+fn	sy_link	sys.posix	std	std/sys	int sy_link(const char *from, const char *to)	link(2): FROM gets a second name TO.	returns-neg-errno	all	std/sys/posix.cx:1603
+fn	sy_utimes	sys.posix	std	std/sys	int sy_utimes(const char *path, long atime_s, long atime_ns, long mtime_s, long mtime_ns)	Set PATH's access and modification times (seconds + nanoseconds; follows symbolic links).	returns-neg-errno	all	std/sys/posix.cx:1648
+fn	sy_pread	sys.posix	std	std/sys	long sy_pread(int fd, void *buf, long n, int64_t off)	read at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1685
+fn	sy_pwrite	sys.posix	std	std/sys	long sy_pwrite(int fd, const void *buf, long n, int64_t off)	write at byte offset OFF without moving the file position.	returns-neg-errno	all	std/sys/posix.cx:1691
+fn	sy_fchmod	sys.posix	std	std/sys	int sy_fchmod(int fd, int mode)	Set the permission bits of the open file FD to MODE (0..07777).	returns-neg-errno	all	std/sys/posix.cx:1699
+fn	sy_umask	sys.posix	std	std/sys	int sy_umask(int mask)	Set the process file-creation mask to MASK (0..0777) and return the previous mask (0..0777), so a read is two calls: old = sy_umask(0); sy_umask(old).	returns-neg-errno	all	std/sys/posix.cx:1710
+fn	sy_chown	sys.posix	std	std/sys	int sy_chown(const char *path, int uid, int gid)	Change the owner and group of PATH (symbolic links followed).	returns-neg-errno	all	std/sys/posix.cx:1722
+const	SY_PIPE_CLOEXEC	sys.posix	std	std/sys	SY_PIPE_CLOEXEC = 1	both ends close-on-exec			std/sys/posix.cx:1738
+const	SY_PIPE_NONBLOCK	sys.posix	std	std/sys	SY_PIPE_NONBLOCK = 2	both ends O_NONBLOCK			std/sys/posix.cx:1739
+fn	sy_pipe2_sys	sys.posix	std	std/sys	int sy_pipe2_sys(int fds[2], int flags)	The pipe2 system call where the target has one (Linux): both ends created with FLAGS (SY_PIPE_CLOEXEC, SY_PIPE_NONBLOCK) applied atomically.	returns-neg-errno	all	std/sys/posix.cx:1746
 module	sys.proc	sys.proc	std	std/sys	#pragma cx use sys.proc				std/sys/proc.cx
 fn	sy_atspawn	sys.proc	std	std/sys	int sy_atspawn(void (*fn)(void))		returns-neg-errno	all	std/sys/proc.cx:164
 fn	sy_run	sys.proc	std	std/sys	int sy_run(char **argv, char *out, int cap, int *cut)		returns-neg-errno	all	std/sys/proc.cx:248
@@ -6167,17 +6328,18 @@ fn	sy_shm_anon	sys.shm	std	std/sys	int sy_shm_anon(long size, int *fd)		returns-
 fn	sy_shm_size	sys.shm	std	std/sys	int sy_shm_size(int fd, long *size)		returns-neg-errno	all	std/sys/shm.cx:157
 fn	sy_shm_unlink	sys.shm	std	std/sys	int sy_shm_unlink(const char *name)		returns-neg-errno	all	std/sys/shm.cx:167
 module	sys.sig	sys.sig	std	std/sys	#pragma cx use sys.sig				std/sys/sig.cx
-fn	sy_abort	sys.sig	std	std/sys	void sy_abort(void)		never-returns	all	std/sys/sig.cx:53
-fn	sy_sig_c99_abi	sys.sig	std	std/sys	int sy_sig_c99_abi(int signals[6], long dispositions[3])		returns-six-standard-signals-and-three-dispositions	all	std/sys/sig.cx:55
-fn	sy_sig_win_thunk	sys.sig	std	std/sys	void *sy_sig_win_thunk(void)		returns-ptr-or-null	all	std/sys/sig.cx:329
-fn	sy_service_run	sys.sig	std	std/sys	int sy_service_run(const char *name, int (*body)(void *), void *ctx, int *rc)	Run BODY(CTX) as the Windows service NAME (the process was started by the service control manager, `sc start`): blocks until the body returns, which reports the service as stopped (a nonzero result as...	returns-neg-errno	windows	std/sys/sig.cx:434
-fn	sy_sig_handle	sys.sig	std	std/sys	int sy_sig_handle(int sig, void (*fn)(int))	Run FN(sig) when SIG arrives, from the kernel or sy_raise.	returns-neg-errno	all	std/sys/sig.cx:653
-fn	sy_sig_default	sys.sig	std	std/sys	int sy_sig_default(int sig)	Give SIG its default action back.	returns-neg-errno	all	std/sys/sig.cx:668
-fn	sy_sig_ignore	sys.sig	std	std/sys	int sy_sig_ignore(int sig)	Ignore SIG (SIGPIPE: a write to a closed pipe then returns -EPIPE).	returns-neg-errno	all	std/sys/sig.cx:677
-fn	sy_sig_poll	sys.sig	std	std/sys	int sy_sig_poll(void)	Dispatch any deferred signals recorded by the Windows console control callback on the calling (main) thread.	returns-neg-errno	all	std/sys/sig.cx:710
-fn	sy_raise	sys.sig	std	std/sys	int sy_raise(int sig)	Send SIG to this process through the kernel (its handler, if any, has run when this returns, unless SIG is blocked, e.g.	returns-neg-errno	all	std/sys/sig.cx:714
-fn	sy_atexit	sys.sig	std	std/sys	int sy_atexit(void (*fn)(void))	Run FN when the program ends by returning from main or by sy_exit (last registered first, at most 32).	returns-neg-errno	all	std/sys/sig.cx:734
-fn	sy_exit	sys.sig	std	std/sys	void sy_exit(int code)	Run the sy_atexit handlers, then exit(CODE).	returns-neg-errno	all	std/sys/sig.cx:744
+type	sig_atomic_t	sys.sig	std	std/sys	typedef int sig_atomic_t	SIG_DFL and SIG_IGN come from the compiler prelude.			std/sys/sig.cx:41
+fn	sy_abort	sys.sig	std	std/sys	void sy_abort(void)		never-returns	all	std/sys/sig.cx:60
+fn	sy_sig_c99_abi	sys.sig	std	std/sys	int sy_sig_c99_abi(int signals[6], long dispositions[3])		returns-six-standard-signals-and-three-dispositions	all	std/sys/sig.cx:62
+fn	sy_sig_win_thunk	sys.sig	std	std/sys	void *sy_sig_win_thunk(void)		returns-ptr-or-null	all	std/sys/sig.cx:336
+fn	sy_service_run	sys.sig	std	std/sys	int sy_service_run(const char *name, int (*body)(void *), void *ctx, int *rc)	Run BODY(CTX) as the Windows service NAME (the process was started by the service control manager, `sc start`): blocks until the body returns, which reports the service as stopped (a nonzero result as...	returns-neg-errno	windows	std/sys/sig.cx:441
+fn	sy_sig_handle	sys.sig	std	std/sys	int sy_sig_handle(int sig, void (*fn)(int))	Run FN(sig) when SIG arrives, from the kernel or sy_raise.	returns-neg-errno	all	std/sys/sig.cx:660
+fn	sy_sig_default	sys.sig	std	std/sys	int sy_sig_default(int sig)	Give SIG its default action back.	returns-neg-errno	all	std/sys/sig.cx:675
+fn	sy_sig_ignore	sys.sig	std	std/sys	int sy_sig_ignore(int sig)	Ignore SIG (SIGPIPE: a write to a closed pipe then returns -EPIPE).	returns-neg-errno	all	std/sys/sig.cx:684
+fn	sy_sig_poll	sys.sig	std	std/sys	int sy_sig_poll(void)	Dispatch any deferred signals recorded by the Windows console control callback on the calling (main) thread.	returns-neg-errno	all	std/sys/sig.cx:717
+fn	sy_raise	sys.sig	std	std/sys	int sy_raise(int sig)	Send SIG to this process through the kernel (its handler, if any, has run when this returns, unless SIG is blocked, e.g.	returns-neg-errno	all	std/sys/sig.cx:721
+fn	sy_atexit	sys.sig	std	std/sys	int sy_atexit(void (*fn)(void))	Run FN when the program ends by returning from main or by sy_exit (last registered first, at most 32).	returns-neg-errno	all	std/sys/sig.cx:741
+fn	sy_exit	sys.sig	std	std/sys	void sy_exit(int code)	Run the sy_atexit handlers, then exit(CODE).	returns-neg-errno	all	std/sys/sig.cx:751
 module	sys.signalnums	sys.signalnums	std	std/sys	#pragma cx use sys.signalnums				std/sys/signalnums.cx
 const	sn_lnx_SIGHUP	sys.signalnums	std	std/sys	sn_lnx_SIGHUP = 1	Generated by tools/gen-signalnums.cx from std/sys/signal-targets.tsv.			std/sys/signalnums.cx:11
 const	sn_lnx_SIGINT	sys.signalnums	std	std/sys	sn_lnx_SIGINT = 2	Generated by tools/gen-signalnums.cx from std/sys/signal-targets.tsv.			std/sys/signalnums.cx:12
@@ -6958,27 +7120,27 @@ const	sn_win_x86_64_sya_pidfd_open_hi	sys.sysnums	std	std/sys	sn_win_x86_64_sya_
 const	sn_win_arm64_sya_pidfd_open_hi	sys.sysnums	std	std/sys	sn_win_arm64_sya_pidfd_open_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:731
 const	sn_fallback_sya_pidfd_open_hi	sys.sysnums	std	std/sys	sn_fallback_sya_pidfd_open_hi = 0	Generated by tools/gen-sysnums.cx from facts/sys-syscalls.tsv.			std/sys/sysnums.cx:732
 module	sys.time	sys.time	std	std/sys	#pragma cx use sys.time				std/sys/time.cx
-fn	sy_now_ms	sys.time	std	std/sys	long sy_now_ms(void)	Monotonic milliseconds from an arbitrary origin.	returns-neg-errno	all	std/sys/time.cx:127
-fn	sy_wall_s	sys.time	std	std/sys	long sy_wall_s(void)	Wall-clock seconds since the epoch, or -1.	returns-neg-errno	all	std/sys/time.cx:134
-type	sy_ts_t	sys.time	std	std/sys	typedef struct { long sec; long nsec; } sy_ts_t	A clock reading: whole seconds and nanoseconds (0..999999999).			std/sys/time.cx:141
-fn	sy_mono	sys.time	std	std/sys	int sy_mono(sy_ts_t *t)	The monotonic clock (same origin as sy_now_ms, retaining nanoseconds) into T.	returns-neg-errno	all	std/sys/time.cx:155
-fn	sy_wall	sys.time	std	std/sys	int sy_wall(sy_ts_t *t)	The wall clock (since the epoch) into T.	returns-neg-errno	all	std/sys/time.cx:158
-fn	sy_ts_ms	sys.time	std	std/sys	long sy_ts_ms(const sy_ts_t *from, const sy_ts_t *to)	TO minus FROM in milliseconds (negative when TO is earlier), rounded toward zero.	returns-neg-errno	all	std/sys/time.cx:161
-fn	sy_local_fmt	sys.time	std	std/sys	int sy_local_fmt(char *out, int cap, const char *fmt, long sec)	SEC (seconds since the epoch) as local time, formatted by strftime FMT into OUT (CAP bytes, NUL-terminated).	returns-neg-errno	all	std/sys/time.cx:171
-fn	sy_utc_fmt	sys.time	std	std/sys	int sy_utc_fmt(char *out, int cap, const char *fmt, long sec)	UTC equivalent of sy_local_fmt; never changes the process timezone.	returns-neg-errno	all	std/sys/time.cx:193
-fn	sy_wait_left	sys.time	std	std/sys	long sy_wait_left(int r, long end, long now)	The milliseconds still to wait after a system wait answered R at time NOW, when the whole wait ends at END: 0 once R says anything other than 0 (nothing yet) or END is reached.	returns-neg-errno	all	std/sys/time.cx:251
-fn	sy_sleep_ms	sys.time	std	std/sys	int sy_sleep_ms(long ms)	Sleep MS milliseconds (poll with no fds; Windows: Sleep); an interruption resumes for what is left and the whole call never runs past MS.	returns-neg-errno	all	std/sys/time.cx:379
-fn	sy_readable	sys.time	std	std/sys	int sy_readable(int fd, long ms)	Wait up to MS (negative: forever) for FD to be readable (or hung up).	returns-neg-errno	all	std/sys/time.cx:394
-fn	sy_set_mtime	sys.time	std	std/sys	int sy_set_mtime(const char *path, long sec)	Set PATH's access and modification times to SEC (whole seconds).	returns-neg-errno	all	std/sys/time.cx:505
-fn	sy_mono_ns	sys.time	std	std/sys	int64_t sy_mono_ns(void)	Monotonic nanoseconds (same origin as sy_now_ms), 64 bits wide so Windows' 32-bit long does not limit it.	returns-neg-errno	all	std/sys/time.cx:512
-type	sy_deadline_t	sys.time	std	std/sys	typedef struct { int64_t at_ns; } sy_deadline_t	A point on the monotonic clock; at_ns 0 means no deadline.			std/sys/time.cx:520
-fn	sy_deadline_never	sys.time	std	std/sys	sy_deadline_t sy_deadline_never(void)		returns-neg-errno	all	std/sys/time.cx:522
-fn	sy_deadline_in	sys.time	std	std/sys	sy_deadline_t sy_deadline_in(long ms)	MS from now; MS <= 0 gives a deadline that has already passed.	returns-neg-errno	all	std/sys/time.cx:529
-fn	sy_deadline_left	sys.time	std	std/sys	long sy_deadline_left(const sy_deadline_t *d)	Milliseconds left, rounded up: 0 once passed, -1 for no deadline.	returns-neg-errno	all	std/sys/time.cx:539
-fn	sy_deadline_passed	sys.time	std	std/sys	int sy_deadline_passed(const sy_deadline_t *d)	1 when the deadline has passed, 0 otherwise (no deadline: 0).	returns-neg-errno	all	std/sys/time.cx:551
-fn	sy_deadline_min	sys.time	std	std/sys	sy_deadline_t sy_deadline_min(const sy_deadline_t *a, const sy_deadline_t *b)	The earlier of two deadlines; a missing one (at_ns 0) yields to the other.	returns-neg-errno	all	std/sys/time.cx:557
-fn	sy_sleep_until	sys.time	std	std/sys	int sy_sleep_until(const sy_deadline_t *d)	Sleep up to D, resuming after an interruption.	returns-neg-errno	all	std/sys/time.cx:564
-fn	sy_timer_next	sys.time	std	std/sys	int sy_timer_next(const sy_deadline_t *ds, int n, long *wait_ms)	Index of the earliest of DS[0..N), with *WAIT_MS its sy_deadline_left; -1 when none has a deadline (*WAIT_MS -1); -EINVAL for a bad argument.	returns-neg-errno	all	std/sys/time.cx:576
+fn	sy_now_ms	sys.time	std	std/sys	long sy_now_ms(void)	Monotonic milliseconds from an arbitrary origin.	returns-neg-errno	all	std/sys/time.cx:120
+fn	sy_wall_s	sys.time	std	std/sys	long sy_wall_s(void)	Wall-clock seconds since the epoch, or -1.	returns-neg-errno	all	std/sys/time.cx:127
+type	sy_ts_t	sys.time	std	std/sys	typedef struct { long sec; long nsec; } sy_ts_t	A clock reading: whole seconds and nanoseconds (0..999999999).			std/sys/time.cx:134
+fn	sy_mono	sys.time	std	std/sys	int sy_mono(sy_ts_t *t)	The monotonic clock (same origin as sy_now_ms, retaining nanoseconds) into T.	returns-neg-errno	all	std/sys/time.cx:148
+fn	sy_wall	sys.time	std	std/sys	int sy_wall(sy_ts_t *t)	The wall clock (since the epoch) into T.	returns-neg-errno	all	std/sys/time.cx:151
+fn	sy_ts_ms	sys.time	std	std/sys	long sy_ts_ms(const sy_ts_t *from, const sy_ts_t *to)	TO minus FROM in milliseconds (negative when TO is earlier), rounded toward zero.	returns-neg-errno	all	std/sys/time.cx:154
+fn	sy_local_fmt	sys.time	std	std/sys	int sy_local_fmt(char *out, int cap, const char *fmt, long sec)	SEC (seconds since the epoch) as local time, formatted by strftime FMT into OUT (CAP bytes, NUL-terminated).	returns-neg-errno	all	std/sys/time.cx:164
+fn	sy_utc_fmt	sys.time	std	std/sys	int sy_utc_fmt(char *out, int cap, const char *fmt, long sec)	UTC equivalent of sy_local_fmt; never changes the process timezone.	returns-neg-errno	all	std/sys/time.cx:186
+fn	sy_wait_left	sys.time	std	std/sys	long sy_wait_left(int r, long end, long now)	The milliseconds still to wait after a system wait answered R at time NOW, when the whole wait ends at END: 0 once R says anything other than 0 (nothing yet) or END is reached.	returns-neg-errno	all	std/sys/time.cx:244
+fn	sy_sleep_ms	sys.time	std	std/sys	int sy_sleep_ms(long ms)	Sleep MS milliseconds (poll with no fds; Windows: Sleep); an interruption resumes for what is left and the whole call never runs past MS.	returns-neg-errno	all	std/sys/time.cx:372
+fn	sy_readable	sys.time	std	std/sys	int sy_readable(int fd, long ms)	Wait up to MS (negative: forever) for FD to be readable (or hung up).	returns-neg-errno	all	std/sys/time.cx:387
+fn	sy_set_mtime	sys.time	std	std/sys	int sy_set_mtime(const char *path, long sec)	Set PATH's access and modification times to SEC (whole seconds).	returns-neg-errno	all	std/sys/time.cx:498
+fn	sy_mono_ns	sys.time	std	std/sys	int64_t sy_mono_ns(void)	Monotonic nanoseconds (same origin as sy_now_ms), 64 bits wide so Windows' 32-bit long does not limit it.	returns-neg-errno	all	std/sys/time.cx:505
+type	sy_deadline_t	sys.time	std	std/sys	typedef struct { int64_t at_ns; } sy_deadline_t	A point on the monotonic clock; at_ns 0 means no deadline.			std/sys/time.cx:513
+fn	sy_deadline_never	sys.time	std	std/sys	sy_deadline_t sy_deadline_never(void)		returns-neg-errno	all	std/sys/time.cx:515
+fn	sy_deadline_in	sys.time	std	std/sys	sy_deadline_t sy_deadline_in(long ms)	MS from now; MS <= 0 gives a deadline that has already passed.	returns-neg-errno	all	std/sys/time.cx:522
+fn	sy_deadline_left	sys.time	std	std/sys	long sy_deadline_left(const sy_deadline_t *d)	Milliseconds left, rounded up: 0 once passed, -1 for no deadline.	returns-neg-errno	all	std/sys/time.cx:532
+fn	sy_deadline_passed	sys.time	std	std/sys	int sy_deadline_passed(const sy_deadline_t *d)	1 when the deadline has passed, 0 otherwise (no deadline: 0).	returns-neg-errno	all	std/sys/time.cx:544
+fn	sy_deadline_min	sys.time	std	std/sys	sy_deadline_t sy_deadline_min(const sy_deadline_t *a, const sy_deadline_t *b)	The earlier of two deadlines; a missing one (at_ns 0) yields to the other.	returns-neg-errno	all	std/sys/time.cx:550
+fn	sy_sleep_until	sys.time	std	std/sys	int sy_sleep_until(const sy_deadline_t *d)	Sleep up to D, resuming after an interruption.	returns-neg-errno	all	std/sys/time.cx:557
+fn	sy_timer_next	sys.time	std	std/sys	int sy_timer_next(const sy_deadline_t *ds, int n, long *wait_ms)	Index of the earliest of DS[0..N), with *WAIT_MS its sy_deadline_left; -1 when none has a deadline (*WAIT_MS -1); -EINVAL for a bad argument.	returns-neg-errno	all	std/sys/time.cx:569
 module	sys.tty	sys.tty	std	std/sys	#pragma cx use sys.tty				std/sys/tty.cx
 fn	sy_tty_raw	sys.tty	std	std/sys	int sy_tty_raw(sy_tty_t *t)	Turn the modes in T (filled by sy_tty_get) into raw mode as cfmakeraw does: no echo, no line editing, no signal keys, no CR/NL translation, no output processing, 8-bit characters, a read returns after...	returns-neg-errno	linux,macos	std/sys/tty.cx:74
 fn	sy_tty_size	sys.tty	std	std/sys	int sy_tty_size(int fd, int *rows, int *cols)	The size of the terminal on FD in character cells.	returns-neg-errno	linux,macos	std/sys/tty.cx:82
