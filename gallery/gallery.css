@@ -89,3 +89,4 @@ main.gallery-detail{padding-top:24px;padding-bottom:36px}
 .gallery-back{margin:0 0 16px}
 .gallery-detail .card h1{font-size:clamp(24px,4vw,34px);overflow-wrap:anywhere}
 @media (pointer:coarse){.card-share{min-height:44px}}
+.notice{border:2px solid #a15c00;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}

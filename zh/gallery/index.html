@@ -101,6 +101,7 @@ gamma</pre></figure>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">公开应用列表</a></article>
     <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">虚拟机</p><h3><a class="card-link" href="/zh/gallery/cxemu/">cxemu</a></h3><a class="card-share" href="/zh/gallery/cxemu/">分享</a></div><span class="st wip">实验</span></div>
+      <p class="notice"><strong>仅限内部使用。</strong> 仅供内部开发研究，作为我们自己替代 GitHub CI 运行机的并行方案；不是成熟产品，不建议外部用户用于产品化或商业化。</p>
       <p class="desc">虚拟机监视器，含 CPU、机器、设备和代理控制；本卡演示自检。</p>
       <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
 gallery-init.cpio: 190496 bytes

@@ -33,6 +33,13 @@ L = {
                all="全部版本", release="最新版本 %s（%s）", separator="· ", hint_tail="。点选卡片查看上下游依赖。"),
 }
 
+# Shown on a card in the accent colour, under its text.
+NOTICE = {"cxemu": dict(
+    en="For our own internal development and research only, as a parallel alternative to GitHub's CI runners. Not a mature product; not recommended for use by others in products or commercially.",
+    zh="仅供内部开发研究，作为我们自己替代 GitHub CI 运行机的并行方案；不是成熟产品，不建议外部用户用于产品化或商业化。")}
+# Cards kept next to each other: whole machines first, then the user-program category and its parts.
+ORDER = ["cxemu", "cxsimu", "cx-darwin", "cx-win32"]
+
 
 def fail(msg):
     sys.exit("build_map: " + msg)
@@ -99,6 +106,7 @@ def load(tree, released):
             items.append(dict(key=IDS.get(it["key"], it["key"]), st=p["st"], src=p["src"], needs=[IDS.get(k, k) for k in p.get("needs", [])],
                               next=fact(p["next"], where + " next") if "next" in p else None,
                               en=text(it, "en", where), zh=text(it, "zh", where)))
+        items.sort(key=lambda i: ORDER.index(i["key"]) if i["key"] in ORDER else len(ORDER))
         if items:
             where = "theme " + key
             rooms.append(dict(key=IDS.get(key, key), items=items, facts=[fact(f, where) for f in theme["pub"].get("facts", [])], en=text(theme, "en", where), zh=text(theme, "zh", where)))
@@ -146,6 +154,7 @@ summary{cursor:pointer;font:500 12px var(--display);color:var(--muted)}
 .nd b{display:block;font:600 13px var(--display);overflow-wrap:anywhere}
 .nd span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
 .nd em{display:block;font-size:12px;font-style:normal;color:var(--muted)}.nd em a{margin-right:8px}
+.nd strong{display:block;margin:6px 0;padding:6px 8px;border:1px solid #a15c00;border-radius:4px;font-size:12px;font-weight:600;line-height:1.45}
 .nd small{display:block;font:400 11px var(--display);color:var(--muted)}
 .pal.sel .nd:not(.hot):not(:target)>*{opacity:.3}.pal.sel .nd.hot,.nd:target{box-shadow:0 0 0 2px var(--accent)}
 nav a[aria-current=page]{color:var(--ink)}
@@ -240,8 +249,9 @@ def page(lang, rooms, rel, home_doc):
 
     def node(i, date):
         needs = "".join('<a href="#%s">%s</a>' % (e(k), e(names[k])) for k in i["needs"])
-        return ('<div class="nd %s" id="%s" data-needs="%s"><b>%s</b><span>%s</span>%s<small>%s%s</small></div>'
+        return ('<div class="nd %s" id="%s" data-needs="%s"><b>%s</b><span>%s</span>%s%s<small>%s%s</small></div>'
                 % (i["st"], e(i["key"]), e(" ".join(i["needs"])), e(i[lang][0]), e(i[lang][1]),
+                   '<strong>%s</strong>' % e(NOTICE[i["key"]][lang]) if i["key"] in NOTICE else "",
                    '<em>%s %s</em>' % (t["needs"], needs) if needs else "", e(date), link(i["src"])))
 
     body = []
