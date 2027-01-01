@@ -55,7 +55,7 @@
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/gallery/#progfuzz">Back to the gallery</a></p>
   <article class="card" id="progfuzz"><div class="card-head"><div><p class="kicker">Testing</p><h1>progfuzz</h1></div><span class="st ok">usable</span></div><p class="desc">Generates SQL and C cases, compares results with references, and shrinks differences.</p>
-      <figure class="shot"><figcaption>Actual generated case excerpt · cx 0.5.160</figcaption><pre class="code">create table t0(a,b,c);
+      <figure class="shot"><figcaption>Actual generated case excerpt · cx 0.5.165</figcaption><pre class="code">create table t0(a,b,c);
 insert into t0 values(-2,6,-1);
 insert into t0 values(NULL,0,6);</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; offline checks documented</dd></div><div><dt>Limits</dt><dd>Differential C runs require a trusted reference compiler.</dd></div><div><dt>Generators</dt><dd>gen sql emits SQL; gen intops emits C directly.</dd></div></dl>

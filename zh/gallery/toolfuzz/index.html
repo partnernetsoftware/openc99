@@ -55,7 +55,7 @@
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#toolfuzz">返回展厅</a></p>
   <article class="card" id="toolfuzz"><div class="card-head"><div><p class="kicker">测试</p><h1>toolfuzz</h1></div><span class="st ok">可用</span></div><p class="desc">生成可重复的 awk、sed 和 make 用例，记录崩溃、卡住和差异。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.160</figcaption><pre class="code">TOOLFUZZ tool=awk seed=21 start=0 cases=1 seeds=0 findings=0 confirmed-by-ref=0 diffs=0 setup-errors=0</pre></figure>
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">TOOLFUZZ tool=awk seed=21 start=0 cases=1 seeds=0 findings=0 confirmed-by-ref=0 diffs=0 setup-errors=0</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有可重复性检查</dd></div><div><dt>限制</dt><dd>用例受文档列出的资源限制；跳过递归 MAKE 用例。</dd></div></dl>
       <code class="try">cx build apps/cxawk/cxawk.cx -o cxawk &amp;&amp; cx apps/toolfuzz/toolfuzz.cx -- --tool awk --exe "$PWD/cxawk" --dir "$PWD/tf" --seed 21 --cases 1</code><p class="find">搜索词：随机测试 · fuzzer, random test · <a href="/zh/map/#pub-testing">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/toolfuzz/README.md">公开来源</a></article>
 </main>
