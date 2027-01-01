@@ -112,6 +112,10 @@ def load(tree, released):
             rooms.append(dict(key=IDS.get(key, key), items=items, facts=[fact(f, where) for f in theme["pub"].get("facts", [])], en=text(theme, "en", where), zh=text(theme, "zh", where)))
     if not rooms:
         fail("nothing is marked public")
+    # formal proof sits right after the compiler, where readers look for it
+    for r in [r for r in rooms if r["key"] == "proof"]:
+        rooms.remove(r)
+        rooms.insert(next((n + 1 for n, x in enumerate(rooms) if x["key"] == "compiler"), 0), r)
     keys = {i["key"] for r in rooms for i in r["items"]}
     for r in rooms:
         for i in r["items"]:
@@ -276,6 +280,9 @@ def page(lang, rooms, rel, home_doc):
         if r["key"] == "apps":
             label = "See the public application gallery" if lang == "en" else "查看公开程序展厅"
             extra = '<div class="facts-about"><a href="%s">%s</a></div>' % (gallery_href, label)
+        if r["key"] == "proof":
+            label = "Formal proof in the gallery" if lang == "en" else "展厅里的形式化证明"
+            extra = '<div class="facts-about"><a href="%s#formal-proof">%s</a></div>' % (gallery_href, label)
         body.append('<section class="rm" id="room-%s"><div class="rh"><i>%02d</i><div><h2>%s</h2><p>%s</p></div></div>\n'
                     '<details class="facts-about"><summary>%s</summary><ul>%s</ul></details>\n%s<div class="slots">%s</div></section>'
                     % (e(r["key"]), n + 1, e(r[lang][0]), e(r[lang][1]), t["about"], facts, extra, slots))
