@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Build /spec/ and /zh/spec/ from the cx repository's language specification.
 
-    python3 tools/build_spec.py SPEC.md --version v0.5.X --commit SHA
+    python3 tools/build_spec.py SPEC.md --commit SHA --released v0.5.X [--branch v0.5.Y]
 
-SPEC.md is spec/cx-language-spec.md of that release; nothing is written by hand
-here. There is no reviewed Chinese translation, so the Chinese page shows the
-English text and says so. Handles only the Markdown the file uses: headings,
+SPEC.md is spec/cx-language-spec.md of the cx commit SHA, and the clauses are
+never written by hand here. --released is the public release the import forms
+were tried with; --branch names the unreleased branch the commit is on, if any.
+The English page is the file as it is. The Chinese page adds the short guide
+below (ZH_GUIDE) and shows the same English clauses, which are authoritative;
+look at the guide again whenever CX-M changes.
+Handles only the Markdown the file uses: headings,
 paragraphs, lists, tables, fenced code, inline code and links.
 Python standard library only.
 """
@@ -82,7 +86,22 @@ def render(md, commit):
     return "\n".join(out)
 
 
-def page(lang, body, version, commit):
+ZH_GUIDE = """<h2 id="zh-guide">中文说明</h2>
+<p>这份规范分三章：<a href="#cx-l">CX-L</a> 语言与执行，<a href="#cx-m">CX-M</a> 模块、接口与根，<a href="#cx-s">CX-S</a> 安全与接口约定。下面只介绍模块部分的要点，条文以英文为准。</p>
+<h3>导入的四种写法</h3>
+<div class="table-scroll"><table><thead><tr><th>写法</th><th>使用处</th><th>带进来的名字</th></tr></thead><tbody>
+<tr><td><code>use mem.heap as heap</code></td><td><code>heap::mm_zalloc(8)</code></td><td>模块的全部公开名字，只能写在 <code>heap::</code> 后面</td></tr>
+<tr><td><code>use mem.heap::mm_zalloc</code></td><td><code>mm_zalloc(8)</code></td><td>只有这一个名字</td></tr>
+<tr><td><code>use mem.heap::mm_zalloc as heap_new</code></td><td><code>heap_new(8)</code></td><td>这一个名字，换个叫法</td></tr>
+<tr><td><code>use mem.heap</code></td><td><code>mm_zalloc(8)</code></td><td>全部公开名字，使用处看不出来自哪个模块</td></tr>
+</tbody></table></div>
+<p>每行前面写 <code>#pragma cx</code>。新代码和示例用前三种。一行只取一个名字；花括号或方括号里的列表、<code>PREFIX.*</code>、<code>MODULE::*</code> 和 <code>heap.mm_zalloc</code> 都会被拒绝。详见 <a href="#cx-m-1">CX-M-1</a>。</p>
+<h3>模块怎么找到</h3>
+<p>依次查找：使用它的单元旁边的模块；工作区 <code>cx.toml</code> 的模块表；包（<code>cx.lock</code> 锁定的和 <code>cxroot.tsv</code> 映射的 cx-pkgs 模块，两者同一层）；标准库 <code>std</code>。上一层没有才查下一层；同一层有两个不同的文件则拒绝。详见 <a href="#cx-m-2">CX-M-2</a>。</p>
+"""
+
+
+def page(lang, body, released, branch, commit):
     zh = lang == "zh"
     path = "/zh/spec/" if zh else "/spec/"
     docs = (ROOT / ("zh/docs/index.html" if zh else "docs/index.html")).read_text(encoding="utf-8")
@@ -93,10 +112,19 @@ def page(lang, body, version, commit):
     title = "cx 方言规范 · openc99" if zh else "cx dialect specification · openc99"
     h1 = "cx 方言规范" if zh else "cx dialect specification"
     source = '<a href="%s%s/spec/cx-language-spec.md"><code>spec/cx-language-spec.md</code></a>' % (BLOB, commit)
-    note = ("生成自 cx %s 的 %s（提交 <code>%s</code>）。" if zh else "Generated from %s at commit <code>%s</code>, cx %s.")
-    note = note % ((version, source, commit[:12]) if zh else (source, commit[:12], version))
     if zh:
-        note += "目前没有经过审阅的中文译本，下面是英文原文。"
+        note = "本页由 cx 仓库提交 <code>%s</code> 的 %s 生成。" % (commit[:12], source)
+        if branch:
+            note += "该提交在尚未发布的 %s 分支上；最新发布版是 %s。" % (branch, released)
+        note += ("四种导入写法已用发布版 %s 实跑过；其余条款没有逐条对照该版本检查。"
+                 "目前没有经过审阅的中文译本，中文只有下面的简要说明，条文以英文为准。") % released
+    else:
+        note = "Generated from %s at cx commit <code>%s</code>." % (source, commit[:12])
+        if branch:
+            note += " That commit is on the %s branch, which is not released; the latest release is %s." % (branch, released)
+        note += (" The four import forms have been run with the released %s; the other clauses have not been"
+                 " checked against it one by one.") % released
+    guide = ZH_GUIDE if zh else ""
     return """<!doctype html>
 <html lang="%s">
 <head>
@@ -108,6 +136,7 @@ def page(lang, body, version, commit):
 <link rel="alternate" hreflang="en" href="https://openc99.com/spec/">
 <link rel="alternate" hreflang="zh" href="https://openc99.com/zh/spec/">
 <link rel="stylesheet" href="/docs/docs.css">
+<style>.table-scroll table{min-width:38em}.table-scroll td,.table-scroll th{vertical-align:top}</style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/linkfx.css">
 <script src="/assets/linkfx.js" defer></script>
@@ -115,30 +144,31 @@ def page(lang, body, version, commit):
 <body class="pkg">
 %s
 <main class="wrap docs-pkg"><article>
-<h1>%s %s</h1>
+<h1>%s</h1>
 <p>%s</p>
-<div lang="en">
+%s<div lang="en">
 %s
 </div>
 </article></main>
 %s
 </body>
 </html>
-""" % ("zh-CN" if zh else "en", title, h1 + " " + version, path, header, h1, version, note, body, footer)
+""" % ("zh-CN" if zh else "en", title, h1, path, header, h1, note, guide, body, footer)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("spec")
-    ap.add_argument("--version", required=True)
+    ap.add_argument("--released", required=True)
+    ap.add_argument("--branch")
     ap.add_argument("--commit", required=True)
     a = ap.parse_args()
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", a.version) or not re.fullmatch(r"[0-9a-f]{7,40}", a.commit):
-        sys.exit("build_spec: bad --version or --commit")
+    if not all(re.fullmatch(r"v\d+\.\d+\.\d+", v) for v in (a.released, a.branch or a.released)) or not re.fullmatch(r"[0-9a-f]{7,40}", a.commit):
+        sys.exit("build_spec: bad --released, --branch or --commit")
     body = render(pathlib.Path(a.spec).read_text(encoding="utf-8"), a.commit)
     for lang, name in (("en", "spec/index.html"), ("zh", "zh/spec/index.html")):
         (ROOT / name).parent.mkdir(parents=True, exist_ok=True)
-        (ROOT / name).write_text(page(lang, body, a.version, a.commit), encoding="utf-8")
+        (ROOT / name).write_text(page(lang, body, a.released, a.branch, a.commit), encoding="utf-8")
         print("wrote", name)
     for tool in ("share_tags.py", "site_chrome.py"):
         subprocess.run([sys.executable, str(ROOT / "tools" / tool)], check=True)

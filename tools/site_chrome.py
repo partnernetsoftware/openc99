@@ -58,7 +58,7 @@ def where(rel):
     lang = "zh" if rel.startswith("zh/") else "en"
     path = rel[3:] if lang == "zh" else rel
     first = path.split("/")[0]
-    section = first if first in ("docs", "blog", "gallery", "map") else "home"
+    section = "docs" if first == "spec" else first if first in ("docs", "blog", "gallery", "map") else "home"
     return lang, section
 
 
