@@ -55,7 +55,7 @@
 <main class="wrap gallery-detail">
   <p class="gallery-back"><a href="/zh/gallery/#progfuzz">返回展厅</a></p>
   <article class="card" id="progfuzz"><div class="card-head"><div><p class="kicker">测试</p><h1>progfuzz</h1></div><span class="st ok">可用</span></div><p class="desc">生成 SQL 和 C 用例，与参考结果比较并缩小差异。</p>
-      <figure class="shot"><figcaption>真实生成用例节选 · cx 0.5.160</figcaption><pre class="code">create table t0(a,b,c);
+      <figure class="shot"><figcaption>真实生成用例节选 · cx 0.5.165</figcaption><pre class="code">create table t0(a,b,c);
 insert into t0 values(-2,6,-1);
 insert into t0 values(NULL,0,6);</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有离线检查</dd></div><div><dt>限制</dt><dd>C 差分运行需要可信的参考编译器。</dd></div><div><dt>生成器</dt><dd>gen sql 输出 SQL；gen intops 直接输出 C。</dd></div></dl>
