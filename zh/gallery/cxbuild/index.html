@@ -59,7 +59,7 @@
       <figure class="shot"><figcaption>真实输出节选 · cx 0.5.160</figcaption><pre class="code">target=report inputs=one two</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>内置 C 规则需要 c17；不支持目标专用变量、vpath、双冒号规则或作业服务器。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
-      <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">公开应用列表</a></article>
+      <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><p class="find">搜索词：构建、Makefile · make, build · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">公开应用列表</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ 是 <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a> 的商标。</span>

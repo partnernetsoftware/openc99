@@ -10,6 +10,7 @@ write anything if a public text or source breaks the checks below.
 Python standard library only.
 """
 import html, json, pathlib, re, subprocess, sys
+import topics
 
 SITE = "https://openc99.com"
 REPO = "partnernetsoftware/cx"
@@ -112,10 +113,9 @@ def load(tree, released):
             rooms.append(dict(key=IDS.get(key, key), items=items, facts=[fact(f, where) for f in theme["pub"].get("facts", [])], en=text(theme, "en", where), zh=text(theme, "zh", where)))
     if not rooms:
         fail("nothing is marked public")
-    # formal proof sits right after the compiler, where readers look for it
-    for r in [r for r in rooms if r["key"] == "proof"]:
-        rooms.remove(r)
-        rooms.insert(next((n + 1 for n, x in enumerate(rooms) if x["key"] == "compiler"), 0), r)
+    # the gallery uses the same topic order; rooms without a gallery section come last
+    order = [room for room, _, _ in topics.TOPICS.values()]
+    rooms.sort(key=lambda r: order.index(r["key"]) if r["key"] in order else len(order))
     keys = {i["key"] for r in rooms for i in r["items"]}
     for r in rooms:
         for i in r["items"]:
@@ -157,6 +157,7 @@ summary{cursor:pointer;font:500 12px var(--display);color:var(--muted)}
 .nd[id]{cursor:pointer}
 .nd b{display:block;font:600 13px var(--display);overflow-wrap:anywhere}
 .nd span{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+.nd i.alt{display:block;font-style:normal;font-size:12px;color:var(--muted)}
 .nd em{display:block;font-size:12px;font-style:normal;color:var(--muted)}.nd em a{margin-right:8px}
 .nd strong{display:block;margin:6px 0;padding:6px 8px;border:1px solid #a15c00;border-radius:4px;font-size:12px;font-weight:600;line-height:1.45}
 .nd small{display:block;font:400 11px var(--display);color:var(--muted)}
@@ -248,15 +249,23 @@ def page(lang, rooms, rel, home_doc):
         marker = '<span><a href="%s"' % t["path"]
         gallery = '<span><a href="%s">%s</a></span>' % (gallery_href, gallery_text)
         header = header.replace(marker, gallery + "\n    " + marker, 1)
+    gallery_href = "/gallery/" if lang == "en" else "/zh/gallery/"
+    gallery_doc = (pathlib.Path(__file__).resolve().parent.parent / gallery_href.strip("/") / "index.html").read_text(encoding="utf-8")
+    gallery_name = {m[1]: html.unescape(m[2]) for m in re.finditer(
+        r'<article class="card[^"]*" id="([a-z0-9-]+)">.*?<h3><a class="card-link" href="[^"]*">(.*?)</a>', gallery_doc, re.S)}
     names = {i["key"]: i[lang][0] for r in rooms for i in r["items"]}
     link = lambda src: '<a class="src" href="%s">%s</a>' % (e(src), t["source"])
 
     def node(i, date):
         needs = "".join('<a href="#%s">%s</a>' % (e(k), e(names[k])) for k in i["needs"])
-        return ('<div class="nd %s" id="%s" data-needs="%s"><b>%s</b><span>%s</span>%s%s<small>%s%s</small></div>'
-                % (i["st"], e(i["key"]), e(" ".join(i["needs"])), e(i[lang][0]), e(i[lang][1]),
+        other = i["zh" if lang == "en" else "en"][0]
+        words = '<i class="alt" lang="%s">%s</i>' % ("zh" if lang == "en" else "en", e(other)) if other != i[lang][0] else ""
+        cards = "".join('<a href="%s#%s">%s</a>' % (gallery_href, e(s), e(gallery_name[s])) for s in topics.gallery_of(i["key"]))
+        shown = '<em>%s %s</em>' % ("Gallery:" if lang == "en" else "展厅：", cards) if cards else ""
+        return ('<div class="nd %s" id="%s" data-needs="%s"><b>%s</b>%s<span>%s</span>%s%s%s<small>%s%s</small></div>'
+                % (i["st"], e(i["key"]), e(" ".join(i["needs"])), e(i[lang][0]), words, e(i[lang][1]),
                    '<strong>%s</strong>' % e(NOTICE[i["key"]][lang]) if i["key"] in NOTICE else "",
-                   '<em>%s %s</em>' % (t["needs"], needs) if needs else "", e(date), link(i["src"])))
+                   '<em>%s %s</em>' % (t["needs"], needs) if needs else "", shown, e(date), link(i["src"])))
 
     body = []
     for n, r in enumerate(rooms):
@@ -277,12 +286,10 @@ def page(lang, rooms, rel, home_doc):
         slots = "".join('<div class="slot %s%s"><h3>%s</h3>%s</div>' % (s, "" if cells[s] else " empty", t[s], "".join(cells[s]))
                         for s in STATES)
         extra = ""
-        if r["key"] == "apps":
-            label = "See the public application gallery" if lang == "en" else "查看公开程序展厅"
-            extra = '<div class="facts-about"><a href="%s">%s</a></div>' % (gallery_href, label)
-        if r["key"] == "proof":
-            label = "Formal proof in the gallery" if lang == "en" else "展厅里的形式化证明"
-            extra = '<div class="facts-about"><a href="%s#formal-proof">%s</a></div>' % (gallery_href, label)
+        for sid, (room, en, zh) in topics.TOPICS.items():
+            if room == r["key"]:
+                label = "%s in the gallery" % en if lang == "en" else "展厅里的" + zh
+                extra = '<div class="facts-about"><a href="%s#%s">%s</a></div>' % (gallery_href, sid, label)
         body.append('<section class="rm" id="room-%s"><div class="rh"><i>%02d</i><div><h2>%s</h2><p>%s</p></div></div>\n'
                     '<details class="facts-about"><summary>%s</summary><ul>%s</ul></details>\n%s<div class="slots">%s</div></section>'
                     % (e(r["key"]), n + 1, e(r[lang][0]), e(r[lang][1]), t["about"], facts, extra, slots))

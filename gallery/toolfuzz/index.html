@@ -57,7 +57,7 @@
   <article class="card" id="toolfuzz"><div class="card-head"><div><p class="kicker">Testing</p><h1>toolfuzz</h1></div><span class="st ok">usable</span></div><p class="desc">Generates repeatable awk, sed, and make cases and records crashes, hangs, and differences.</p>
       <figure class="shot"><figcaption>Actual output · cx 0.5.160</figcaption><pre class="code">TOOLFUZZ tool=awk seed=21 start=0 cases=1 seeds=0 findings=0 confirmed-by-ref=0 diffs=0 setup-errors=0</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable; reproducibility checks documented</dd></div><div><dt>Limits</dt><dd>Cases use documented resource limits; recursive MAKE cases are skipped.</dd></div></dl>
-      <code class="try">cx build apps/cxawk/cxawk.cx -o cxawk &amp;&amp; cx apps/toolfuzz/toolfuzz.cx -- --tool awk --exe "$PWD/cxawk" --dir "$PWD/tf" --seed 21 --cases 1</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/toolfuzz/README.md">Public source</a></article>
+      <code class="try">cx build apps/cxawk/cxawk.cx -o cxawk &amp;&amp; cx apps/toolfuzz/toolfuzz.cx -- --tool awk --exe "$PWD/cxawk" --dir "$PWD/tf" --seed 21 --cases 1</code><p class="find">Search words: fuzzer, random test · 随机测试 · <a href="/map/#pub-testing">On the map</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/toolfuzz/README.md">Public source</a></article>
 </main>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>

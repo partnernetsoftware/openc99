@@ -62,7 +62,7 @@ gallery-init.cpio: 190496 bytes
 init</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>Soft CPU selftest and initramfs build only.</dd></div></dl>
       <p class="command-label">From the cx-pkgs root</p>
-      <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
+      <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><p class="find">Search words: emulator, virtual machine, emulation · 模拟器、虚拟机、模拟 · <a href="/map/#cxemu">On the map</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
 <!-- Written by hand; tools/build_gallery_pages.py appends it to the cxemu page. -->
 <section class="explain">
 <h2 id="two">cxemu and cxsimu: a whole machine, or only the program</h2>
