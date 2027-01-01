@@ -102,7 +102,7 @@ gamma</pre></figure>
       <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
     <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">Virtual machines</p><h3><a class="card-link" href="/gallery/cxemu/">cxemu</a></h3><a class="card-share" href="/gallery/cxemu/">Share</a></div><span class="st wip">experimental</span></div>
       <p class="notice"><strong>Internal use only.</strong> For our own internal development and research only, as a parallel alternative to GitHub's CI runners. Not a mature product; not recommended for use by others in products or commercially.</p>
-      <p class="desc">Virtual machine monitor with CPU models, devices and agent control; this card shows its self-test.</p>
+      <p class="desc">Whole-machine emulation: starts a complete system inside (running only one program is cxsimu). This card runs its self-test.</p>
       <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
 gallery-init.cpio: 190496 bytes
 init</pre></figure>

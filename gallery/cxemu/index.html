@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cxemu · openc99</title>
-<meta name="description" content="Virtual machine monitor with CPU models, devices and agent control; this card shows its self-test.">
+<meta name="description" content="Whole-machine emulation: starts a complete system inside (running only one program is cxsimu). This card runs its self-test.">
 <link rel="canonical" href="https://openc99.com/gallery/cxemu/">
 <link rel="alternate" hreflang="en" href="https://openc99.com/gallery/cxemu/">
 <link rel="alternate" hreflang="zh-CN" href="https://openc99.com/zh/gallery/cxemu/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="openc99">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="cxemu · openc99">
-<meta property="og:description" content="Virtual machine monitor with CPU models, devices and agent control; this card shows its self-test.">
+<meta property="og:description" content="Whole-machine emulation: starts a complete system inside (running only one program is cxsimu). This card runs its self-test.">
 <meta property="og:url" content="https://openc99.com/gallery/cxemu/">
 <meta property="og:image" content="https://openc99.com/assets/share-gallery-en.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:image:alt" content="openc99">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="cxemu · openc99">
-<meta name="twitter:description" content="Virtual machine monitor with CPU models, devices and agent control; this card shows its self-test.">
+<meta name="twitter:description" content="Whole-machine emulation: starts a complete system inside (running only one program is cxsimu). This card runs its self-test.">
 <meta name="twitter:image" content="https://openc99.com/assets/share-gallery-en.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 440 440%22%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D.w%7Bfill:%23fff%7D%40media(prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D.w%7Bfill:%23000%7D%7D%3C/style%3E%3Crect width=%22440%22 height=%22440%22 rx=%2296%22/%3E%3Cpath d=%22M326.5 145.4A130 130 0 1 0 326.5 294.6%22 fill=%22none%22 stroke-width=%2258%22/%3E%3Crect class=%22w%22 x=%22300%22 y=%22190%22 width=%2264%22 height=%2260%22/%3E%3Ccircle class=%22w%22 cx=%22200%22 cy=%22220%22 r=%2230%22/%3E%3C/svg%3E">
@@ -56,13 +56,46 @@
   <p class="gallery-back"><a href="/gallery/#cxemu">Back to the gallery</a></p>
   <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">Virtual machines</p><h1>cxemu</h1></div><span class="st wip">experimental</span></div>
       <p class="notice"><strong>Internal use only.</strong> For our own internal development and research only, as a parallel alternative to GitHub's CI runners. Not a mature product; not recommended for use by others in products or commercially.</p>
-      <p class="desc">Virtual machine monitor with CPU models, devices and agent control; this card shows its self-test.</p>
+      <p class="desc">Whole-machine emulation: starts a complete system inside (running only one program is cxsimu). This card runs its self-test.</p>
       <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.160</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
 gallery-init.cpio: 190496 bytes
 init</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>Soft CPU selftest and initramfs build only.</dd></div></dl>
       <p class="command-label">From the cx-pkgs root</p>
       <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">Public app list</a></article>
+<!-- Written by hand; tools/build_gallery_pages.py appends it to the cxemu page. -->
+<section class="explain">
+<h2 id="two">cxemu and cxsimu: a whole machine, or only the program</h2>
+<p>Both run something made for another system or another processor. They differ in <strong>who answers when the program calls the system</strong>.</p>
+<div class="ways">
+<div class="way"><h3>cxemu</h3><p>emulates a whole machine</p><ol><li>your program</li><li>the guest's own kernel</li><li>hardware played by cxemu</li><li>host</li></ol><p>Needs a full system image and has to boot first.</p></div>
+<div class="way"><h3>cxsimu</h3><p>runs only the program (user mode)</p><ol><li>your program</li><li>our own system-call layer</li><li>the host's kernel</li></ol><p>No other system is installed or started; the idea of Wine.</p></div>
+</div>
+<p>cxsimu is so far the name of the kind, not yet a command. It is made of three tools, one for each system: cx-darwin (macOS programs), cx-windows (Windows programs) and cx-linux (Linux programs, in development). The tool reads the processor from the program file, so there are no separate 32-bit and 64-bit tools.</p>
+<h3>Which one to take</h3>
+<div class="scroll"><table><thead><tr><th scope="col">The question</th><th scope="col">Take</th></tr></thead><tbody><tr><th scope="row">Does this program give the right result on the other system?</th><td>cxsimu</td></tr><tr><th scope="row">Does it work with the real kernel, a driver, a service, an installer or a desktop?</th><td>cxemu</td></tr><tr><th scope="row">Real speed, threads, signals, signing? Is it proof for a release?</th><td>a real machine</td></tr></tbody></table></div>
+<h3>What decides the speed</h3>
+<p>Mostly whether the processors are the same, not which tool. With the same processor the code runs on the hardware (a whole machine through KVM, WHP or HVF). With another processor our software CPU, written in cx, runs it, much slower. The order follows from the design; the factors are not measured yet.</p>
+<h2 id="targets">Which architectures</h2>
+<p>The targets are six: {osx, win, lnx}, 64-bit, each on arm64 and x86_64. <strong>32-bit (x86 and arm) is not supported</strong>: cx makes no such programs, and neither tool plans to run them now.</p>
+<p>In the two tables, “works” means the path runs and “partly” that only some checks pass or it gets only part of the way. State of 2027-01-01.</p>
+<h3>cxsimu&#58; running one program</h3>
+<div class="scroll"><table><thead><tr><th scope="col">Program \ host</th><th scope="col">Linux x86_64</th><th scope="col">Linux arm64</th></tr></thead><tbody><tr><th scope="row">osx x86_64</th><td class="p">partly, cx-darwin</td><td class="n">not yet</td></tr><tr><th scope="row">osx arm64</th><td class="p">partly, software CPU, slow</td><td class="p">partly, native</td></tr><tr><th scope="row">win x86_64</th><td class="p">partly, cx-windows</td><td class="n">not yet</td></tr><tr><th scope="row">win arm64</th><td class="p">planned</td><td class="n">not yet</td></tr><tr><th scope="row">lnx x86_64</th><td>runs directly, not needed</td><td class="n">not yet</td></tr><tr><th scope="row">lnx arm64</th><td class="p">in development, cx-linux</td><td>runs directly, not needed</td></tr></tbody></table></div>
+<p>Macs and Windows as hosts of cxsimu: none yet.</p>
+<h3>cxemu&#58; starting a whole machine</h3>
+<div class="scroll"><table><thead><tr><th scope="col">Guest \ host</th><th scope="col">Linux x86_64</th><th scope="col">Linux arm64</th><th scope="col">Windows x86_64</th><th scope="col">Windows arm64</th><th scope="col">Mac arm64</th></tr></thead><tbody><tr><th scope="row">lnx x86_64</th><td class="y">works, accelerated</td><td class="y">works, software CPU</td><td class="y">works, accelerated</td><td class="y">works, software CPU</td><td class="y">works, software CPU</td></tr><tr><th scope="row">lnx arm64</th><td class="y">works, software CPU</td><td class="y">works, accelerated</td><td class="y">works, software CPU</td><td class="y">works, software CPU</td><td class="y">works, accelerated</td></tr><tr><th scope="row">win x86_64</th><td class="p">partly, accelerated</td><td class="n">not yet</td><td class="p">partly, accelerated</td><td class="n">not yet</td><td class="n">not yet</td></tr><tr><th scope="row">win arm64</th><td class="p">partly, software CPU, no desktop yet</td><td class="p">wired for KVM, not run yet</td><td class="n">not yet</td><td class="n">not yet</td><td class="p">partly, accelerated</td></tr><tr><th scope="row">osx arm64</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">partly, accelerated</td></tr><tr><th scope="row">osx x86_64</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">partly, only programs, through Rosetta inside an arm64 guest</td></tr></tbody></table></div>
+<p>macOS as a whole machine runs on Apple computers only. Intel Macs as hosts are not done yet. The evidence for each cell is in the <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxemu/prd">cxemu PRD</a>.</p>
+<h2 id="parts">The three tools of cxsimu</h2>
+<p>Run the commands at the root of cx-pkgs. <code>h.c</code> is a small C program that prints hello. The commands below were run with cx v0.5.164 on Linux x86_64.</p>
+<h3 id="darwin">cx-darwin</h3><p>Runs macOS command-line programs built by cx, on Linux x86_64 or arm64. It loads the Mach-O file itself and translates each macOS system call for Linux.</p>
+<p><strong>Today:</strong> on x86_64 Linux, osx/x86_64 passes 305 of 526 checks and osx/arm64 (software CPU) 255; most of the rest is not wired up yet. <strong>Missing:</strong> dyld, frameworks and any GUI. <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-darwin/README.md">README</a></p>
+<code class="try">cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code>
+<h3 id="windows">cx-windows</h3><p>Runs Windows x86_64 programs on Linux x86_64. The program code runs natively, and its calls into the system DLLs are answered by code written in cx.</p>
+<p><strong>Today:</strong> console programs built by cx work; windows and drawing are a first slice. A call that is not implemented ends the run with status 125, never a pretended success. <strong>Missing:</strong> a Windows kernel; arm64 programs (planned). The code still calls it <code>cx-win32</code>, so commands use that name. <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-win32/README.md">README</a></p>
+<code class="try">cx build -b win/x86_64 h.c -o h.exe &amp;&amp; cx apps/cx-win32/cx-win32.cx -- h.exe</code>
+<h3 id="linux">cx-linux</h3><p>For running arm64 Linux programs on x86_64 Linux: the software CPU runs the instructions and the host kernel answers the system calls. A Linux program for the same processor runs directly and needs no tool.</p>
+<p><strong>Today:</strong> in development and not merged yet, so there is no command to run.</p>
+</section>
 </main>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>

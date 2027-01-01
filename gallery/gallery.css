@@ -90,3 +90,23 @@ main.gallery-detail{padding-top:24px;padding-bottom:36px}
 .gallery-detail .card h1{font-size:clamp(24px,4vw,34px);overflow-wrap:anywhere}
 @media (pointer:coarse){.card-share{min-height:44px}}
 .notice{border:2px solid #a15c00;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+.explain{margin-top:28px;overflow-wrap:anywhere}
+.explain h2{font-size:clamp(20px,3vw,26px);margin:32px 0 10px}
+.explain h3{font-size:18px;margin:22px 0 8px}
+.explain p{margin:8px 0;max-width:75ch}
+.explain .ways{display:grid;gap:12px;margin:14px 0}
+.explain .way{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.explain .way h3{margin:0}
+.explain .way ol{list-style:none;padding:0;margin:8px 0}
+.explain .way li{border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin-top:4px;text-align:center;font-size:14px}
+.explain .way li:nth-child(2){border-color:var(--accent);font-weight:600}
+@media (min-width:700px){.explain .ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.explain .scroll{overflow-x:auto;margin:10px 0}
+.explain table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface);overflow-wrap:normal}
+.explain th,.explain td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.explain tbody th{font-weight:600}
+.explain td{min-width:7em}
+.explain td.y{border-left:4px solid var(--ok)}
+.explain td.p{border-left:4px solid #a15c00}
+.explain td.n{color:var(--muted)}
+.explain code.try{display:block;margin:8px 0}
