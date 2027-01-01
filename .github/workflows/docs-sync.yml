@@ -55,7 +55,8 @@ jobs:
           timeout 88s sh ../cx.com -run tools/gen-api-docs.cx -- --write
           cd ..
           timeout 88s sh ./cx.com tools/build_docs.cx -- .cx-pkgs "$(git -C .cx-pkgs rev-parse HEAD)" \
-            .cx-src "$(git -C .cx-src rev-parse HEAD)"
+            .cx-src "$(git -C .cx-src rev-parse HEAD)" \
+            "$(sh ./cx.com --version | awk '{print $2}')"
       - name: Add share tags to the generated pages
         run: python3 tools/share_tags.py
       - name: Add the shared header and footer to the generated pages

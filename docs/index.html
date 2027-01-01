@@ -52,7 +52,7 @@
 <main>
 <section class="search-hero"><div class="wrap">
   <h1>cx API reference</h1>
-  <p>Every function, type and constant in the base built into cx.com, the core library <code>std/</code> and the extension packages <code>pkgs/</code> of cx-pkgs. Each layer builds on the ones below it. Generated from the source comments; the search runs in this page.</p>
+  <p>Every function, type and constant in the base built into cx.com, the core library <code>std/</code> and the extension packages <code>pkgs/</code> of cx-pkgs. Each layer builds on the ones below it. Generated from the source comments; the search runs in this page. Programs that import <code>std/</code> or <code>pkgs/</code> modules are run from a cx-pkgs checkout, where <code>cxroot.tsv</code> finds them.</p>
   <div class="layers l5" aria-label="Layers">
     <div><b>apps · pkgs</b><span>Packages from cx-pkgs, imported with <code>#pragma cx use</code>.</span></div><div class="arr" aria-hidden="true">→</div>
     <div><b>std</b><span>Core library in cx-pkgs: sys, mem, text, core, stream, safe.</span></div><div class="arr" aria-hidden="true">→</div>
@@ -85,10 +85,10 @@
   <div class="browse" id="browse"></div>
 </div>
 </main>
-<footer class="foot"><div class="wrap" id="foot">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/docs/api">cx-pkgs docs/api</a>. Search runs locally with <a href="/docs/vendor/LICENSE-sql.js.txt">sql.js</a> (SQLite in WebAssembly, MIT).</div></footer>
+<footer class="foot"><div class="wrap" id="foot">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a>. Search runs locally with <a href="/docs/vendor/LICENSE-sql.js.txt">sql.js</a> (SQLite in WebAssembly, MIT).</div></footer>
 <script src="/docs/vendor/sql-wasm.js"></script>
 <script src="/docs/docs.js"
-  data-t-count="{n} results · {ms} ms · {engine}" data-t-more="Showing the first {n}. Narrow the search to see the rest." data-t-base="Base (built into cx.com)" data-t-std="Core library (std)" data-t-pkgs="Extension packages (pkgs)" data-t-mods="{n} modules" data-t-mod1="{n} module" data-t-fn1="{n} function" data-t-fns="{n} functions" data-t-built="Built from cx-pkgs {commit}: {rows} symbols, {pages} packages."></script>
+  data-t-count="{n} results · {ms} ms · {engine}" data-t-more="Showing the first {n}. Narrow the search to see the rest." data-t-base="Base (built into cx.com)" data-t-std="Core library (std)" data-t-pkgs="Extension packages (pkgs)" data-t-mods="{n} modules" data-t-mod1="{n} module" data-t-fn1="{n} function" data-t-fns="{n} functions" data-t-built="Made from cx-pkgs {commit} with cx {cx}: {rows} symbols, {pages} packages."></script>
 <footer><div class="wrap">
   <span>openc99™ is a trademark of <a href="https://partnernetsoftware.com">Partnernet Software Pty Ltd</a>.</span>
   <span><a href="https://github.com/partnernetsoftware/openc99">Website source</a> · MIT OR Apache-2.0 · <a href="https://github.com/partnernetsoftware/cx-pkgs">cx-pkgs</a> · <a href="https://github.com/partnernetsoftware/cx/releases/latest">Get cx.com</a></span>

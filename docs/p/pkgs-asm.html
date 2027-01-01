@@ -75,7 +75,7 @@
 </ul></nav>
 <article>
 <h1>asm — <code>pkgs/asm</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/README.md"><code>pkgs/asm/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/README.md"><code>pkgs/asm/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#asma64asm"><code>asm.a64asm</code></a></td><td><code>#pragma cx use asm.a64asm</code></td><td>0.1.0</td><td>-</td><td>-</td><td>AArch64 assembler: one line to an instruction word (crypto, NEON, integer basics)</td></tr>
 <tr><td><a href="#asma64dis"><code>asm.a64dis</code></a></td><td><code>#pragma cx use asm.a64dis</code></td><td>0.1.0</td><td>-</td><td>-</td><td>AArch64 instruction decoder to assembler text (base integer, LSE, scalar FP, system)</td></tr>
@@ -85,7 +85,7 @@
 <tr><td><a href="#asmx86dis"><code>asm.x86dis</code></a></td><td><code>#pragma cx use asm.x86dis</code></td><td>0.1.0</td><td>-</td><td>-</td><td>x86_64 instruction decoder to Intel-syntax text (integer, x87, SSE, AES/SHA/PCLMUL subset)</td></tr>
 </tbody></table></div>
 <h2 id="asma64asm">asm.a64asm</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/a64asm.cx"><code>pkgs/asm/a64asm.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/a64asm.cx"><code>pkgs/asm/a64asm.cx</code></a></p>
 <p>AArch64 assembler: one line to an instruction word (crypto, NEON, integer basics)</p>
 <p>asm.a64asm: AArch64 assembler for one line of the text asm.a64dis prints (llvm-objdump spelling).</p>
 <p>  int aa_assemble(const char *line, unsigned long long pc, unsigned *word)</p>
@@ -98,15 +98,17 @@ row is a mnemonic, an operand pattern (%N register at bit N, %iP:W / %sP:W unsig
 immediate, %uP:W load/store-scaled unsigned immediate, %bP:W branch offset in words, %aP:W
 page and %dP:W byte PC-relative addresses, %+k the register k after the first) and a base word.</p>
 <h3 id="aa_assemble"><a class="self" href="#aa_assemble">aa_assemble</a></h3>
+<pre class="code use"><code>#pragma cx use asm.a64asm as a64asm
+#pragma cx use asm.a64asm::aa_assemble</code></pre>
 <pre class="code"><code>int aa_assemble(const char *line, unsigned long long pc, unsigned *word)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/a64asm.cx#L702">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/a64asm.cx#L702">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="aa_row"><td><code>aa_row</code></td><td>type</td><td><code>typedef struct aa_row { const char *mn, *pat; unsigned base; int flags; } aa_row</code></td><td>flags: 1 copy Rn into Rm (mov v), 2 Rd may be sp, 4 Rn may be sp, 8 only with sp (mov x, sp)</td></tr>
 </tbody></table></div>
 <h2 id="asma64dis">asm.a64dis</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/a64dis.cx"><code>pkgs/asm/a64dis.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/a64dis.cx"><code>pkgs/asm/a64dis.cx</code></a></p>
 <p>AArch64 instruction decoder to assembler text (base integer, LSE, scalar FP, system)</p>
 <p>asm.a64dis: AArch64 (A64) instruction decoder to assembler text, llvm-objdump spelling.</p>
 <p>  int da_decode(unsigned w, unsigned long long pc, char *out, long cap)</p>
@@ -118,15 +120,17 @@ disassembly&quot; conditions. Covered: the base integer set including LSE atomic
 pair/register/literal loads and stores, scalar floating point, and the system hints.
 AdvSIMD / SVE words are reported as not recognised, never guessed.</p>
 <h3 id="da_decode"><a class="self" href="#da_decode">da_decode</a></h3>
+<pre class="code use"><code>#pragma cx use asm.a64dis as a64dis
+#pragma cx use asm.a64dis::da_decode</code></pre>
 <pre class="code"><code>int da_decode(unsigned w, unsigned long long pc, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/a64dis.cx#L884">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/a64dis.cx#L884">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="da_out"><td><code>da_out</code></td><td>type</td><td><code>typedef struct da_out { char *o; long cap; } da_out</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="asma64simd">asm.a64simd</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/a64simd.cx"><code>pkgs/asm/a64simd.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/a64simd.cx"><code>pkgs/asm/a64simd.cx</code></a></p>
 <p>AArch64 AdvSIMD (NEON) and crypto-extension decoder used by asm.a64dis</p>
 <p>asm.a64simd: AArch64 Advanced SIMD (NEON) and crypto-extension decoding, llvm-objdump spelling.</p>
 <p>  int ds_decode(unsigned w, unsigned long long pc, char *out)</p>
@@ -136,11 +140,13 @@ table lookup, shift by immediate, modified immediate, by-element, load/store str
 copies of the common operations, and the AES, SHA-1, SHA-256, SHA-512, SHA-3, SM3, SM4, PMULL
 and CRC-less crypto groups. Called by asm.a64dis for words in the SIMD encoding space.</p>
 <h3 id="ds_decode"><a class="self" href="#ds_decode">ds_decode</a></h3>
+<pre class="code use"><code>#pragma cx use asm.a64simd as a64simd
+#pragma cx use asm.a64simd::ds_decode</code></pre>
 <pre class="code"><code>int ds_decode(unsigned w, unsigned long long pc, char *o)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/a64simd.cx#L611">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/a64simd.cx#L611">source</a></p>
 <h2 id="asmobjscan">asm.objscan</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/objscan.cx"><code>pkgs/asm/objscan.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/objscan.cx"><code>pkgs/asm/objscan.cx</code></a></p>
 <p>Code regions, entry and symbols of ELF64, Mach-O and PE32+ images, bounds checked</p>
 <p>asm.objscan: locate the code in ELF64, Mach-O (thin or fat) and PE32+ executables and objects.</p>
 <p>  int dob_open(dob_img *im, const unsigned char *b, long n, int want_arch, const char **err)</p>
@@ -151,18 +157,24 @@ entry point when the segment holds the file headers), and a sorted symbol table 
 against <code>n</code>; a malformed header gives a nonzero return and a message in *err, never a read
 outside the buffer. Symbol names are read from the file buffer, which must stay alive.</p>
 <h3 id="dob_close"><a class="self" href="#dob_close">dob_close</a></h3>
+<pre class="code use"><code>#pragma cx use asm.objscan as objscan
+#pragma cx use asm.objscan::dob_close</code></pre>
 <pre class="code"><code>void dob_close(dob_img *im)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/objscan.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/objscan.cx#L80">source</a></p>
 <h3 id="dob_sym_at"><a class="self" href="#dob_sym_at">dob_sym_at</a></h3>
+<pre class="code use"><code>#pragma cx use asm.objscan as objscan
+#pragma cx use asm.objscan::dob_sym_at</code></pre>
 <pre class="code"><code>const char *dob_sym_at(const dob_img *im, unsigned long long addr, unsigned long long *delta)
 </code></pre>
 <p>symbol whose range holds addr (or the nearest lower one for unsized symbols); NULL if none</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/objscan.cx#L86">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/objscan.cx#L86">source</a></p>
 <h3 id="dob_open"><a class="self" href="#dob_open">dob_open</a></h3>
+<pre class="code use"><code>#pragma cx use asm.objscan as objscan
+#pragma cx use asm.objscan::dob_open</code></pre>
 <pre class="code"><code>int dob_open(dob_img *im, const unsigned char *b, long n, int want_arch, const char **err)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/objscan.cx#L252">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/objscan.cx#L252">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="dob_region"><td><code>dob_region</code></td><td>type</td><td><code>typedef struct dob_region</code></td><td></td></tr>
@@ -170,7 +182,7 @@ outside the buffer. Symbol names are read from the file buffer, which must stay 
 <tr id="dob_img"><td><code>dob_img</code></td><td>type</td><td><code>typedef struct dob_img</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="asmx86asm">asm.x86asm</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/x86asm.cx"><code>pkgs/asm/x86asm.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/x86asm.cx"><code>pkgs/asm/x86asm.cx</code></a></p>
 <p>x86_64 assembler: one Intel-syntax line to bytes (integer, SSE, AES/SHA/PCLMUL, VEX)</p>
 <p>asm.x86asm: x86_64 assembler for one Intel-syntax line (the spelling asm.x86dis prints).</p>
 <p>  long ax_assemble(const char *line, unsigned long long addr, unsigned char *out, long cap)</p>
@@ -184,9 +196,11 @@ shuffles, AES-NI, PCLMULQDQ, SHA-NI, crc32, popcnt/tzcnt/lzcnt, and VEX encoding
 VAES, VPCLMULQDQ, some FMA) derived from the same table. Output is the shortest ordinary form
 (what a normal assembler emits); the tests check it by decoding it again with asm.x86dis.</p>
 <h3 id="ax_assemble"><a class="self" href="#ax_assemble">ax_assemble</a></h3>
+<pre class="code use"><code>#pragma cx use asm.x86asm as x86asm
+#pragma cx use asm.x86asm::ax_assemble</code></pre>
 <pre class="code"><code>long ax_assemble(const char *line, unsigned long long addr, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/x86asm.cx#L681">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/x86asm.cx#L681">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ax_op"><td><code>ax_op</code></td><td>type</td><td><code>typedef struct ax_op</code></td><td></td></tr>
@@ -194,7 +208,7 @@ VAES, VPCLMULQDQ, some FMA) derived from the same table. Output is the shortest 
 <tr id="ax_row"><td><code>ax_row</code></td><td>type</td><td><code>typedef struct ax_row</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="asmx86dis">asm.x86dis</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/x86dis.cx"><code>pkgs/asm/x86dis.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/x86dis.cx"><code>pkgs/asm/x86dis.cx</code></a></p>
 <p>x86_64 instruction decoder to Intel-syntax text (integer, x87, SSE, AES/SHA/PCLMUL subset)</p>
 <p>asm.x86dis: x86_64 instruction decoder to Intel-syntax text (objdump -M intel spelling).</p>
 <p>  long dx_decode(const unsigned char *b, long n, unsigned long long addr, char *out, long cap)</p>
@@ -208,9 +222,11 @@ fences) and legacy-SSE/SSE2 scalar+packed moves and arithmetic, the 66 0F 38/3A
 AES/PCLMUL/SHA/SSSE3/SSE4 subset, and VEX (AVX/AVX2/BMI) for the common integer and byte
 compare / shuffle forms. Anything else is reported as not recognised, never guessed.</p>
 <h3 id="dx_decode"><a class="self" href="#dx_decode">dx_decode</a></h3>
+<pre class="code use"><code>#pragma cx use asm.x86dis as x86dis
+#pragma cx use asm.x86dis::dx_decode</code></pre>
 <pre class="code"><code>long dx_decode(const unsigned char *b, long n, unsigned long long addr, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/asm/x86dis.cx#L1249">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/asm/x86dis.cx#L1249">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="dx_ctx"><td><code>dx_ctx</code></td><td>type</td><td><code>typedef struct dx_ctx</code></td><td></td></tr>
@@ -219,7 +235,7 @@ compare / shuffle forms. Anything else is reported as not recognised, never gues
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/docs/api">cx-pkgs docs/api</a> at <code>feb19f178a6b</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>1864c0e349fa</code> with cx 0.5.165. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
