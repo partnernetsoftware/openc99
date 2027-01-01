@@ -109,6 +109,9 @@ table.sf td:first-child,td.rowh{font-weight:500}
 table.cmp{min-width:640px}
 table.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .h2b{margin-top:44px}
+.h3f{font-size:16px;margin:32px 0 8px}
+table.mf{min-width:640px}
+table.mf td{font-size:14px;vertical-align:top}
 </style>
 <link rel="stylesheet" href="/assets/linkfx.css">
 <script src="/assets/linkfx.js" defer></script>
@@ -223,6 +226,18 @@ hello from cx</pre>
     <div class="fact"><h3>规定无环</h3><p>模块图必须无环。<code>cx check</code> 校验模块图、符号可见性和分层规则，不生成二进制文件。</p></div>
     <div class="fact"><h3>锁定依赖</h3><p><code>cx.toml</code> 和 <code>cx.lock</code> 解析 cx-pkgs 中的包，并用 SHA-256 校验锁定。<code>cx pkg fetch</code>、<code>check</code> 和 <code>update</code> 负责管理。</p></div>
   </div>
+  <h3 class="h3f">四种导入写法</h3>
+  <p class="sub">下面每一行都在 cx-pkgs 检出目录里用 cx 0.5.165 跑过，<code>mem.heap</code> 就在那里。</p>
+  <div class="table-scroll"><table class="mf">
+    <thead><tr><th>导入行</th><th>调用</th><th>调用处能看出什么</th></tr></thead>
+    <tbody>
+      <tr><td><code>#pragma cx use mem.heap as heap</code></td><td><code>heap::mm_zalloc(8)</code></td><td>每次调用都写明模块。</td></tr>
+      <tr><td><code>#pragma cx use mem.heap::mm_zalloc</code></td><td><code>mm_zalloc(8)</code></td><td>来源写在导入行里，一行一个名字。</td></tr>
+      <tr><td><code>#pragma cx use mem.heap::mm_zalloc as heap_new</code></td><td><code>heap_new(8)</code></td><td>用自己取的名字，来源写在导入行里。</td></tr>
+      <tr><td><code>#pragma cx use mem.heap</code></td><td><code>mm_zalloc(8)</code></td><td>看不出来源。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note cross">模块导出的函数、类型、枚举常量和列明的宏都可以按名字导入，一行一个。不接受方括号或花括号列表、<code>PREFIX.*</code>、<code>MOD::*</code>，也不能用点代替 <code>::</code>。</p>
 </div></section>
 
 <section class="block" id="safety"><div class="wrap">

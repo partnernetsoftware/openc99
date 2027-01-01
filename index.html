@@ -109,6 +109,9 @@ table.sf td:first-child,td.rowh{font-weight:500}
 table.cmp{min-width:640px}
 table.cmp td:nth-child(2){background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .h2b{margin-top:44px}
+.h3f{font-size:16px;margin:32px 0 8px}
+table.mf{min-width:640px}
+table.mf td{font-size:14px;vertical-align:top}
 </style>
 <link rel="stylesheet" href="/assets/linkfx.css">
 <script src="/assets/linkfx.js" defer></script>
@@ -223,6 +226,18 @@ hello from cx</pre>
     <div class="fact"><h3>Acyclic by rule</h3><p>The module graph must be acyclic. <code>cx check</code> validates the graph, symbol visibility and layer rules without producing a binary.</p></div>
     <div class="fact"><h3>Locked dependencies</h3><p><code>cx.toml</code> and <code>cx.lock</code> resolve packages from cx-pkgs with SHA-256 lock verification. <code>cx pkg fetch</code>, <code>check</code> and <code>update</code> manage them.</p></div>
   </div>
+  <h3 class="h3f">Four ways to import</h3>
+  <p class="sub">Each line below was run with cx 0.5.165 from a cx-pkgs checkout, which is where <code>mem.heap</code> is found.</p>
+  <div class="table-scroll"><table class="mf">
+    <thead><tr><th>Import line</th><th>Call</th><th>What the call shows</th></tr></thead>
+    <tbody>
+      <tr><td><code>#pragma cx use mem.heap as heap</code></td><td><code>heap::mm_zalloc(8)</code></td><td>The module, at every call.</td></tr>
+      <tr><td><code>#pragma cx use mem.heap::mm_zalloc</code></td><td><code>mm_zalloc(8)</code></td><td>The origin is in the import line, one name per line.</td></tr>
+      <tr><td><code>#pragma cx use mem.heap::mm_zalloc as heap_new</code></td><td><code>heap_new(8)</code></td><td>A name of your choice, tied to its origin in the import line.</td></tr>
+      <tr><td><code>#pragma cx use mem.heap</code></td><td><code>mm_zalloc(8)</code></td><td>Nothing: the origin cannot be seen.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note cross">Functions, types, enum constants and listed macros that a module exports can be taken by name, one per line. Lists in brackets or braces, <code>PREFIX.*</code>, <code>MOD::*</code> and a dot in place of <code>::</code> are not accepted.</p>
 </div></section>
 
 <section class="block" id="safety"><div class="wrap">
