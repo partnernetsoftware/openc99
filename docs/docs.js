@@ -29,6 +29,14 @@
     return page + '#' + slug(r.kind === 'module' ? r.module : r.name);
   }
 
+  /* the two lines a program copies to take a function from its module */
+  var KW = ' auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while ';
+  function useLines(m, n) {
+    var a = m.split('.').pop();
+    if (KW.indexOf(' ' + a + ' ') >= 0) a += '_mod';
+    return '#pragma cx use ' + m + ' as ' + a + '\n#pragma cx use ' + m + '::' + n;
+  }
+
   function parse(text) {
     var lines = text.split('\n'), head = lines[0].split('\t'), out = [];
     for (var i = 1; i < lines.length; i++) {
@@ -113,12 +121,13 @@
     var ms = (performance.now() - t).toFixed(1);
     stat.innerHTML = T('count', { n: '<b>' + res.total + '</b>', ms: ms, engine: DB ? 'sql.js' : 'JS' });
     list.innerHTML = res.rows.map(function (r) {
+      var use = r.kind === 'fn' && r.layer !== 'base' && r.module.indexOf('.') > 0 ? '<pre class="use"><code>' + esc(useLines(r.module, r.name)) + '</code></pre>' : '';
       return '<li><a href="' + esc(href(r)) + '"><div class="r-head"><span class="r-name">' + mark(r.name, tk[0] || '') +
         '</span><span class="chip k-' + r.kind + '">' + r.kind + '</span>' +
         (r.kind === 'module' ? '' : '<span class="chip">' + esc(r.module) + '</span>') +
         '<span class="chip">' + esc(r.layer) + '</span></div>' +
         (r.sig ? '<div class="r-sig">' + esc(r.sig) + '</div>' : '') +
-        (r.summary ? '<div class="r-sum">' + esc(r.summary) + '</div>' : '') + '</a></li>';
+        (r.summary ? '<div class="r-sum">' + esc(r.summary) + '</div>' : '') + '</a>' + use + '</li>';
     }).join('');
     list.hidden = !res.rows.length;
     empty.hidden = !!res.rows.length;
@@ -185,7 +194,7 @@
       var a = document.activeElement;
       if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(a.tagName)) { e.preventDefault(); q.focus(); q.select(); return; }
       if (a !== q) return;
-      var links = list.querySelectorAll('a');
+      var links = list.querySelectorAll('li > a');
       if (e.key === 'Escape') { q.value = state.q = ''; syncUrl(); run(); return; }
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         if (!links.length) return;
@@ -204,7 +213,7 @@
     if (!f[0]) return;
     var p = document.createElement('p');
     p.style.margin = '6px 0 0';
-    p.innerHTML = esc(T('built', { commit: f[0].slice(0, 12), rows: f[3], pages: f[1] }))
+    p.innerHTML = esc(T('built', { commit: f[0].slice(0, 12), cx: f[4] || '?', rows: f[3], pages: f[1] }))
       .replace(esc(f[0].slice(0, 12)), '<a href="https://github.com/partnernetsoftware/cx-pkgs/commit/' + esc(f[0]) + '"><code>' + esc(f[0].slice(0, 12)) + '</code></a>');
     $('foot').appendChild(p);
   }

@@ -1,6 +1,6 @@
 /* tools/build_docs.cx -- build openc99.com/docs data and package pages from cx-pkgs docs/api.
  *
- *   cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit>
+ *   cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit> [<cx checkout> <cx commit>] <cx version>
  *
  * Run from the openc99 repository root. Reads <cx-pkgs>/docs/api/index.tsv and every
  * <cx-pkgs>/docs/api/<layer>/<pkg>.md (generated there by tools/gen-api-docs.cx) and writes:
@@ -21,7 +21,7 @@
 
 typedef struct { char *p; size_t n, cap; } Buf;
 
-static const char *pkgs_root, *commit;
+static const char *pkgs_root, *commit, *cx_version;
 static char *mds[MAXPAGES];
 static int nmds;
 static char *written[MAXPAGES + 8];
@@ -212,7 +212,23 @@ static int render(const char *md_path, const char *layer, const char *pkg, int *
 }
 
 /* Renders Markdown text (owned, freed here) to docs/p/<layer>-<pkg>.html. */
+/* The two lines a program copies to take NAME from MODULE. A C keyword gets "_mod". */
+static void use_lines(Buf *b, const char *module, const char *name) {
+    static const char *kw = " auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while ";
+    const char *alias = strrchr(module, '.');
+    char probe[64];
+    alias = alias ? alias + 1 : module;
+    snprintf(probe, sizeof probe, " %s ", alias);
+    bs(b, "<pre class=\"code use\"><code>#pragma cx use "); besc(b, module, strlen(module));
+    bs(b, " as "); besc(b, alias, strlen(alias));
+    if (strstr(kw, probe)) bs(b, "_mod");
+    bs(b, "\n#pragma cx use "); besc(b, module, strlen(module));
+    bs(b, "::"); besc(b, name, strlen(name));
+    bs(b, "</code></pre>\n");
+}
+
 static int render_src(char *src, const char *layer, const char *pkg, int *nfn) {
+    const char *module = 0;
     /* lines */
     int nl = 0, cap = 1024;
     char **L = malloc(sizeof(char *) * cap);
@@ -256,6 +272,7 @@ static int render_src(char *src, const char *layer, const char *pkg, int *nfn) {
             Buf id = {0};
             slug(&id, t, strlen(t));
             if (!h3) {
+                module = strchr(t, '.') && strcmp(layer, "base") ? t : 0;
                 if (h2open) bs(&toc, "</ul></li>\n");
                 bs(&toc, "<li><a href=\"#"); bs(&toc, id.p ? id.p : ""); bs(&toc, "\">");
                 besc(&toc, t, strlen(t)); bs(&toc, "</a><ul>\n");
@@ -270,6 +287,7 @@ static int render_src(char *src, const char *layer, const char *pkg, int *nfn) {
             besc(&body, t, strlen(t));
             if (h3 && strcmp(t, "Constants and types")) bs(&body, "</a>");
             bs(&body, h3 ? "</h3>\n" : "</h2>\n");
+            if (h3 && module && strcmp(t, "Constants and types")) use_lines(&body, module, t);
             free(id.p);
             continue;
         }
@@ -324,11 +342,13 @@ static int render_src(char *src, const char *layer, const char *pkg, int *nfn) {
     bs(&page, "</article>\n</div>\n</main>\n<footer class=\"foot\"><div class=\"wrap\">");
     if (foot_html) bs(&page, foot_html);
     else {
-        bs(&page, "Generated from <a href=\"https://github.com/partnernetsoftware/cx-pkgs/tree/");
+        bs(&page, "Generated from <a href=\"https://github.com/partnernetsoftware/cx-pkgs/blob/");
         bs(&page, commit);
-        bs(&page, "/docs/api\">cx-pkgs docs/api</a> at <code>");
+        bs(&page, "/tools/gen-api-docs.cx\">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>");
         bput(&page, commit, strlen(commit) > 12 ? 12 : strlen(commit));
-        bs(&page, "</code>. Edit the source comments in cx-pkgs, not this page.");
+        bs(&page, "</code> with cx ");
+        besc(&page, cx_version, strlen(cx_version));
+        bs(&page, ". Edit the source comments in cx-pkgs, not this page.");
     }
     bs(&page, "</div></footer>\n"
               "<script>\n/* mark the current symbol in the sidebar; / focuses the header search */\n"
@@ -566,12 +586,13 @@ static int gen_base(Buf *ix, const char *index, int *pages, int *fns) {
 static int cmp_str(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
 
 int main(int argc, char **argv) {
-    if (argc != 3 && argc != 5) {
-        fprintf(stderr, "usage: cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit> [<cx checkout> <cx commit>]\n");
+    if (argc != 4 && argc != 6) {
+        fprintf(stderr, "usage: cx tools/build_docs.cx -- <cx-pkgs checkout> <cx-pkgs commit> [<cx checkout> <cx commit>] <cx version>\n");
         return 2;
     }
     pkgs_root = argv[1];
     commit = argv[2];
+    cx_version = argv[argc - 1];
     for (const char *c = commit; *c; c++)
         if (!((*c >= '0' && *c <= '9') || (*c >= 'a' && *c <= 'f'))) return fail(commit, "commit-not-hex");
     if (strlen(commit) < 7) return fail(commit, "commit-too-short");
@@ -603,7 +624,7 @@ int main(int argc, char **argv) {
         pages++;
     }
     if (!pages) return fail(api, "no-pages");
-    if (argc == 5) {
+    if (argc == 6) {
         cx_root = argv[3];
         cx_commit = argv[4];
         for (const char *c = cx_commit; *c; c++)
@@ -617,7 +638,7 @@ int main(int argc, char **argv) {
     long rows = 0;
     for (size_t i = 0; i < ixn; i++) rows += index[i] == '\n';
     char meta[512];
-    int mn = snprintf(meta, sizeof meta, "commit\tpages\tfunctions\trows\n%s\t%d\t%d\t%ld\n", commit, pages, fns, rows - 1);
+    int mn = snprintf(meta, sizeof meta, "commit\tpages\tfunctions\trows\tcx\n%s\t%d\t%d\t%ld\t%s\n", commit, pages, fns, rows - 1, cx_version);
     if (write_file("docs/data/build.tsv", meta, mn)) return 1;
 
     sy_walk_paths("docs/p", find_stale, 0);

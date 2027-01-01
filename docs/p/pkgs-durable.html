@@ -64,7 +64,7 @@
 <tr><td><a href="#durabledurable"><code>durable.durable</code></a></td><td><code>#pragma cx use durable.durable</code></td><td>0.1.0</td><td>sys.fs,sys.io,sys.time</td><td><code>pkgs/durable/check-durable.cx</code></td><td>Write a file so that it survives a power cut: temporary file, full sync, rename, directory sync</td></tr>
 </tbody></table></div>
 <h2 id="durabledurable">durable.durable</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/durable/durable.cx"><code>pkgs/durable/durable.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/durable/durable.cx"><code>pkgs/durable/durable.cx</code></a></p>
 <p>Write a file so that it survives a power cut: temporary file, full sync, rename, directory sync</p>
 <p>durable.durable: save state that must survive a power cut (prefix dur_).</p>
 <p>  dur_write(path, buf, n, mode)  replace PATH with N bytes: a new file beside it, synced, renamed over
@@ -77,21 +77,27 @@
        not open for reading and a file system that answers EINVAL cannot be synced and count as done; Windows
        has no such call (the rename there is followed by a flush of the renamed file).</p>
 <h3 id="dur_sync_fd"><a class="self" href="#dur_sync_fd">dur_sync_fd</a></h3>
+<pre class="code use"><code>#pragma cx use durable.durable as durable
+#pragma cx use durable.durable::dur_sync_fd</code></pre>
 <pre class="code"><code>int dur_sync_fd(int fd)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/durable/durable.cx#L62">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/durable/durable.cx#L62">source</a></p>
 <h3 id="dur_sync_dir"><a class="self" href="#dur_sync_dir">dur_sync_dir</a></h3>
+<pre class="code use"><code>#pragma cx use durable.durable as durable
+#pragma cx use durable.durable::dur_sync_dir</code></pre>
 <pre class="code"><code>int dur_sync_dir(const char *path)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/durable/durable.cx#L64">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/durable/durable.cx#L64">source</a></p>
 <h3 id="dur_write"><a class="self" href="#dur_write">dur_write</a></h3>
+<pre class="code use"><code>#pragma cx use durable.durable as durable
+#pragma cx use durable.durable::dur_write</code></pre>
 <pre class="code"><code>int dur_write(const char *path, const void *buf, int64_t n, int mode)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/durable/durable.cx#L66">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/durable/durable.cx#L66">source</a></p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/docs/api">cx-pkgs docs/api</a> at <code>feb19f178a6b</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>1864c0e349fa</code> with cx 0.5.165. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

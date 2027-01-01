@@ -69,41 +69,57 @@
 <tr><td><a href="#pkiipca"><code>pki.ipca</code></a></td><td><code>#pragma cx use pki.ipca</code></td><td>0.1.0</td><td>crypto.b64,crypto.ct,crypto.der,crypto.gcm,crypto.p256ct,crypto.scrypt,crypto.sha1,crypto.sha256,crypto.x509,mem.bytes,sys.syscall</td><td><code>pkgs/pki/check-ipca.cx</code></td><td>Private certificate authority for IP addresses: name-constrained P-256 root, server certificates, sealed root key</td></tr>
 </tbody></table></div>
 <h2 id="pkiipca">pki.ipca</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx"><code>pkgs/pki/ipca.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx"><code>pkgs/pki/ipca.cx</code></a></p>
 <p>Private certificate authority for IP addresses: name-constrained P-256 root, server certificates, sealed root key</p>
 <h3 id="ipca_net_parse"><a class="self" href="#ipca_net_parse">ipca_net_parse</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_net_parse</code></pre>
 <pre class="code"><code>int ipca_net_parse(const char *s, ipca_net *net)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L103">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L103">source</a></p>
 <h3 id="ipca_root"><a class="self" href="#ipca_root">ipca_root</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_root</code></pre>
 <pre class="code"><code>long ipca_root(const ipca_net *nets, int nnets, long now, long days, unsigned char priv[32], unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L269">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L269">source</a></p>
 <h3 id="ipca_issue"><a class="self" href="#ipca_issue">ipca_issue</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_issue</code></pre>
 <pre class="code"><code>long ipca_issue(const unsigned char *root_der, long root_len, const unsigned char root_priv[32], const ipca_net *ips, int nips, long now, long days, unsigned char leaf_priv[32], unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L345">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L345">source</a></p>
 <h3 id="ipca_cert_pem"><a class="self" href="#ipca_cert_pem">ipca_cert_pem</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_cert_pem</code></pre>
 <pre class="code"><code>long ipca_cert_pem(const unsigned char *der, long n, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L419">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L419">source</a></p>
 <h3 id="ipca_key_pem"><a class="self" href="#ipca_key_pem">ipca_key_pem</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_key_pem</code></pre>
 <pre class="code"><code>long ipca_key_pem(const unsigned char priv[32], char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L423">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L423">source</a></p>
 <h3 id="ipca_pem_der"><a class="self" href="#ipca_pem_der">ipca_pem_der</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_pem_der</code></pre>
 <pre class="code"><code>long ipca_pem_der(const char *pem, unsigned char *out, long cap)
 </code></pre>
 <p>The first certificate in PEM text as DER: its length, or -EINVAL.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L450">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L450">source</a></p>
 <h3 id="ipca_key_seal"><a class="self" href="#ipca_key_seal">ipca_key_seal</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_key_seal</code></pre>
 <pre class="code"><code>int ipca_key_seal(const unsigned char priv[32], const char *pass, unsigned char out[IPCA_SEALED])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L471">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L471">source</a></p>
 <h3 id="ipca_key_open"><a class="self" href="#ipca_key_open">ipca_key_open</a></h3>
+<pre class="code use"><code>#pragma cx use pki.ipca as ipca
+#pragma cx use pki.ipca::ipca_key_open</code></pre>
 <pre class="code"><code>int ipca_key_open(const unsigned char *in, long n, const char *pass, unsigned char priv[32])
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/pkgs/pki/ipca.cx#L483">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/pki/ipca.cx#L483">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ipca_net"><td><code>ipca_net</code></td><td>type</td><td><code>typedef struct ipca_net</code></td><td></td></tr>
@@ -112,7 +128,7 @@
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/feb19f178a6b563a9f7afbe7f7f0b270aefe0fff/docs/api">cx-pkgs docs/api</a> at <code>feb19f178a6b</code>. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>1864c0e349fa</code> with cx 0.5.165. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
