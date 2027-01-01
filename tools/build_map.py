@@ -38,7 +38,7 @@ NOTICE = {"cxemu": dict(
     en="For our own internal development and research only, as a parallel alternative to GitHub's CI runners. Not a mature product; not recommended for use by others in products or commercially.",
     zh="仅供内部开发研究，作为我们自己替代 GitHub CI 运行机的并行方案；不是成熟产品，不建议外部用户用于产品化或商业化。")}
 # Cards kept next to each other: whole machines first, then the user-program category and its parts.
-ORDER = ["cxemu", "cxsimu", "cx-darwin", "cx-win32"]
+ORDER = ["cxemu", "cxsimu", "cx-darwin", "cx-win32"]  # keys keep the old name
 
 
 def fail(msg):
