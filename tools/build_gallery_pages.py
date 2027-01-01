@@ -144,8 +144,23 @@ def card_page(lang, slug, card, title, desc, gallery):
 """
 
 
+# A reader looks these up with the browser's find: every formal-proof card has to show them.
+PROOF_CARDS = ("proof-cfront", "lean-check", "lean-kernel")
+PROOF_WORDS = ("形式化", "证明", "数学", "lean", "formal", "proof")
+
+
+def check_proof_words(doc):
+    cards = {match[1]: plain(match[0]).lower() for match in CARD.finditer(doc)}
+    for slug in PROOF_CARDS:
+        missing = [word for word in PROOF_WORDS
+                   if word not in cards.get(slug, "")]
+        if missing:
+            raise ValueError(f"gallery card {slug} does not show: {', '.join(missing)}")
+
+
 def gallery_pages(lang, doc):
     prefix, _, share, _ = LANGS[lang]
+    check_proof_words(doc)
     tags = share_head(lang, "/gallery/", *page_text(doc))
     block = part(HEAD_BLOCK.pattern, doc)
     doc = doc.replace(block, f'<!-- BEGIN SHARE HEAD -->\n{tags}\n<!-- END SHARE HEAD -->')
