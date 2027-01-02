@@ -10,6 +10,7 @@ write anything if a public text or source breaks the checks below.
 Python standard library only.
 """
 import html, json, pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # also works under python3 -I
 import topics
 
 SITE = "https://openc99.com"
