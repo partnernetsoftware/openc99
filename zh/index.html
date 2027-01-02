@@ -254,13 +254,13 @@ hello from cx</pre>
       <tr><td>读取未初始化内存</td><td><span class="st ok">已发布（安全模块）</span></td><td>在 <code>#pragma cx safe</code> 模块中，局部变量在确定初始化之前被读取时，编译时拒绝（<code>CXM-E293</code>）。cx 无法证明的读取给出警告（<code>CXM-W293</code>）。</td></tr>
       <tr><td>堆缓冲区溢出</td><td><span class="st ok">已发布</span></td><td>用 <code>cx run --check</code> 在运行时检测（退出码 120），靠内存块周围的保护页和金丝雀值。紧挨着内存块之前的访问（<code>p[-1]</code>），以及大小不是 16 的倍数时块末尾对齐空隙里的访问，不会报告。</td></tr>
       <tr><td>借用与别名检查</td><td><span class="st wip">部分实现</span></td><td>在 <code>#pragma cx safe</code> 模块中，用所有权标记类型声明的指针在编译时检查：移动后使用、借用冲突，以及所有者被移动或离开作用域后仍使用借用（<code>CXM-E294</code> 至 <code>CXM-E297</code>）。</td></tr>
-      <tr><td>释放后使用（编译期发现）</td><td><span class="st wip">部分实现</span></td><td>在 <code>.cx</code> 文件中，指针在 <code>free</code> 之后、<code>realloc</code> 成功之后、同一程序的函数在所有路径上释放它之后，或经同一函数内的副本被使用时，<code>cx check</code> 给出警告，<code>#pragma cx safe</code> 文件则被拒绝。</td></tr>
+      <tr><td>释放后使用（编译期发现）</td><td><span class="st wip">部分实现</span></td><td>在 <code>.cx</code> 文件中，指针在 <code>free</code> 之后、<code>realloc</code> 成功之后、同一程序的函数在所有路径上释放它之后，或经同一函数内的副本被使用时，<code>cx check</code> 给出警告，<code>#pragma cx safe</code> 文件则被拒绝。v0.5.167 中，写在宏里的释放（如 <code>do { free(x); } while (0)</code>）常常看不见（<code>KI-167-02</code>，计划在 v0.5.168 修复）。可改用小的 <code>static</code> 函数释放。</td></tr>
       <tr><td>除以零；浮点数转整数</td><td><span class="st ok">已发布</span></td><td>六个目标上结果唯一。除以零使程序中止；<code>INT64_MIN / -1</code> 得 <code>INT64_MIN</code>，<code>%</code> 得 0。转换向零取整并限制在目标类型范围内；NaN 得 0。</td></tr>
     </tbody>
   </table></div>
   <p class="note cross">用 cx 0.5.167 在 Linux x86_64 上核对。其他目标上的情况，包括 Windows 上的 <code>cx run --check</code>，依据 <a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.167">v0.5.167 发布说明</a>。数组越界两行还用 cx 0.5.158 在其余五个目标上核对过。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>。</p>
   <p class="note cross">编译期检查看不到、也不提示的情况：指针放在结构体成员、数组元素或文件级变量里；复制的类型是 typedef 名或 <code>char *const</code>，或经过到 typedef 名的转换、连续两次转换；由未一起编译的另一部分程序里的函数释放；<code>if (!(r = realloc(p, n)))</code>。<code>.c</code> 文件里的 <code>#pragma cx safe</code> 无效。<code>cx run --check</code> 不报告紧挨内存块之前（<code>p[-1]</code>）和末尾对齐空隙里的访问、对从未写入内存的读取，以及经指针对栈上或文件级数组的越界下标。</p>
-  <p class="note cross">未修复的已知问题（计划在 v0.5.168 修复）：<code>KI-165-06</code>，带引号的 <code>#include "stdio.h"</code> 找不到 C 库头文件；<code>KI-167-01</code>，程序超过 127 个模块时，多出的模块会被丢弃，报错指向别处。</p>
+  <p class="note cross">未修复的已知问题（均计划在 v0.5.168 修复）：<code>KI-165-06</code>，带引号的 <code>#include "stdio.h"</code> 找不到 C 库头文件；<code>KI-167-01</code>，程序超过 127 个模块时，多出的模块会被丢弃，报错指向别处。<code>KI-167-02</code>，<code>#pragma cx safe</code> 文件里写在宏里的释放常常看不见，之后的使用不会被拒绝；可改用 <code>static</code> 函数释放。</p>
 
   <h2 class="h2b" id="rust">cx 与 Rust 对照</h2>
   <p class="sub">Rust 在编译时为安全代码证明内存安全。cx 从 C 出发，在保持单文件的同时逐步加入检查。下表是两者目前的状况。</p>
