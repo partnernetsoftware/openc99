@@ -219,9 +219,9 @@ gamma</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可使用文档列出的接收者和口令选项</dd></div><div><dt>限制</dt><dd>不支持 SSH、插件或混合 ML-KEM 接收者。</dd></div></dl>
       <code class="try">printf 'gallery passphrase\n' &gt; pass.txt &amp;&amp; printf 'alpha\nbeta\ngamma\n' | cx apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a 3&lt;pass.txt | cx apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 3&lt;pass.txt</code><p class="find">搜索词：文件加密 · file encryption, age · <a href="/zh/map/#cxvault">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">公开来源</a></article>
     <article class="card" id="cxbun"><div class="card-head"><div><p class="kicker">语言工具</p><h3><a class="card-link" href="/zh/gallery/cxbun/">cxbun</a></h3><a class="card-share" href="/zh/gallery/cxbun/">分享</a></div><span class="st wip">实验</span></div>
-      <p class="desc">提供部分 Bun 兼容的解析、路径、通配、版本号、差异和 CSS 工具。</p>
+      <p class="desc">提供部分 Bun 兼容的解析、路径、通配、版本号、差异和 CSS 工具，以及自己的、还很新的 JavaScript 引擎，能运行 JavaScript 和 TypeScript 文件。</p>
       <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">true</pre></figure>
-      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>不含 JavaScript 引擎；只移植了列出的部分。</dd></div></dl>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>引擎还很新：没有 Argon2、HTTP/2、vm.Module 和 Worker，Bun.serve 没有 WebSocket；Bun 只移植了一部分。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx apps/cxbun/cxbun.cx -- semver satisfies 1.2.3 '^1.0.0'</code><p class="find">搜索词：JavaScript 工具 · Bun, JavaScript tools · <a href="/zh/map/#cxbun">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L82">公开应用列表</a></article>
     <article class="card" id="cx-img"><div class="card-head"><div><p class="kicker">容器</p><h3><a class="card-link" href="/zh/gallery/cx-img/">cx-img</a></h3><a class="card-share" href="/zh/gallery/cx-img/">分享</a></div><span class="st ok">可用</span></div>
