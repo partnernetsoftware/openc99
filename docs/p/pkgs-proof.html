@@ -76,14 +76,14 @@
 </ul></nav>
 <article>
 <h1>proof — <code>pkgs/proof</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/README.md"><code>pkgs/proof/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/README.md"><code>pkgs/proof/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#proofcfront"><code>proof.cfront</code></a></td><td><code>#pragma cx use proof.cfront</code></td><td>0.1.0</td><td>mem.heap</td><td>-</td><td>Reads one function of a small C subset (integers, if-return, + - comparisons) from a .cx/.c file and writes it as a proof.kernel definition</td></tr>
 <tr><td><a href="#proofctrans"><code>proof.ctrans</code></a></td><td><code>#pragma cx use proof.ctrans</code></td><td>0.1.0</td><td>-</td><td>-</td><td>Reads a straight-line C function in the integer model of corpus/cint.pf and writes its definitions; not yet reviewed, no result counts as proved</td></tr>
 <tr><td><a href="#proofkernel"><code>proof.kernel</code></a></td><td><code>#pragma cx use proof.kernel</code></td><td>0.1.0</td><td>mem.heap,text.text</td><td>-</td><td>Calculus-of-Constructions proof kernel: checks proof terms, refuses false ones (Track FR F2)</td></tr>
 </tbody></table></div>
 <h2 id="proofcfront">proof.cfront</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx"><code>pkgs/proof/cfront.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx"><code>pkgs/proof/cfront.cx</code></a></p>
 <p>Reads one function of a small C subset (integers, if-return, + - comparisons) from a .cx/.c file and writes it as a proof.kernel definition</p>
 <p>proof.cfront: reads one function of a .cx or .c file and writes it as a definition in the language of
 proof.kernel, so a contract can be stated and proved about the code that is really in the file
@@ -103,8 +103,8 @@ where e &lt; 2^k (a sum). Anything else is refused with a reason.</p>
     the parameters in order, each C name x written v_x.
   - for &lt;&lt; &gt;&gt; &amp; the left side must be at most MAX (not a negative number); an element of an unsigned
     char array is taken modulo 256 before &gt;&gt;;
-  - a[i] = e has only the index condition; a written array is never read, and it is ASSUMED not to
-    overlap the arrays that are read; a constant table is a parameter t_NAME with any contents.
+  - a[i] = e has only the index condition; a written array is never read. When both reads and writes occur,
+    H_disjoint names the premise that written arrays do not overlap read arrays; a constant table is a parameter t_NAME with any contents.
   - a pointer to one number (*p) is a value of its own: it is ASSUMED that no two such pointers of a
     function point to the same number, and that none points into an array that is read.
 What it does not do: check that the code stays inside the range of its types (that is the
@@ -117,7 +117,7 @@ read wrongly, so what is proved through this translator counts as open until the
 #pragma cx use proof.cfront::cf_error</code></pre>
 <pre class="code"><code>const char *cf_error(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L93">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L93">source</a></p>
 <h3 id="cf_callee_reset"><a class="self" href="#cf_callee_reset">cf_callee_reset</a></h3>
 <pre class="code use"><code>#pragma cx use proof.cfront as cfront
 #pragma cx use proof.cfront::cf_callee_reset</code></pre>
@@ -127,36 +127,37 @@ read wrongly, so what is proved through this translator counts as open until the
   N a number        A a pointer to bytes, followed by N, its length   P a pointer to bytes whose length is the
   rest of the caller's array from the offset   C a pointer to a number the function reads and writes
   S a string literal, passed with its length (its bytes are not modelled)
+A and P describe read-only array arguments.
 A shape that starts with ~ is a pure call: it has no C, it may stand anywhere (after &amp;&amp; and ||, in ?:), and it is the
 term (NAME MAX args) itself, with the conditions (NAME_ok MAX args) joined to the conditions of the place where it stands.
 After ~ the names of the callee's own named constants may follow in braces, {A,B}; the caller passes its own.
 The callee is the definition NAME (and NAME_ok, and NAME_c&lt;i&gt; for the final value of its i-th parameter),
 written by cf_function or by hand.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L104">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L105">source</a></p>
 <h3 id="cf_callee"><a class="self" href="#cf_callee">cf_callee</a></h3>
 <pre class="code use"><code>#pragma cx use proof.cfront as cfront
 #pragma cx use proof.cfront::cf_callee</code></pre>
 <pre class="code"><code>int cf_callee(const char *name, const char *shape)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L105">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L106">source</a></p>
 <h3 id="cf_type"><a class="self" href="#cf_type">cf_type</a></h3>
 <pre class="code use"><code>#pragma cx use proof.cfront as cfront
 #pragma cx use proof.cfront::cf_type</code></pre>
 <pre class="code"><code>int cf_type(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L257">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L258">source</a></p>
 <h3 id="cf_function"><a class="self" href="#cf_function">cf_function</a></h3>
 <pre class="code use"><code>#pragma cx use proof.cfront as cfront
 #pragma cx use proof.cfront::cf_function</code></pre>
 <pre class="code"><code>long cf_function(const char *src, long n, const char *name, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L1471">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L1474">source</a></p>
 <h3 id="cf_loop"><a class="self" href="#cf_loop">cf_loop</a></h3>
 <pre class="code use"><code>#pragma cx use proof.cfront as cfront
 #pragma cx use proof.cfront::cf_loop</code></pre>
 <pre class="code"><code>long cf_loop(const char *src, long n, const char *name, const char *inv, const char *ghost, int part, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L1643">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L1653">source</a></p>
 <h3 id="cf_list"><a class="self" href="#cf_list">cf_list</a></h3>
 <pre class="code use"><code>#pragma cx use proof.cfront as cfront
 #pragma cx use proof.cfront::cf_list</code></pre>
@@ -164,9 +165,9 @@ written by cf_function or by hand.</p>
 </code></pre>
 <p>the names of the functions that have a body at file level, one per line, in OUT; returns the count,
 or -1 when the text does not tokenize. Used to find which functions of a file fit the subset.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/cfront.cx#L1829">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/cfront.cx#L1839">source</a></p>
 <h2 id="proofctrans">proof.ctrans</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/ctrans.cx"><code>pkgs/proof/ctrans.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/ctrans.cx"><code>pkgs/proof/ctrans.cx</code></a></p>
 <p>Reads a straight-line C function in the integer model of corpus/cint.pf and writes its definitions; not yet reviewed, no result counts as proved</p>
 <p>proof.ctrans: C functions read in the integer model of corpus/cint.pf. It replaces proof.cfront's reading
 of integers, in which every value is a natural number with one MAX (open: it accepts wrong code). The two
@@ -222,7 +223,7 @@ preprocessed text will close this.</p>
 #pragma cx use proof.ctrans::ct_error</code></pre>
 <pre class="code"><code>const char *ct_error(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/ctrans.cx#L93">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/ctrans.cx#L93">source</a></p>
 <h3 id="ct_function"><a class="self" href="#ct_function">ct_function</a></h3>
 <pre class="code use"><code>#pragma cx use proof.ctrans as ctrans
 #pragma cx use proof.ctrans::ct_function</code></pre>
@@ -230,7 +231,7 @@ preprocessed text will close this.</p>
 </code></pre>
 <p>Reads the function called FN from SRC and writes its two definitions to OUT. Returns the length, or -1
 with ct_error() set.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/ctrans.cx#L1300">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/ctrans.cx#L1300">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="ct_x"><td><code>ct_x</code></td><td>type</td><td><code>typedef struct { const char *v, *ok; int t; } ct_x</code></td><td></td></tr>
@@ -238,7 +239,7 @@ with ct_error() set.</p>
 <tr id="ct_scope"><td><code>ct_scope</code></td><td>type</td><td><code>typedef struct ct_scope</code></td><td>everything that says what a name means here; the two readings of what follows a block start from it</td></tr>
 </tbody></table></div>
 <h2 id="proofkernel">proof.kernel</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx"><code>pkgs/proof/kernel.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx"><code>pkgs/proof/kernel.cx</code></a></p>
 <p>Calculus-of-Constructions proof kernel: checks proof terms, refuses false ones (Track FR F2)</p>
 <p>proof.kernel: a small proof kernel for the Calculus of Constructions with a universe hierarchy.</p>
 <p>Trusted: only this file. It reads a text of declarations, checks every term against the typing
@@ -262,32 +263,32 @@ messages live in it. Names and messages are copied; the source text is only read
 #pragma cx use proof.kernel::pk_new</code></pre>
 <pre class="code"><code>pk_t *pk_new(long fuel, long max_nodes)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx#L83">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx#L83">source</a></p>
 <h3 id="pk_free"><a class="self" href="#pk_free">pk_free</a></h3>
 <pre class="code use"><code>#pragma cx use proof.kernel as kernel
 #pragma cx use proof.kernel::pk_free</code></pre>
 <pre class="code"><code>void pk_free(pk_t *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx#L103">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx#L103">source</a></p>
 <h3 id="pk_error"><a class="self" href="#pk_error">pk_error</a></h3>
 <pre class="code use"><code>#pragma cx use proof.kernel as kernel
 #pragma cx use proof.kernel::pk_error</code></pre>
 <pre class="code"><code>const char *pk_error(const pk_t *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx#L109">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx#L109">source</a></p>
 <h3 id="pk_accepted"><a class="self" href="#pk_accepted">pk_accepted</a></h3>
 <pre class="code use"><code>#pragma cx use proof.kernel as kernel
 #pragma cx use proof.kernel::pk_accepted</code></pre>
 <pre class="code"><code>long pk_accepted(const pk_t *k)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx#L110">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx#L110">source</a></p>
 <h3 id="pk_run"><a class="self" href="#pk_run">pk_run</a></h3>
 <pre class="code use"><code>#pragma cx use proof.kernel as kernel
 #pragma cx use proof.kernel::pk_run</code></pre>
 <pre class="code"><code>int pk_run(pk_t *k, const char *src, long len)
 </code></pre>
 <p>Check every declaration of SRC (LEN bytes). 0 when all are accepted; else -1 with pk_error().</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx#L769">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx#L769">source</a></p>
 <h3 id="pk_axioms_of"><a class="self" href="#pk_axioms_of">pk_axioms_of</a></h3>
 <pre class="code use"><code>#pragma cx use proof.kernel as kernel
 #pragma cx use proof.kernel::pk_axioms_of</code></pre>
@@ -295,7 +296,7 @@ messages live in it. Names and messages are copied; the source text is only read
 </code></pre>
 <p>The axioms the declaration NAME depends on, comma separated, into OUT (CAP bytes):
 the length, or -1 when NAME is unknown or OUT is too small.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/proof/kernel.cx#L802">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/proof/kernel.cx#L802">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="pk_node"><td><code>pk_node</code></td><td>type</td><td><code>typedef struct { int kind; int a; int b; } pk_node</code></td><td></td></tr>
@@ -305,7 +306,7 @@ the length, or -1 when NAME is unknown or OUT is too small.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>1864c0e349fa</code> with cx 0.5.165. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>ae2dc0e70c3e</code> with cx 0.5.167. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');

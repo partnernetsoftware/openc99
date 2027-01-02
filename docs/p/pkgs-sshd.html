@@ -109,14 +109,14 @@
 </ul></nav>
 <article>
 <h1>sshd — <code>pkgs/sshd</code></h1>
-<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/README.md"><code>pkgs/sshd/README.md</code></a></p>
+<p>Guide: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/README.md"><code>pkgs/sshd/README.md</code></a></p>
 <div class="table-scroll"><table><thead><tr><th>Module</th><th>Use</th><th>Version</th><th>Deps</th><th>Checks</th><th>Summary</th></tr></thead><tbody>
 <tr><td><a href="#sshdpass"><code>sshd.pass</code></a></td><td><code>#pragma cx use sshd.pass</code></td><td>-</td><td>-</td><td>-</td><td>sshd.pass -- Password hashing (scrypt), CIDR source allowlist, per-source rate limit, and interactive password prompt / strict-permission file storage for sshd and cxsshd.</td></tr>
 <tr><td><a href="#sshdsftp"><code>sshd.sftp</code></a></td><td><code>#pragma cx use sshd.sftp</code></td><td>-</td><td>-</td><td><code>pkgs/sshd/check-sftp.cx</code></td><td>sftp -- SFTP version 3 server over a byte stream (sans-IO, pure cx).</td></tr>
 <tr><td><a href="#sshdsshd"><code>sshd.sshd</code></a></td><td><code>#pragma cx use sshd.sshd</code></td><td>-</td><td>-</td><td><code>pkgs/sshd/check-sshd.cx</code></td><td>sshd -- SSH server engine for logins: exec, shell, pty, signals (pure cx, one thread).</td></tr>
 </tbody></table></div>
 <h2 id="sshdpass">sshd.pass</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx"><code>pkgs/sshd/pass.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx"><code>pkgs/sshd/pass.cx</code></a></p>
 <p>sshd.pass -- Password hashing (scrypt), CIDR source allowlist, per-source rate limit,
 and interactive password prompt / strict-permission file storage for sshd and cxsshd.</p>
 <p>Pure cx, zero #include. Hash line format (single ASCII line):
@@ -126,19 +126,19 @@ and interactive password prompt / strict-permission file storage for sshd and cx
 #pragma cx use sshd.pass::sshd_pass_hash_params</code></pre>
 <pre class="code"><code>int sshd_pass_hash_params(const unsigned char *pw, long pwlen, int log2n, long r, long p, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L80">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L80">source</a></p>
 <h3 id="sshd_pass_hash"><a class="self" href="#sshd_pass_hash">sshd_pass_hash</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_hash</code></pre>
 <pre class="code"><code>int sshd_pass_hash(const unsigned char *pw, long pwlen, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L111">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L111">source</a></p>
 <h3 id="sshd_pass_parse"><a class="self" href="#sshd_pass_parse">sshd_pass_parse</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_parse</code></pre>
 <pre class="code"><code>int sshd_pass_parse(const char *line, int min_log2n, sshd_passhash_t *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L133">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L133">source</a></p>
 <h3 id="sshd_pass_verify"><a class="self" href="#sshd_pass_verify">sshd_pass_verify</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_verify</code></pre>
@@ -147,13 +147,13 @@ and interactive password prompt / strict-permission file storage for sshd and cx
 <p>Constant-time password verification. Always runs scrypt (using a fixed dummy input when the
 supplied password is empty or over-long) so timing cannot distinguish bad length or wrong user
 from a wrong password. Returns 1 on match, 0 otherwise.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L178">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L178">source</a></p>
 <h3 id="sshd_pass_last_error"><a class="self" href="#sshd_pass_last_error">sshd_pass_last_error</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_last_error</code></pre>
 <pre class="code"><code>const char *sshd_pass_last_error(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L217">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L217">source</a></p>
 <h3 id="sshd_pass_load_file_err"><a class="self" href="#sshd_pass_load_file_err">sshd_pass_load_file_err</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_load_file_err</code></pre>
@@ -165,13 +165,13 @@ file with no group/other permission bits (no TOCTOU).
 On Windows, opens one handle with CreateFileW and verifies via GetKernelObjectSecurity that
 only the file owner, the account the service runs as, SYSTEM, and Administrators have read or
 write access before reading from the same handle.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L441">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L441">source</a></p>
 <h3 id="sshd_pass_load_file"><a class="self" href="#sshd_pass_load_file">sshd_pass_load_file</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_load_file</code></pre>
 <pre class="code"><code>int sshd_pass_load_file(const char *path, int min_log2n, sshd_passhash_t *out)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L460">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L460">source</a></p>
 <h3 id="sshd_win_norm_account"><a class="self" href="#sshd_win_norm_account">sshd_win_norm_account</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_norm_account</code></pre>
@@ -179,7 +179,7 @@ write access before reading from the same handle.</p>
 </code></pre>
 <p>Normalize a Windows account name before LookupAccountNameW: maps &quot;LocalSystem&quot; (case-insensitive)
 to &quot;SYSTEM&quot; and strips a leading &quot;.\&quot; local-machine prefix. Rejects empty names and overflow.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L479">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L479">source</a></p>
 <h3 id="sshd_utf8_to_utf16"><a class="self" href="#sshd_utf8_to_utf16">sshd_utf8_to_utf16</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_utf8_to_utf16</code></pre>
@@ -189,7 +189,7 @@ to &quot;SYSTEM&quot; and strips a leading &quot;.\&quot; local-machine prefix. 
 Strict RFC 3629: rejects overlong encodings, UTF-16 surrogates (U+D800..U+DFFF), code points
 above U+10FFFF, invalid bytes, and truncated sequences with -EINVAL. Returns 0 on success,
 -E2BIG if W would overflow, -EINVAL on invalid args or UTF-8. Never truncates.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L499">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L499">source</a></p>
 <h3 id="sshd_win_norm_path"><a class="self" href="#sshd_win_norm_path">sshd_win_norm_path</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_norm_path</code></pre>
@@ -204,7 +204,7 @@ succeed without requiring LongPathsEnabled:
     same separator and '.' / '..' normalization (never popping past \\?\UNC\server\share).
   - Relative, drive-relative (C:foo), and rooted-without-drive (/foo) paths stay unchanged.
 Returns 0 on success, -EINVAL on null/empty input, -E2BIG on overflow. Never truncates.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L557">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L557">source</a></p>
 <h3 id="sshd_win_path_to_utf16"><a class="self" href="#sshd_win_path_to_utf16">sshd_win_path_to_utf16</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_path_to_utf16</code></pre>
@@ -212,7 +212,7 @@ Returns 0 on success, -EINVAL on null/empty input, -E2BIG on overflow. Never tru
 </code></pre>
 <p>Normalize Windows absolute/UNC paths to \\?\ / \\?\UNC\ form and convert strictly from UTF-8
 to UTF-16 in W (capacity CAP code units including NUL).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L656">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L656">source</a></p>
 <h3 id="sshd_utf16_to_utf8"><a class="self" href="#sshd_utf16_to_utf8">sshd_utf16_to_utf8</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_utf16_to_utf8</code></pre>
@@ -220,7 +220,7 @@ to UTF-16 in W (capacity CAP code units including NUL).</p>
 </code></pre>
 <p>Convert NUL-terminated UTF-16 WS to UTF-8 in OUT (capacity CAP bytes including NUL).
 Returns UTF-8 byte length (&gt;= 0) on success, -E2BIG on overflow, -EINVAL on invalid args. Never truncates.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L667">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L667">source</a></p>
 <h3 id="sshd_win_dacl_matches"><a class="self" href="#sshd_win_dacl_matches">sshd_win_dacl_matches</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_dacl_matches</code></pre>
@@ -228,7 +228,7 @@ Returns UTF-8 byte length (&gt;= 0) on success, -E2BIG on overflow, -EINVAL on i
 </code></pre>
 <p>Verify that a binary Win32 DACL GOT has the exact same explicit non-inherited ACCESS_ALLOWED ACEs
 (type, access mask, and SID) as WANT, with no extra or inherited ACEs. Returns 1 on match, 0 otherwise.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L712">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L712">source</a></p>
 <h3 id="sshd_win_acl_format_err"><a class="self" href="#sshd_win_acl_format_err">sshd_win_acl_format_err</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_acl_format_err</code></pre>
@@ -236,7 +236,7 @@ Returns UTF-8 byte length (&gt;= 0) on success, -E2BIG on overflow, -EINVAL on i
 </code></pre>
 <p>Format a clear refusal error naming the password file, the offending account (or reason),
 and how to fix it.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L778">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L778">source</a></p>
 <h3 id="sshd_win_dacl_check_read"><a class="self" href="#sshd_win_dacl_check_read">sshd_win_dacl_check_read</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_dacl_check_read</code></pre>
@@ -248,13 +248,13 @@ Administrators (S-1-5-32-544).
 Returns 0 if safe, -EACCES if another account has read/write/modify rights (copying the
 offending binary SID into BAD_SID when provided) or if an unsupported ACE type appears,
 or -EINVAL if DACL is NULL or malformed.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L834">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L834">source</a></p>
 <h3 id="sshd_win_account_sid_str"><a class="self" href="#sshd_win_account_sid_str">sshd_win_account_sid_str</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_account_sid_str</code></pre>
 <pre class="code"><code>int sshd_win_account_sid_str(const char *acct, char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1055">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1055">source</a></p>
 <h3 id="sshd_win_service_account"><a class="self" href="#sshd_win_service_account">sshd_win_service_account</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_win_service_account</code></pre>
@@ -263,7 +263,7 @@ or -EINVAL if DACL is NULL or malformed.</p>
 <p>Query the Windows service account name (lpServiceStartName) for an installed service.
 Returns 0 and writes the name into OUT, -ENOENT if the service does not exist,
 -E2BIG on buffer overflow, or -EACCES/-EIO on query failure.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1062">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1062">source</a></p>
 <h3 id="sshd_pass_write_file"><a class="self" href="#sshd_pass_write_file">sshd_pass_write_file</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_write_file</code></pre>
@@ -275,13 +275,13 @@ Returns 0 and writes the name into OUT, -ENOENT if the service does not exist,
            is given, or (A;;FA;;;&lt;current_user_sid&gt;) otherwise, set and verified on a random
            CREATE_NEW temporary file via CreateFileW before MoveFileExW; any failure leaves
            the existing destination untouched.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1184">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1184">source</a></p>
 <h3 id="sshd_pass_read_fd"><a class="self" href="#sshd_pass_read_fd">sshd_pass_read_fd</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_read_fd</code></pre>
 <pre class="code"><code>int sshd_pass_read_fd(int fd, const char *prompt, char *out, long cap, long *out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1310">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1310">source</a></p>
 <h3 id="sshd_pass_read_twice_fd"><a class="self" href="#sshd_pass_read_twice_fd">sshd_pass_read_twice_fd</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_read_twice_fd</code></pre>
@@ -290,13 +290,13 @@ Returns 0 and writes the name into OUT, -ENOENT if the service does not exist,
 <p>Read a password twice interactively on FD (or -1 for stdin / /dev/tty).
 Returns 0 on match, -ENOTTY if not interactive, -E2BIG if &gt; SSHD_PASS_MAX,
 -EINVAL if empty or invalid, -EACCES if the two entries differ, -EIO on EOF.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1320">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1320">source</a></p>
 <h3 id="sshd_pass_read_twice"><a class="self" href="#sshd_pass_read_twice">sshd_pass_read_twice</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_pass_read_twice</code></pre>
 <pre class="code"><code>int sshd_pass_read_twice(char *out, long cap, long *out_len)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1349">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1349">source</a></p>
 <h3 id="sshd_cidr_parse_list"><a class="self" href="#sshd_cidr_parse_list">sshd_cidr_parse_list</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_cidr_parse_list</code></pre>
@@ -304,25 +304,25 @@ Returns 0 on match, -ENOTTY if not interactive, -E2BIG if &gt; SSHD_PASS_MAX,
 </code></pre>
 <p>Parse a comma-separated list of IPv4/IPv6 CIDRs (or bare IPs). Strict: rejects empty entries,
 trailing commas, malformed addresses, zone IDs, or out-of-range prefixes.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1427">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1427">source</a></p>
 <h3 id="sshd_cidr_match"><a class="self" href="#sshd_cidr_match">sshd_cidr_match</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_cidr_match</code></pre>
 <pre class="code"><code>int sshd_cidr_match(const sshd_cidr_list_t *list, const sy_addr_t *addr)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1463">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1463">source</a></p>
 <h3 id="sshd_rate_init"><a class="self" href="#sshd_rate_init">sshd_rate_init</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_rate_init</code></pre>
 <pre class="code"><code>void sshd_rate_init(sshd_rate_t *rt)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1487">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1487">source</a></p>
 <h3 id="sshd_rate_blocked"><a class="self" href="#sshd_rate_blocked">sshd_rate_blocked</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_rate_blocked</code></pre>
 <pre class="code"><code>int sshd_rate_blocked(sshd_rate_t *rt, const sy_addr_t *peer, long now_ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1491">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1491">source</a></p>
 <h3 id="sshd_rate_fail"><a class="self" href="#sshd_rate_fail">sshd_rate_fail</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_rate_fail</code></pre>
@@ -332,7 +332,7 @@ trailing commas, malformed addresses, zone IDs, or out-of-range prefixes.</p>
 Slot eviction prefers unused slots, then unblocked expired-window slots, then unblocked LRU slots.
 If all SSHD_RATE_SLOTS hold active live blocks, live blocks are preserved and an aggregate lockout
 (saturated_until) is applied until the earliest active block expires (public-key login unaffected).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1510">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1510">source</a></p>
 <h3 id="sshd_rate_reset"><a class="self" href="#sshd_rate_reset">sshd_rate_reset</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.pass as pass
 #pragma cx use sshd.pass::sshd_rate_reset</code></pre>
@@ -343,7 +343,7 @@ The global lock (saturated_until) is set only when every slot is filled by an ac
 a success from a source that really holds a slot clears that slot and lifts the global lock
 because the table is no longer full, while all other sources' active blocks stay in place.
 A source that does not hold a slot returns early without lifting the global lock.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/pass.cx#L1571">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/pass.cx#L1571">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sshd_pass_max"><td><code>SSHD_PASS_MAX</code></td><td>const</td><td><code>SSHD_PASS_MAX = 128</code></td><td></td></tr>
@@ -366,7 +366,7 @@ A source that does not hold a slot returns early without lifting the global lock
 <tr id="sshd_u64"><td><code>sshd_u64</code></td><td>type</td><td><code>typedef unsigned long long sshd_u64</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="sshdsftp">sshd.sftp</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx"><code>pkgs/sshd/sftp.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx"><code>pkgs/sshd/sftp.cx</code></a></p>
 <p>sftp -- SFTP version 3 server over a byte stream (sans-IO, pure cx).</p>
 <p>The protocol OpenSSH's sftp and scp speak (draft-ietf-secsh-filexfer-02, with the OpenSSH
 extensions posix-rename@openssh.com, fsync@openssh.com and hardlink@openssh.com). The caller
@@ -383,26 +383,26 @@ extensions. Anything else is answered SSH_FX_OP_UNSUPPORTED.</p>
 <pre class="code"><code>sftp_t *sftp_new(const char *dir)
 </code></pre>
 <p>Start a server whose relative paths mean DIR (an absolute path; &quot;&quot; = the process's directory).</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L694">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L694">source</a></p>
 <h3 id="sftp_watch"><a class="self" href="#sftp_watch">sftp_watch</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_watch</code></pre>
 <pre class="code"><code>void sftp_watch(sftp_t *f, int verbose, unsigned conn, void (*say)(unsigned conn, const char *line))
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L708">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L708">source</a></p>
 <h3 id="sftp_free"><a class="self" href="#sftp_free">sftp_free</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_free</code></pre>
 <pre class="code"><code>void sftp_free(sftp_t *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L714">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L714">source</a></p>
 <h3 id="sftp_want"><a class="self" href="#sftp_want">sftp_want</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_want</code></pre>
 <pre class="code"><code>long sftp_want(const sftp_t *f)
 </code></pre>
 <p>Room for more input: 0 while the answers wait to be taken.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L734">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L734">source</a></p>
 <h3 id="sftp_feed"><a class="self" href="#sftp_feed">sftp_feed</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_feed</code></pre>
@@ -411,32 +411,32 @@ extensions. Anything else is answered SSH_FX_OP_UNSUPPORTED.</p>
 <p>Take bytes the client sent; returns how many were consumed (fewer than N when the output is
 full: take the answers with sftp_take, then offer the rest again). A bad stream (sftp_bad)
 consumes nothing more.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L759">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L759">source</a></p>
 <h3 id="sftp_run"><a class="self" href="#sftp_run">sftp_run</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_run</code></pre>
 <pre class="code"><code>void sftp_run(sftp_t *f)
 </code></pre>
 <p>Run queued packets after the output was drained.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L775">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L775">source</a></p>
 <h3 id="sftp_take"><a class="self" href="#sftp_take">sftp_take</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_take</code></pre>
 <pre class="code"><code>long sftp_take(sftp_t *f, unsigned char *out, long cap)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L777">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L777">source</a></p>
 <h3 id="sftp_pending"><a class="self" href="#sftp_pending">sftp_pending</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_pending</code></pre>
 <pre class="code"><code>long sftp_pending(const sftp_t *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L787">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L787">source</a></p>
 <h3 id="sftp_bad"><a class="self" href="#sftp_bad">sftp_bad</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sftp as sftp
 #pragma cx use sshd.sftp::sftp_bad</code></pre>
 <pre class="code"><code>int sftp_bad(const sftp_t *f)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sftp.cx#L788">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sftp.cx#L788">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sftp_max_pkt"><td><code>SFTP_MAX_PKT</code></td><td>const</td><td><code>SFTP_MAX_PKT = 262144</code></td><td>largest packet taken (OpenSSH's own limit)</td></tr>
@@ -458,7 +458,7 @@ consumes nothing more.</p>
 <tr id="sf_wr_t"><td><code>sf_wr_t</code></td><td>type</td><td><code>typedef struct { sftp_t *f; long start; } sf_wr_t</code></td><td></td></tr>
 </tbody></table></div>
 <h2 id="sshdsshd">sshd.sshd</h2>
-<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx"><code>pkgs/sshd/sshd.cx</code></a></p>
+<p>Source: <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx"><code>pkgs/sshd/sshd.cx</code></a></p>
 <p>sshd -- SSH server engine for logins: exec, shell, pty, signals (pure cx, one thread).</p>
 <p>Built on proxy.ssh in session mode (cfg.allow_session), the sans-IO SSHv2 state machine px uses
 as a tunnel-only server. This module adds what a login needs and keeps px untouched:
@@ -481,7 +481,7 @@ are polled on a short tick (5 ms while a session runs), the same on every target
 #pragma cx use sshd.sshd::sshd_cfg_init</code></pre>
 <pre class="code"><code>void sshd_cfg_init(sshd_cfg_t *c)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L268">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L268">source</a></p>
 <h3 id="sshd_load_authkeys"><a class="self" href="#sshd_load_authkeys">sshd_load_authkeys</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_load_authkeys</code></pre>
@@ -490,20 +490,20 @@ are polled on a short tick (5 ms while a session runs), the same on every target
 <p>Parse an authorized_keys file: one &quot;ssh-ed25519 KEY [comment]&quot; per line; blank lines and # comments
 skipped; a line with options or another key type is skipped (not an error). Returns the number of
 keys put into KEYS (32 bytes each, at most CAP), or -errno when the file cannot be read.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L295">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L295">source</a></p>
 <h3 id="sshd_port"><a class="self" href="#sshd_port">sshd_port</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_port</code></pre>
 <pre class="code"><code>int sshd_port(const sshd_t *d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L320">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L320">source</a></p>
 <h3 id="sshd_open"><a class="self" href="#sshd_open">sshd_open</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_open</code></pre>
 <pre class="code"><code>int sshd_open(sshd_t *d, const sshd_cfg_t *cfg)
 </code></pre>
 <p>Open the listener and the host key. 0, or -errno / a PX_SSH_ERR code.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L354">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L354">source</a></p>
 <h3 id="sshd_hostkey_fp"><a class="self" href="#sshd_hostkey_fp">sshd_hostkey_fp</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_hostkey_fp</code></pre>
@@ -511,7 +511,7 @@ keys put into KEYS (32 bytes each, at most CAP), or -errno when the file cannot 
 </code></pre>
 <p>SHA-256 fingerprint of the host key, as ssh prints it (&quot;SHA256:...&quot; after this hex form is
 converted by the caller); 64 hex characters.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L399">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L399">source</a></p>
 <h3 id="sshd_fwd_allowed"><a class="self" href="#sshd_fwd_allowed">sshd_fwd_allowed</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_fwd_allowed</code></pre>
@@ -519,44 +519,44 @@ converted by the caller); 64 hex characters.</p>
 </code></pre>
 <p>Does RULES allow HOST:PORT? RULES: entries &quot;ADDR:PORT&quot; or &quot;ADDR:LOW-HIGH&quot; (ADDR an address literal, &quot;localhost&quot; or
 &quot;*&quot;, an IPv6 address in brackets or bare), separated by commas or spaces.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L880">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L880">source</a></p>
 <h3 id="sshd_step"><a class="self" href="#sshd_step">sshd_step</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_step</code></pre>
 <pre class="code"><code>int sshd_step(sshd_t *d, long ms)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L1522">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L1522">source</a></p>
 <h3 id="sshd_logins"><a class="self" href="#sshd_logins">sshd_logins</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_logins</code></pre>
 <pre class="code"><code>int sshd_logins(const sshd_t *d)
 </code></pre>
 <p>Number of connections that completed a login since sshd_open.</p>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L1665">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L1665">source</a></p>
 <h3 id="sshd_sessions_started"><a class="self" href="#sshd_sessions_started">sshd_sessions_started</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_sessions_started</code></pre>
 <pre class="code"><code>int sshd_sessions_started(const sshd_t *d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L1666">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L1666">source</a></p>
 <h3 id="sshd_children_killed"><a class="self" href="#sshd_children_killed">sshd_children_killed</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_children_killed</code></pre>
 <pre class="code"><code>int sshd_children_killed(void)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L1667">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L1667">source</a></p>
 <h3 id="sshd_live_sessions"><a class="self" href="#sshd_live_sessions">sshd_live_sessions</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_live_sessions</code></pre>
 <pre class="code"><code>int sshd_live_sessions(const sshd_t *d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L1668">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L1668">source</a></p>
 <h3 id="sshd_close"><a class="self" href="#sshd_close">sshd_close</a></h3>
 <pre class="code use"><code>#pragma cx use sshd.sshd as sshd
 #pragma cx use sshd.sshd::sshd_close</code></pre>
 <pre class="code"><code>void sshd_close(sshd_t *d)
 </code></pre>
-<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/pkgs/sshd/sshd.cx#L1676">source</a></p>
+<p><a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/pkgs/sshd/sshd.cx#L1676">source</a></p>
 <h3 id="constantsandtypes">Constants and types</h3>
 <div class="table-scroll"><table><thead><tr><th>Name</th><th>Kind</th><th>Definition</th><th>Note</th></tr></thead><tbody>
 <tr id="sshd_max_conns"><td><code>SSHD_MAX_CONNS</code></td><td>const</td><td><code>SSHD_MAX_CONNS = 32</code></td><td></td></tr>
@@ -584,7 +584,7 @@ converted by the caller); 64 hex characters.</p>
 </article>
 </div>
 </main>
-<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/1864c0e349fa751151ec15a50a8832211e354bdd/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>1864c0e349fa</code> with cx 0.5.165. Edit the source comments in cx-pkgs, not this page.</div></footer>
+<footer class="foot"><div class="wrap">Generated from <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/ae2dc0e70c3e4f4682019ac46ce39aced093e813/tools/gen-api-docs.cx">cx-pkgs tools/gen-api-docs.cx</a> at commit <code>ae2dc0e70c3e</code> with cx 0.5.167. Edit the source comments in cx-pkgs, not this page.</div></footer>
 <script>
 /* mark the current symbol in the sidebar; / focuses the header search */
 (function(){var toc=document.querySelector('.toc'),q=document.querySelector('.hsearch input');
