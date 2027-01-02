@@ -7,6 +7,7 @@ With a cx-pkgs checkout it also fails when a public application or package has
 no card. Run it after the generators. Python standard library only.
 """
 import pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # also works under python3 -I
 import topics
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
