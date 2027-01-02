@@ -258,7 +258,7 @@ hello from cx</pre>
       <tr><td>除以零；浮点数转整数</td><td><span class="st ok">已发布</span></td><td>六个目标上结果唯一。除以零使程序中止；<code>INT64_MIN / -1</code> 得 <code>INT64_MIN</code>，<code>%</code> 得 0。转换向零取整并限制在目标类型范围内；NaN 得 0。</td></tr>
     </tbody>
   </table></div>
-  <p class="note cross">用 cx 0.5.167 在 Linux x86_64 上核对。其他目标上的情况，包括 Windows 上的 <code>cx run --check</code>，依据 <a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.167">v0.5.167 发布说明</a>。数组越界两行还用 cx 0.5.158 在其余五个目标上核对过。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>。</p>
+  <p class="note cross">用 cx 0.5.167 在 Linux x86_64 上核对。其他目标上的情况，包括 Windows 上的 <code>cx run --check</code>，依据 <a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.167">v0.5.167 发布说明</a>。数组越界两行还用 cx 0.5.167 对其余五个目标做了核对：五个目标的编译时拒绝；Linux arm64、macOS x86_64 和 arm64、Windows x86_64 的运行时中止，是在 Linux x86_64 上用我们的用户态模拟器跑的。Windows arm64 的运行时中止，以及 arm64 实机上的运行，最近一次核对用的是 cx 0.5.158。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>。</p>
   <p class="note cross">编译期检查看不到、也不提示的情况：指针放在结构体成员、数组元素或文件级变量里；复制的类型是 typedef 名或 <code>char *const</code>，或经过到 typedef 名的转换、连续两次转换；由未一起编译的另一部分程序里的函数释放；<code>if (!(r = realloc(p, n)))</code>。<code>.c</code> 文件里的 <code>#pragma cx safe</code> 无效。<code>cx run --check</code> 不报告紧挨内存块之前（<code>p[-1]</code>）和末尾对齐空隙里的访问、对从未写入内存的读取，以及经指针对栈上或文件级数组的越界下标。</p>
   <p class="note cross">未修复的已知问题（均计划在 v0.5.168 修复）：<code>KI-165-06</code>，带引号的 <code>#include "stdio.h"</code> 找不到 C 库头文件；<code>KI-167-01</code>，程序超过 127 个模块时，多出的模块会被丢弃，报错指向别处。<code>KI-167-02</code>，<code>#pragma cx safe</code> 文件里写在宏里的释放常常看不见，之后的使用不会被拒绝；可改用 <code>static</code> 函数释放。</p>
 
