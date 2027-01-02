@@ -101,6 +101,26 @@ ZH_GUIDE = """<h2 id="zh-guide">中文说明</h2>
 """
 
 
+# From the release notes of v0.5.166; drop it once the specification itself says this.
+NOTES = "https://github.com/partnernetsoftware/cx/releases/tag/v0.5.166"
+BY_HAND_CODE = """#pragma cx use mid        /* mid uses the module base, which exports pub */
+int pub(int x);           /* refused */
+int main(void) { return pub(1) + mid(2); }"""
+BY_HAND_ERR = 'cx: CXM-declared-by-hand: h.cx:2: pub is defined somewhere else; take it from a module with "#pragma cx use"'
+BY_HAND = {
+    "en": ("Declarations by hand", "Since v0.5.166 a <code>.cx</code> file that declares by hand a function of a module, without a <code>use</code> of that module, is refused. This also holds when the module comes in only through another one.",
+           "Write <code>#pragma cx use base</code> in place of the declaration. A file that has the <code>use</code> and repeats the declaration is still accepted, and so is a declaration of a function that is in no module. Source: <a href=\"%s\">v0.5.166 release notes</a>." % NOTES),
+    "zh": ("手写声明", "从 v0.5.166 起，<code>.cx</code> 文件手写声明某个模块的函数而没有 <code>use</code> 那个模块，会被拒绝；模块只是经由另一个模块带进来时也一样。",
+           "改法：用 <code>#pragma cx use base</code> 代替声明。已经写了 <code>use</code> 又重复声明的文件照常接受；声明不属于任何模块的函数也照常接受。来源：<a href=\"%s\">v0.5.166 发布说明</a>。" % NOTES),
+}
+
+
+def by_hand(lang):
+    head, rule, fix = BY_HAND[lang]
+    return '<h2 id="declared-by-hand">%s</h2>\n<p>%s</p>\n<pre class="code"><code>%s</code></pre>\n<pre class="code"><code>%s</code></pre>\n<p>%s</p>\n' % (
+        head, rule, html.escape(BY_HAND_CODE), html.escape(BY_HAND_ERR), fix)
+
+
 def page(lang, body, released, branch, commit):
     zh = lang == "zh"
     path = "/zh/spec/" if zh else "/spec/"
@@ -124,7 +144,7 @@ def page(lang, body, released, branch, commit):
             note += " That commit is on the %s branch, which is not released; the latest release is %s." % (branch, released)
         note += (" The four import forms have been run with the released %s; the other clauses have not been"
                  " checked against it one by one.") % released
-    guide = ZH_GUIDE if zh else ""
+    guide = (ZH_GUIDE if zh else "") + by_hand(lang)
     return """<!doctype html>
 <html lang="%s">
 <head>

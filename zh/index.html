@@ -227,7 +227,7 @@ hello from cx</pre>
     <div class="fact"><h3>锁定依赖</h3><p><code>cx.toml</code> 和 <code>cx.lock</code> 解析 cx-pkgs 中的包，并用 SHA-256 校验锁定。<code>cx pkg fetch</code>、<code>check</code> 和 <code>update</code> 负责管理。</p></div>
   </div>
   <h3 class="h3f">四种导入写法</h3>
-  <p class="sub">下面每一行都在 cx-pkgs 检出目录里用 cx 0.5.165 跑过，<code>mem.heap</code> 就在那里。</p>
+  <p class="sub">下面每一行都在 cx-pkgs 检出目录里用 cx 0.5.166 跑过，<code>mem.heap</code> 就在那里。</p>
   <div class="table-scroll"><table class="mf">
     <thead><tr><th>导入行</th><th>调用</th><th>调用处能看出什么</th></tr></thead>
     <tbody>
@@ -247,16 +247,18 @@ hello from cx</pre>
     <thead><tr><th>错误类型</th><th>状态</th><th>cx 的做法</th></tr></thead>
     <tbody>
       <tr><td>返回局部变量的地址</td><td><span class="st ok">已发布</span></td><td>编译时拒绝（<code>CXM-E290</code>）。</td></tr>
-      <tr><td>数组越界，常量下标</td><td><span class="st ok">已发布</span></td><td>局部数组、静态数组、全局数组、结构体成员、二维数组和指向数组的指针：在 x86_64 和 arm64 上都在编译时拒绝。使用 <code>--via-tape</code> 时不在编译时拒绝，而在运行时中止。已用 cx 0.5.158 核对。</td></tr>
-      <tr><td>数组越界，运行时下标</td><td><span class="st wip">部分实现</span></td><td>定长数组：在 x86_64、arm64 上和使用 <code>--via-tape</code> 时，都在访问之前中止程序，包括局部数组、静态数组、全局数组、结构体和联合体成员、结构体数组、二维数组和指向数组的指针。变长数组，以及通过普通指针的访问（例如作为参数传入的数组、指针运算），不检查。已用 cx 0.5.158 核对。</td></tr>
+      <tr><td>数组越界，常量下标</td><td><span class="st ok">已发布</span></td><td>局部数组、静态数组、全局数组、结构体成员、二维数组和指向数组的指针：在 x86_64 和 arm64 上都在编译时拒绝。</td></tr>
+      <tr><td>数组越界，运行时下标</td><td><span class="st wip">部分实现</span></td><td>定长数组和变长数组在访问之前中止程序，包括局部数组、静态数组、全局数组、结构体和联合体成员、结构体数组、二维数组和指向数组的指针。通过普通指针的访问（例如作为参数传入的数组、指针运算）不检查。</td></tr>
       <tr><td>同一局部指针重复释放</td><td><span class="st ok">已发布</span></td><td>编译时拒绝。</td></tr>
-      <tr><td>堆上释放后使用、重复释放、非法释放</td><td><span class="st ok">已发布（Linux）</span></td><td>用 <code>cx run --check</code> 在运行时检测（退出码 120）。<code>cx build</code> 生成的可执行文件不带这些检查。</td></tr>
+      <tr><td>堆上释放后使用、重复释放、非法释放</td><td><span class="st ok">已发布</span></td><td>用 <code>cx run --check</code> 在运行到出错处时检测（退出码 120）。堆内存块的数量在 Linux 和 macOS 上不限（超过前 16384 块之后，释放后使用不会立即发现）；Windows 上限 4096 块，用满后 <code>malloc</code> 返回 <code>NULL</code>。<code>cx build</code> 生成的可执行文件不带这些检查。</td></tr>
       <tr><td>读取未初始化内存</td><td><span class="st ok">已发布（安全模块）</span></td><td>在 <code>#pragma cx safe</code> 模块中，局部变量在确定初始化之前被读取时，编译时拒绝（<code>CXM-E293</code>）。cx 无法证明的读取给出警告（<code>CXM-W293</code>）。</td></tr>
-      <tr><td>堆缓冲区溢出</td><td><span class="st ok">已发布（Linux）</span></td><td>用 <code>cx run --check</code> 在运行时检测：每个内存块之后放保护页，前后放金丝雀值（退出码 120）。</td></tr>
+      <tr><td>堆缓冲区溢出</td><td><span class="st ok">已发布</span></td><td>用 <code>cx run --check</code> 在运行时检测（退出码 120），靠内存块周围的保护页和金丝雀值。紧挨着内存块之前的访问（<code>p[-1]</code>），以及大小不是 16 的倍数时块末尾对齐空隙里的访问，不会报告。</td></tr>
       <tr><td>借用与别名检查</td><td><span class="st wip">部分实现</span></td><td>在 <code>#pragma cx safe</code> 模块中，用所有权标记类型声明的指针在编译时检查：移动后使用、借用冲突，以及所有者被移动或离开作用域后仍使用借用（<code>CXM-E294</code> 至 <code>CXM-E297</code>）。</td></tr>
     </tbody>
   </table></div>
-  <p class="note cross">数组越界两行用 cx 0.5.158 核对：x86_64 上，Linux 程序直接运行，Windows 和 macOS 程序在 Linux 上模拟运行；arm64 上，用 cx 0.5.158 在 arm64 实机上运行核对：macOS 直接运行，Linux 和 Windows 在虚拟机里运行。cx run --check 不支持 Windows 目标。其余各行用 cx 0.5.137 核对（运行时检查在 Linux x86_64 上验证）。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>和各版本的已知问题。</p>
+  <p class="note cross">用 cx 0.5.166 在 Linux x86_64 上核对。<code>cx run --check</code> 在 macOS 和 Windows 上的情况依据发布说明。数组越界两行还用 cx 0.5.158 在其余五个目标上核对过。详见<a href="https://github.com/partnernetsoftware/cx/blob/main/spec/safety-model.md">安全模型</a>和 <a href="https://github.com/partnernetsoftware/cx/releases/tag/v0.5.166">v0.5.166 发布说明</a>。</p>
+  <p class="note cross">这些检查看不到的情况：<code>#pragma cx safe</code> 和 <code>cx check</code> 跟踪的是局部变量的名字。<code>p</code> 被另一个函数释放、释放或使用的是 <code>p</code> 的副本、指针放在结构体成员、数组元素或文件作用域变量里、或 <code>realloc</code> 成功之后仍使用 <code>p</code>，都不会有提示。<code>cx run --check</code> 不报告对从未写入的内存的读取，也不报告经由指针对栈上或文件作用域数组的越界下标。</p>
+  <p class="note cross">已知问题 <code>KI-166-01</code>：带 <code>--check</code> 时，同时存活超过约 16000 个堆内存块的程序，<code>calloc</code> 可能返回没有清零的内存块，且没有提示。不带 <code>--check</code> 运行或编译的程序不受影响。计划在 v0.5.167 修复。</p>
 
   <h2 class="h2b" id="rust">cx 与 Rust 对照</h2>
   <p class="sub">Rust 在编译时为安全代码证明内存安全。cx 从 C 出发，在保持单文件的同时逐步加入检查。下表是两者目前的状况。</p>
@@ -270,8 +272,8 @@ hello from cx</pre>
       <tr><td class="rowh">模块</td><td><code>#pragma cx use</code>，无环模块图，可按函数导入。</td><td><code>mod</code> 和 <code>use</code>；crate 依赖无环。</td></tr>
       <tr><td class="rowh">包管理</td><td>cx-pkgs，<code>cx.toml</code> 和带 SHA-256 的 <code>cx.lock</code>。</td><td>crates.io，<code>Cargo.toml</code> 和带校验和的 <code>Cargo.lock</code>。</td></tr>
       <tr><td class="rowh">指向已销毁局部变量</td><td>编译时拒绝。</td><td>由借用检查器在编译时拒绝。</td></tr>
-      <tr><td class="rowh">越界下标</td><td>常量：编译时拒绝（使用 <code>--via-tape</code> 时在运行时中止）。运行时：定长数组中止；变长数组和普通指针不检查。</td><td>常量：默认拒绝的 lint 报错。运行时：panic。</td></tr>
-      <tr><td class="rowh">释放后使用、重复释放</td><td>局部重复释放编译时拒绝；堆上情况在 Linux 上用 <code>cx run --check</code> 运行时检测。</td><td>安全 Rust 中由所有权在编译时阻止。</td></tr>
+      <tr><td class="rowh">越界下标</td><td>常量：编译时拒绝。运行时：定长数组和变长数组中止；普通指针不检查。</td><td>常量：默认拒绝的 lint 报错。运行时：panic。</td></tr>
+      <tr><td class="rowh">释放后使用、重复释放</td><td>局部重复释放编译时拒绝；堆上情况用 <code>cx run --check</code> 运行时检测。</td><td>安全 Rust 中由所有权在编译时阻止。</td></tr>
       <tr><td class="rowh">别名与数据竞争</td><td>部分实现：安全模块中对带所有权标记的指针做借用检查。没有数据竞争检查。</td><td>安全 Rust 中在编译时阻止。</td></tr>
       <tr><td class="rowh">使用现有 C 代码</td><td>它就是 C99：C 源码直接编译。</td><td>通过 FFI 声明，在 <code>unsafe</code> 块中调用。</td></tr>
     </tbody>
@@ -297,7 +299,7 @@ hello from cx</pre>
   <p class="sub">下载一个文件。可以直接运行，也可以安装到当前用户。</p>
   <div class="cols">
     <ol class="steps">
-      <li>从 <a href="https://github.com/partnernetsoftware/cx/releases/latest">GitHub Releases</a> 下载 <code>cx.com</code>。每个版本还附带 <code>SHA256SUMS.txt</code>。</li>
+      <li>从 <a href="https://github.com/partnernetsoftware/cx/releases/latest">GitHub Releases</a> 下载 <code>cx.com</code>。每个版本还附带 <code>SHA256SUMS.txt</code>。v0.5.166 的 <code>cx.com</code> 为 7950320 字节，SHA-256 为 <code style="word-break:break-all">972b119432783cb884479df9e08218eafe348014c43d7a41889cabe7aa0854ab</code>。</li>
       <li>运行安装命令。它会校验 SHA-256，装到 <code>~/.local/share/cx-lgc/v&lt;VER&gt;/</code>，并链接 <code>~/.local/bin/cx</code>。</li>
       <li>编译并运行文件、构建可执行文件或交叉编译。运行 <code>cx --help</code> 查看全部选项。</li>
     </ol>
