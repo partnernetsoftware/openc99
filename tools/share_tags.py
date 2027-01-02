@@ -15,7 +15,7 @@ import html, pathlib, re, struct, sys
 
 SITE = "https://openc99.com"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = ("brand/",)
+SKIP = ("brand/", "gallery/cx-win32/", "zh/gallery/cx-win32/")
 # WeChat takes the first <img> of the body as the thumbnail (the square logo), as nomadcraft.app does
 WX = '<div hidden aria-hidden="true" style="display:none"><img src="%s/assets/share-square.png" width="500" height="500" alt="" loading="lazy"></div>' % SITE
 REQUIRED = ["og:type", "og:site_name", "og:title", "og:description", "og:url", "og:image",

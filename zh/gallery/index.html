@@ -72,14 +72,14 @@
     <article class="card" id="machine-code-libs"><div class="card-head"><div><p class="kicker">库</p><h3><a class="card-link" href="/zh/gallery/machine-code-libs/">机器码库</a></h3><a class="card-share" href="/zh/gallery/machine-code-libs/">分享</a></div><span class="st ok">可用</span></div><p class="desc">汇编和解码 x86_64、arm64 指令，并扫描可执行文件代码区。</p><dl class="meta"><div><dt>运行系统</dt><dd>检查覆盖 Linux、macOS、Windows · x86_64、arm64</dd></div><div><dt>状态或限制</dt><dd>不支持的 EVEX、SVE 及列出的 AdvSIMD 形式返回零，不作猜测。</dd></div></dl><p class="find">搜索词：机器码、编码、解码 · machine code, encode, decode · <a href="/zh/map/#asm-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/asm/README.md">公开来源</a></article>
     <article class="card" id="cxas"><div class="card-head"><div><p class="kicker">开发工具</p><h3><a class="card-link" href="/zh/gallery/cxas/">cxas</a></h3><a class="card-share" href="/zh/gallery/cxas/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">把 x86_64 和 arm64 指令行汇编成列表或原始字节。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">       0:	90	nop
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">       0:	90	nop
        1:	c3	ret</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>不支持标签、伪指令或节；不支持的指令形式会报错。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">printf 'nop\nret\n' &gt; simple-x86.asm &amp;&amp; cx apps/cxas/cxas.cx -- -a x86_64 simple-x86.asm</code><p class="find">搜索词：汇编器 · assembler · <a href="/zh/map/#asm-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxas/README.md">公开来源</a></article>
     <article class="card" id="cxdis"><div class="card-head"><div><p class="kicker">开发工具</p><h3><a class="card-link" href="/zh/gallery/cxdis/">cxdis</a></h3><a class="card-share" href="/zh/gallery/cxdis/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">反汇编可执行文件或原始文件中的 x86_64 和 arm64 指令。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">       0:	90                   	nop
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">       0:	90                   	nop
        1:	90                   	nop
        2:	c3                   	ret</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>代码后的常量数据会被当作指令列出；不解码 EVEX、标量 AdvSIMD 和 SVE。</dd></div></dl>
@@ -95,7 +95,7 @@
     <article class="card" id="proof-cfront"><div class="card-head"><div><p class="kicker">库</p><h3><a class="card-link" href="/zh/gallery/proof-cfront/">证明内核与 C 子集翻译器</a></h3><a class="card-share" href="/zh/gallery/proof-cfront/">分享</a></div><span class="st dev">开发中</span></div><p class="desc">证明程序性质用的证明内核和 C 子集翻译器，标准库的 cr_rld 已用它证明。</p><dl class="meta"><div><dt>主题</dt><dd>形式化证明（formal proof）· 程序；数学那条线用 Lean 4 检查</dd></div><div><dt>运行系统</dt><dd>内核和翻译器检查覆盖六个目标</dd></div><div><dt>状态或限制</dt><dd>翻译所得 C 结果须在新整数模型中重做，才算已证明。</dd></div></dl><p class="find">搜索词：形式化证明、程序验证 · formal proof, program verification · <a href="/zh/map/#pf-l1">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/proof/README.md">公开来源</a></article>
     <article class="card feature" id="lean-check"><div class="card-head"><div><p class="kicker">证明检查</p><h3><a class="card-link" href="/zh/gallery/lean-check/">lean-check</a></h3><a class="card-share" href="/zh/gallery/lean-check/">分享</a></div><span class="st wip">实验</span></div>
       <p class="desc">检查 Lean 4 文本导出中定义和定理的类型。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">ACCEPTED declarations=16</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">ACCEPTED declarations=16</pre></figure>
       <dl class="meta"><div><dt>主题</dt><dd>形式化证明（formal proof）· 数学 · Lean 4</dd></div><div><dt>运行系统</dt><dd>已测试 Linux x86_64、Windows arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>读文本导出 3.1.0 或 Lean 4.37.1 的 .olean 文件；不生成证明、不运行 Lean。归约顺序或资源上限可导致有效文件被拒。</dd></div><div><dt>Mathlib</dt><dd>Lean 4.37.1 完整导出通过：758,648 个声明（537,346 个定理）</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行已构建的检查器</p>
       <code class="try">./lean-check pkgs/lean/fixtures/core.txt</code><p class="find">搜索词：形式化证明、数学 · formal proof, mathematics, Lean 4 · <a href="/zh/map/#pf-lean">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/pkgs/lean/README.md">公开来源</a></article>
@@ -126,12 +126,12 @@
     <article class="card" id="std-library"><div class="card-head"><div><p class="kicker">库</p><h3><a class="card-link" href="/zh/gallery/std-library/">标准库</a></h3><a class="card-share" href="/zh/gallery/std-library/">分享</a></div></div><p class="desc">程序使用的 std 层：core、内存、文本、流、系统访问和内置 libc。</p><dl class="meta"><div><dt>包</dt><dd>std</dd></div></dl><p class="find">搜索词：标准库 · standard library, std, libc · <a href="/zh/map/#pub-system">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/std">公开来源</a></article>
     <article class="card" id="project-tools"><div class="card-head"><div><p class="kicker">库</p><h3><a class="card-link" href="/zh/gallery/project-tools/">测试、清单、归档与邮件</a></h3><a class="card-share" href="/zh/gallery/project-tools/">分享</a></div></div><p class="desc">检查程序骨架、包清单与依赖解析、TAR 读写和 SMTP 客户端。</p><dl class="meta"><div><dt>包</dt><dd>archive, mail, pm, testx</dd></div></dl><p class="find">搜索词：测试、包清单、归档、邮件 · testing, package manifest, tar, mail · <a href="/zh/map/#pub-system">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/pkgs">公开来源</a></article>
     <article class="card" id="px"><div class="card-head"><div><p class="kicker">网络</p><h3><a class="card-link" href="/zh/gallery/px/">px</a></h3><a class="card-share" href="/zh/gallery/px/">分享</a></div><span class="st ok">可用</span></div><p class="desc">转发 TCP 和 UDP 端口，并提供文档列出的代理协议。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">px 0.5.0 (P4c)</pre></figure>
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">px 0.5.0 (P4c)</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64；Windows x86_64 仅支持客户端</dd></div><div><dt>状态</dt><dd>在列出的目标上可用；文档列有回环检查</dd></div><div><dt>限制</dt><dd>仅支持 TLS 1.3；macOS 和 Linux arm64 尚未原生测试。</dd></div><div><dt>监听器</dt><dd>--port-file 按行写入已绑定的服务端口。</dd></div></dl>
       <code class="try">cx apps/px/px.cx -- -V</code><p class="find">搜索词：代理、端口转发 · proxy, port forwarding, SOCKS · <a href="/zh/map/#px-proxy">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L29">公开应用列表</a></article>
     <article class="card" id="cxkv"><div class="card-head"><div><p class="kicker">数据</p><h3><a class="card-link" href="/zh/gallery/cxkv/">cxkv</a></h3><a class="card-share" href="/zh/gallery/cxkv/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">在文件中保存、读取、扫描和检查键值对。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">greeting	hello</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">greeting	hello</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>键 1 到 1024 字节，值最大 64 MiB；写入使用独占锁。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx apps/cxkv/cxkv.cx -- gallery.kv put greeting hello &amp;&amp; cx apps/cxkv/cxkv.cx -- gallery.kv scan</code><p class="find">搜索词：键值库、命令行 · key-value command line · <a href="/zh/map/#kv-store">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxkv/README.md">公开来源</a></article>
@@ -142,7 +142,7 @@
   <div class="gallery-grid">
     <article class="card feature" id="cxbox"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxbox/">cxbox</a></h3><a class="card-share" href="/zh/gallery/cxbox/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">集成生成数字、反转行序、截取开头等命令。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">8
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">8
 7
 6</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows · x86_64、arm64</dd></div><div><dt>状态</dt><dd>可用（文档列有离线检查）</dd></div><div><dt>限制</dt><dd>仅用 C 区域设置（按字节）。</dd></div></dl>
@@ -150,50 +150,50 @@
       <code class="try">cxbox seq 1 8 | cxbox tac | cxbox head -n 6</code><p class="find">搜索词：基础命令、命令行工具 · coreutils, command line tools · <a href="/zh/map/#cxbox">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxbox/README.md">公开来源</a></article>
     <article class="card feature" id="cxsh"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxsh/">cxsh</a></h3><a class="card-share" href="/zh/gallery/cxsh/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">运行含函数、循环和位置参数的 POSIX shell 脚本。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">color=red
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">color=red
 color=blue
 count=2</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；公开文档列出了范围和限制</dd></div><div><dt>限制</dt><dd>使用 POSIX 区域设置；尚未原生运行 macOS 套件；不支持 vi/emacs 编辑。</dd></div><div><dt>内建命令</dt><dd>支持 mapfile -t、数组、pushd 和 popd。</dd></div></dl>
       <code class="try">cx apps/cxsh/cxsh.cx -- -c 'show() { printf "color=%s\n" "$1"; }; set -- red blue; for x; do show "$x"; done; printf "count=%s\n" "$#"'</code><p class="find">搜索词：命令解释器、脚本 · shell, bash, POSIX sh · <a href="/zh/map/#cxsh">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsh/README.md">公开来源</a></article>
     <article class="card feature" id="cxbuild"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxbuild/">cxbuild</a></h3><a class="card-share" href="/zh/gallery/cxbuild/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">按 Makefile 依赖规则构建目标，并展开自动变量。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">target=report inputs=one two</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">target=report inputs=one two</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>内置 C 规则需要 c17；不支持目标专用变量、vpath、双冒号规则或作业服务器。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><p class="find">搜索词：构建、Makefile · make, build · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">公开应用列表</a></article>
     <article class="card" id="cxawk"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxawk/">cxawk</a></h3><a class="card-share" href="/zh/gallery/cxawk/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">用 POSIX awk 程序处理记录和字段。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">hello</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">hello</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>Windows 不含 shell 命令；按字节处理字符；多字符 RS 只用首字符；不支持十六进制常量。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx apps/cxawk/cxawk.cx -- 'BEGIN { print "hello" }'</code><p class="find">搜索词：文本处理 · awk, text processing · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
     <article class="card" id="cxsed"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxsed/">cxsed</a></h3><a class="card-share" href="/zh/gallery/cxsed/">分享</a></div><span class="st ok">可用</span></div><p class="desc">用 POSIX sed 脚本编辑文本流和文件。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">line: one
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">line: one
 line: two</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有表驱动检查</dd></div><div><dt>限制</dt><dd>仅支持 C 区域设置；不支持多字节及列出的 GNU 扩展。</dd></div></dl>
       <code class="try">printf 'one\ntwo\n' | cx apps/cxsed/cxsed.cx -- 's/^/line: /'</code><p class="find">搜索词：文本编辑 · sed, stream editor · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsed/README.md">公开来源</a></article>
     <article class="card" id="cxgrep"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxgrep/">cxgrep</a></h3><a class="card-share" href="/zh/gallery/cxgrep/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">按 POSIX 正则表达式或固定字符串选出文本行。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">1:alpha
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">1:alpha
 3:gamma</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>按字节处理字符；-i 只折叠 ASCII；反向引用行最多 65536 字节。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">printf 'alpha\nbeta\ngamma\n' | cx apps/cxgrep/cxgrep.cx -- -n 'a.*a'</code><p class="find">搜索词：搜索文本 · grep, search · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
     <article class="card" id="cxfind"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxfind/">cxfind</a></h3><a class="card-share" href="/zh/gallery/cxfind/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">遍历目录，检查或打印符合条件的路径。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">apps/cxfind/cxfind.cx</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">apps/cxfind/cxfind.cx</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>不支持区域设置：按字节处理字符，-ok 只接受 y/Y。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx apps/cxfind/cxfind.cx -- apps/cxfind -name 'cxfind.*'</code><p class="find">搜索词：查找文件 · find files · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L19">公开应用列表</a></article>
     <article class="card" id="cxsort"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxsort/">cxsort</a></h3><a class="card-share" href="/zh/gallery/cxsort/">分享</a></div><span class="st ok">可用</span></div><p class="desc">用 POSIX sort 排序键排列、合并或检查文本行。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">apple
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">apple
 pear
 plum</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有表格和生成用例检查</dd></div><div><dt>限制</dt><dd>仅用 C 区域设置；不支持长选项、旧式键及列出的 GNU 扩展。</dd></div></dl>
       <code class="try">printf 'pear\nplum\napple\n' | cx apps/cxsort/cxsort.cx</code><p class="find">搜索词：排序 · sort · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxsort/README.md">公开来源</a></article>
     <article class="card" id="cxdiff"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxdiff/">cxdiff</a></h3><a class="card-share" href="/zh/gallery/cxdiff/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">显示两个文件或目录树之间的改动。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">2c2
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">2c2
 &lt; beta
 ---
 &gt; gamma</pre></figure>
@@ -201,72 +201,72 @@ plum</pre></figure>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">printf 'alpha\nbeta\n' &gt; old.txt &amp;&amp; printf 'alpha\ngamma\n' &gt; new.txt &amp;&amp; cx apps/cxdiff/cxdiff.cx -- old.txt new.txt</code><p class="find">搜索词：比较差异 · diff, compare · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
     <article class="card" id="cxpax"><div class="card-head"><div><p class="kicker">命令行</p><h3><a class="card-link" href="/zh/gallery/cxpax/">cxpax</a></h3><a class="card-share" href="/zh/gallery/cxpax/">分享</a></div><span class="st ok">可用</span></div><p class="desc">读取、写入、列出并安全解开 pax 与 tar 归档。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">note.txt</pre></figure>
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">note.txt</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有归档与安全检查</dd></div><div><dt>限制</dt><dd>不支持 cpio；文件名按字节处理，不做区域转换。</dd></div></dl>
       <code class="try">printf 'gallery note\n' &gt; note.txt &amp;&amp; cx apps/cxpax/cxpax.cx -- -w -f notes.tar note.txt &amp;&amp; cx apps/cxpax/cxpax.cx -- -f notes.tar</code><p class="find">搜索词：归档、打包 · tar, pax, archive · <a href="/zh/map/#posix-tools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L22">公开应用列表</a></article>
     <article class="card feature" id="cxserve"><div class="card-head"><div><p class="kicker">网络</p><h3><a class="card-link" href="/zh/gallery/cxserve/">cxserve</a></h3><a class="card-share" href="/zh/gallery/cxserve/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">通过 HTTP/1.1 提供指定目录中的静态文件。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">&lt;h1&gt;cxserve&lt;/h1&gt;
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">&lt;h1&gt;cxserve&lt;/h1&gt;
 &lt;p&gt;static file&lt;/p&gt;</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64</dd></div><div><dt>状态</dt><dd>在指定系统上可用</dd></div><div><dt>限制</dt><dd>仅支持 GET 和 HEAD，不支持代理转发、上传、认证、压缩或 HTTP/2。</dd></div></dl>
       <p class="command-label">在 127.0.0.1:42013 提供示例目录后运行</p>
       <code class="try">curl -fsS http://127.0.0.1:42013/</code><p class="find">搜索词：网页服务器、静态文件 · web server, static files · <a href="/zh/map/#cxserve">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L28">公开应用列表</a></article>
     <article class="card feature" id="cxvault"><div class="card-head"><div><p class="kicker">数据与加密</p><h3><a class="card-link" href="/zh/gallery/cxvault/">cxvault</a></h3><a class="card-share" href="/zh/gallery/cxvault/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">用口令或 X25519 接收者加密、解密 age v1 文件。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">alpha
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">alpha
 beta
 gamma</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可使用文档列出的接收者和口令选项</dd></div><div><dt>限制</dt><dd>不支持 SSH、插件或混合 ML-KEM 接收者。</dd></div></dl>
       <code class="try">printf 'gallery passphrase\n' &gt; pass.txt &amp;&amp; printf 'alpha\nbeta\ngamma\n' | cx apps/cxvault/cxvault.cx -- -e -p --passphrase-fd 3 --work-factor 1 -a 3&lt;pass.txt | cx apps/cxvault/cxvault.cx -- -d -p --passphrase-fd 3 3&lt;pass.txt</code><p class="find">搜索词：文件加密 · file encryption, age · <a href="/zh/map/#cxvault">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxvault/README.md">公开来源</a></article>
     <article class="card" id="cxbun"><div class="card-head"><div><p class="kicker">语言工具</p><h3><a class="card-link" href="/zh/gallery/cxbun/">cxbun</a></h3><a class="card-share" href="/zh/gallery/cxbun/">分享</a></div><span class="st wip">实验</span></div>
       <p class="desc">提供部分 Bun 兼容的解析、路径、通配、版本号、差异和 CSS 工具。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">true</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">true</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>不含 JavaScript 引擎；只移植了列出的部分。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx apps/cxbun/cxbun.cx -- semver satisfies 1.2.3 '^1.0.0'</code><p class="find">搜索词：JavaScript 工具 · Bun, JavaScript tools · <a href="/zh/map/#cxbun">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L82">公开应用列表</a></article>
     <article class="card" id="cx-img"><div class="card-head"><div><p class="kicker">容器</p><h3><a class="card-link" href="/zh/gallery/cx-img/">cx-img</a></h3><a class="card-share" href="/zh/gallery/cx-img/">分享</a></div><span class="st ok">可用</span></div>
       <p class="desc">把静态程序写入 OCI 镜像归档，不需要基础镜像。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">image sha256:ef424c41d36b8e782199eac7200ccfb749a358c2f3411e38b6933bcc354d1a17
-layer 142916 bytes (gzip), tar 522240 bytes, archive 151040 bytes</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">image sha256:99afe4d575552c34bbc61a793eafb784aec09e878c3a10793e8878aab80fd972
+layer 142701 bytes (gzip), tar 522240 bytes, archive 150528 bytes</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64；生成 Linux amd64 或 arm64 镜像</dd></div><div><dt>状态</dt><dd>可用</dd></div><div><dt>限制</dt><dd>入口仅限静态 ELF；尚不支持推送镜像。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx build apps/cx-img/sample/hello-svc.cx -o hello-svc &amp;&amp; cx apps/cx-img/cx-img.cx -- build --out hello.tar --tag cx-hello:latest --entrypoint /hello-svc --file ./hello-svc:/hello-svc</code><p class="find">搜索词：容器镜像 · container image, OCI, Docker · <a href="/zh/map/#cx-img">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
     <article class="card" id="wasm2cx"><div class="card-head"><div><p class="kicker">语言工具</p><h3><a class="card-link" href="/zh/gallery/wasm2cx/">wasm2cx</a></h3><a class="card-share" href="/zh/gallery/wasm2cx/">分享</a></div><span class="st wip">实验</span></div><p class="desc">将 WebAssembly 1.0 二进制文件翻译成 cx 模块。</p>
-      <figure class="shot"><figcaption>真实生成的文件节选 · cx 0.5.165</figcaption><pre class="code">#pragma cx module hand
+      <figure class="shot"><figcaption>真实生成的文件节选 · cx 0.5.167</figcaption><pre class="code">#pragma cx module hand
 /* Generated from a WebAssembly module by lang.wasm.tocx. Do not edit. */
 
 enum { hand_w_MAXPAGES = 0 };</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验；文档列有夹具检查</dd></div><div><dt>限制</dt><dd>无 WASI，不做完整验证；每模块单实例且非线程安全。</dd></div></dl>
       <code class="try">cx apps/wasm2cx/wasm2cx.cx -- pkgs/lang/wasm/fixtures/hand.bin -o hand.cx</code><p class="find">搜索词：网页汇编、转换 · WebAssembly, wasm · <a href="/zh/map/#pub-langtools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/wasm2cx/README.md">公开来源</a></article>
     <article class="card" id="ujs"><div class="card-head"><div><p class="kicker">语言工具</p><h3><a class="card-link" href="/zh/gallery/ujs/">ujs</a></h3><a class="card-share" href="/zh/gallery/ujs/">分享</a></div><span class="st wip">实验</span></div><p class="desc">将 UJS-1_ship 子集编译为 WebAssembly，并验证或运行模块。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">ujs.com 0.0.7</pre></figure>
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">ujs.com 0.0.7</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS：x86_64 和 arm64；Windows x86_64</dd></div><div><dt>状态</dt><dd>实验；文档列有宿主镜像检查</dd></div><div><dt>限制</dt><dd>仅宿主镜像；无 Windows arm64、M3/compiler_core、IntNet 或 Pages/UXE。</dd></div><div><dt>批量检查</dt><dd>--verify-list MANIFEST PREFIX 检查模块结构和必需导出。</dd></div></dl>
       <code class="try">cx build -DUJS_HOST apps/ujs/product/ujs_main.cx apps/ujs/product/host1_vm.cx apps/ujs/seed/stage0/compiler_min.cx -o ujs-host &amp;&amp; ./ujs-host --version</code><p class="find">搜索词：编程语言 · UJS, language, WebAssembly · <a href="/zh/map/#pub-langtools">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L81">公开应用列表</a></article>
     <article class="card" id="progfuzz"><div class="card-head"><div><p class="kicker">测试</p><h3><a class="card-link" href="/zh/gallery/progfuzz/">progfuzz</a></h3><a class="card-share" href="/zh/gallery/progfuzz/">分享</a></div><span class="st ok">可用</span></div><p class="desc">生成 SQL 和 C 用例，与参考结果比较并缩小差异。</p>
-      <figure class="shot"><figcaption>真实生成用例节选 · cx 0.5.165</figcaption><pre class="code">create table t0(a,b,c);
+      <figure class="shot"><figcaption>真实生成用例节选 · cx 0.5.167</figcaption><pre class="code">create table t0(a,b,c);
 insert into t0 values(-2,6,-1);
 insert into t0 values(NULL,0,6);</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有离线检查</dd></div><div><dt>限制</dt><dd>C 差分运行需要可信的参考编译器。</dd></div><div><dt>生成器</dt><dd>gen sql 输出 SQL；gen intops 直接输出 C。</dd></div></dl>
       <code class="try">cx apps/progfuzz/progfuzz.cx -- gen sql --seed 1</code><p class="find">搜索词：随机测试 · fuzzer, random test · <a href="/zh/map/#pub-testing">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
     <article class="card" id="toolfuzz"><div class="card-head"><div><p class="kicker">测试</p><h3><a class="card-link" href="/zh/gallery/toolfuzz/">toolfuzz</a></h3><a class="card-share" href="/zh/gallery/toolfuzz/">分享</a></div><span class="st ok">可用</span></div><p class="desc">生成可重复的 awk、sed 和 make 用例，记录崩溃、卡住和差异。</p>
-      <figure class="shot"><figcaption>真实输出 · cx 0.5.165</figcaption><pre class="code">TOOLFUZZ tool=awk seed=21 start=0 cases=1 seeds=0 findings=0 confirmed-by-ref=0 diffs=0 setup-errors=0</pre></figure>
+      <figure class="shot"><figcaption>真实输出 · cx 0.5.167</figcaption><pre class="code">TOOLFUZZ tool=awk seed=21 start=0 cases=1 seeds=0 findings=0 confirmed-by-ref=0 diffs=0 setup-errors=0</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>可用；文档列有可重复性检查</dd></div><div><dt>限制</dt><dd>用例受文档列出的资源限制；跳过递归 MAKE 用例。</dd></div></dl>
       <code class="try">cx build apps/cxawk/cxawk.cx -o cxawk &amp;&amp; cx apps/toolfuzz/toolfuzz.cx -- --tool awk --exe "$PWD/cxawk" --dir "$PWD/tf" --seed 21 --cases 1</code><p class="find">搜索词：随机测试 · fuzzer, random test · <a href="/zh/map/#pub-testing">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/toolfuzz/README.md">公开来源</a></article>
     <article class="card" id="shape-acct"><div class="card-head"><div><p class="kicker">测试</p><h3><a class="card-link" href="/zh/gallery/shape-acct/">shape-acct</a></h3><a class="card-share" href="/zh/gallery/shape-acct/">分享</a></div></div><p class="desc">检查 HTTP、SQLite、JSON、TLS 和文件模块能否协同运行。</p>
-      <figure class="shot"><figcaption>一次真实运行的最后一行 · cx 0.5.165</figcaption><pre class="code">SHAPE_ACCT PASS pass=21 fail=0</pre></figure>
+      <figure class="shot"><figcaption>一次真实运行的最后一行 · cx 0.5.167</figcaption><pre class="code">SHAPE_ACCT PASS pass=21 fail=0</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>集成门禁；已检查默认和 Tape 后端</dd></div><div><dt>限制</dt><dd>macOS 和 Windows 在清单中标记为 known-break；需要回环网络。</dd></div></dl>
       <code class="try">mkdir -p gallery-shape-acct &amp;&amp; cx build apps/shape-acct/shape-acct.cx pkgs/sqlite/amalg/sqlite-cx.c -o shape-acct
 ./shape-acct gallery-shape-acct</code><p class="find">搜索词：测试程序、记账 · test program, bookkeeping · <a href="/zh/map/#pub-testing">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L73">公开应用列表</a></article>
     <article class="card" id="shape-trade"><div class="card-head"><div><p class="kicker">测试</p><h3><a class="card-link" href="/zh/gallery/shape-trade/">shape-trade</a></h3><a class="card-share" href="/zh/gallery/shape-trade/">分享</a></div></div><p class="desc">联合检查网络、TLS、JSON、定时器、子进程和日志。</p>
-      <figure class="shot"><figcaption>一次真实运行的最后一行 · cx 0.5.165</figcaption><pre class="code">SHAPE_TRADE PASS pass=15 fail=0</pre></figure>
+      <figure class="shot"><figcaption>一次真实运行的最后一行 · cx 0.5.167</figcaption><pre class="code">SHAPE_TRADE PASS pass=15 fail=0</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>集成门禁；已检查默认和 Tape 后端</dd></div><div><dt>限制</dt><dd>需要已有暂存目录和系统分配的回环端口。</dd></div><div><dt>客户端模式</dt><dd>shape-trade client PORT DIR 连接测试交易所。</dd></div></dl>
       <code class="try">mkdir -p gallery-shape-trade &amp;&amp; cx apps/shape-trade/shape-trade.cx -- gallery-shape-trade</code><p class="find">搜索词：测试程序、行情 · test program, market data · <a href="/zh/map/#pub-testing">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L74">公开应用列表</a></article>
     <article class="card" id="cxq-runner"><div class="card-head"><div><p class="kicker">持续集成</p><h3><a class="card-link" href="/zh/gallery/cxq-runner/">cxq-runner</a></h3><a class="card-share" href="/zh/gallery/cxq-runner/">分享</a></div><span class="st wip">实验</span></div><p class="desc">在 cxemu 虚拟机中准备一次性 GitHub Actions 运行器。</p>
-      <figure class="shot"><figcaption>真实最后一行输出 · cx 0.5.165</figcaption><pre class="code">targets: 7 ok</pre></figure>
+      <figure class="shot"><figcaption>真实最后一行输出 · cx 0.5.167</figcaption><pre class="code">targets: 7 ok</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux 和 macOS 宿主</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>路由任务不得使用 artifact/cache 动作；实际运行需要镜像、凭据和虚拟化。</dd></div><div><dt>离线工具</dt><dd>lint-no-artifacts 检查路由工作流；pf-anchor 打印 pf 规则草稿。</dd></div></dl>
       <code class="try">cx apps/cxq-runner/cxq-runner.cx -- targets --targets apps/cxq-runner/targets.tsv</code><p class="find">搜索词：持续集成、运行机 · CI runner, GitHub Actions · <a href="/zh/map/#pub-ci">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
     <article class="card" id="cxq-check"><div class="card-head"><div><p class="kicker">持续集成</p><h3><a class="card-link" href="/zh/gallery/cxq-check/">cxq-check</a></h3><a class="card-share" href="/zh/gallery/cxq-check/">分享</a></div></div><p class="desc">在 Windows 虚拟机中运行一条命令并返回输出和状态。</p>
-      <figure class="shot"><figcaption>真实用法输出 · cx 0.5.165</figcaption><pre class="code">usage: cxq-check prepare|run --cxemu BIN --firmware OVMF.fd ... (see the file header)</pre></figure>
+      <figure class="shot"><figcaption>真实用法输出 · cx 0.5.167</figcaption><pre class="code">usage: cxq-check prepare|run --cxemu BIN --firmware OVMF.fd ... (see the file header)</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>虚拟机：Windows x86_64；未注明宿主系统</dd></div><div><dt>状态</dt><dd>未声明；已检查用法和启动路径</dd></div><div><dt>限制</dt><dd>需要 cxemu 旁的 cxemu-fw、OVMF、Windows 磁盘和 KVM。</dd></div></dl>
       <code class="try">cx apps/cxq-check/cxq-check.cx</code><p class="find">搜索词：持续集成、Windows 检查 · CI, Windows check · <a href="/zh/map/#pub-ci">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cxq-check/cxq-check.cx">公开来源</a></article>
   </div>
@@ -278,27 +278,40 @@ insert into t0 values(NULL,0,6);</pre></figure>
     <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">虚拟机</p><h3><a class="card-link" href="/zh/gallery/cxemu/">cxemu</a></h3><a class="card-share" href="/zh/gallery/cxemu/">分享</a></div><span class="st wip">实验</span></div>
       <p class="notice"><strong>仅限内部使用。</strong> 仅供内部开发研究，作为我们自己替代 GitHub CI 运行机的并行方案；不是成熟产品，不建议外部用户用于产品化或商业化。</p>
       <p class="desc">整机模拟：在里面启动一个完整的系统（只跑单个程序的是 cxsimu）。本卡演示自检。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
-gallery-init.cpio: 190512 bytes
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
+gallery-init.cpio: 190032 bytes
+dev
+dev/console
+dev/null
+proc
+sys
+tmp
+bin
 init</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>仅展示软件 CPU 自检与 initramfs 打包。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">cx build apps/cxemu/cxemu.cx -o gallery-cxemu-bin &amp;&amp; cx build apps/cxemu/guest/init.cx -o gallery-guest-init &amp;&amp; ./gallery-cxemu-bin selftest --accel soft &amp;&amp; ./gallery-cxemu-bin mkinitrd gallery-init.cpio --init gallery-guest-init &amp;&amp; cpio -it --quiet &lt; gallery-init.cpio</code><p class="find">搜索词：模拟器、虚拟机、模拟 · emulator, virtual machine, emulation · <a href="/zh/map/#cxemu">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L49">公开应用列表</a></article>
-    <article class="card" id="cx-win32"><div class="card-head"><div><p class="kicker">兼容运行</p><h3><a class="card-link" href="/zh/gallery/cx-win32/">cx-windows</a></h3><a class="card-share" href="/zh/gallery/cx-win32/">分享</a></div><span class="st wip">实验</span></div>
-      <p class="desc">cx-windows（此前叫 cx-win32）在 Linux 上运行受支持的 Windows x86_64 控制台程序。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">cx-win32: ok</pre></figure>
-      <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 宿主；Windows x86_64 程序</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>没有 Windows 内核；未实现调用以退出码 125 结束。</dd></div></dl>
+    <article class="card" id="cx-windows"><div class="card-head"><div><p class="kicker">兼容运行</p><h3><a class="card-link" href="/zh/gallery/cx-windows/">cx-windows</a></h3><a class="card-share" href="/zh/gallery/cx-windows/">分享</a></div><span class="st wip">实验</span></div>
+      <p class="desc">cx-windows（此前叫 cx-win32）在 Linux x86_64 上运行受支持的 Windows x86_64 控制台程序。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">hello from a cross-target build</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 宿主；Windows x86_64 程序</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>没有 Windows 内核；窗口和绘图只有第一版；调用到未实现的函数以退出码 125 结束。这里通过不能代替真实 Windows 上的运行。不运行 arm64 程序。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
-      <code class="try">cx apps/cx-win32/cx-win32.cx -- --probe</code><p class="find">搜索词：仿真、运行 Windows 程序 · cxsimu, Windows programs, cx-windows, simulation · <a href="/zh/map/#cx-win32">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L57">公开应用列表</a></article>
+      <code class="try">printf 'int puts(const char*);int main(){puts("hello from a cross-target build");}' &gt; h.c &amp;&amp; cx build -b win/x86_64 h.c -o h.exe &amp;&amp; cx apps/cx-windows/cx-windows.cx -- h.exe</code><p class="find">搜索词：仿真、运行 Windows 程序 · cxsimu, Windows programs, cx-windows, simulation · <a href="/zh/map/#cx-win32">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-windows/README.md">公开说明</a></article>
     <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">兼容运行</p><h3><a class="card-link" href="/zh/gallery/cx-darwin/">cx-darwin</a></h3><a class="card-share" href="/zh/gallery/cx-darwin/">分享</a></div><span class="st wip">实验</span></div>
       <p class="desc">在 Linux 上运行 cx 构建的 macOS 命令行程序，不需要 macOS 虚拟机。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">hello from a cross-target build</pre></figure>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">hello from a cross-target build</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 和 arm64；osx/arm64 也可通过 x86_64 上的软件 CPU 运行</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>没有 dyld、框架或 GUI；仅支持少数 libSystem 导入。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
       <code class="try">printf 'int puts(const char*);int main(){puts("hello from a cross-target build");}' &gt; h.c &amp;&amp; cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code><p class="find">搜索词：仿真、运行 macOS 程序 · cxsimu, macOS programs, simulation · <a href="/zh/map/#cx-darwin">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">公开应用列表</a></article>
+    <article class="card" id="cx-linux"><div class="card-head"><div><p class="kicker">兼容运行</p><h3><a class="card-link" href="/zh/gallery/cx-linux/">cx-linux</a></h3><a class="card-share" href="/zh/gallery/cx-linux/">分享</a></div><span class="st wip">实验</span></div>
+      <p class="desc">用软件 CPU 在 Linux x86_64 上运行 cx 构建的静态 Linux AArch64 程序。</p>
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">hello</pre></figure>
+      <dl class="meta"><div><dt>运行系统</dt><dd>Linux x86_64 宿主；Linux arm64 程序</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>只支持静态链接的程序；没有动态链接、客户程序的信号处理函数，不运行 x86_64 客户程序；调用到未实现的功能以退出码 125 结束。只用于你信任的程序。</dd></div></dl>
+      <p class="command-label">在 cx-pkgs 根目录运行</p>
+      <code class="try">cx build -b lnx/x86_64 -o cx-linux apps/cx-linux/cx-linux.cx apps/cx-linux/syscall-names.cx &amp;&amp; cx build -b lnx/arm64 -o hello apps/cx-linux/tests/hello.cx &amp;&amp; ./cx-linux ./hello</code><p class="find">搜索词：仿真、运行 Linux 程序 · cxsimu, Linux programs, arm64, simulation · <a href="/zh/map/#cxsimu">在地图上看</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-linux/README.md">公开说明</a></article>
     <article class="card" id="cx-ctr"><div class="card-head"><div><p class="kicker">容器</p><h3><a class="card-link" href="/zh/gallery/cx-ctr/">cx-ctr</a></h3><a class="card-share" href="/zh/gallery/cx-ctr/">分享</a></div><span class="st wip">实验</span></div>
       <p class="desc">拉取 OCI 镜像，并作为 Linux 容器运行。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">usage: cx-ctr [--root DIR] pull [--platform OS/ARCH[/VARIANT]] [--ca-file PEM] [-q] REF
        cx-ctr [--root DIR] run [--rm] [-d] [--name N] [--hostname H] [-e K=V]... [-w DIR] [--entrypoint P]</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>拉取和存储：六个目标；容器：Linux</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>不支持镜像构建、推送和 zstd 层；cgroup 限制需要可写的层级。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>

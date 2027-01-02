@@ -56,7 +56,7 @@
   <p class="gallery-back"><a href="/gallery/#cx-darwin">Back to the gallery</a></p>
   <article class="card" id="cx-darwin"><div class="card-head"><div><p class="kicker">Compatibility</p><h1>cx-darwin</h1></div><span class="st wip">experimental</span></div>
       <p class="desc">Runs cx-built macOS command-line programs on Linux without a macOS guest.</p>
-      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.165</figcaption><pre class="code">hello from a cross-target build</pre></figure>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.167</figcaption><pre class="code">hello from a cross-target build</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64; osx/arm64 also runs through the software CPU on x86_64</dd></div><div><dt>State</dt><dd>Experimental</dd></div><div><dt>Limits</dt><dd>No dyld, frameworks or GUI; only a few libSystem imports are supported.</dd></div></dl>
       <p class="command-label">From the cx-pkgs root</p>
       <code class="try">printf 'int puts(const char*);int main(){puts("hello from a cross-target build");}' &gt; h.c &amp;&amp; cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code><p class="find">Search words: cxsimu, macOS programs, simulation · 仿真、运行 macOS 程序 · <a href="/map/#cx-darwin">On the map</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>

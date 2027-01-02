@@ -56,8 +56,8 @@
   <p class="gallery-back"><a href="/gallery/#cx-img">Back to the gallery</a></p>
   <article class="card" id="cx-img"><div class="card-head"><div><p class="kicker">Containers</p><h1>cx-img</h1></div><span class="st ok">usable</span></div>
       <p class="desc">Writes an OCI image archive around a static program without a base image.</p>
-      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.165</figcaption><pre class="code">image sha256:ef424c41d36b8e782199eac7200ccfb749a358c2f3411e38b6933bcc354d1a17
-layer 142916 bytes (gzip), tar 522240 bytes, archive 151040 bytes</pre></figure>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.167</figcaption><pre class="code">image sha256:99afe4d575552c34bbc61a793eafb784aec09e878c3a10793e8878aab80fd972
+layer 142701 bytes (gzip), tar 522240 bytes, archive 150528 bytes</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux x86_64 and arm64; writes Linux amd64 or arm64 images</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Static ELF entrypoint only; no image push yet.</dd></div></dl>
       <p class="command-label">From the cx-pkgs root</p>
       <code class="try">cx build apps/cx-img/sample/hello-svc.cx -o hello-svc &amp;&amp; cx apps/cx-img/cx-img.cx -- build --out hello.tar --tag cx-hello:latest --entrypoint /hello-svc --file ./hello-svc:/hello-svc</code><p class="find">Search words: container image, OCI, Docker · 容器镜像 · <a href="/map/#cx-img">On the map</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md">Public app list</a></article>

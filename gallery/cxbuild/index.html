@@ -56,7 +56,7 @@
   <p class="gallery-back"><a href="/gallery/#cxbuild">Back to the gallery</a></p>
   <article class="card feature" id="cxbuild"><div class="card-head"><div><p class="kicker">Command line</p><h1>cxbuild</h1></div><span class="st ok">usable</span></div>
       <p class="desc">Builds targets from Makefile dependency rules and automatic variables.</p>
-      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.165</figcaption><pre class="code">target=report inputs=one two</pre></figure>
+      <figure class="shot"><figcaption>Actual output excerpt · cx 0.5.167</figcaption><pre class="code">target=report inputs=one two</pre></figure>
       <dl class="meta"><div><dt>Systems</dt><dd>Linux, macOS, Windows · x86_64 and arm64</dd></div><div><dt>State</dt><dd>Usable</dd></div><div><dt>Limits</dt><dd>Built-in C rules need c17; no target-specific variables, vpath, double-colon rules or job server.</dd></div></dl>
       <p class="command-label">From the cx-pkgs root</p>
       <code class="try">printf '%b\n' '.PHONY: report one two' 'report: one two' '\t@printf "target=%s inputs=%s\\n" "$@" "$^"' 'one two:' '\t@:' | cx apps/cxbuild/cxbuild.cx -- -f -</code><p class="find">Search words: make, build · 构建、Makefile · <a href="/map/#posix-tools">On the map</a></p><a class="source" href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/README.md#L15">Public app list</a></article>
