@@ -18,7 +18,7 @@ idempotent. Python standard library only.
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SKIP = ("brand/",)
+SKIP = ("brand/", "gallery/cx-win32/", "zh/gallery/cx-win32/")  # the last two only redirect
 CSS = '<link rel="stylesheet" href="/assets/chrome.css">'
 
 NAV = {

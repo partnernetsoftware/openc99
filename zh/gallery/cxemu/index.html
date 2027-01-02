@@ -57,8 +57,15 @@
   <article class="card feature" id="cxemu"><div class="card-head"><div><p class="kicker">虚拟机</p><h1>cxemu</h1></div><span class="st wip">实验</span></div>
       <p class="notice"><strong>仅限内部使用。</strong> 仅供内部开发研究，作为我们自己替代 GitHub CI 运行机的并行方案；不是成熟产品，不建议外部用户用于产品化或商业化。</p>
       <p class="desc">整机模拟：在里面启动一个完整的系统（只跑单个程序的是 cxsimu）。本卡演示自检。</p>
-      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.165</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
-gallery-init.cpio: 190512 bytes
+      <figure class="shot"><figcaption>真实输出节选 · cx 0.5.167</figcaption><pre class="code">selftest ok accel=soft stop=reset exits=1 serial=OK
+gallery-init.cpio: 190032 bytes
+dev
+dev/console
+dev/null
+proc
+sys
+tmp
+bin
 init</pre></figure>
       <dl class="meta"><div><dt>运行系统</dt><dd>Linux、macOS、Windows：x86_64 和 arm64</dd></div><div><dt>状态</dt><dd>实验</dd></div><div><dt>限制</dt><dd>仅展示软件 CPU 自检与 initramfs 打包。</dd></div></dl>
       <p class="command-label">在 cx-pkgs 根目录运行</p>
@@ -71,30 +78,31 @@ init</pre></figure>
 <div class="way"><h3>cxemu</h3><p>整机模拟</p><ol><li>你的程序</li><li>客户机自己的内核</li><li>cxemu 扮演的硬件</li><li>宿主机</li></ol><p>需要完整的系统镜像，要先开机。</p></div>
 <div class="way"><h3>cxsimu</h3><p>只跑程序（用户态）</p><ol><li>你的程序</li><li>我们写的系统调用层</li><li>宿主机的内核</li></ol><p>不装也不启动别的系统，思路同 Wine。</p></div>
 </div>
-<p>cxsimu 目前是这一类工具的总称，还不是一条命令。它由三个工具组成，每个系统一个：cx-darwin（macOS 程序）、cx-windows（Windows 程序）、cx-linux（Linux 程序，开发中）。处理器种类从程序文件里读出，所以不按 32/64 位分工具。</p>
+<p>cxsimu 目前是这一类工具的总称，还不是一条命令。它由三个工具组成，每个系统一个：cx-darwin（macOS 程序）、cx-windows（Windows 程序）、cx-linux（Linux 程序）。处理器种类从程序文件里读出，所以不按 32/64 位分工具。</p>
 <h3>怎么选</h3>
 <div class="scroll"><table><thead><tr><th scope="col">要回答的问题</th><th scope="col">用什么</th></tr></thead><tbody><tr><th scope="row">这个程序在另一个系统上结果对不对？</th><td>cxsimu</td></tr><tr><th scope="row">在真内核、驱动、服务、安装程序或桌面上行不行？</th><td>cxemu</td></tr><tr><th scope="row">真实速度、线程、信号、签名如何？能否作为发布依据？</th><td>真机</td></tr></tbody></table></div>
 <h3>快慢看什么</h3>
 <p>主要看处理器是否相同，不看用哪个工具。处理器相同，程序直接在硬件上跑（整机靠 KVM、WHP、HVF 等硬件加速）；处理器不同，由我们用 cx 写的软件 CPU 执行，慢很多。这是设计上的次序，还没有实测倍数。</p>
 <h2 id="targets">支持哪些架构</h2>
 <p>目标是六个：{osx, win, lnx} × 64 位 × {arm64, x86_64}。<strong>32 位（x86 和 arm）不支持</strong>：cx 不生成这样的程序，两个工具目前也没有计划运行它们。</p>
-<p>下面两张表里，“可用”指这条路走得通，“部分”指只通过了一部分检查或只走到一半。数据截至 2027-01-01。</p>
+<p>下面两张表里，“可用”指这条路走得通，“部分”指只通过了一部分检查或只走到一半。数据截至 2027-01-02。</p>
 <h3>cxsimu：运行单个程序</h3>
-<div class="scroll"><table><thead><tr><th scope="col">程序 \ 宿主</th><th scope="col">Linux x86_64</th><th scope="col">Linux arm64</th></tr></thead><tbody><tr><th scope="row">osx x86_64</th><td class="p">部分，cx-darwin</td><td class="n">未做</td></tr><tr><th scope="row">osx arm64</th><td class="p">部分，软件 CPU，慢</td><td class="p">部分，原生</td></tr><tr><th scope="row">win x86_64</th><td class="p">部分，cx-windows</td><td class="n">未做</td></tr><tr><th scope="row">win arm64</th><td class="p">计划</td><td class="n">未做</td></tr><tr><th scope="row">lnx x86_64</th><td>本机直接运行，用不到</td><td class="n">未做</td></tr><tr><th scope="row">lnx arm64</th><td class="p">开发中，cx-linux</td><td>本机直接运行，用不到</td></tr></tbody></table></div>
+<div class="scroll"><table><thead><tr><th scope="col">程序 \ 宿主</th><th scope="col">Linux x86_64</th><th scope="col">Linux arm64</th></tr></thead><tbody><tr><th scope="row">osx x86_64</th><td class="p">部分，cx-darwin</td><td class="n">未做</td></tr><tr><th scope="row">osx arm64</th><td class="p">部分，软件 CPU，慢</td><td class="p">部分，原生</td></tr><tr><th scope="row">win x86_64</th><td class="p">部分，cx-windows</td><td class="n">未做</td></tr><tr><th scope="row">win arm64</th><td class="p">计划</td><td class="n">未做</td></tr><tr><th scope="row">lnx x86_64</th><td>本机直接运行，用不到</td><td class="n">未做</td></tr><tr><th scope="row">lnx arm64</th><td class="p">部分，cx-linux</td><td>本机直接运行，用不到</td></tr></tbody></table></div>
 <p>Mac 和 Windows 作为宿主运行 cxsimu：还没有。</p>
 <h3>cxemu：启动整台机器</h3>
 <div class="scroll"><table><thead><tr><th scope="col">客户机 \ 宿主</th><th scope="col">Linux x86_64</th><th scope="col">Linux arm64</th><th scope="col">Windows x86_64</th><th scope="col">Windows arm64</th><th scope="col">Mac arm64</th></tr></thead><tbody><tr><th scope="row">lnx x86_64</th><td class="y">可用，硬件加速</td><td class="y">可用，软件 CPU</td><td class="y">可用，硬件加速</td><td class="y">可用，软件 CPU</td><td class="y">可用，软件 CPU</td></tr><tr><th scope="row">lnx arm64</th><td class="y">可用，软件 CPU</td><td class="y">可用，硬件加速</td><td class="y">可用，软件 CPU</td><td class="y">可用，软件 CPU</td><td class="y">可用，硬件加速</td></tr><tr><th scope="row">win x86_64</th><td class="p">部分，硬件加速</td><td class="n">未做</td><td class="p">部分，硬件加速</td><td class="n">未做</td><td class="n">未做</td></tr><tr><th scope="row">win arm64</th><td class="p">部分，软件 CPU，到不了桌面</td><td class="p">KVM 已接线，还没跑过</td><td class="n">未做</td><td class="n">未做</td><td class="p">部分，硬件加速</td></tr><tr><th scope="row">osx arm64</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">部分，硬件加速</td></tr><tr><th scope="row">osx x86_64</th><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="p">部分，只是 arm64 客户机里用 Rosetta 跑程序</td></tr></tbody></table></div>
 <p>macOS 整机只在苹果电脑上运行。Intel Mac 作为宿主还没有做。逐格的证据见 <a href="https://github.com/partnernetsoftware/cx-pkgs/tree/main/apps/cxemu/prd">cxemu 的 PRD</a>。</p>
 <h2 id="parts">cxsimu 的三个工具</h2>
-<p>命令在 cx-pkgs 根目录运行。<code>h.c</code> 是一个打印 hello 的小 C 程序。下面的命令用 cx v0.5.165 在 Linux x86_64 上跑过。</p>
+<p>命令在 cx-pkgs 根目录运行。<code>h.c</code> 是一个打印 hello 的小 C 程序。下面的命令用 cx v0.5.167 在 Linux x86_64 上跑过。</p>
 <h3 id="darwin">cx-darwin</h3><p>在 Linux x86_64 或 arm64 上运行 cx 构建的 macOS 命令行程序。它自己装入 Mach-O 文件，把每个 macOS 系统调用翻译给 Linux。</p>
 <p><strong>现在：</strong>在 x86_64 Linux 上，osx/x86_64 通过 526 项检查中的 305 项，osx/arm64（软件 CPU）通过 255 项；其余大部分还没有接上。<strong>没有：</strong>dyld、框架和图形界面。 <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-darwin/README.md">README</a></p>
 <code class="try">cx build -b osx/x86_64 h.c -o h &amp;&amp; cx apps/cx-darwin/cx-darwin.cx -- h</code>
 <h3 id="windows">cx-windows</h3><p>在 Linux x86_64 上运行 Windows x86_64 程序。程序代码原生执行，对系统 DLL 的调用由 cx 写的实现回应。</p>
-<p><strong>现在：</strong>cx 构建的控制台程序可用；窗口和绘图只有第一版。调用到没实现的函数时以退出码 125 结束，不会假装成功。<strong>没有：</strong>Windows 内核；arm64 程序（计划中）。代码里目前仍叫 <code>cx-win32</code>，命令要用这个名字。 <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-win32/README.md">README</a></p>
-<code class="try">cx build -b win/x86_64 h.c -o h.exe &amp;&amp; cx apps/cx-win32/cx-win32.cx -- h.exe</code>
+<p><strong>现在：</strong>cx 构建的控制台程序可用；窗口和绘图只有第一版。调用到没实现的函数时以退出码 125 结束，不会假装成功。<strong>没有：</strong>Windows 内核；arm64 程序（计划中）。<a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-windows/README.md">README</a></p>
+<code class="try">cx build -b win/x86_64 h.c -o h.exe &amp;&amp; cx apps/cx-windows/cx-windows.cx -- h.exe</code>
 <h3 id="linux">cx-linux</h3><p>用来在 x86_64 Linux 上运行 arm64 Linux 程序：用软件 CPU 执行指令，系统调用交给本机内核。处理器相同的 Linux 程序本机就能跑，不需要它。</p>
-<p><strong>现在：</strong>开发中，还没有合并进仓库，所以没有可运行的命令。</p>
+<p><strong>现在：</strong>cx 构建的静态 arm64 程序可在 x86_64 Linux 上运行。<strong>没有：</strong>动态链接、客户程序的信号处理函数、x86_64 客户程序；调用到没实现的功能时以退出码 125 结束。 <a href="https://github.com/partnernetsoftware/cx-pkgs/blob/main/apps/cx-linux/README.md">README</a></p>
+<code class="try">cx build -b lnx/x86_64 -o cx-linux apps/cx-linux/cx-linux.cx apps/cx-linux/syscall-names.cx &amp;&amp; cx build -b lnx/arm64 -o hello apps/cx-linux/tests/hello.cx &amp;&amp; ./cx-linux ./hello</code>
 </section>
 </main>
 <footer><div class="wrap">

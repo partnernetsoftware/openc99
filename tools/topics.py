@@ -75,8 +75,9 @@ for args in (
     ("topic-apps", "cxq-runner", "pub-ci", "CI runner, GitHub Actions", "持续集成、运行机"),
     ("topic-apps", "cxq-check", "pub-ci", "CI, Windows check", "持续集成、Windows 检查"),
     ("topic-platforms", "cxemu", "cxemu", "emulator, virtual machine, emulation", "模拟器、虚拟机、模拟"),
-    ("topic-platforms", "cx-win32", "cx-win32", "cxsimu, Windows programs, cx-windows, simulation", "仿真、运行 Windows 程序"),
+    ("topic-platforms", "cx-windows", "cx-win32", "cxsimu, Windows programs, cx-windows, simulation", "仿真、运行 Windows 程序"),
     ("topic-platforms", "cx-darwin", "cx-darwin", "cxsimu, macOS programs, simulation", "仿真、运行 macOS 程序"),
+    ("topic-platforms", "cx-linux", "cxsimu", "cxsimu, Linux programs, arm64, simulation", "仿真、运行 Linux 程序"),
     ("topic-platforms", "cx-ctr", "cx-ctr", "container, OCI, Linux", "容器"),
     ("topic-platforms", "desktop-windows", "gui", "GUI, desktop, window", "图形界面、桌面窗口"),
     ("topic-platforms", "rfb-vnc", "pub-screen", "VNC, remote screen", "远程画面"),
@@ -130,7 +131,7 @@ NEW = (
 
 # map cards without a gallery card of their own, and the cards that show them
 ALSO = {"multiproc": ["async-multiprocess"], "pf-redo": ["proof-cfront"], "pf-math": ["proof-cfront"],
-        "cxsimu": ["cx-win32", "cx-darwin"]}
+        "cxsimu": ["cx-windows", "cx-darwin"]}
 
 
 def gallery_of(node):

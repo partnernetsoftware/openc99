@@ -203,7 +203,7 @@ def outputs():
         files[index] = doc
         for slug, page in pages.items():
             files[gallery / slug / "index.html"] = page
-        extras = set(gallery.glob("*/index.html")) - files.keys()
+        extras = set(gallery.glob("*/index.html")) - files.keys() - {gallery / "cx-win32" / "index.html"}  # redirect
         if extras:
             raise ValueError("remove obsolete card pages: " + ", ".join(
                 str(path.relative_to(ROOT)) for path in sorted(extras)))
